@@ -1,0 +1,19 @@
+PASS sete rotas: DOM, perfis explícitos e reload
+PASS dashboard: KPIs, atividades relativas e navegação
+FAIL fornecimentos: filtros, vazio, paginação 12/10 e reset: locator.selectOption: Timeout 6000ms exceeded.
+FAIL fornecimento: validação e duplo envio: locator.fill: Timeout 6000ms exceeded.
+FAIL drawer: Escape, abandono seguro e foco: locator.fill: Timeout 6000ms exceeded.
+FAIL oferta: erro envio preserva e retry recupera sem fechar drawer: locator.fill: Timeout 6000ms exceeded.
+FAIL demanda única: pula recorrência e publica uma vez: locator.fill: Timeout 6000ms exceeded.
+FAIL demanda recorrente: fim anterior bloqueia, igualdade aceita, voltar preserva: locator.fill: Timeout 6000ms exceeded.
+FAIL rascunho parcial em memória, abandono e reload: locator.fill: Timeout 6000ms exceeded.
+FAIL negociação: seleção explícita, cancelar, contraproposta e expiração aberta: locator.fill: Timeout 6000ms exceeded.
+PASS pedido: total financeiro, histórico e avisos locais com Escape
+FAIL fretes: ordem, filtros AND, seleção e troca segura: locator.fill: Timeout 6000ms exceeded.
+FAIL frete: negativos, limite 501, erro/retry e vínculo: locator.fill: Timeout 6000ms exceeded.
+FAIL tracking: mapa fallback, indicador separado, documentos e ocorrência: locator.selectOption: Timeout 6000ms exceeded.
+PASS estados: loading 800ms, leitura falha/retry e listas vazias
+PASS rota desconhecida e perfil não trocado silenciosamente
+FAIL 21 combinações responsivas e reflow 320 CSS px: dashboard 390: horizontal page scroll {"scroll":637,"client":390}
+PASS sem erro JavaScript ou chamada remota
+{"cycle":"cycle-1-local","passed":6,"failed":12,"directory":"C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\cycle-1-local"}

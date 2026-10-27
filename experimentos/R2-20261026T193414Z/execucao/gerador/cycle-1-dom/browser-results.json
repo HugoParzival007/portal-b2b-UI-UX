@@ -1,0 +1,137 @@
+{
+  "cycle": "cycle-1-dom",
+  "timestamp": "2026-10-26T19:47:52.618Z",
+  "browser": "Chromium headless via runtime Playwright local",
+  "results": [
+    {
+      "name": "sete rotas: DOM, perfis explícitos e reload",
+      "started": "2026-10-26T19:47:40.656Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/dashboard\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/dashboard\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/dashboard\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/dashboard\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:42:11\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:40:7"
+    },
+    {
+      "name": "dashboard: KPIs, atividades relativas e navegação",
+      "started": "2026-10-26T19:47:41.815Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/dashboard\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/dashboard\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/dashboard\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/dashboard\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:46:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:45:7"
+    },
+    {
+      "name": "fornecimentos: filtros, vazio, paginação 12/10 e reset",
+      "started": "2026-10-26T19:47:42.953Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:49:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:48:7"
+    },
+    {
+      "name": "fornecimento: validação e duplo envio",
+      "started": "2026-10-26T19:47:43.184Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:55:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:54:7"
+    },
+    {
+      "name": "drawer: Escape, abandono seguro e foco",
+      "started": "2026-10-26T19:47:44.087Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:59:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:58:7"
+    },
+    {
+      "name": "oferta: erro envio preserva e retry recupera sem fechar drawer",
+      "started": "2026-10-26T19:47:44.396Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:62:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:61:7"
+    },
+    {
+      "name": "demanda única: pula recorrência e publica uma vez",
+      "started": "2026-10-26T19:47:45.273Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/demandas/nova\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/demandas/nova\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/demandas/nova\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/demandas/nova\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:66:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:65:7"
+    },
+    {
+      "name": "demanda recorrente: fim anterior bloqueia, igualdade aceita, voltar preserva",
+      "started": "2026-10-26T19:47:45.539Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/demandas/nova\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/demandas/nova\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/demandas/nova\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/demandas/nova\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:69:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:68:7"
+    },
+    {
+      "name": "rascunho parcial em memória, abandono e reload",
+      "started": "2026-10-26T19:47:46.508Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/demandas/nova\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/demandas/nova\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/demandas/nova\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/demandas/nova\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:72:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:71:7"
+    },
+    {
+      "name": "negociação: seleção explícita, cancelar, contraproposta e expiração aberta",
+      "started": "2026-10-26T19:47:46.702Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/negociacoes/NG-2048\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/negociacoes/NG-2048\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/negociacoes/NG-2048\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/negociacoes/NG-2048\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:75:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:74:7"
+    },
+    {
+      "name": "pedido: total financeiro, histórico e avisos locais com Escape",
+      "started": "2026-10-26T19:47:47.700Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/pedidos/PD-4578\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/pedidos/PD-4578\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/pedidos/PD-4578\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/pedidos/PD-4578\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:79:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:78:7"
+    },
+    {
+      "name": "fretes: ordem, filtros AND, seleção e troca segura",
+      "started": "2026-10-26T19:47:47.878Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fretes/solicitacoes\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fretes/solicitacoes\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fretes/solicitacoes\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fretes/solicitacoes\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:82:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:81:7"
+    },
+    {
+      "name": "frete: negativos, limite 501, erro/retry e vínculo",
+      "started": "2026-10-26T19:47:48.826Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fretes/solicitacoes\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fretes/solicitacoes\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fretes/solicitacoes\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fretes/solicitacoes\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:85:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:84:7"
+    },
+    {
+      "name": "tracking: mapa fallback, indicador separado, documentos e ocorrência",
+      "started": "2026-10-26T19:47:49.041Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fretes/entregas/FR-1084\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fretes/entregas/FR-1084\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fretes/entregas/FR-1084\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fretes/entregas/FR-1084\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:88:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:87:7"
+    },
+    {
+      "name": "estados: loading 800ms, leitura falha/retry e listas vazias",
+      "started": "2026-10-26T19:47:50.014Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/dashboard\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/dashboard\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/dashboard\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/dashboard\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:91:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:90:7"
+    },
+    {
+      "name": "rota desconhecida e perfil não trocado silenciosamente",
+      "started": "2026-10-26T19:47:50.182Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/fornecimentos\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/fornecimentos\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:94:9\n    at test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:15)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:93:7"
+    },
+    {
+      "name": "21 combinações responsivas e reflow 320 CSS px",
+      "started": "2026-10-26T19:47:51.227Z",
+      "status": "FAIL",
+      "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/dashboard\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/dashboard\", waiting until \"load\"\u001b[22m\n",
+      "stack": "page.goto: net::ERR_CONNECTION_TIMED_OUT at http://127.0.0.1:4178/dashboard\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4178/dashboard\", waiting until \"load\"\u001b[22m\n\n    at goto (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:22:14)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:101:13\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:96:1"
+    },
+    {
+      "name": "sem erro JavaScript ou chamada remota",
+      "started": "2026-10-26T19:47:52.397Z",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "limitations": [
+    "Testes internos do gerador; não constituem avaliação independente ou confirmação humana de UX.",
+    "Zoom real de navegador e auditoria humana de contraste/teclado não comprovados por estes instrumentos."
+  ]
+}

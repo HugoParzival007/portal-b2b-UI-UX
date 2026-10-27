@@ -1,0 +1,8 @@
+{
+  "name": "edi-r2-avaliador-independente",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instrumentos independentes da avaliação R2, sem dependência de produção",
+  "engines": {"node": ">=22"},
+  "dependencies": {"playwright": "1.62.1"}
+}

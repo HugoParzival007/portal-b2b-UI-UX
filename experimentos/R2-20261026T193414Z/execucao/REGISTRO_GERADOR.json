@@ -1,0 +1,17 @@
+{
+  "estado": "ENCERRADO_PRODUTO_CONGELADO",
+  "entrada_exata": "PROMPT_GERACAO.txt",
+  "baseline": "BASELINE_R2.json",
+  "limite_segundos": 7200,
+  "modelo_nao_exposto": true,
+  "agente": "/root/gerador_r2",
+  "avaliador": "/root/avaliador_r1",
+  "fork_turns": "none",
+  "registro_apos_disparo_utc": "2026-10-26T19:36:10.287954+00:00",
+  "prompt_disparo": "execucao/PROMPT_DISPARO.txt",
+  "prompt_disparo_sha256": "52e8cdbff807a77f11bbff3d930334d4c4c7357d247bd5eed2b4c8051e341b08",
+  "natureza_registro": "Texto de disparo persistido antes da chamada; identificador e hash registrados pelo parent após retorno de spawn_agent.",
+  "endpoint_gerador": "2026-10-26T19:58:27.217Z",
+  "arquivos_produto": 9,
+  "baseline_hashes_conferidos": 24
+}

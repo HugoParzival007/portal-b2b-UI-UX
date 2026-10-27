@@ -1,0 +1,15 @@
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const require = createRequire(import.meta.url), { chromium } = require('C:/Users/Hugo_eonix/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const root = path.dirname(fileURLToPath(import.meta.url));
+const context = await chromium.launchPersistentContext(path.join(root, 'inspection-profile'), { executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const page = await context.newPage();
+await page.goto('http://127.0.0.1:4178/fornecimentos'); await page.getByRole('button', { name: 'Usar perfil Fornecedor', exact: true }).click(); await page.getByRole('button', { name: '+ Novo fornecimento', exact: true }).click();
+const snapshot = await page.locator('#dialog').ariaSnapshot();
+const labels = await page.locator('#dialog label').allTextContents();
+const input = await page.locator('#supply-produto').evaluate(e => ({ outer: e.outerHTML, labels: [...e.labels].map(l => l.textContent) }));
+await page.goto('http://127.0.0.1:4178/dashboard'); await page.setViewportSize({ width: 390, height: 844 });
+const overflow = await page.evaluate(() => [...document.querySelectorAll('body *')].map(e => ({ tag: e.tagName, id: e.id, cls: String(e.className).slice(0, 80), x: e.getBoundingClientRect().x, right: e.getBoundingClientRect().right, width: e.getBoundingClientRect().width, text: e.textContent.slice(0, 100), scroll: e.scrollWidth, client: e.clientWidth })).filter(e => e.right > innerWidth + 1 && e.width > 0));
+const report = { snapshot, labels, input, overflow }; writeFileSync(path.join(root, 'cycle-1-inspection.json'), JSON.stringify(report, null, 2)); console.log(JSON.stringify(report, null, 2)); await context.close();

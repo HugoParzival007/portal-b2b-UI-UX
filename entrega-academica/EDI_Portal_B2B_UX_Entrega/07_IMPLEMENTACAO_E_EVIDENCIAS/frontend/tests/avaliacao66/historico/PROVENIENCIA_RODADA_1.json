@@ -1,0 +1,13 @@
+{
+  "arquivo_original": "RESULTADOS_66_20261026_011843.zip",
+  "sha256": "18beaf7af417fded5cf9d12b853d6fdfa692d6abba7f2cbf283daa8f342eb0ce",
+  "provas_verificadas": 603,
+  "divergencias_integridade": 0,
+  "pontos_brutos": 51,
+  "C_bruto": 77.27272727272727,
+  "status_medicao": "PONTUACAO_BRUTA_COM_DEFEITOS_IDENTIFICADOS_NO_INSTRUMENTO; nao homologada",
+  "nova_versao_produto": "1.2.3",
+  "nova_versao_instrumento": "2.0.1",
+  "novo_reteste": "NAO_EXECUTADO",
+  "inventario_e_rubricas": "PRESERVADOS"
+}

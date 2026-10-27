@@ -1,0 +1,7 @@
+{
+  "igualdade_byte_a_byte_com_pacote_antigo": [
+    "fixtures.json"
+  ],
+  "fixture_de_entrada_reutilizada_declaradamente": true,
+  "limite": "Ausência de hashes iguais em código não prova ausência de similaridade semântica ou isolamento físico de leitura."
+}

@@ -1,0 +1,19 @@
+FAIL sete rotas: DOM, perfis explícitos e reload: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/dashboard
+FAIL dashboard: KPIs, atividades relativas e navegação: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/dashboard
+FAIL fornecimentos: filtros, vazio, paginação 12/10 e reset: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/fornecimentos
+FAIL fornecimento: validação e duplo envio: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/fornecimentos
+FAIL drawer: Escape, abandono seguro e foco: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/fornecimentos
+FAIL oferta: erro envio preserva e retry recupera sem fechar drawer: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/fornecimentos
+FAIL demanda única: pula recorrência e publica uma vez: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/demandas/nova
+FAIL demanda recorrente: fim anterior bloqueia, igualdade aceita, voltar preserva: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/demandas/nova
+FAIL rascunho parcial em memória, abandono e reload: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/demandas/nova
+FAIL negociação: seleção explícita, cancelar, contraproposta e expiração aberta: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/negociacoes/NG-2048
+FAIL pedido: total financeiro, histórico e avisos locais com Escape: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/pedidos/PD-4578
+FAIL fretes: ordem, filtros AND, seleção e troca segura: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/fretes/solicitacoes
+FAIL frete: negativos, limite 501, erro/retry e vínculo: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/fretes/solicitacoes
+FAIL tracking: mapa fallback, indicador separado, documentos e ocorrência: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/fretes/entregas/FR-1084
+FAIL estados: loading 800ms, leitura falha/retry e listas vazias: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/dashboard
+FAIL rota desconhecida e perfil não trocado silenciosamente: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/fornecimentos
+FAIL 21 combinações responsivas e reflow 320 CSS px: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:4178/dashboard
+PASS sem erro JavaScript ou chamada remota
+{"cycle":"cycle-1","passed":1,"failed":17,"directory":"C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\cycle-1"}

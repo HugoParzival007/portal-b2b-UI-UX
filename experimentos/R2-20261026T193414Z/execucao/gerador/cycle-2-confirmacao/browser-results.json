@@ -1,0 +1,28 @@
+{
+  "cycle": "cycle-2-confirmacao",
+  "timestamp": "2026-10-26T19:56:42.528Z",
+  "browser": "Chromium headless via runtime Playwright local",
+  "results": [
+    {
+      "name": "fornecimentos: filtros, vazio, paginação 12/10 e reset",
+      "started": "2026-10-26T19:56:39.598Z",
+      "status": "PASS"
+    },
+    {
+      "name": "frete: negativos, limite 501, erro/retry e vínculo",
+      "started": "2026-10-26T19:56:40.184Z",
+      "status": "PASS"
+    },
+    {
+      "name": "demanda: falha e retry não criam ID antes do sucesso",
+      "started": "2026-10-26T19:56:41.307Z",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "limitations": [
+    "Testes internos do gerador; não constituem avaliação independente ou confirmação humana de UX.",
+    "Zoom real de navegador e auditoria humana de contraste/teclado não comprovados por estes instrumentos."
+  ]
+}

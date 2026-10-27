@@ -1,0 +1,180 @@
+{
+  "versao_runner": "1.2.1",
+  "sha256_arquivos": {
+    "Portal_B2B_Demonstracao.html": "67355f142e306c54f6d755e523f653203b3ad4b051402b3e1ba8ad691d785423",
+    "src/app.js": "3c759a8f88ea0ba25ada3dd320964f3a8018ce614b3096d68d4956d7b8d936ad",
+    "src/model.mjs": "4fdef90bc0085ef9691ac2a05c1de735a0d268a48ab8b9cd75c1aed1d1dbf4f5",
+    "src/style.css": "64ba2eb677848f7278e6c9b85846bcb02f4a9adcc6559675202bc57db6eea908",
+    "src/fixtures.json": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962",
+    "tests/e2e.mjs": "44360acf98c314d3c92ecb596ebe39175a1a79b035b5a6684bd559d353732411",
+    "package.json": "0cb646a8d2dc9bcca041d28542a49c12cc181a7575dedd5ed6ed61ea33d05fa3"
+  },
+  "versao_artefato": {
+    "piloto": "EXP-UX-01",
+    "commit_final": "3f509f466319d7be4faf22311b4e26aa502bbdb3",
+    "commit_inicial_antes_geracao": "não criado; snapshot de insumos e protótipo original preservados",
+    "timestamp_utc": "2026-10-26T01:00:39.233602+00:00",
+    "codigo_gerado_por": "Codex, assistência de LLM",
+    "grupo_ux": [
+      "Hugo Guilherme Vaz Mesquita",
+      "Eduardo Souza Andrade"
+    ],
+    "baseline_aprovada": false,
+    "conformidade_85": null,
+    "commit_implementacao_anterior": "c4a6f3def8f856a13b8e302e546951dace8bdf17",
+    "atualizacao_executor_utc": "2026-10-26T01:12:38.345686+00:00",
+    "commit_anterior": "f13fb754d3be40e5136d39aa7c1a361aca308e7a",
+    "versao": "1.2.1",
+    "atualizacao_revisao_utc": "2026-10-26T02:03:31.582224+00:00",
+    "reteste_browser_correcao": "PENDENTE"
+  },
+  "execucao": "rodada-2026-10-26T02-24-09-973Z",
+  "tipo": "TESTES_INTERNOS_E2E",
+  "qa_humano_independente": false,
+  "inicio": "2026-10-26T02:24:09.984Z",
+  "status": "FALHOU",
+  "casos": [
+    {
+      "nome": "Dashboard: quatro KPIs e amostras rotuladas",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Perfil exige troca explícita e URL desconhecida tem retorno",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Oferta: inválidos bloqueiam e envio válido insere uma vez",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Fornecimentos: busca ignora acentos, vazio e limpar",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Paginação: 10+2 registros e retorno à base8",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Demanda recorrente: três etapas, data inválida e igualdade aceita",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Demanda única pula recorrência e navegação com descarte cancelado preserva URL",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Falha de envio preserva oferta e botão local permite retry",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Negociação: seleção explícita, cancelamento e vencimento",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Cotação: datas, observações e vínculo à carga",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Troca de carga pede escolha e conserva ou descarta formulário",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Ocorrência: validação e protocolo vinculado",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 1 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 2 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 3 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 4 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 5 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 6 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 7 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 1 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 2 768x1024",
+      "status": "FALHOU",
+      "erro": "AssertionError [ERR_ASSERTION]: {\"scroll\":946,\"width\":768}"
+    },
+    {
+      "nome": "Layout 3 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 4 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 5 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 6 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 7 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 1 390x844",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 2 390x844",
+      "status": "FALHOU",
+      "erro": "AssertionError [ERR_ASSERTION]: {\"scroll\":918,\"width\":390}"
+    },
+    {
+      "nome": "Layout 3 390x844",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 4 390x844",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 5 390x844",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 6 390x844",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 7 390x844",
+      "status": "PASSOU"
+    }
+  ],
+  "python": "C:\\msys64\\ucrt64\\bin\\python.exe",
+  "browser": "151.0.7922.34",
+  "node": "v22.23.2",
+  "servidor_local": "http://127.0.0.1:56825",
+  "escopo": "Testes internos selecionados e matriz de layout. Não avalia integralmente os 66 critérios nem homologa 85%.",
+  "fim": "2026-10-26T02:24:27.546Z",
+  "aprovados": 31,
+  "falhos": 2
+}

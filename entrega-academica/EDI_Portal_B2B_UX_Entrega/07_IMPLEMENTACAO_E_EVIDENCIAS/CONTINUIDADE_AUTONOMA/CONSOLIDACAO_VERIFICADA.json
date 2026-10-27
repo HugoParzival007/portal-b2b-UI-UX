@@ -1,0 +1,116 @@
+{
+  "data": "2026-10-26T09:29:52-03:00",
+  "versao_produto": "1.2.5",
+  "instrumento": "2.0.1",
+  "rodada": "avaliacao66-2026-10-26T12-25-13-533Z",
+  "execucao": "07_IMPLEMENTACAO_E_EVIDENCIAS/CONTINUIDADE_AUTONOMA/execucao-20261026T122511500122Z/EXECUCAO.json",
+  "N": 66,
+  "pontos": 58,
+  "C": 87.87878787878788,
+  "provas_manifesto": 609,
+  "divergencias_hash": [],
+  "verificacoes_complementares": 10,
+  "matriz_capturas": 21,
+  "zoom_nativo": 7,
+  "contraste": [
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/evidencias-66/avaliacao66-2026-10-26T12-25-13-533Z/UX-GLB-10-B/contraste-0.axe.json",
+      "violacoes": 0,
+      "inconclusivos": 6,
+      "alvos": [
+        [
+          ".brand > span"
+        ],
+        [
+          "tr:nth-child(1) > td:nth-child(6)"
+        ],
+        [
+          "tr:nth-child(2) > td:nth-child(6)"
+        ],
+        [
+          "tr:nth-child(2) > td:nth-child(7) > span[title=\"Sem detalhe neste recorte\"]"
+        ],
+        [
+          "tr:nth-child(3) > td:nth-child(6)"
+        ],
+        [
+          "tr:nth-child(3) > td:nth-child(7) > span[title=\"Sem detalhe neste recorte\"]"
+        ]
+      ]
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/evidencias-66/avaliacao66-2026-10-26T12-25-13-533Z/UX-GLB-10-B/contraste-1.axe.json",
+      "violacoes": 0,
+      "inconclusivos": 1,
+      "alvos": [
+        [
+          ".brand > span"
+        ]
+      ]
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/evidencias-66/avaliacao66-2026-10-26T12-25-13-533Z/UX-GLB-10-B/contraste-2.axe.json",
+      "violacoes": 0,
+      "inconclusivos": 1,
+      "alvos": [
+        [
+          ".brand > span"
+        ]
+      ]
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/evidencias-66/avaliacao66-2026-10-26T12-25-13-533Z/UX-GLB-10-B/contraste-3.axe.json",
+      "violacoes": 0,
+      "inconclusivos": 1,
+      "alvos": [
+        [
+          ".brand > span"
+        ]
+      ]
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/evidencias-66/avaliacao66-2026-10-26T12-25-13-533Z/UX-GLB-10-B/contraste-4.axe.json",
+      "violacoes": 0,
+      "inconclusivos": 1,
+      "alvos": [
+        [
+          ".brand > span"
+        ]
+      ]
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/evidencias-66/avaliacao66-2026-10-26T12-25-13-533Z/UX-GLB-10-B/contraste-5.axe.json",
+      "violacoes": 0,
+      "inconclusivos": 2,
+      "alvos": [
+        [
+          ".brand > span"
+        ],
+        [
+          "#q-observacoes"
+        ]
+      ]
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/evidencias-66/avaliacao66-2026-10-26T12-25-13-533Z/UX-GLB-10-B/contraste-6.axe.json",
+      "violacoes": 0,
+      "inconclusivos": 4,
+      "alvos": [
+        [
+          ".brand > span"
+        ],
+        [
+          "text[x=\"15\"]"
+        ],
+        [
+          "text[x=\"465\"]"
+        ],
+        [
+          "text[x=\"225\"]"
+        ]
+      ]
+    }
+  ],
+  "qa_humano": false,
+  "homologado": false
+}

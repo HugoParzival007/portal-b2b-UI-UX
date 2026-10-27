@@ -1,0 +1,91 @@
+- link "Pular para o conteúdo":
+  - /url: "#main"
+- banner:
+  - button "Menu"
+  - text: Busca global demonstrativa
+  - textbox "Busca global demonstrativa":
+    - /placeholder: "Demonstração: use o menu para navegar"
+  - text: Usuário demo Perfil demonstrativo
+  - combobox "Perfil demonstrativo":
+    - option "Comprador" [selected]
+    - option "Fornecedor"
+    - option "Transportadora"
+- text: DEMONSTRAÇÃO ACADÊMICA · Dados simulados · Alterações só na memória da sessão · Recarregar limpa os registros
+- main:
+  - 'heading "Pedido #4578" [level=1]'
+  - paragraph: "Status: Em andamento · etapa atual Em transporte"
+  - button "Baixar pedido"
+  - button "Falar com fornecedor"
+  - heading "Etapas do pedido" [level=2]
+  - list:
+    - listitem: Criado · Realizado
+    - listitem: Confirmado · Realizado
+    - listitem: Preparação · Realizado
+    - listitem: Em transporte · Realizado
+    - listitem: Entregue · Previsto / pendente
+  - heading "Itens do pedido" [level=2]
+  - region "Produtos e serviço de transporte demonstrativos":
+    - table "Produtos e serviço de transporte demonstrativos":
+      - caption: Produtos e serviço de transporte demonstrativos
+      - rowgroup:
+        - row "Produto Quantidade Preço unitário Total":
+          - columnheader "Produto"
+          - columnheader "Quantidade"
+          - columnheader "Preço unitário"
+          - columnheader "Total"
+      - rowgroup:
+        - row "Soja 24 t R$ 2.450,00 R$ 58.800,00":
+          - cell "Soja"
+          - cell "24 t"
+          - cell "R$ 2.450,00"
+          - cell "R$ 58.800,00"
+        - row "Fertilizante 100 un R$ 320,00 R$ 32.000,00":
+          - cell "Fertilizante"
+          - cell "100 un"
+          - cell "R$ 320,00"
+          - cell "R$ 32.000,00"
+        - row "Milho 28 t R$ 1.285,00 R$ 35.980,00":
+          - cell "Milho"
+          - cell "28 t"
+          - cell "R$ 1.285,00"
+          - cell "R$ 35.980,00"
+        - row "Serviço de transporte 1 serviço Incluído no frete R$ 8.200,00":
+          - cell "Serviço de transporte"
+          - cell "1 serviço"
+          - cell "Incluído no frete"
+          - cell "R$ 8.200,00"
+  - paragraph: Transporte fora do subtotal de produtos. Arredondamento por linha half-up para centavos.
+  - heading "Histórico do pedido" [level=2]
+  - list:
+    - listitem:
+      - text: Em transporte
+      - time: 12/04/2025, 08:40 · America/Sao_Paulo
+    - listitem:
+      - text: Preparação iniciada
+      - time: 11/04/2025, 16:20 · America/Sao_Paulo
+    - listitem:
+      - text: Pedido confirmado
+      - time: 10/04/2025, 11:30 · America/Sao_Paulo
+    - listitem:
+      - text: Pedido criado
+      - time: 10/04/2025, 09:15 · America/Sao_Paulo
+    - listitem:
+      - text: Entrega prevista / confirmação pendente
+      - time: 15/04/2025
+  - complementary:
+    - heading "Fornecedor e entrega" [level=2]
+    - paragraph: AgroBrasil
+    - paragraph: "Destino: Santos-SP"
+    - paragraph: TransLog demo
+    - paragraph: "Previsão: 15/04/2025"
+    - paragraph: Contato comercial fictício, sem envio real.
+    - paragraph: Rastreio histórico indisponível neste recorte. FR-1084 é outro cenário.
+    - heading "Resumo financeiro" [level=2]
+    - term: Subtotal produtos
+    - definition: R$ 126.780,00
+    - term: Frete (uma vez)
+    - definition: R$ 8.200,00
+    - term: Total do pedido
+    - definition:
+      - strong: R$ 134.980,00
+  - group: Cenários de demonstração e testes

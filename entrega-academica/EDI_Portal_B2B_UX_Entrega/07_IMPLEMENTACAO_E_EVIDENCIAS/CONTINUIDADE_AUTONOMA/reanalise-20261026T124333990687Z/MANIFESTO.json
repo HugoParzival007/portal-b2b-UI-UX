@@ -1,0 +1,28 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "EXECUCAO.json",
+      "sha256": "4104fefb840120bd2fa5ad3fc00b4443066cf1393a3ccc48467dc93c4e78b35b"
+    },
+    {
+      "arquivo": "pesos-iguais.json",
+      "sha256": "6dd80f44017eb46022d0ed2de9b698f88814a76244d5709281b4a63544596a13"
+    },
+    {
+      "arquivo": "pesos-iguais.log",
+      "sha256": "00259129b4f21f97ca79dea5ca1e83a11414838e477df7694823e7b9d59a3550"
+    },
+    {
+      "arquivo": "proposta-criticos-2.json",
+      "sha256": "9e571b70eb173f4ca783f9d12156fd7c1c2c9bb087b8da6f7b698156c3313292"
+    },
+    {
+      "arquivo": "proposta-criticos-2.log",
+      "sha256": "c585f39662599a3d69a98aa117dcf9b62a6f0fe36650e942312051109716a8d0"
+    },
+    {
+      "arquivo": "testes.log",
+      "sha256": "e594bdd444d64ecd69248ab2b559941d9eebbb64ecefbc9bd033bd5bbf706372"
+    }
+  ]
+}

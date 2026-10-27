@@ -1,0 +1,166 @@
+- link "Pular para o conteúdo":
+  - /url: "#main"
+- complementary "Menu lateral":
+  - text: ◈ Portal B2B
+  - navigation "Navegação principal":
+    - link "Visão geral":
+      - /url: /dashboard
+    - link "Fornecimentos":
+      - /url: /fornecimentos
+    - link "Nova demanda":
+      - /url: /demandas/nova
+    - link "Negociações":
+      - /url: /negociacoes/NG-2048
+    - link "Pedidos":
+      - /url: /pedidos/PD-4578
+    - link "Cotações de frete":
+      - /url: /fretes/solicitacoes
+    - link "Rastreamento":
+      - /url: /fretes/entregas/FR-1084
+    - text: Produtos Fora do recorte demonstrado Empresas Fora do recorte demonstrado
+  - paragraph: Grupo UX Hugo Guilherme Vaz Mesquita Eduardo Souza Andrade Operações e dados fictícios.
+  - button "Fechar menu"
+- banner:
+  - button "Menu"
+  - text: Busca global demonstrativa
+  - textbox "Busca global demonstrativa":
+    - /placeholder: "Demonstração: use o menu para navegar"
+  - text: Usuário demo Perfil demonstrativo
+  - combobox "Perfil demonstrativo":
+    - option "Comprador"
+    - option "Fornecedor" [selected]
+    - option "Transportadora"
+- text: DEMONSTRAÇÃO ACADÊMICA · Dados simulados · Alterações só na memória da sessão · Recarregar limpa os registros
+- main:
+  - heading "Fornecimentos" [level=1]
+  - paragraph: Gerencie os produtos disponíveis para negociação.
+  - button "Novo fornecimento"
+  - region "Ofertas ativas":
+    - text: Ofertas ativas
+    - strong: "5"
+  - region "Estoque disponível":
+    - text: Estoque disponível
+    - strong: 6.900 t
+  - region "Em negociação":
+    - text: Em negociação
+    - strong: "2"
+  - region "Baixo estoque":
+    - text: Baixo estoque
+    - strong: "3"
+    - text: Inferior a 500 t. Unidades avulsas não entram na soma em toneladas.
+  - heading "Meus fornecimentos" [level=2]
+  - paragraph: Indicadores calculados sobre a lista completa, antes dos filtros.
+  - text: Buscar produto, categoria ou origem
+  - textbox "Buscar produto, categoria ou origem"
+  - text: Categoria
+  - combobox "Categoria":
+    - option [selected]
+    - option "Grãos"
+    - option "Insumos"
+    - option "Subprodutos"
+  - text: Status
+  - combobox "Status":
+    - option [selected]
+    - option "Ativo"
+    - option "Em negociação"
+    - option "Pausado"
+  - button "Filtrar"
+  - button "Limpar filtros"
+  - region "Fornecimentos disponíveis em demonstração":
+    - table "Fornecimentos disponíveis em demonstração":
+      - caption: Fornecimentos disponíveis em demonstração
+      - rowgroup:
+        - row "Produto Categoria Origem Quantidade Preço unitário Status Atualização Ação":
+          - columnheader "Produto"
+          - columnheader "Categoria"
+          - columnheader "Origem"
+          - columnheader "Quantidade"
+          - columnheader "Preço unitário"
+          - columnheader "Status"
+          - columnheader "Atualização"
+          - columnheader "Ação"
+      - rowgroup:
+        - row "Soja em grão Grãos Sorriso-MT 2.500 t R$ 152,00/t Ativo 14/04/2025 Detalhes do fornecimento FOR-01":
+          - cell "Soja em grão"
+          - cell "Grãos"
+          - cell "Sorriso-MT"
+          - cell "2.500 t"
+          - cell "R$ 152,00/t"
+          - cell "Ativo"
+          - cell "14/04/2025"
+          - cell "Detalhes do fornecimento FOR-01":
+            - button "Detalhes do fornecimento FOR-01": Detalhes
+        - row "Milho Grãos Rondonópolis-MT 1.200 t R$ 78,50/t Em negociação 13/04/2025 Detalhes do fornecimento FOR-02":
+          - cell "Milho"
+          - cell "Grãos"
+          - cell "Rondonópolis-MT"
+          - cell "1.200 t"
+          - cell "R$ 78,50/t"
+          - cell "Em negociação"
+          - cell "13/04/2025"
+          - cell "Detalhes do fornecimento FOR-02":
+            - button "Detalhes do fornecimento FOR-02": Detalhes
+        - row "Fertilizante NPK Insumos Uberlândia-MG 500 t R$ 3.980,00/t Ativo 12/04/2025 Detalhes do fornecimento FOR-03":
+          - cell "Fertilizante NPK"
+          - cell "Insumos"
+          - cell "Uberlândia-MG"
+          - cell "500 t"
+          - cell "R$ 3.980,00/t"
+          - cell "Ativo"
+          - cell "12/04/2025"
+          - cell "Detalhes do fornecimento FOR-03":
+            - button "Detalhes do fornecimento FOR-03": Detalhes
+        - row "Farelo de soja Subprodutos Santos-SP 800 t R$ 1.420,00/t Ativo 11/04/2025 Detalhes do fornecimento FOR-04":
+          - cell "Farelo de soja"
+          - cell "Subprodutos"
+          - cell "Santos-SP"
+          - cell "800 t"
+          - cell "R$ 1.420,00/t"
+          - cell "Ativo"
+          - cell "11/04/2025"
+          - cell "Detalhes do fornecimento FOR-04":
+            - button "Detalhes do fornecimento FOR-04": Detalhes
+        - row "Ureia Insumos Paranaguá-PR 300 t R$ 4.250,00/t Pausado 10/04/2025 Detalhes do fornecimento FOR-05":
+          - cell "Ureia"
+          - cell "Insumos"
+          - cell "Paranaguá-PR"
+          - cell "300 t"
+          - cell "R$ 4.250,00/t"
+          - cell "Pausado"
+          - cell "10/04/2025"
+          - cell "Detalhes do fornecimento FOR-05":
+            - button "Detalhes do fornecimento FOR-05": Detalhes
+        - row "Trigo Grãos Cascavel-PR 1.000 t R$ 92,00/t Ativo 09/04/2025 Detalhes do fornecimento FOR-06":
+          - cell "Trigo"
+          - cell "Grãos"
+          - cell "Cascavel-PR"
+          - cell "1.000 t"
+          - cell "R$ 92,00/t"
+          - cell "Ativo"
+          - cell "09/04/2025"
+          - cell "Detalhes do fornecimento FOR-06":
+            - button "Detalhes do fornecimento FOR-06": Detalhes
+        - row "Óleo de soja Subprodutos Rio Grande-RS 400 t R$ 5.600,00/t Em negociação 08/04/2025 Detalhes do fornecimento FOR-07":
+          - cell "Óleo de soja"
+          - cell "Subprodutos"
+          - cell "Rio Grande-RS"
+          - cell "400 t"
+          - cell "R$ 5.600,00/t"
+          - cell "Em negociação"
+          - cell "08/04/2025"
+          - cell "Detalhes do fornecimento FOR-07":
+            - button "Detalhes do fornecimento FOR-07": Detalhes
+        - row "Semente de milho Insumos Londrina-PR 200 t R$ 2.300,00/t Ativo 07/04/2025 Detalhes do fornecimento FOR-08":
+          - cell "Semente de milho"
+          - cell "Insumos"
+          - cell "Londrina-PR"
+          - cell "200 t"
+          - cell "R$ 2.300,00/t"
+          - cell "Ativo"
+          - cell "07/04/2025"
+          - cell "Detalhes do fornecimento FOR-08":
+            - button "Detalhes do fornecimento FOR-08": Detalhes
+  - text: 1-8 de 8
+  - button "Anterior" [disabled]
+  - button "Próxima" [disabled]
+  - group: Cenários de demonstração e testes

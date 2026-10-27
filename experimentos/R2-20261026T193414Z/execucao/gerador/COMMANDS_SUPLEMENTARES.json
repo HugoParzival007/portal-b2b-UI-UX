@@ -1,0 +1,86 @@
+[
+  {
+    "command": "rtk proxy node execucao/gerador/integrity.mjs before",
+    "exit": 0,
+    "output": "{\"phase\":\"before\",\"files\":24,\"allMatch\":true,\"baselineSha256\":\"6e0ebcfab7c75bf1acbfb5fff3d11da1cd1cd30fe31170dcc7432b3ff4e555f6\"}\n"
+  },
+  {
+    "command": "rtk proxy node --check produto/app.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": "rtk proxy node --check produto/domain.mjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "command": "rtk proxy node -e \"console.log(require.resolve('playwright', { paths: ['C:/Users/Hugo_eonix/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'] }))\"",
+    "exit": 0,
+    "output": "C:\\Users\\Hugo_eonix\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\playwright\\index.js\n"
+  },
+  {
+    "command": "rtk proxy node produto/server.mjs",
+    "chunk_id": "c2da85",
+    "wall_time_seconds": 10.0090927,
+    "session_id": 20542,
+    "original_token_count": 19,
+    "output": "Portal B2B UX R2: http://127.0.0.1:4178/dashboard (somente demonstração)\n"
+  },
+  {
+    "command": "rtk proxy node execucao/gerador/run.mjs cycle-1-unit --test produto/tests/domain.test.mjs",
+    "chunk_id": "c689ee",
+    "wall_time_seconds": 1.3565548,
+    "exit_code": 0,
+    "original_token_count": 622,
+    "output": "✔ decimais exatos em centavos e milésimos (1.5647ms)\n✔ half-up por linha não usa multiplicação float (0.2314ms)\n✔ pedido: três linhas, subtotal e frete contado uma vez (0.8871ms)\n✔ estoque calculado nas oito linhas (0.2282ms)\n✔ publicação recalcula estoque e limite inferior a 500 (0.1893ms)\n✔ busca ignora caixa, acentos e combina filtros por AND (0.5462ms)\n✔ fretes: ordem decrescente por coleta e desempate por ID (10.0345ms)\n✔ quatro filtros frete e igualdade de dia (0.2466ms)\n✔ oferta inválida produto= (0.3283ms)\n✔ oferta inválida quantidade=0 (0.1942ms)\n✔ oferta inválida quantidade=-1 (0.123ms)\n✔ oferta inválida quantidade=1,0001 (0.0986ms)\n✔ oferta inválida preco=0 (0.055ms)\n✔ oferta inválida preco=abc (0.0713ms)\n✔ oferta inválida preco=1,005 (0.0367ms)\n✔ oferta inválida origem= (0.0916ms)\n✔ oferta inválida unidade= (0.0591ms)\n✔ oferta válida e fracionária (0.1445ms)\n✔ demanda: campos obrigatórios e quantidade inválida (12.5583ms)\n✔ demanda: data passada e fronteira igual ao relógio civil (0.4566ms)\n✔ recorrência: fim antes, igual e depois do início (0.3311ms)\n✔ única não exige recorrência (0.3015ms)\n✔ frete: coleta e prazo inclusivos (0.4652ms)\n✔ cotação inválida valor=0 (0.2511ms)\n✔ cotação inválida valor=-1 (0.1736ms)\n✔ cotação inválida valor=1,005 (0.1741ms)\n✔ cotação inválida entrega=2025-04-13 (0.1698ms)\n✔ cotação inválida entrega=2025-04-19 (0.1517ms)\n✔ cotação inválida validade=2025-04-13 (0.1379ms)\n✔ cotação inválida validade= (0.0478ms)\n✔ cotação inválida observacoes=aaaaaaaaaaaa (0.1459ms)\n✔ cotação: 500 caracteres aceitos e carga obrigatória (0.37ms)\n✔ contraproposta: positivo, inteiro e limite mensagem (0.2776ms)\n✔ ocorrência: tipo e descrição 1–500 (0.1719ms)\n✔ expiração ocorre exatamente no limite (0.0822ms)\n✔ dias civis e relativos independem do dia real (1.3476ms)\n✔ IDs e relacionamentos de fixtures são coerentes por cenário (0.2033ms)\nℹ tests 37\nℹ suites 0\nℹ pass 37\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 165.2956\n\n{\"started\":\"2026-10-26T19:46:24.839Z\",\"ended\":\"2026-10-26T19:46:25.073Z\",\"command\":\"rtk proxy node execucao/gerador/run.mjs cycle-1-unit --test produto/tests/domain.test.mjs\",\"runtime\":\"v24.13.1\",\"script\":\"--test\",\"args\":[\"produto/tests/domain.test.mjs\"],\"exit\":0,\"error\":null,\"stdout\":\"cycle-1-unit.stdout.txt\",\"stderr\":\"cycle-1-unit.stderr.txt\"}\n"
+  },
+  {
+    "command": "rtk proxy node execucao/gerador/run.mjs cycle-1-browser execucao/gerador/browser-tests.mjs cycle-1",
+    "chunk_id": "3b136e",
+    "wall_time_seconds": 0,
+    "exit_code": 1,
+    "original_token_count": 411,
+    "output": "\n{\"started\":\"2026-10-26T19:46:26.373Z\",\"ended\":\"2026-10-26T19:46:29.303Z\",\"command\":\"rtk proxy node execucao/gerador/run.mjs cycle-1-browser execucao/gerador/browser-tests.mjs cycle-1\",\"runtime\":\"v24.13.1\",\"script\":\"execucao/gerador/browser-tests.mjs\",\"args\":[\"cycle-1\"],\"exit\":1,\"error\":null,\"stdout\":\"cycle-1-browser.stdout.txt\",\"stderr\":\"cycle-1-browser.stderr.txt\"}\nnode:internal/modules/run_main:107\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nbrowserType.launch: Executable doesn't exist at C:\\Users\\Hugo_eonix\\AppData\\Local\\Packages\\sandbox.{978fdb2e-c493-4195-b80c-e4b4ddf85d84}\\AC\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\r\n╔════════════════════════════════════════════════════════════╗\r\n║ Looks like Playwright was just installed or updated.       ║\r\n║ Please run the following command to download new browsers: ║\r\n║                                                            ║\r\n║     npx playwright install                                 ║\r\n║                                                            ║\r\n║ <3 Playwright Team                                         ║\r\n╚════════════════════════════════════════════════════════════╝\r\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:12:32 {\r\n  log: [],\r\n  name: 'Error'\r\n}\r\n\r\nNode.js v24.13.1\r\n\n"
+  },
+  {
+    "command": "rtk proxy node -e \"const fs=require('node:fs'); for(const p of ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe']) console.log(p,fs.existsSync(p))\"",
+    "chunk_id": "91bff3",
+    "wall_time_seconds": 0.9420157,
+    "exit_code": 0,
+    "original_token_count": 32,
+    "output": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe true\nC:/Program Files/Google/Chrome/Application/chrome.exe true\n"
+  },
+  {
+    "command": "rtk proxy powershell -NoProfile -Command \"(Get-Item -LiteralPath 'C:/Program Files/Google/Chrome/Application/chrome.exe').VersionInfo.ProductVersion\"",
+    "chunk_id": "5e15e3",
+    "wall_time_seconds": 2.0182353,
+    "exit_code": 0,
+    "original_token_count": 4,
+    "output": "155.0.8059.86\r\n"
+  },
+  {
+    "command": "rtk proxy node execucao/gerador/run.mjs final-app-syntax --check produto/app.js",
+    "chunk_id": "5c887a",
+    "wall_time_seconds": 1.4885709999999999,
+    "exit_code": 0,
+    "original_token_count": 84,
+    "output": "\n{\"started\":\"2026-10-26T19:58:22.709Z\",\"ended\":\"2026-10-26T19:58:22.817Z\",\"command\":\"rtk proxy node execucao/gerador/run.mjs final-app-syntax --check produto/app.js\",\"runtime\":\"v24.13.1\",\"script\":\"--check\",\"args\":[\"produto/app.js\"],\"exit\":0,\"error\":null,\"stdout\":\"final-app-syntax.stdout.txt\",\"stderr\":\"final-app-syntax.stderr.txt\"}\n"
+  },
+  {
+    "command": "rtk proxy node execucao/gerador/run.mjs final-domain-syntax --check produto/domain.mjs",
+    "chunk_id": "e84c56",
+    "wall_time_seconds": 1.4666173,
+    "exit_code": 0,
+    "original_token_count": 88,
+    "output": "\n{\"started\":\"2026-10-26T19:58:22.699Z\",\"ended\":\"2026-10-26T19:58:22.814Z\",\"command\":\"rtk proxy node execucao/gerador/run.mjs final-domain-syntax --check produto/domain.mjs\",\"runtime\":\"v24.13.1\",\"script\":\"--check\",\"args\":[\"produto/domain.mjs\"],\"exit\":0,\"error\":null,\"stdout\":\"final-domain-syntax.stdout.txt\",\"stderr\":\"final-domain-syntax.stderr.txt\"}\n"
+  },
+  {
+    "command": "rtk proxy node execucao/gerador/run.mjs final-server-syntax --check produto/server.mjs",
+    "chunk_id": "8cfece",
+    "wall_time_seconds": 1.4597714,
+    "exit_code": 0,
+    "original_token_count": 88,
+    "output": "\n{\"started\":\"2026-10-26T19:58:22.708Z\",\"ended\":\"2026-10-26T19:58:22.814Z\",\"command\":\"rtk proxy node execucao/gerador/run.mjs final-server-syntax --check produto/server.mjs\",\"runtime\":\"v24.13.1\",\"script\":\"--check\",\"args\":[\"produto/server.mjs\"],\"exit\":0,\"error\":null,\"stdout\":\"final-server-syntax.stdout.txt\",\"stderr\":\"final-server-syntax.stderr.txt\"}\n"
+  }
+]

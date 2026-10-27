@@ -1,0 +1,1080 @@
+{
+  "atualizacao": "26/10/2026",
+  "grupo_ux": [
+    "Hugo Guilherme Vaz Mesquita",
+    "Eduardo Souza Andrade"
+  ],
+  "produto": "1.2.3",
+  "instrumento": "2.0.1",
+  "C_automatico": 87.87878787878788,
+  "pontos": 58,
+  "N": 66,
+  "homologado": false,
+  "provas_completas_anexo": "RESULTADOS_66_20261026_083352.zip",
+  "arquivos": [
+    {
+      "arquivo": "00_LEIA_PRIMEIRO.md",
+      "sha256": "3c21883efc9c9cbb8ac2b0a70cfc571db582b886c71b41a704c6359205f38cde"
+    },
+    {
+      "arquivo": "01_ENTREGAS_EDI/00_ENUNCIADO_EDI_FORNECIDO.md",
+      "sha256": "423b53f303fd273787445f6c35f9b41e235ebd10bc024ce81498d0e68cfb6136"
+    },
+    {
+      "arquivo": "01_ENTREGAS_EDI/01_PROCESSO_ANALISE_DE_REQUISITOS.md",
+      "sha256": "f3f350d176db3b741f0549e46feb14ab2526c26053fd4d477f691094eaa2b303"
+    },
+    {
+      "arquivo": "01_ENTREGAS_EDI/02_MODELO_PADRAO_REQUISITOS_LLM.md",
+      "sha256": "255119d46484dce428a8a921a4697733d0e46a37a4e285111839da2668f0abd9"
+    },
+    {
+      "arquivo": "01_ENTREGAS_EDI/03_GUIA_DE_PREENCHIMENTO.md",
+      "sha256": "b6989c93d04c3d564b02b868a06d268eec4a5b8ceb4640a8a88515bc6b898311"
+    },
+    {
+      "arquivo": "01_ENTREGAS_EDI/04_RELATORIO_TECNICO_EXPERIMENTO.md",
+      "sha256": "ec0866efb563daa65629912c9a302d90709442fa98b08054b63c2041b834f7a0"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/05_REQUISITOS_PREENCHIDOS_PORTAL_B2B_UX.md",
+      "sha256": "016b96508edabaa1869823862223006d42ffd14918fa9e0c9eb850d51ffc7750"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/06_DECISOES_E_CONTRATOS_UX.md",
+      "sha256": "5b27efd3286492e9e78970195d3932df7931bcc10d136b53b0cd51dfa6b64401"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/07_FIXTURES_DEMO.json",
+      "sha256": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/portal_b2b_01_dashboard.png",
+      "sha256": "fc72c48ebeeaf7909ef84f8617eccd5054fac6536c36fe028c5be53d1ba97cb0"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/portal_b2b_02_fornecimentos.png",
+      "sha256": "879114142bfd34f9b0893daef10eb145ff5e85c45d2096e206dabd5b9875dbde"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/portal_b2b_03_demanda.png",
+      "sha256": "71ef020aff4c6a904e46c3f249cad363e24f69ca17052dcd16235fbdf159baa8"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/portal_b2b_04_negociacao.png",
+      "sha256": "6f87ad4c2b4c8f521e4ec52d18f261cd494de0a30b48ed0f9b7dbf7a6558e5aa"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/portal_b2b_05_pedido.png",
+      "sha256": "3278da1c8621255c0377dd733225e98225cb1e044f84ceea5c8e0de497e8b859"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/portal_b2b_06_fretes.png",
+      "sha256": "655d57649a1a5b0af673b73215e8ae0a028b6852af9d6bbbbcd3d11ab9da7c5f"
+    },
+    {
+      "arquivo": "02_ESTUDO_DE_CASO_UX/portal_b2b_07_rastreamento.png",
+      "sha256": "158015818e13aa3b6df693f9102d6543884dbce1eeba8753f2ad163ed774b9c6"
+    },
+    {
+      "arquivo": "03_EXPERIMENTO/01_INVENTARIO_CRITERIOS.csv",
+      "sha256": "17fce127ecdcd029b2a0fa03faeb642a8cf7b9178924add42b595e960267864e"
+    },
+    {
+      "arquivo": "03_EXPERIMENTO/02_PROTOCOLO_E_METRICA.md",
+      "sha256": "6b744eeaa64c37b227d9cce0767670c17c30c06ae0f3d44679e8c0cb3b2107c3"
+    },
+    {
+      "arquivo": "03_EXPERIMENTO/03_AVALIACAO_EM_BRANCO.csv",
+      "sha256": "a5cb4d1a6b6f18c95a315face11a3f90c686dc00e6180af7edeeb7478997603d"
+    },
+    {
+      "arquivo": "03_EXPERIMENTO/04_INSTRUCOES_PARA_GRUPO_QA.md",
+      "sha256": "ade6b7b249ae96755e212e2efaf3a3f7ac32f28c7b188f2708e788b219624795"
+    },
+    {
+      "arquivo": "03_EXPERIMENTO/05_CASOS_E_RUBRICAS.md",
+      "sha256": "2757e11d17fd7f3a07dae32bc6c3717262c35dcb3bbb219d79c6949d55dd2a8e"
+    },
+    {
+      "arquivo": "03_EXPERIMENTO/06_MATRIZ_RASTREABILIDADE.md",
+      "sha256": "e8202d2a4b3c999a693ea54c62f459b78958c12e80fc73e4695c82ae2a2265f7"
+    },
+    {
+      "arquivo": "03_EXPERIMENTO/07_CONFIGURACAO_RODADA.json",
+      "sha256": "71b11eff1b6dd1b83e1f2c93363bdead22ed8552205731d3dbb9e3a11f8de555"
+    },
+    {
+      "arquivo": "03_EXPERIMENTO/08_MODELO_MANIFESTO_EVIDENCIAS.json",
+      "sha256": "faaa735c4bedea67d1d09a8967653cf27131d28df368211da51a46edeb2fb7be"
+    },
+    {
+      "arquivo": "03_EXPERIMENTO/09_HANDOFF_E_RETESTE.md",
+      "sha256": "8ce772c556dd239c07040267289ac1f92a7d055bd1e9e8d4b8797404b9359a72"
+    },
+    {
+      "arquivo": "04_AGENTES_E_SCRIPTS/LEIA_ME_INSTRUMENTOS.md",
+      "sha256": "23e5df0fe942e97897d94bc3a220e9e30e7a0acae375fcc374371aa26c3ca3f2"
+    },
+    {
+      "arquivo": "04_AGENTES_E_SCRIPTS/PROMPT_EXECUCAO_LLM_UX.md",
+      "sha256": "bf2b362e8cc9919993cfc5653135b8fc8446130aa95c83c3babf3491519ce05c"
+    },
+    {
+      "arquivo": "04_AGENTES_E_SCRIPTS/calcular_conformidade.py",
+      "sha256": "1bc28310db51a216f2c99a56297a45e9dff68d44a58157680654bbcb5b8c6a18"
+    },
+    {
+      "arquivo": "04_AGENTES_E_SCRIPTS/congelar_baseline.py",
+      "sha256": "9db4b6b691b43ec4c55ba6f1d634e4ee8625e86fabe925344e25bd8b915bef61"
+    },
+    {
+      "arquivo": "04_AGENTES_E_SCRIPTS/gerar_dossie_docx.py",
+      "sha256": "a02b3c477dffcb82247c7b3a0df2f174fbeb471d0851a419fa196b6411a41c58"
+    },
+    {
+      "arquivo": "04_AGENTES_E_SCRIPTS/gerar_inventario_e_modelo.py",
+      "sha256": "a02b3c477dffcb82247c7b3a0df2f174fbeb471d0851a419fa196b6411a41c58"
+    },
+    {
+      "arquivo": "04_AGENTES_E_SCRIPTS/integridade.py",
+      "sha256": "6646b21af7e76803117a8ad4d32d774f3835bf616ae6b47026f6e71de4f84597"
+    },
+    {
+      "arquivo": "04_AGENTES_E_SCRIPTS/testar_calculadora.py",
+      "sha256": "25c28bc346d4c6ebb5f3e391ee63fdafa000827af90841c7cd8512eeb5851d48"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/AGENTS.md",
+      "sha256": "0b0efa633a1b7b8d394f56b40e98464f339bb24fa3a6c00b6878b252a21b743e"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/AUDITORIA_FINAL_EDI_UX.md",
+      "sha256": "b827720d20b2d2202ca963f60d4b564458639640686b43f9c1b277e50d6e98fd"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/HANDOFF_QA.md",
+      "sha256": "569259a49565dde54b7e32d5abd51b10610d4f2c2396e54f0cd167a74fc629d5"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/MAPA_DE_REFERENCIAS.md",
+      "sha256": "722af4ac5abcd04504f63863f12a4f892bc3f6438bd290db338a014fbc20cfa8"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/MATRIZ_DE_RASTREABILIDADE.md",
+      "sha256": "ffde59715a2d6a1e7eb9f299808ea08b163a6332ecee93f9c79019f47ffd3349"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/MODELO_DE_BUG.md",
+      "sha256": "9ed94d8529b2f61a491cda651837ff736c385da907e8c5f867c0ec489f511ec9"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/PLANO_DE_TESTES.md",
+      "sha256": "3f368f33605087b7f382b5036996f21771c7cd64e019b0e7db4e8bde74775704"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/Portal_B2B_Arquitetura_Original.pdf",
+      "sha256": "406abd5f34493263a319a3b8c6ff8d070f3fcbe8d6258e4e45e26d662febf529"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/Portal_B2B_Especificacao_UX_UI.md",
+      "sha256": "4600afdb00a40313d36dfac02b30dddf558020a56fcf9b2e79d68d3c60055f37"
+    },
+    {
+      "arquivo": "05_REFERENCIAS_ANTERIORES/Portal_B2B_Especificacao_UX_UI.pdf",
+      "sha256": "5cc22e43db917713f9d0cfd051aadec02343ffedbc79a6662fac068bcc84de01"
+    },
+    {
+      "arquivo": "06_APRESENTACAO/MATRIZ_DE_ATENDIMENTO_AO_ENUNCIADO.md",
+      "sha256": "e70665c721a52bdbc8ca437fc479005ad3ba955a8f42f661f0168d3cd6676931"
+    },
+    {
+      "arquivo": "06_APRESENTACAO/Portal_B2B_Slides_Atualizados.pdf",
+      "sha256": "f48c84109ea28f156255094b8468a1bd97caa9d2b73a96e76608663b54264412"
+    },
+    {
+      "arquivo": "06_APRESENTACAO/Portal_B2B_Slides_Atualizados.pptx",
+      "sha256": "2eb9541a053f3d2ffba0c4383a987e74ec337f5765cf8318951a914e09c949ed"
+    },
+    {
+      "arquivo": "06_APRESENTACAO/REFERENCIAS.md",
+      "sha256": "fea5bed06e8e623ffe9fcf00afb5d75c731c17c9aea881eccf85d6515ff88633"
+    },
+    {
+      "arquivo": "06_APRESENTACAO/REGISTRO_DE_CORRECOES.md",
+      "sha256": "dfb809b03061286690bb4cfb52c6106bc90b16e19b6555583275f3837861402b"
+    },
+    {
+      "arquivo": "06_APRESENTACAO/ROTEIRO_DE_DEFESA_EDI.md",
+      "sha256": "1a6b3b7809b2306f88c13b32c8eb770d2a5914865833f6512f1dd14af2d71a53"
+    },
+    {
+      "arquivo": "06_APRESENTACAO/VALIDACAO_INSTRUMENTOS.md",
+      "sha256": "8f6eba90a5a53a4c4d83826d52fca14feb5f914345d4fa17cc960d59edbb3beb"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/PROVENIENCIA.json",
+      "sha256": "61cd458b5f3452307b8b6a82a64b52a42db4a59f55b76890d9c861ce5871e103"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_1/AVALIACAO_66.csv",
+      "sha256": "28840e60431dae61949838cafce1e01f8f1d854d8466b66c0cc5f5a6a9059dcc"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_1/BASELINE_EXPLORATORIA_ANTES_DA_EXECUCAO.json",
+      "sha256": "0337202be8244573de370c75c20aea066558eb16fe1319b26eb246c9b305dece"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_1/MANIFESTO_PROVAS.json",
+      "sha256": "672a7e76a794a949553c5c6f309fe73b1055526edae16528d2e9ea06d689a3a1"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_1/RELATORIO_66.html",
+      "sha256": "09bb376694281036561a7ee1f9028b046e3a5975b71af57a0bbcbfac2e5d6adb"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_1/RELATORIO_66.md",
+      "sha256": "a1b5786e8bed0d21bbda677a8793e92ea8023865c2912661a83110fc54e1857a"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_1/RELATORIO_66.pdf",
+      "sha256": "71c8636b7e5e61df75cb67159c6983f1516e64d2db4d48cb0c62ed7e52bc7a83"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_1/RESULTADO_66.json",
+      "sha256": "8e709044892f577d5bfdebc51f8d45ada42da9ccaf9782c45312c892ef1e3474"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/AVALIACAO_66.csv",
+      "sha256": "39d40b408874ddf9496b47e497052d5d7c7772b782ded4738416536743dd3f84"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/BASELINE_EXPLORATORIA_ANTES_DA_EXECUCAO.json",
+      "sha256": "e45a56287089eb24da8d90c3f669cb0fcca4e199f679c4a2e334df7dd6915bb2"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/MANIFESTO_PROVAS.json",
+      "sha256": "83c5dc6374c19f2ddcaf0272bbf795da6aa0f2de9b113bec7065569a880d0519"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/RELATORIO_66.html",
+      "sha256": "040a9399bb39b324cf6228d2ab0d457ff1f87e9cc33d4207df16fcb908d6d70a"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/RELATORIO_66.md",
+      "sha256": "e99eb7ee14ed8914b38ced72fe0688ebb401d049824c459f5206ed862c294e1b"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/RELATORIO_66.pdf",
+      "sha256": "7c96a89843d2e436512bd4ed65ba387c1eef4fdbdd40ef709b580852cfb60520"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/RESULTADO_66.json",
+      "sha256": "44fd970a36daa70a5e57ebb9141dde05419eeb651e4a6076042f68fc45014f55"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/VALIDACAO_INDEPENDENTE_DOS_ARQUIVOS.json",
+      "sha256": "c7242a5ca183a97630ed55f072af67210c389fe162cf405af7b1f66e8b62d1ca"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-A/A-0.axe.json",
+      "sha256": "07e9abf3d6294085cae33b60236cf2104f933374b9768f5e1f62640d4529142e"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-A/A-1.axe.json",
+      "sha256": "05085ae7b4123f1a7fcbcb0ad606dbf15535d230e00308c76de0aa266c38b950"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-A/A-2.axe.json",
+      "sha256": "fb66c563c8d81ae58e01d01fb112c59df49e617d0f735ff10d4ad1eaf1c715de"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-A/A-3.axe.json",
+      "sha256": "762c56c8d60e840125c20365c0ea2981bbaa9f4e89a3431d91e3d8aeacf7f2f3"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-A/A-4.axe.json",
+      "sha256": "20788ba7587db441b367ccf53e90b218acf6fecc5a2757bc1824169e5db8f3f4"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-A/A-5.axe.json",
+      "sha256": "adfaa3c3793a7be8a740610469df1db98ead43771de72ef13dfbfad6d40f8106"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-A/A-6.axe.json",
+      "sha256": "2e308c34da2500d7aa8921e1d8533ab3c906d7ce42927042094b598f19727f9e"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-B/contraste-0.axe.json",
+      "sha256": "d30295b9d557f92be6ff845e8c2fdcbdc13de20e2a87229c8ec6a6c05d4338a8"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-B/contraste-1.axe.json",
+      "sha256": "8c84cf11568f392a7fbc1f927b197fccf6e799f170015e333f55c8bbc4a78ac8"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-B/contraste-2.axe.json",
+      "sha256": "134aca5c9336ee7f256a929c861437ec15fa2c71fb71f350e0ac9533bf8c53ac"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-B/contraste-3.axe.json",
+      "sha256": "bc127ebeaea0f6f952ecbb161e5e80c9650f4463c2b68f31660dccf1507f7e8b"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-B/contraste-4.axe.json",
+      "sha256": "bb4c7765ee1f270d54ee6e12f3b8a784076f713cee57f88a92518e07bf1833cc"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-B/contraste-5.axe.json",
+      "sha256": "66b1ac886d4b30a0fb28861aebdcb8a578b488830a10ada4a8f5210c2564d08d"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/axe/UX-GLB-10-B/contraste-6.axe.json",
+      "sha256": "c6370bcc98cd11c94f48a8e7a8325507a154ee103daf3c73512d8e6451a2ceb7"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/preparacao/execucao.log",
+      "sha256": "a963437e28c40e46b30a7fa708aa122586b54407bce68e7f3189ee8bca3e20fe"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/preparacao/instalacao-browser.log",
+      "sha256": "10821a8528cbc9ed5c26b1681e517ad1d88c361f3a2c745d3f3798dc484e9ec8"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/preparacao/instalacao-npm.log",
+      "sha256": "c06c5a895d3398ae9a2d9c8baed94a4c06370c01120d386085909a3fcb1f6701"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/preparacao/testes-instrumento.log",
+      "sha256": "4aecb541775787194b147d08fa0ef8cf868e05c7656d07f72a6f7b55e147a063"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/rodada_2/preparacao/testes-modelo.log",
+      "sha256": "efbeaaa9c7d3a5360101daea1d1dee0b6b5567f79dc6e874334185fd12457ffa"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/EXECUCAO_LOCAL_APOS_AUTORIZACAO.md",
+      "sha256": "37bc66569988ff611f161fa5e2df21159980247a081e0c3d955a57477d11f64c"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/GUIA_PARA_CONCLUIR_AVALIACAO_66.md",
+      "sha256": "f0aa4a1714abf53de872ae55345853cec38bbf55e2925efbb9eebc3ea871fd45"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/PROMPT_E_CONTEXTO_DO_PILOTO.md",
+      "sha256": "694c708efb71080c2b9339561618478cd0296538032d381518a8bda18e90e5ae"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/PROTOCOLO_DO_SNAPSHOT.md",
+      "sha256": "df2d93e271cfa54086a735869f36fc22124eadc7a4f78bf55cc460e51fce0a0b"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/PROTOTIPO_ANTERIOR_PRESERVADO.html",
+      "sha256": "b46715dc4af8c6219ff2a69fe0dc93181c209515d45f47b052e22bf35f597488"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/RELATORIO_EXECUCAO_EXPLORATORIA.md",
+      "sha256": "adfa8c80ebb520e6d33ab8a1a0bff47aa0f6292190f41c435c2a75fee8c64515"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/RESULTADOS_TECNICOS.json",
+      "sha256": "baeb6885c0d65028c15a48673667fe5cd436492b4dca26b87975bae399e31eab"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/REVISAO_RESULTADOS_QA.md",
+      "sha256": "9fa99ce3b3eeabe74d6713a86a6913781dbfc697bad2e88fa7cc8d9e93f152f3"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/Revisao_Resultados_QA.pdf",
+      "sha256": "afebb01dac61a5b753ecdb6e2de7e69f1db87db988756c8c34483d5bbc83d3cb"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/SNAPSHOT_EXPLORATORIO.json",
+      "sha256": "4877999f0827cc1360eae5eb3fa2289f1e498acfcead8c762aaff80a43f3dfec"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/apt_browser.log",
+      "sha256": "1c5b6b1c143c1ee03b82d05413fad9ea7c3daaa2c7fe89a2faf1aaf1574ea8fb"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/autorizacao_e_bloqueio_cloud.json",
+      "sha256": "3351a89fd4d49b4719b634c0818700dfb6772228f93714153521f43e4f40058d"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/bloqueio_navegador.txt",
+      "sha256": "c99681b6c96f2e1b090e94f475474742caf6581af3752f531187e279cac89e91"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/handshake_executor.log",
+      "sha256": "24bf94d7ce223093d9e1cad53e0054b56e4698d25a9851f43045e9a81b2ea570"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/http_rotas.log",
+      "sha256": "0407dab99d261c3b8672e2ae86d8362996b6a07ee75e2e162afb2b656a810034"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/http_rotas_executor.log",
+      "sha256": "7ccb5b1e949bb1cf44b51fcf5220f262edc6c02a182cdc0b48543d3676ac36b1"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/instalacao_browser.log",
+      "sha256": "076be7ac326c36d331ee5fc47718b7ee22ec8a9f4c6f4cb4e6aee5216f2a0ed8"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/reteste_121_http.log",
+      "sha256": "eb1014de8a29e5d59477dd93ded575192d794e907572e8994d3ea42034a27076"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/reteste_121_http_servidor.log",
+      "sha256": "6c3e59add71425a3b611b32d4bde881f39fb2f24e7bb55ce00865b7b3c216fc4"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/reteste_121_modelo.tap",
+      "sha256": "1ca233b86d88fd2e77e4ec933a8cc92d1064dd09f9c039d06b24b556ca9807f9"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/reteste_122_http.log",
+      "sha256": "81f378676b9347cf432c65cf10dbcbbd11d868a02360c3fe617e056c516b2e79"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/reteste_122_http_servidor.log",
+      "sha256": "f4f78f71645e2a7607e9bad5fdbeab581321d422ec0a45326b2adda9b37c10a2"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/reteste_122_sintaxe.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/sintaxe.log",
+      "sha256": "afa4d50ec8a6580cb960a46ecad62163944888735f167a6cd81e4618f774e42d"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/tentativa_e2e.log",
+      "sha256": "265115d1654be09d5af95247fa814d7ff49e98c4d9d11d1c7efb66ea5c3ba162"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/testes_modelo.tap",
+      "sha256": "1d6d7a0308435f4e13e1aacbf4a304dbcae52fc7d58092bf8fd38281ec5e8bdd"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/.gitignore",
+      "sha256": "7c15ec2ca9b00edb1c5bc2f110b14a9be765b0342743cec212ebc87ef8c9fd87"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/COMO_CONCLUIR_OS_TESTES.txt",
+      "sha256": "133f79fed71db84f826a4f5cc401278c6046f92fd114e58038f9edd308bd5f85"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/EXECUTAR_AVALIACAO_COMPLETA_WINDOWS.cmd",
+      "sha256": "e9c4cba782152e1af965b70665438e874bc8d53ee40d1b916a4b23f9abb2e437"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/EXECUTAR_TESTES_WINDOWS.cmd",
+      "sha256": "1813a47014e584b3eb2a1f23fdd70757240dc98f18dd8949ca620993239688d1"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/INSTRUCOES_AVALIACAO_66.md",
+      "sha256": "c4c28b544d575f23b92a248128bdb803e998748a5e7c6af5d6e35c64c8aa4573"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/Portal_B2B_Demonstracao.html",
+      "sha256": "e359aa1a83380892ce0d0bff79dd2f6ee452a7ec6cbb41cb70e5e0d962f7bd4d"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/README.md",
+      "sha256": "68b7624fc8245c0e8ed84221c8bda986ec5a2d5bf90d6b14d27b22d2ca850bcf"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/REVISAO_PRIMEIRA_AVALIACAO_66.md",
+      "sha256": "935e4fead73cc7203c81369231a8aca164bd72ff549060dbc0073242f30c7ec1"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/REVISAO_RESULTADOS_QA.md",
+      "sha256": "1b8cec21eb78be85d2dc6fcf2f6e5a1fc5993d5dd86b122b0ae2ca0b7d2752f9"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/VERSAO.json",
+      "sha256": "804a55e19112121870e72bbd15857d0b988b776d8cfb6433586ac14a547e00ca"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/build.py",
+      "sha256": "6ef463e4b8ce3907d35e9230e5df0008d557005751593f1f667edfddf4802675"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/evidencias-navegador/resultado.json",
+      "sha256": "b9a05029e3c89e43adbc6e433c5bd16bd86ccdbfb1c5c712afdbb9855ad61c63"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/historico-qa/PROVENIENCIA.json",
+      "sha256": "38186210c73440ce870561c4acbaa78d85ade02b11a6a711148ee2e1095b5e62"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/historico-qa/REVISAO_RODADA_1.md",
+      "sha256": "939b7f252167c3235f7cc24ee699eb4167c904d2ab4a6484b404cc939bee9181"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/historico-qa/REVISAO_RODADA_2.md",
+      "sha256": "aab2263c5adbd8c3f091148c236458593becd0e9d47409733a8d48334f8e2f63"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/historico-qa/resultado_recebido_20261025.json",
+      "sha256": "203e7bbedb6d88fc99cb49cea2f670a0507c626363223dc428c714e717c0a2ac"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/historico-qa/resultado_recebido_20261025_232429.json",
+      "sha256": "a092733d41a7bc08cfcd6a86e498110dbd829fda62f8df6a08fb8754112d3184"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/historico-qa/resultado_recebido_20261025_233322.json",
+      "sha256": "8dcb22333dbadc10a717625b0109b445f4050be4f7b71eeffe4566178da5e73b"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/package.json",
+      "sha256": "37a3b04c307b87bda55d19d462ffd495bd238a8aba302151bff7a53ca3e9ff1b"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/servir.py",
+      "sha256": "5a0a02fdca3741762ddadad754c4a8b4ce2a48d7f8133635ae3e5c07a646fb9b"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/src/app.js",
+      "sha256": "3ddfbf23ab67a693641ce671fe5b63280a394f884b0a24490d922f36763f4eab"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/src/fixtures.json",
+      "sha256": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/src/model.mjs",
+      "sha256": "a5b5a1c88377ad1297761d77fb22c3fd3513d02be6cda3ee0cf95707109c013c"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/src/style.css",
+      "sha256": "ad4975ac6e358d63064cc8f9a3e0ad87a8aae8c086490d90cfd80acae6e291c0"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/COBERTURA_PLANEJADA.csv",
+      "sha256": "4a059fdfa816f2cc9c7e056abfd351d7446485f8137ff45f3179be3d457a01ba"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/cases.mjs",
+      "sha256": "1a651807916a0ae7e0c3e3fbc088c8ea6979b7c0a2beff6ca288645c8025e815"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/configuracao-formal-original.json",
+      "sha256": "71b11eff1b6dd1b83e1f2c93363bdead22ed8552205731d3dbb9e3a11f8de555"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/contratos-originais.md",
+      "sha256": "5b27efd3286492e9e78970195d3932df7931bcc10d136b53b0cd51dfa6b64401"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/criterios.json",
+      "sha256": "52d46a82b80676d5e96257ac9683eaa85b412d48cf354a83907c998b7cb75159"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/fixtures-oraculo.json",
+      "sha256": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/historico/PROVENIENCIA_RODADA_1.json",
+      "sha256": "cc8f83ac3c665a85717f0aaa5d6517700926ae13f278fcee97c689f604090d2b"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/historico/RODADA_1_MANIFESTO_PROVAS.json",
+      "sha256": "672a7e76a794a949553c5c6f309fe73b1055526edae16528d2e9ea06d689a3a1"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/historico/RODADA_1_RESULTADO_66.json",
+      "sha256": "8e709044892f577d5bfdebc51f8d45ada42da9ccaf9782c45312c892ef1e3474"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/inventario-original.csv",
+      "sha256": "17fce127ecdcd029b2a0fa03faeb642a8cf7b9178924add42b595e960267864e"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/protocolo-original.md",
+      "sha256": "6b744eeaa64c37b227d9cce0767670c17c30c06ae0f3d44679e8c0cb3b2107c3"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/referencias/portal_b2b_01_dashboard.png",
+      "sha256": "fc72c48ebeeaf7909ef84f8617eccd5054fac6536c36fe028c5be53d1ba97cb0"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/referencias/portal_b2b_02_fornecimentos.png",
+      "sha256": "879114142bfd34f9b0893daef10eb145ff5e85c45d2096e206dabd5b9875dbde"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/referencias/portal_b2b_03_demanda.png",
+      "sha256": "71ef020aff4c6a904e46c3f249cad363e24f69ca17052dcd16235fbdf159baa8"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/referencias/portal_b2b_04_negociacao.png",
+      "sha256": "6f87ad4c2b4c8f521e4ec52d18f261cd494de0a30b48ed0f9b7dbf7a6558e5aa"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/referencias/portal_b2b_05_pedido.png",
+      "sha256": "3278da1c8621255c0377dd733225e98225cb1e044f84ceea5c8e0de497e8b859"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/referencias/portal_b2b_06_fretes.png",
+      "sha256": "655d57649a1a5b0af673b73215e8ae0a028b6852af9d6bbbbcd3d11ab9da7c5f"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/referencias/portal_b2b_07_rastreamento.png",
+      "sha256": "158015818e13aa3b6df693f9102d6543884dbce1eeba8753f2ad163ed774b9c6"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/rubricas-originais.md",
+      "sha256": "2757e11d17fd7f3a07dae32bc6c3717262c35dcb3bbb219d79c6949d55dd2a8e"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/runner.mjs",
+      "sha256": "2662405afd47fa0bcf1d66991b3440a7012c1874651222a2bd1f69a172d75a2b"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/scoring.mjs",
+      "sha256": "7666fdfb661c0a190769feb04e4293480f4ab5db24e7802847be89ffc8b389c2"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/avaliacao66/scoring.test.mjs",
+      "sha256": "601e183a74689948036787129a22b6a8bf0dca6a15e3acce2e00f03877a103ce"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/e2e.mjs",
+      "sha256": "ab60ba55c6786fbe0c585472073ed5c7e28e89f17eab3ae1a0da29d2e48e4f93"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/http_routes.py",
+      "sha256": "846f11083b5ecb3955652c8aa006ebcc8c8e7c660b1ff93bd1e6c939625dc5ec"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/tests/model.test.mjs",
+      "sha256": "85f73b3f8adedf58850318b507adc8af7f64d04bd82ed7cdcfec1431ee7350df"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/frontend_historia.bundle",
+      "sha256": "0399611d086ab9430cdfd88ead5e7d5dbe1f180692e2ab06bdec9559393da7eb"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/historico/RELATORIO_ETAPAS_ANTERIORES.md",
+      "sha256": "2c0198300aeb84acbf40d2330f394eccc7766ff0aace5a62bdcd1fe65a5f2d77"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/historico/documentacao_antes_avaliacao66/00_LEIA_PRIMEIRO.md",
+      "sha256": "f5fd4bb046aad2750b5151fe19cbc597cf0341ed7628830a03c2834e164d34ef"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/historico/documentacao_antes_avaliacao66/01_ENTREGAS_EDI/04_RELATORIO_TECNICO_EXPERIMENTO.md",
+      "sha256": "5749fb610073c884075eb8a6d0a469657f8610ee0b0e432b532b61c64877283c"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/historico/documentacao_antes_avaliacao66/06_APRESENTACAO/MATRIZ_DE_ATENDIMENTO_AO_ENUNCIADO.md",
+      "sha256": "2ffe17d460ba6571dcca2e5d516bece52f7bc4baa056c434f327af6ef518bc44"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/historico/documentacao_antes_avaliacao66/06_APRESENTACAO/ROTEIRO_DE_DEFESA_EDI.md",
+      "sha256": "78f413f515be279e2d5dcd246727fdcf3fddf0cab904e8fbadff742ad1e64dc2"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/historico/documentacao_antes_avaliacao66/07_IMPLEMENTACAO_E_EVIDENCIAS/GUIA_PARA_CONCLUIR_AVALIACAO_66.md",
+      "sha256": "b339adb4cec1fff20336efefec1d29ebd04d2cd7593017219b4a05aae01a8ae4"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/historico/documentacao_antes_avaliacao66/07_IMPLEMENTACAO_E_EVIDENCIAS/RELATORIO_EXECUCAO_EXPLORATORIA.md",
+      "sha256": "2df45e253b265f5dd14a05fd1c548392ed6f581b485a656aa600da1181b829ec"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/historico/documentacao_antes_avaliacao66/07_IMPLEMENTACAO_E_EVIDENCIAS/RESULTADOS_TECNICOS.json",
+      "sha256": "80925e2f0196bd0c9df4877f5a763e9d78cc9013d041b90f9ce38baccf59fca3"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/historico/documentacao_antes_avaliacao66/GUIA_PARA_ENVIO_AO_PROFESSOR.md",
+      "sha256": "ecc6c88ce1a5ce1254962ba5feccaed4820d8e08ca80d7185f4f474da9a2a737"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/00_LEIA_PRIMEIRO.md",
+      "sha256": "a0e1fb7749d56f8bb686d0cc48dd3bdb51fa608961072595ab3bf57f81c8bb2a"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/01_ENTREGAS_EDI/00_ENUNCIADO_EDI_FORNECIDO.md",
+      "sha256": "423b53f303fd273787445f6c35f9b41e235ebd10bc024ce81498d0e68cfb6136"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/01_ENTREGAS_EDI/01_PROCESSO_ANALISE_DE_REQUISITOS.md",
+      "sha256": "f3f350d176db3b741f0549e46feb14ab2526c26053fd4d477f691094eaa2b303"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/01_ENTREGAS_EDI/02_MODELO_PADRAO_REQUISITOS_LLM.md",
+      "sha256": "255119d46484dce428a8a921a4697733d0e46a37a4e285111839da2668f0abd9"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/01_ENTREGAS_EDI/03_GUIA_DE_PREENCHIMENTO.md",
+      "sha256": "b6989c93d04c3d564b02b868a06d268eec4a5b8ceb4640a8a88515bc6b898311"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/01_ENTREGAS_EDI/04_RELATORIO_TECNICO_EXPERIMENTO.md",
+      "sha256": "075d7393af2e01835ed1238c89522167be657f07695096fceaac5d5ac60c478f"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/05_REQUISITOS_PREENCHIDOS_PORTAL_B2B_UX.md",
+      "sha256": "f9b8ab51ee32fdb7601c11a278fc8c0699d53b0e00f4d1d06cce263f5e5a378a"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/06_DECISOES_E_CONTRATOS_UX.md",
+      "sha256": "00bddd08b1f882b5932b95e1745ccc0eb875fc2429c8880eea10e2740a8d8445"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/07_FIXTURES_DEMO.json",
+      "sha256": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/portal_b2b_01_dashboard.png",
+      "sha256": "fc72c48ebeeaf7909ef84f8617eccd5054fac6536c36fe028c5be53d1ba97cb0"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/portal_b2b_02_fornecimentos.png",
+      "sha256": "879114142bfd34f9b0893daef10eb145ff5e85c45d2096e206dabd5b9875dbde"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/portal_b2b_03_demanda.png",
+      "sha256": "71ef020aff4c6a904e46c3f249cad363e24f69ca17052dcd16235fbdf159baa8"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/portal_b2b_04_negociacao.png",
+      "sha256": "6f87ad4c2b4c8f521e4ec52d18f261cd494de0a30b48ed0f9b7dbf7a6558e5aa"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/portal_b2b_05_pedido.png",
+      "sha256": "3278da1c8621255c0377dd733225e98225cb1e044f84ceea5c8e0de497e8b859"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/portal_b2b_06_fretes.png",
+      "sha256": "655d57649a1a5b0af673b73215e8ae0a028b6852af9d6bbbbcd3d11ab9da7c5f"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/02_ESTUDO_DE_CASO_UX/portal_b2b_07_rastreamento.png",
+      "sha256": "158015818e13aa3b6df693f9102d6543884dbce1eeba8753f2ad163ed774b9c6"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/03_EXPERIMENTO/01_INVENTARIO_CRITERIOS.csv",
+      "sha256": "17fce127ecdcd029b2a0fa03faeb642a8cf7b9178924add42b595e960267864e"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/03_EXPERIMENTO/02_PROTOCOLO_E_METRICA.md",
+      "sha256": "0e208caa2d4f1ccce09d143f2159ba3c917a64dc3f09be38d66d86ffe02a2fc9"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/03_EXPERIMENTO/03_AVALIACAO_EM_BRANCO.csv",
+      "sha256": "a5cb4d1a6b6f18c95a315face11a3f90c686dc00e6180af7edeeb7478997603d"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/03_EXPERIMENTO/04_INSTRUCOES_PARA_GRUPO_QA.md",
+      "sha256": "8622f44bb4863219c30bd21e81447b8c14b22648dc0b5839ea401d18aadedcb9"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/03_EXPERIMENTO/05_CASOS_E_RUBRICAS.md",
+      "sha256": "2757e11d17fd7f3a07dae32bc6c3717262c35dcb3bbb219d79c6949d55dd2a8e"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/03_EXPERIMENTO/06_MATRIZ_RASTREABILIDADE.md",
+      "sha256": "e8202d2a4b3c999a693ea54c62f459b78958c12e80fc73e4695c82ae2a2265f7"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/03_EXPERIMENTO/07_CONFIGURACAO_RODADA.json",
+      "sha256": "71b11eff1b6dd1b83e1f2c93363bdead22ed8552205731d3dbb9e3a11f8de555"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/03_EXPERIMENTO/08_MODELO_MANIFESTO_EVIDENCIAS.json",
+      "sha256": "faaa735c4bedea67d1d09a8967653cf27131d28df368211da51a46edeb2fb7be"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/03_EXPERIMENTO/09_HANDOFF_E_RETESTE.md",
+      "sha256": "8ce772c556dd239c07040267289ac1f92a7d055bd1e9e8d4b8797404b9359a72"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/04_AGENTES_E_SCRIPTS/LEIA_ME_INSTRUMENTOS.md",
+      "sha256": "23e5df0fe942e97897d94bc3a220e9e30e7a0acae375fcc374371aa26c3ca3f2"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/04_AGENTES_E_SCRIPTS/PROMPT_EXECUCAO_LLM_UX.md",
+      "sha256": "bf2b362e8cc9919993cfc5653135b8fc8446130aa95c83c3babf3491519ce05c"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/04_AGENTES_E_SCRIPTS/calcular_conformidade.py",
+      "sha256": "1bc28310db51a216f2c99a56297a45e9dff68d44a58157680654bbcb5b8c6a18"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/04_AGENTES_E_SCRIPTS/congelar_baseline.py",
+      "sha256": "9db4b6b691b43ec4c55ba6f1d634e4ee8625e86fabe925344e25bd8b915bef61"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/04_AGENTES_E_SCRIPTS/gerar_dossie_docx.py",
+      "sha256": "a02b3c477dffcb82247c7b3a0df2f174fbeb471d0851a419fa196b6411a41c58"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/04_AGENTES_E_SCRIPTS/gerar_inventario_e_modelo.py",
+      "sha256": "a02b3c477dffcb82247c7b3a0df2f174fbeb471d0851a419fa196b6411a41c58"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/04_AGENTES_E_SCRIPTS/integridade.py",
+      "sha256": "6646b21af7e76803117a8ad4d32d774f3835bf616ae6b47026f6e71de4f84597"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/04_AGENTES_E_SCRIPTS/testar_calculadora.py",
+      "sha256": "25c28bc346d4c6ebb5f3e391ee63fdafa000827af90841c7cd8512eeb5851d48"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/06_APRESENTACAO/MATRIZ_DE_ATENDIMENTO_AO_ENUNCIADO.md",
+      "sha256": "b53beb72932944abd3fcd6b40968a94aed2fc667fb2d8bb5d14fb02074443b0d"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/06_APRESENTACAO/REFERENCIAS.md",
+      "sha256": "fea5bed06e8e623ffe9fcf00afb5d75c731c17c9aea881eccf85d6515ff88633"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/06_APRESENTACAO/REGISTRO_DE_CORRECOES.md",
+      "sha256": "32bdcd389ec2c308432d7ae73fba8cbf7ca6e7fa3301a08a8a473010afdc19ef"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/06_APRESENTACAO/ROTEIRO_DE_DEFESA_EDI.md",
+      "sha256": "a0ed218adc207bab855f6ae3fd265b8792978f245b0dc6686ac1c89f8c0d2ade"
+    },
+    {
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/insumos_anteriores_ao_piloto/06_APRESENTACAO/VALIDACAO_INSTRUMENTOS.md",
+      "sha256": "8f6eba90a5a53a4c4d83826d52fca14feb5f914345d4fa17cc960d59edbb3beb"
+    },
+    {
+      "arquivo": "AUDITORIA_FINAL_EDI_UX.md",
+      "sha256": "2a2535ef086e4432ea6b1bfc1e9f45cf3bfcff01ad5fbdd1c0a16a7ea010e934"
+    },
+    {
+      "arquivo": "GUIA_PARA_ENVIO_AO_PROFESSOR.md",
+      "sha256": "8741e928decdaaf47e0b6ed3a25b420b763730c689f29992f50e5da98de259ba"
+    },
+    {
+      "arquivo": "PDF/.EDI_Portal_B2B_UX_Atualizado.pdf.Syt1Kc",
+      "sha256": "68db56f0cf27cf946b29f86e4a8ff3e87cabea8e0be4d869cd826ea82e9db2b3"
+    },
+    {
+      "arquivo": "PDF/.EDI_Portal_B2B_UX_Atualizado.pdf.Z5gfZD",
+      "sha256": "337140edd2ca0dc5697a2a168b4865de8fc38287653308a039c2174332f6d2a5"
+    },
+    {
+      "arquivo": "PDF/00_LEIA_PRIMEIRO.pdf",
+      "sha256": "19787bb5d87bc4be6c6df27a054fc4e44471748929463c2d9ada5a3ef21c5f1d"
+    },
+    {
+      "arquivo": "PDF/01_ENTREGAS_EDI/00_ENUNCIADO_EDI_FORNECIDO.pdf",
+      "sha256": "7cace82b6b6396c1f6bfc2c5dbafd3c773bac3c94501bfe6861dbed0b728dc34"
+    },
+    {
+      "arquivo": "PDF/01_ENTREGAS_EDI/01_PROCESSO_ANALISE_DE_REQUISITOS.pdf",
+      "sha256": "2ec90c2578089b81e73e125cbbf10049feaac1a42c88e72fef5c8972e23fc9d7"
+    },
+    {
+      "arquivo": "PDF/01_ENTREGAS_EDI/02_MODELO_PADRAO_REQUISITOS_LLM.pdf",
+      "sha256": "4fc1f80ee74b246d517199c07ff71f6caee646fcadbd827c6f396a528eead16a"
+    },
+    {
+      "arquivo": "PDF/01_ENTREGAS_EDI/03_GUIA_DE_PREENCHIMENTO.pdf",
+      "sha256": "f09a97dff5f469411fc55e2bf0109a03ebf30f5e876d5d07797f1fa99a1bd776"
+    },
+    {
+      "arquivo": "PDF/01_ENTREGAS_EDI/04_RELATORIO_TECNICO_EXPERIMENTO.pdf",
+      "sha256": "cb938edf8cb0e8c74cc20715d776f908b1440bacb52c4611543640045ff47706"
+    },
+    {
+      "arquivo": "PDF/02_ESTUDO_DE_CASO_UX/05_REQUISITOS_PREENCHIDOS_PORTAL_B2B_UX.pdf",
+      "sha256": "8d448a367684bbf065b42a05189264449cb270d9f1fb02e9aaeaa3d257e8acf2"
+    },
+    {
+      "arquivo": "PDF/02_ESTUDO_DE_CASO_UX/06_DECISOES_E_CONTRATOS_UX.pdf",
+      "sha256": "4ef2926aebe58f14d0be6d171219ce2d54bd8e322a49e499e65c3be54484b7ce"
+    },
+    {
+      "arquivo": "PDF/02_ESTUDO_DE_CASO_UX/07_FIXTURES_DEMO.pdf",
+      "sha256": "8df4503ef777a7fdb70ef5eca528ac0a8f197eb1aeb4db284bb87c155f47d4fe"
+    },
+    {
+      "arquivo": "PDF/02_ESTUDO_DE_CASO_UX/08_SETE_INTERFACES_ORIGINAIS.pdf",
+      "sha256": "ed9f036fca3a0794b332dec58801f79953210c03504f41ccaaa46c4e17b1d753"
+    },
+    {
+      "arquivo": "PDF/03_EXPERIMENTO/01_INVENTARIO_CRITERIOS.pdf",
+      "sha256": "35c00ea3e139be0064f397785bbc09a12e499aa1946c674b72f6176ab4b7f6c4"
+    },
+    {
+      "arquivo": "PDF/03_EXPERIMENTO/02_PROTOCOLO_E_METRICA.pdf",
+      "sha256": "8791664786a545187a3c59a869e505070af601bebf040906fb0dad356caa59cc"
+    },
+    {
+      "arquivo": "PDF/03_EXPERIMENTO/03_AVALIACAO_EM_BRANCO.pdf",
+      "sha256": "61db76625eafe7a853dbee1bf0f3527a1fb96ef48bd5de79fa45d4ce0965d78e"
+    },
+    {
+      "arquivo": "PDF/03_EXPERIMENTO/04_INSTRUCOES_PARA_GRUPO_QA.pdf",
+      "sha256": "3ec71f851d972294b7c406ea43db109df80a7ec603dde5cb8c06fdbea850767c"
+    },
+    {
+      "arquivo": "PDF/03_EXPERIMENTO/05_CASOS_E_RUBRICAS.pdf",
+      "sha256": "f4a46a7380a8f3774951963d9fa37d2481f05800e76eeabb8722dc22120dc388"
+    },
+    {
+      "arquivo": "PDF/03_EXPERIMENTO/06_MATRIZ_RASTREABILIDADE.pdf",
+      "sha256": "9f93003a5bda1b6f92baf0b9e84b5a08db852e49bb90e5c7e0a6326eef6b7995"
+    },
+    {
+      "arquivo": "PDF/03_EXPERIMENTO/07_CONFIGURACAO_RODADA.pdf",
+      "sha256": "21d839d28e7e472d1f10199d452ed71644341d6f3fddaba80c6b41df72b0da30"
+    },
+    {
+      "arquivo": "PDF/03_EXPERIMENTO/08_MODELO_MANIFESTO_EVIDENCIAS.pdf",
+      "sha256": "e6ba160beab63acc5b0264c62a4e3430e99dbc9b5da2c4d21d1153bc3e349c7f"
+    },
+    {
+      "arquivo": "PDF/03_EXPERIMENTO/09_HANDOFF_E_RETESTE.pdf",
+      "sha256": "694cf746c656bb565aac74c4ae685d11e63b23355fbedad0470159aeb2900172"
+    },
+    {
+      "arquivo": "PDF/04_AGENTES_E_SCRIPTS/CODIGO_FONTE_INSTRUMENTOS.pdf",
+      "sha256": "2f37217e1a0d57b01bba96cd3448560ea8c0c302c852147b178f6500f1934f49"
+    },
+    {
+      "arquivo": "PDF/04_AGENTES_E_SCRIPTS/LEIA_ME_INSTRUMENTOS.pdf",
+      "sha256": "406e6021d8f2acae780b5526ea6d512e7ba76cf4ad14a02e9e19d24f51be1638"
+    },
+    {
+      "arquivo": "PDF/04_AGENTES_E_SCRIPTS/PROMPT_EXECUCAO_LLM_UX.pdf",
+      "sha256": "4155ebd861fafd02272843393ad53023ec813f606e74c99d3a98716dadd98435"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/AGENTS.pdf",
+      "sha256": "695d1d2c773c2ae90aab36a66ddf67d4617d7423ad906acce60a42b11bd1ec42"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/AUDITORIA_FINAL_EDI_UX.pdf",
+      "sha256": "a646afba5238aaf6aca769f175062c4397ee98c717d5fd3cc521b0e89962381c"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/HANDOFF_QA.pdf",
+      "sha256": "2eed9967acdf0fc9a0885730795773681f20b171707b39d78fe5c9054acf58da"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/MAPA_DE_REFERENCIAS.pdf",
+      "sha256": "4c8c78b8d0c73390f5155a2e9bcc5d39c675d4d33535612b112fd6c4086e87a8"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/MATRIZ_DE_RASTREABILIDADE.pdf",
+      "sha256": "ec639b2cfd6f839b44044558f0f30eee9d0ddad420f699bf8aca777b4310f7e5"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/MODELO_DE_BUG.pdf",
+      "sha256": "7137967cade90ad9257b88c713136bff8b2aad1d789b7840e94afc44ea278b55"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/PLANO_DE_TESTES.pdf",
+      "sha256": "82e94ffdf73ba055c72a2beb472cbe03c51b7636658e2f5c3b95625ba58d73df"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/Portal_B2B_Arquitetura_Original_ORIGINAL_HISTORICO.pdf",
+      "sha256": "94a79ea30a2658bb997b305ebb3d5430f94524884f8868f4d7305b95b2cc77f3"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/Portal_B2B_Especificacao_UX_UI.pdf",
+      "sha256": "2a22b42d4590927e114c9a01f7a079957d7ed2f5da8052d99e843528270ca1b6"
+    },
+    {
+      "arquivo": "PDF/05_REFERENCIAS_ANTERIORES/Portal_B2B_Especificacao_UX_UI_ORIGINAL_HISTORICO.pdf",
+      "sha256": "39b97742d73606ec04cbda35f93230fa3aecd363f08399c17067e54aa5978b67"
+    },
+    {
+      "arquivo": "PDF/06_APRESENTACAO/MATRIZ_DE_ATENDIMENTO_AO_ENUNCIADO.pdf",
+      "sha256": "a74813dd3e912619584c912f6f3f8fa548a506711ad0db91a307b521c78e838d"
+    },
+    {
+      "arquivo": "PDF/06_APRESENTACAO/REFERENCIAS.pdf",
+      "sha256": "54a74db6f5d57c13964d7f9979b046ac3f4a627787a2e0daee305f37c71a1ce6"
+    },
+    {
+      "arquivo": "PDF/06_APRESENTACAO/REGISTRO_DE_CORRECOES.pdf",
+      "sha256": "b348de677e8753c50c992e83a151f2981fb30706c143f0c88a53103d01421d2e"
+    },
+    {
+      "arquivo": "PDF/06_APRESENTACAO/ROTEIRO_DE_DEFESA_EDI.pdf",
+      "sha256": "33818de2f8c92c96066f09f3720812c6f2e0dbbbf4d74a10bc535f5a87ed5327"
+    },
+    {
+      "arquivo": "PDF/06_APRESENTACAO/VALIDACAO_INSTRUMENTOS.pdf",
+      "sha256": "201af97a5ad8c9df0faba981c82f2b27e897a51aa234325fdcbf9c6b47c319b9"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/AVALIACAO_66_REAL/AVALIACAO_66_REAL.pdf",
+      "sha256": "93c61b99d2f8d7e236ea2bc011d8e499a5e937afd51b573de17f4db2ce1cadf2"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/EXECUCAO_LOCAL_APOS_AUTORIZACAO.pdf",
+      "sha256": "f28377f16118ee0f1d58137e06396fbf290f86c524ae8a7d8e8e4e211fef4f9f"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/GUIA_PARA_CONCLUIR_AVALIACAO_66.pdf",
+      "sha256": "dc6f5a91aa8f58d5a4b34523abfe7a59f20f424e54b6cf8ec1fe54e974721573"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/PROMPT_E_CONTEXTO_DO_PILOTO.pdf",
+      "sha256": "943330b3b8f5218256d6e466da37938ee139daccf2e50c42deb7b653a47b37dd"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/PROTOCOLO_DO_SNAPSHOT.pdf",
+      "sha256": "f947f48b6a32202e23ab0a3ac78297c965def4f376f73e564dc5163451effdcb"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/RELATORIO_EXECUCAO_EXPLORATORIA.pdf",
+      "sha256": "3bd982acd3c8c10713a570b164e308693e1f2c3172ad3bff9be3515050d1db95"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/RESULTADOS_TECNICOS.pdf",
+      "sha256": "5da1cedd1005611e42ff29fb5403b210af977dd7698492a9746abaf964dc1b53"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/REVISAO_RESULTADOS_QA.pdf",
+      "sha256": "d84f6ed6239151530c68fb2c29cb4b85ca9d845976bc53aab309e5794c2ba83d"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/SNAPSHOT_EXPLORATORIO.pdf",
+      "sha256": "e54a1bef58e1131971b987dd343e17ca54628425827c7affca69e268e4a06f12"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/evidencias/autorizacao_e_bloqueio_cloud.pdf",
+      "sha256": "826666f9283f416678c7407abfb8c36d27a253c85b71303491449b967eef3cff"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/README.pdf",
+      "sha256": "6ab3074e78624472646a3e9b9c66ec0dfb1971a489d4e3b382646c5b95acdc91"
+    },
+    {
+      "arquivo": "PDF/07_IMPLEMENTACAO_E_EVIDENCIAS/frontend/REVISAO_PRIMEIRA_AVALIACAO_66.pdf",
+      "sha256": "8a7d1bebfc5a136dfec255ad527099323e4d40f03838d6a993ed3f8867e2076b"
+    },
+    {
+      "arquivo": "PDF/AUDITORIA_FINAL_EDI_UX.pdf",
+      "sha256": "13be8e7c3e2688882daebaba1a29576b312d2e6728919722617b389d9a1637a2"
+    },
+    {
+      "arquivo": "PDF/EDI_Portal_B2B_UX_Atualizado.pdf",
+      "sha256": "eb0c6fb73be99427d93832399d6b4decb58944b78612c8d982c35c79c95a7e8a"
+    },
+    {
+      "arquivo": "PDF/GUIA_PARA_ENVIO_AO_PROFESSOR.pdf",
+      "sha256": "164cdda8dfc00d5c5c514e1edeebea289160b21a67a77c3a8b6d1e137c87bb68"
+    },
+    {
+      "arquivo": "PDF/INDICE_PDFS.md",
+      "sha256": "effe3b7564e17f8b43f6b76ebe7be5e793439564593f2453aaceb94cc7f338e0"
+    },
+    {
+      "arquivo": "PDF/INDICE_PDFS.pdf",
+      "sha256": "a600d758844c41c7326f403ae1ffff7a43767d3a6ed5cd46703f153aaf3b75e9"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "timestamp": "2026-10-26T19:58:27.216Z",
+  "phase": "after",
+  "baseline": "6e0ebcfab7c75bf1acbfb5fff3d11da1cd1cd30fe31170dcc7432b3ff4e555f6",
+  "baselineUnchanged": true,
+  "files": [
+    {
+      "name": "entrada/01_ENTREGAS_EDI/00_ENUNCIADO_EDI_FORNECIDO.md",
+      "expected": "423b53f303fd273787445f6c35f9b41e235ebd10bc024ce81498d0e68cfb6136",
+      "actual": "423b53f303fd273787445f6c35f9b41e235ebd10bc024ce81498d0e68cfb6136",
+      "match": true
+    },
+    {
+      "name": "entrada/01_ENTREGAS_EDI/01_PROCESSO_ANALISE_DE_REQUISITOS.md",
+      "expected": "f3f350d176db3b741f0549e46feb14ab2526c26053fd4d477f691094eaa2b303",
+      "actual": "f3f350d176db3b741f0549e46feb14ab2526c26053fd4d477f691094eaa2b303",
+      "match": true
+    },
+    {
+      "name": "entrada/01_ENTREGAS_EDI/02_MODELO_PADRAO_REQUISITOS_LLM.md",
+      "expected": "255119d46484dce428a8a921a4697733d0e46a37a4e285111839da2668f0abd9",
+      "actual": "255119d46484dce428a8a921a4697733d0e46a37a4e285111839da2668f0abd9",
+      "match": true
+    },
+    {
+      "name": "entrada/01_ENTREGAS_EDI/03_GUIA_DE_PREENCHIMENTO.md",
+      "expected": "b6989c93d04c3d564b02b868a06d268eec4a5b8ceb4640a8a88515bc6b898311",
+      "actual": "b6989c93d04c3d564b02b868a06d268eec4a5b8ceb4640a8a88515bc6b898311",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/05_REQUISITOS_PREENCHIDOS_PORTAL_B2B_UX.md",
+      "expected": "016b96508edabaa1869823862223006d42ffd14918fa9e0c9eb850d51ffc7750",
+      "actual": "016b96508edabaa1869823862223006d42ffd14918fa9e0c9eb850d51ffc7750",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/06_DECISOES_E_CONTRATOS_UX.md",
+      "expected": "5b27efd3286492e9e78970195d3932df7931bcc10d136b53b0cd51dfa6b64401",
+      "actual": "5b27efd3286492e9e78970195d3932df7931bcc10d136b53b0cd51dfa6b64401",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/07_FIXTURES_DEMO.json",
+      "expected": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962",
+      "actual": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/portal_b2b_01_dashboard.png",
+      "expected": "fc72c48ebeeaf7909ef84f8617eccd5054fac6536c36fe028c5be53d1ba97cb0",
+      "actual": "fc72c48ebeeaf7909ef84f8617eccd5054fac6536c36fe028c5be53d1ba97cb0",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/portal_b2b_02_fornecimentos.png",
+      "expected": "879114142bfd34f9b0893daef10eb145ff5e85c45d2096e206dabd5b9875dbde",
+      "actual": "879114142bfd34f9b0893daef10eb145ff5e85c45d2096e206dabd5b9875dbde",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/portal_b2b_03_demanda.png",
+      "expected": "71ef020aff4c6a904e46c3f249cad363e24f69ca17052dcd16235fbdf159baa8",
+      "actual": "71ef020aff4c6a904e46c3f249cad363e24f69ca17052dcd16235fbdf159baa8",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/portal_b2b_04_negociacao.png",
+      "expected": "6f87ad4c2b4c8f521e4ec52d18f261cd494de0a30b48ed0f9b7dbf7a6558e5aa",
+      "actual": "6f87ad4c2b4c8f521e4ec52d18f261cd494de0a30b48ed0f9b7dbf7a6558e5aa",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/portal_b2b_05_pedido.png",
+      "expected": "3278da1c8621255c0377dd733225e98225cb1e044f84ceea5c8e0de497e8b859",
+      "actual": "3278da1c8621255c0377dd733225e98225cb1e044f84ceea5c8e0de497e8b859",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/portal_b2b_06_fretes.png",
+      "expected": "655d57649a1a5b0af673b73215e8ae0a028b6852af9d6bbbbcd3d11ab9da7c5f",
+      "actual": "655d57649a1a5b0af673b73215e8ae0a028b6852af9d6bbbbcd3d11ab9da7c5f",
+      "match": true
+    },
+    {
+      "name": "entrada/02_ESTUDO_DE_CASO_UX/portal_b2b_07_rastreamento.png",
+      "expected": "158015818e13aa3b6df693f9102d6543884dbce1eeba8753f2ad163ed774b9c6",
+      "actual": "158015818e13aa3b6df693f9102d6543884dbce1eeba8753f2ad163ed774b9c6",
+      "match": true
+    },
+    {
+      "name": "entrada/03_EXPERIMENTO/01_INVENTARIO_CRITERIOS.csv",
+      "expected": "17fce127ecdcd029b2a0fa03faeb642a8cf7b9178924add42b595e960267864e",
+      "actual": "17fce127ecdcd029b2a0fa03faeb642a8cf7b9178924add42b595e960267864e",
+      "match": true
+    },
+    {
+      "name": "entrada/03_EXPERIMENTO/05_CASOS_E_RUBRICAS.md",
+      "expected": "2757e11d17fd7f3a07dae32bc6c3717262c35dcb3bbb219d79c6949d55dd2a8e",
+      "actual": "2757e11d17fd7f3a07dae32bc6c3717262c35dcb3bbb219d79c6949d55dd2a8e",
+      "match": true
+    },
+    {
+      "name": "entrada/03_EXPERIMENTO/06_MATRIZ_RASTREABILIDADE.md",
+      "expected": "e8202d2a4b3c999a693ea54c62f459b78958c12e80fc73e4695c82ae2a2265f7",
+      "actual": "e8202d2a4b3c999a693ea54c62f459b78958c12e80fc73e4695c82ae2a2265f7",
+      "match": true
+    },
+    {
+      "name": "entrada/contexto/AGENTS_GLOBAL.md",
+      "expected": "f8fe9062ff875549b3860e02238ad75fdb95c4f5a81bb8dabd7cf70f70536b00",
+      "actual": "f8fe9062ff875549b3860e02238ad75fdb95c4f5a81bb8dabd7cf70f70536b00",
+      "match": true
+    },
+    {
+      "name": "entrada/contexto/MODELO_CONFIGURADO.txt",
+      "expected": "1ed5089e793d5b30d276ffb03d4211a891afa7f23af28cb5d27a6248a5e863bb",
+      "actual": "1ed5089e793d5b30d276ffb03d4211a891afa7f23af28cb5d27a6248a5e863bb",
+      "match": true
+    },
+    {
+      "name": "entrada/contexto/SOLICITACAO_USUARIO.txt",
+      "expected": "16c1cad26f1adadcf42f4a7592693653ab85d4116866b74b0e0e061a146258fb",
+      "actual": "16c1cad26f1adadcf42f4a7592693653ab85d4116866b74b0e0e061a146258fb",
+      "match": true
+    },
+    {
+      "name": "AGENTS.md",
+      "expected": "3a7b1c29630748ef710cd56d2435aada22055598c1339831274c55ffcd57572c",
+      "actual": "3a7b1c29630748ef710cd56d2435aada22055598c1339831274c55ffcd57572c",
+      "match": true
+    },
+    {
+      "name": "PROTOCOLO_R2.md",
+      "expected": "8b08fabe928bfd6e6f8364c1eb23d0e76209c153905b5f139da783271a28cae2",
+      "actual": "8b08fabe928bfd6e6f8364c1eb23d0e76209c153905b5f139da783271a28cae2",
+      "match": true
+    },
+    {
+      "name": "PROMPT_GERACAO.txt",
+      "expected": "b935de58fa50e52db2beb1b19d05c2e7a2dbb009f154919df6b1bad472f85b08",
+      "actual": "b935de58fa50e52db2beb1b19d05c2e7a2dbb009f154919df6b1bad472f85b08",
+      "match": true
+    },
+    {
+      "name": "AMBIENTE_PRE_REGISTRADO.json",
+      "expected": "973b862d73f94ad9e52be4b4f1fae9eaa77f0166da1e3725af1439c6859fcd43",
+      "actual": "973b862d73f94ad9e52be4b4f1fae9eaa77f0166da1e3725af1439c6859fcd43",
+      "match": true
+    }
+  ]
+}

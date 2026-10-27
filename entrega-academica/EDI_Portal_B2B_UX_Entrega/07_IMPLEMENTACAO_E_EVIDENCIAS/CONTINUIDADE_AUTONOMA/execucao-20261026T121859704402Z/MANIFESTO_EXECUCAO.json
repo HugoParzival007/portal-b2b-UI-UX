@@ -1,0 +1,40 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "CONTINUIDADE_AUTONOMA/execucao-20261026T121859704402Z/auditoria-fontes.log",
+      "sha256": "02003c69f4955cbcb886dd2b2d837cdb011264f9ce1e79b728e0848216b135ed"
+    },
+    {
+      "arquivo": "CONTINUIDADE_AUTONOMA/execucao-20261026T121859704402Z/AUDITORIA_FONTES.json",
+      "sha256": "e31649e92f26c5c7341ba57fb8a43284771044a02af57021d1bb204b3dc47ac9"
+    },
+    {
+      "arquivo": "CONTINUIDADE_AUTONOMA/execucao-20261026T121859704402Z/EXECUCAO.json",
+      "sha256": "d4de3db346adcd93a646c3b4836a66a520bf0434493ff4d586080d763ce0dae3"
+    },
+    {
+      "arquivo": "CONTINUIDADE_AUTONOMA/execucao-20261026T121859704402Z/instalacao-browser.log",
+      "sha256": "10821a8528cbc9ed5c26b1681e517ad1d88c361f3a2c745d3f3798dc484e9ec8"
+    },
+    {
+      "arquivo": "CONTINUIDADE_AUTONOMA/execucao-20261026T121859704402Z/testes-modelo.log",
+      "sha256": "a6c822eb9fc2df2ab54170e418a696ead42ca342d7078618229d849a4d2a8e22"
+    },
+    {
+      "arquivo": "CONTINUIDADE_AUTONOMA/execucao-20261026T121859704402Z/testes-pontuacao.log",
+      "sha256": "bed40dc3170422103130c2913fa52ae5ecb064a4795788011c311044faf30a68"
+    },
+    {
+      "arquivo": "CONTINUIDADE_AUTONOMA/execucao-20261026T121859704402Z/validar-browser-instalado.log",
+      "sha256": "a6ffd984ad8a7ac4e1efe4ca64fc9720b2764106b458f7ac6bc8ea1480e65bd9"
+    },
+    {
+      "arquivo": "CONTINUIDADE_AUTONOMA/execucao-20261026T121859704402Z/verificar-browser.log",
+      "sha256": "a6ffd984ad8a7ac4e1efe4ca64fc9720b2764106b458f7ac6bc8ea1480e65bd9"
+    },
+    {
+      "arquivo": "CONTINUIDADE_AUTONOMA/execucao-20261026T121859704402Z/verificar-dependencias.log",
+      "sha256": "be4a913431861125abb1b65f9d9cb904e08c528616b7e4bb78c33f70cfe3d018"
+    }
+  ]
+}

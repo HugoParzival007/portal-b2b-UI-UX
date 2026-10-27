@@ -1,0 +1,4 @@
+PASS fornecimentos: filtros, vazio, paginação 12/10 e reset
+PASS frete: negativos, limite 501, erro/retry e vínculo
+PASS demanda: falha e retry não criam ID antes do sucesso
+{"cycle":"cycle-2-confirmacao","passed":3,"failed":0,"directory":"C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\cycle-2-confirmacao"}

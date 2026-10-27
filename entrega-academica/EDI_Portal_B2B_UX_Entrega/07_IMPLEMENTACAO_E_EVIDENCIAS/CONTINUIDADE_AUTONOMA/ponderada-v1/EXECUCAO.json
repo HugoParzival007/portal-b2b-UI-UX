@@ -1,0 +1,40 @@
+{
+  "data": "2026-10-26T12:40:40.772239+00:00",
+  "comandos": [
+    {
+      "comando": [
+        "C:\\Users\\Hugo_eonix\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\04_AGENTES_E_SCRIPTS\\calcular_conformidade_ponderada.py",
+        "--inventario",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\03_EXPERIMENTO\\01_INVENTARIO_CRITERIOS.csv",
+        "--resultado",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\frontend\\evidencias-66\\avaliacao66-2026-10-26T12-25-13-533Z\\RESULTADO_66.json",
+        "--pesos",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\03_EXPERIMENTO\\10_PESOS_IGUAIS_1_0_0.json",
+        "--saida",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\CONTINUIDADE_AUTONOMA\\ponderada-v1\\RESULTADO_PONDERADO_IGUAL.json"
+      ],
+      "codigo": 1,
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/CONTINUIDADE_AUTONOMA/ponderada-v1/RESULTADO_PONDERADO_IGUAL.json"
+    },
+    {
+      "comando": [
+        "C:\\Users\\Hugo_eonix\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\04_AGENTES_E_SCRIPTS\\calcular_conformidade_ponderada.py",
+        "--inventario",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\03_EXPERIMENTO\\01_INVENTARIO_CRITERIOS.csv",
+        "--resultado",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\frontend\\evidencias-66\\avaliacao66-2026-10-26T12-25-13-533Z\\RESULTADO_66.json",
+        "--pesos",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\03_EXPERIMENTO\\11_PROPOSTA_PESOS_CRITICOS_1_0_0.json",
+        "--saida",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\CONTINUIDADE_AUTONOMA\\ponderada-v1\\SIMULACAO_PONDERADA_CRITICOS_2.json"
+      ],
+      "codigo": 1,
+      "arquivo": "07_IMPLEMENTACAO_E_EVIDENCIAS/CONTINUIDADE_AUTONOMA/ponderada-v1/SIMULACAO_PONDERADA_CRITICOS_2.json"
+    }
+  ],
+  "testes_ponderados_codigo": 0,
+  "navegador_reexecutado": false,
+  "motivo": "Somente mudança de fórmula; reutilizadas as notas e provas originais de 1.2.5"
+}

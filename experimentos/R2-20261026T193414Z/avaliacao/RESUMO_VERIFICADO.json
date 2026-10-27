@@ -1,0 +1,136 @@
+{
+  "rodada": "R2-20261026T193414Z",
+  "verificado_em": "2026-10-26T20:25:38.839933+00:00",
+  "N": 66,
+  "numerador": "58",
+  "numerador_fracao": "58",
+  "denominador": 66,
+  "percentual_fracao": "2900/33",
+  "percentual": 87.87878787878788,
+  "percentual_formatado": "87,88%",
+  "limiar_85_observado": true,
+  "criticos_zero": [
+    "UX-GLB-09",
+    "UX-GLB-10"
+  ],
+  "prontidao": "BLOQUEADA",
+  "homologacao_humana": false,
+  "modelo_backend_gerador_identificado": false,
+  "baseline_hashes_conferidos": 24,
+  "produto_hashes_conferidos": 9,
+  "categorias": {
+    "GLOBAL": {
+      "N": 12,
+      "pontos": "8",
+      "percentual": 66.66666666666667
+    },
+    "DASH": {
+      "N": 7,
+      "pontos": "5",
+      "percentual": 71.42857142857143
+    },
+    "FOR": {
+      "N": 8,
+      "pontos": "8",
+      "percentual": 100.0
+    },
+    "DEM": {
+      "N": 8,
+      "pontos": "8",
+      "percentual": 100.0
+    },
+    "NEG": {
+      "N": 8,
+      "pontos": "7",
+      "percentual": 87.5
+    },
+    "PED": {
+      "N": 7,
+      "pontos": "7",
+      "percentual": 100.0
+    },
+    "FRT": {
+      "N": 8,
+      "pontos": "8",
+      "percentual": 100.0
+    },
+    "RAS": {
+      "N": 8,
+      "pontos": "7",
+      "percentual": 87.5
+    }
+  },
+  "aprovados": [
+    "UX-GLB-01",
+    "UX-GLB-02",
+    "UX-GLB-03",
+    "UX-GLB-04",
+    "UX-GLB-05",
+    "UX-GLB-06",
+    "UX-GLB-07",
+    "UX-GLB-12",
+    "UX-DASH-02",
+    "UX-DASH-04",
+    "UX-DASH-05",
+    "UX-DASH-06",
+    "UX-DASH-07",
+    "UX-FOR-01",
+    "UX-FOR-02",
+    "UX-FOR-03",
+    "UX-FOR-04",
+    "UX-FOR-05",
+    "UX-FOR-06",
+    "UX-FOR-07",
+    "UX-FOR-08",
+    "UX-DEM-01",
+    "UX-DEM-02",
+    "UX-DEM-03",
+    "UX-DEM-04",
+    "UX-DEM-05",
+    "UX-DEM-06",
+    "UX-DEM-07",
+    "UX-DEM-08",
+    "UX-NEG-01",
+    "UX-NEG-02",
+    "UX-NEG-04",
+    "UX-NEG-05",
+    "UX-NEG-06",
+    "UX-NEG-07",
+    "UX-NEG-08",
+    "UX-PED-01",
+    "UX-PED-02",
+    "UX-PED-03",
+    "UX-PED-04",
+    "UX-PED-05",
+    "UX-PED-06",
+    "UX-PED-07",
+    "UX-FRT-01",
+    "UX-FRT-02",
+    "UX-FRT-03",
+    "UX-FRT-04",
+    "UX-FRT-05",
+    "UX-FRT-06",
+    "UX-FRT-07",
+    "UX-FRT-08",
+    "UX-RAS-01",
+    "UX-RAS-02",
+    "UX-RAS-03",
+    "UX-RAS-04",
+    "UX-RAS-05",
+    "UX-RAS-07",
+    "UX-RAS-08"
+  ],
+  "parciais": [],
+  "reprovados": [],
+  "nao_comprovados": [
+    "UX-GLB-08",
+    "UX-GLB-09",
+    "UX-GLB-10",
+    "UX-GLB-11",
+    "UX-DASH-01",
+    "UX-DASH-03",
+    "UX-NEG-03",
+    "UX-RAS-06"
+  ],
+  "limite": "Verificação estrutural e aritmética não autentica prova humana nem substitui revisão do conteúdo das evidências."
+}

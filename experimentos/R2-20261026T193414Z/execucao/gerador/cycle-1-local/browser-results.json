@@ -1,0 +1,127 @@
+{
+  "cycle": "cycle-1-local",
+  "timestamp": "2026-10-26T19:50:45.109Z",
+  "browser": "Chromium headless via runtime Playwright local",
+  "results": [
+    {
+      "name": "sete rotas: DOM, perfis explícitos e reload",
+      "started": "2026-10-26T19:49:17.939Z",
+      "status": "PASS"
+    },
+    {
+      "name": "dashboard: KPIs, atividades relativas e navegação",
+      "started": "2026-10-26T19:49:19.553Z",
+      "status": "PASS"
+    },
+    {
+      "name": "fornecimentos: filtros, vazio, paginação 12/10 e reset",
+      "started": "2026-10-26T19:49:19.743Z",
+      "status": "FAIL",
+      "error": "locator.selectOption: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Fornecimentos', { exact: true })\u001b[22m\n",
+      "stack": "locator.selectOption: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Fornecimentos', { exact: true })\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:52:53\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:48:1"
+    },
+    {
+      "name": "fornecimento: validação e duplo envio",
+      "started": "2026-10-26T19:49:26.328Z",
+      "status": "FAIL",
+      "error": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto', { exact: true })\u001b[22m\n\n    at fillSupply (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:35:32)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:56:9\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:54:1"
+    },
+    {
+      "name": "drawer: Escape, abandono seguro e foco",
+      "started": "2026-10-26T19:49:32.680Z",
+      "status": "FAIL",
+      "error": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto', { exact: true })\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:59:110\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:58:1"
+    },
+    {
+      "name": "oferta: erro envio preserva e retry recupera sem fechar drawer",
+      "started": "2026-10-26T19:49:38.931Z",
+      "status": "FAIL",
+      "error": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto', { exact: true })\u001b[22m\n\n    at fillSupply (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:35:32)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:62:122\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:61:1"
+    },
+    {
+      "name": "demanda única: pula recorrência e publica uma vez",
+      "started": "2026-10-26T19:49:45.473Z",
+      "status": "FAIL",
+      "error": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto ou serviço', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto ou serviço', { exact: true })\u001b[22m\n\n    at demandBasic (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:38:37)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:66:156\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:65:1"
+    },
+    {
+      "name": "demanda recorrente: fim anterior bloqueia, igualdade aceita, voltar preserva",
+      "started": "2026-10-26T19:49:52.037Z",
+      "status": "FAIL",
+      "error": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto ou serviço', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto ou serviço', { exact: true })\u001b[22m\n\n    at demandBasic (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:38:37)\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:69:110\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:68:1"
+    },
+    {
+      "name": "rascunho parcial em memória, abandono e reload",
+      "started": "2026-10-26T19:49:58.491Z",
+      "status": "FAIL",
+      "error": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto ou serviço', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Produto ou serviço', { exact: true })\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:72:67\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:71:1"
+    },
+    {
+      "name": "negociação: seleção explícita, cancelar, contraproposta e expiração aberta",
+      "started": "2026-10-26T19:50:04.776Z",
+      "status": "FAIL",
+      "error": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Valor total da contraproposta (R$)', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Valor total da contraproposta (R$)', { exact: true })\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:75:339\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:74:1"
+    },
+    {
+      "name": "pedido: total financeiro, histórico e avisos locais com Escape",
+      "started": "2026-10-26T19:50:11.102Z",
+      "status": "PASS"
+    },
+    {
+      "name": "fretes: ordem, filtros AND, seleção e troca segura",
+      "started": "2026-10-26T19:50:11.435Z",
+      "status": "FAIL",
+      "error": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Valor do frete (R$)', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Valor do frete (R$)', { exact: true })\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:82:527\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:81:1"
+    },
+    {
+      "name": "frete: negativos, limite 501, erro/retry e vínculo",
+      "started": "2026-10-26T19:50:18.080Z",
+      "status": "FAIL",
+      "error": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Valor do frete (R$)', { exact: true })\u001b[22m\n",
+      "stack": "locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Valor do frete (R$)', { exact: true })\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:85:131\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:84:1"
+    },
+    {
+      "name": "tracking: mapa fallback, indicador separado, documentos e ocorrência",
+      "started": "2026-10-26T19:50:24.646Z",
+      "status": "FAIL",
+      "error": "locator.selectOption: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Tipo de ocorrência', { exact: true })\u001b[22m\n",
+      "stack": "locator.selectOption: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Tipo de ocorrência', { exact: true })\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:88:813\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:87:1"
+    },
+    {
+      "name": "estados: loading 800ms, leitura falha/retry e listas vazias",
+      "started": "2026-10-26T19:50:31.393Z",
+      "status": "PASS"
+    },
+    {
+      "name": "rota desconhecida e perfil não trocado silenciosamente",
+      "started": "2026-10-26T19:50:40.394Z",
+      "status": "PASS"
+    },
+    {
+      "name": "21 combinações responsivas e reflow 320 CSS px",
+      "started": "2026-10-26T19:50:40.552Z",
+      "status": "FAIL",
+      "error": "dashboard 390: horizontal page scroll {\"scroll\":637,\"client\":390}",
+      "stack": "AssertionError [ERR_ASSERTION]: dashboard 390: horizontal page scroll {\"scroll\":637,\"client\":390}\n    at file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:101:178\n    at async test (file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:96:1"
+    },
+    {
+      "name": "sem erro JavaScript ou chamada remota",
+      "started": "2026-10-26T19:50:44.716Z",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "limitations": [
+    "Testes internos do gerador; não constituem avaliação independente ou confirmação humana de UX.",
+    "Zoom real de navegador e auditoria humana de contraste/teclado não comprovados por estes instrumentos."
+  ]
+}

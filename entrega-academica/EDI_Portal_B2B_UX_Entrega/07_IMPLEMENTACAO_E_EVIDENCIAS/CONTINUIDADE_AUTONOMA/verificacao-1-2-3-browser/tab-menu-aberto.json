@@ -1,0 +1,54 @@
+[
+  {
+    "nome": "Visão geral",
+    "menu": true
+  },
+  {
+    "nome": "Fornecimentos",
+    "menu": true
+  },
+  {
+    "nome": "Nova demanda",
+    "menu": true
+  },
+  {
+    "nome": "Negociações",
+    "menu": true
+  },
+  {
+    "nome": "Pedidos",
+    "menu": true
+  },
+  {
+    "nome": "Cotações de frete",
+    "menu": true
+  },
+  {
+    "nome": "Rastreamento",
+    "menu": true
+  },
+  {
+    "nome": "Fechar menu",
+    "menu": true
+  },
+  {
+    "nome": "Menu",
+    "menu": false
+  },
+  {
+    "nome": "",
+    "menu": false
+  },
+  {
+    "nome": "CompradorFornecedorTransportadora",
+    "menu": false
+  },
+  {
+    "nome": "Nova demanda",
+    "menu": false
+  },
+  {
+    "nome": "Amostra de negociações, não o total dos indicadoresProduto / serviçoTipoFornecedorValorStatusAtualizaçãoAçãoSoja em grãoCompraAgroBrasilR$ 2.450.000,00Em negociação14/04/2025Abrir NG-2048Fertilizante NPKCompraCampoFértilR$ 320.000,00Aguardando cotação12/04/2025Detalhe indisponívelMilhoCompraCoopAgroR$ 1.285.000,00Em negociação10/04/2025Detalhe indisponível",
+    "menu": false
+  }
+]

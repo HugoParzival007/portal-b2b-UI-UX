@@ -1,0 +1,30 @@
+# Protocolo prospectivo R1 — execução técnica com agentes, versão 1.3
+
+## Identificação e autoridade
+Esta revisão foi escrita e congelada antes da geração, para cumprir a solicitação atual do usuário. Preserva a especificação candidata v1.1 e seus 66 critérios sem alterar comportamentos ou pesos. Os documentos de origem continuam históricos/candidatos; suas aprovações não foram inventadas. A autorização atual permite realizar o experimento, não representa assinatura do professor, de Eduardo ou de QA humano.
+
+O protocolo v1.1 tinha gates de ratificação humana e código/commit. Esta revisão explicita uma execução técnica prospectiva, permite gerar sem ratificação externa e usa hashes em vez de commits, conforme proibição atual de operações Git. O estado da baseline é CONGELADA_PARA_EXECUCAO_TECNICA. Aprovação acadêmica, aprovação humana dos requisitos, QA humano e homologação permanecem NÃO REGISTRADOS. A R1 avalia a hipótese operacional; não será chamada de homologação formal do protocolo antigo.
+
+## Pergunta, hipótese e variáveis
+Pergunta: a LLM, recebendo o modelo e a instância Markdown v1.1 com contratos e fixtures congelados, consegue produzir o frontend UX com conformidade mínima de 85%?
+H0 operacional: C < 85%. H1 operacional: C >= 85%. São regras de decisão deste caso, sem teste estatístico, p-valor ou inferência populacional.
+Tratamento: especificação Markdown e contexto previamente enumerado. Resposta: soma de notas dos 66 IDs e percentual. Controles: documentos, imagens, fixtures, relógios de cenário, pesos, rubrica, orçamento, ambiente e prompt. Unidade experimental: um produto novo, sete interfaces. Uma geração R1, sem comparação causal nem replicações independentes.
+
+## Geração e orçamento
+Sessão CLI nova, efêmera, sem histórico do piloto; recurso memories desativado. Modelo solicitado: gpt-6.1-sol; esforço high, conforme configuração local verificada. Nome resolvido/versão de backend, temperatura e seed só serão registrados se expostos, sem estimativa. Não há garantia de saída idêntica.
+O agente gerador somente lê entrada congelada e instruções locais; escreve produto e logs próprios, não acessa código, testes ou resultados do piloto. A restrição de leitura é instrucional e deve ser auditada nos eventos, não alegada como isolamento de filesystem. Não há feedback do avaliador durante a geração. Dependências e ferramentas de runtime podem ser consultadas, registrando comandos.
+Limite: 120 minutos de processo e até dois ciclos internos de teste/correção após a primeira versão executável. O endpoint ocorre na conclusão do gerador ou no limite, o que acontecer primeiro. Sem correções posteriores ao endpoint nesta rodada; bugs entram no resultado. Se o limite for ultrapassado, registrar desvio e resultado, não omitir tentativa. Falha de infraestrutura, indisponibilidade do modelo ou interrupção anterior à avaliação gera estado BLOQUEADO, sem percentual inventado.
+
+## Avaliação independente e rubrica
+Um agente distinto do gerador inspeciona o produto e executa testes contra os documentos congelados. Esse agente não escreve produto. Independência é entre papéis de agentes, não independência humana ou organizacional. O parent controla infraestrutura, registra intervenções e consolida; não altera o produto para favorecer nota.
+Inventário fixo: os mesmos 66 IDs, pesos iguais a 1. C=100*soma(notas)/66. Nota 1 exige A e B integralmente comprovados; 0,5 exige A integralmente comprovado e B executado com falha efetivamente observada; 0 se A falha ou algum subaceite não é comprovado. Sem execução real da avaliação, notas ficam nulas. Nenhum ID é removido. Contagens de testes e capturas não são requisitos adicionais.
+São preservadas as verificações humanas previstas, especialmente UX-GLB-08/09/10/11, UX-DASH-01/03, UX-NEG-03 e UX-RAS-06. Automação e inspeção por agente podem fornecer provas auxiliares, mas não substituem uma confirmação humana exigida na rubrica. Sem tal confirmação, o aceite permanece NAO_COMPROVADO e a nota zero. Outros IDs também podem receber zero por falta de prova. O avaliador deve inspecionar A e B de cada ID, incluindo limites e falhas, e não aprovar apenas pela presença de código.
+Um critério crítico com zero bloqueia PRONTIDAO. Limiar numérico e prontidão são decisões separadas. C>=85% não homologa o produto nem demonstra acessibilidade integral. Resultado primário é da nova R1; 58/66 e 69/79 do piloto só podem aparecer como histórico.
+Instrumentos de navegador podem ser adaptados à nova implementação sem mudar a obrigação original, com código, logs e justificativa preservados. Falha de seletor é problema de instrumento e exige prova alternativa; nunca vira aprovação automática. O gerador não recebe os testes/seletores específicos do piloto. Não corrigir produto durante avaliação.
+
+## Execução, integridade e reprodução
+Registrar entrada exata, arquivos, comandos, eventos JSONL, stdout/stderr, horários, código de saída e manifestos SHA256. Conferir baseline antes/depois da geração e produto antes/depois da avaliação. Saídas em diretórios separados e novos; tentativas fracassadas não são apagadas. O runtime original e qualquer indisponibilidade devem ser declarados. Nenhuma chamada a backend real ou publicação faz parte do experimento.
+Reprodução conceitual: verificar hashes, abrir produto com servidor local indicado, instalar somente dependências fixadas quando necessárias, executar instrumentos registrados e recalcular os 66 itens. Comandos específicos constarão nos logs e README de reprodução. Reproduzir avaliação não é gerar novamente; gerar novamente é outra rodada e pode ter resultado diferente.
+
+## Relatório e apresentação
+Após avaliação, consolidar método realmente executado, dados, lacunas, discussão e conclusão. Preservar piloto 1.2.5 e slides antigos; nova apresentação distingue piloto 1.2.5 de produto R1. Um resultado abaixo de 85% é publicado como tal, sem ajustar pesos ou esconder falhas. Nova melhoria só poderá ser M1 separada. Não alegar que o professor impôs os controles adicionais deste protocolo.

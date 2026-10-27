@@ -1,0 +1,45 @@
+✔ decimais exatos em centavos e milésimos (1.5647ms)
+✔ half-up por linha não usa multiplicação float (0.2314ms)
+✔ pedido: três linhas, subtotal e frete contado uma vez (0.8871ms)
+✔ estoque calculado nas oito linhas (0.2282ms)
+✔ publicação recalcula estoque e limite inferior a 500 (0.1893ms)
+✔ busca ignora caixa, acentos e combina filtros por AND (0.5462ms)
+✔ fretes: ordem decrescente por coleta e desempate por ID (10.0345ms)
+✔ quatro filtros frete e igualdade de dia (0.2466ms)
+✔ oferta inválida produto= (0.3283ms)
+✔ oferta inválida quantidade=0 (0.1942ms)
+✔ oferta inválida quantidade=-1 (0.123ms)
+✔ oferta inválida quantidade=1,0001 (0.0986ms)
+✔ oferta inválida preco=0 (0.055ms)
+✔ oferta inválida preco=abc (0.0713ms)
+✔ oferta inválida preco=1,005 (0.0367ms)
+✔ oferta inválida origem= (0.0916ms)
+✔ oferta inválida unidade= (0.0591ms)
+✔ oferta válida e fracionária (0.1445ms)
+✔ demanda: campos obrigatórios e quantidade inválida (12.5583ms)
+✔ demanda: data passada e fronteira igual ao relógio civil (0.4566ms)
+✔ recorrência: fim antes, igual e depois do início (0.3311ms)
+✔ única não exige recorrência (0.3015ms)
+✔ frete: coleta e prazo inclusivos (0.4652ms)
+✔ cotação inválida valor=0 (0.2511ms)
+✔ cotação inválida valor=-1 (0.1736ms)
+✔ cotação inválida valor=1,005 (0.1741ms)
+✔ cotação inválida entrega=2025-04-13 (0.1698ms)
+✔ cotação inválida entrega=2025-04-19 (0.1517ms)
+✔ cotação inválida validade=2025-04-13 (0.1379ms)
+✔ cotação inválida validade= (0.0478ms)
+✔ cotação inválida observacoes=aaaaaaaaaaaa (0.1459ms)
+✔ cotação: 500 caracteres aceitos e carga obrigatória (0.37ms)
+✔ contraproposta: positivo, inteiro e limite mensagem (0.2776ms)
+✔ ocorrência: tipo e descrição 1–500 (0.1719ms)
+✔ expiração ocorre exatamente no limite (0.0822ms)
+✔ dias civis e relativos independem do dia real (1.3476ms)
+✔ IDs e relacionamentos de fixtures são coerentes por cenário (0.2033ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.2956

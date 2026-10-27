@@ -1,0 +1,13 @@
+{
+  "name": "portal-b2b-ux-r2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portal B2B UX — demonstração R2 independente",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/domain.test.mjs",
+    "check": "node --check app.js && node --check domain.mjs && node --check server.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

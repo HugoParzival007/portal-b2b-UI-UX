@@ -1,0 +1,9 @@
+PORTAL B2B - VERSAO 1.2.2 COM SUITE INTERNA APROVADA
+
+A rodada de 25/10/2026, 23:33, passou nas 33 verificacoes: 12 de interacao e 21 de layout. Nao e necessario repetir esta mesma suite apenas para apresentar o resultado.
+
+PARA APRESENTAR: extraia a pasta e abra Portal_B2B_Demonstracao.html no navegador. Nao exige backend ou instalacao para abrir. Dados e envios sao ficticios; recarregar apaga o estado.
+
+PARA REPRODUZIR OS TESTES: com Node.js/npm e Python 3 instalados, abra EXECUTAR_TESTES_WINDOWS.cmd. A primeira preparacao usa Internet para dependencias oficiais. O resultado fica em RESULTADOS_QA_...zip, sem envio automatico. Preserve as rodadas anteriores.
+
+PARA CONCLUIR A EDI: seguir GUIA_PARA_CONCLUIR_AVALIACAO_66.md no pacote academico e avaliar todos os TC/subaceites. Os 33 passes da suite nao comprovam os 85% dos requisitos nem substituem QA independente.

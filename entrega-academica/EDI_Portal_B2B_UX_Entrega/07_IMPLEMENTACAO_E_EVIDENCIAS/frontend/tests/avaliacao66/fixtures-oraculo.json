@@ -1,0 +1,680 @@
+{
+  "natureza": "DADOS SINTETICOS DE PLANEJAMENTO; NAO RESULTADOS",
+  "versao": "1.1",
+  "timezone": "America/Sao_Paulo",
+  "persistencia": "memoria_da_sessao",
+  "DASH-A": {
+    "REFERENCE_DATE": "2025-04-14T18:00:00-03:00",
+    "kpi_atuais": [
+      12,
+      8,
+      15,
+      6
+    ],
+    "kpi_anteriores": [
+      10,
+      7,
+      14,
+      4
+    ],
+    "periodo": "abril/2025",
+    "atividade_pedido": {
+      "id": "PD-4578",
+      "fornecedor": "AgroBrasil",
+      "horas_atras": 6
+    },
+    "negociacoes": [
+      {
+        "id": "NG-2048",
+        "produto": "Soja em grão",
+        "tipo": "Compra",
+        "fornecedor": "AgroBrasil",
+        "valor_centavos": 245000000,
+        "status": "Em negociação",
+        "atualizado_em": "2025-04-14",
+        "rota": "/negociacoes/NG-2048"
+      },
+      {
+        "id": "NG-OUT-01",
+        "produto": "Fertilizante NPK",
+        "tipo": "Compra",
+        "fornecedor": "CampoFértil",
+        "valor_centavos": 32000000,
+        "status": "Aguardando cotação",
+        "atualizado_em": "2025-04-12",
+        "rota": null
+      },
+      {
+        "id": "NG-OUT-02",
+        "produto": "Milho",
+        "tipo": "Compra",
+        "fornecedor": "CoopAgro",
+        "valor_centavos": 128500000,
+        "status": "Em negociação",
+        "atualizado_em": "2025-04-10",
+        "rota": null
+      }
+    ],
+    "cotacoes": [
+      {
+        "id": "COT-DASH-01",
+        "origem": "Sorriso-MT",
+        "destino": "Santos-SP",
+        "carga": "Soja",
+        "peso_kg": 24000,
+        "menor_valor_centavos": 820000,
+        "status": "Cotações recebidas"
+      },
+      {
+        "id": "COT-DASH-02",
+        "origem": "Rondonópolis-MT",
+        "destino": "Paranaguá-PR",
+        "carga": "Milho",
+        "peso_kg": 28000,
+        "menor_valor_centavos": 945000,
+        "status": "Aguardando cotações"
+      },
+      {
+        "id": "COT-DASH-03",
+        "origem": "Uberlândia-MG",
+        "destino": "Santos-SP",
+        "carga": "Fertilizante",
+        "peso_kg": 22000,
+        "menor_valor_centavos": 798000,
+        "status": "Cotações recebidas"
+      }
+    ],
+    "atividades": [
+      {
+        "id": "ACT-01",
+        "texto": "Nova proposta recebida na negociação de soja",
+        "data": "2025-04-14T16:00:00-03:00",
+        "rota": "/negociacoes/NG-2048"
+      },
+      {
+        "id": "ACT-02",
+        "texto": "Cotação de frete recebida para Sorriso-MT a Santos-SP",
+        "data": "2025-04-14T14:00:00-03:00",
+        "rota": null
+      },
+      {
+        "id": "ACT-03",
+        "texto": "Atualização do pedido #4578 de AgroBrasil",
+        "data": "2025-04-14T12:00:00-03:00",
+        "rota": "/pedidos/PD-4578"
+      },
+      {
+        "id": "ACT-04",
+        "texto": "Entrega demo de outro cenário concluída",
+        "data": "2025-04-13T18:00:00-03:00",
+        "rota": null
+      }
+    ],
+    "aviso": "Widgets são retratos ilustrativos independentes; abrir detalhe carrega o relógio do respectivo cenário."
+  },
+  "FOR-A": {
+    "REFERENCE_DATE": "2025-04-14T18:00:00-03:00",
+    "itens": [
+      {
+        "id": "FOR-01",
+        "produto": "Soja em grão",
+        "qtd_t": 2500,
+        "categoria": "Grãos",
+        "status": "Ativo",
+        "preco_centavos": 15200,
+        "origem": "Sorriso-MT",
+        "unidade": "t",
+        "atualizado_em": "2025-04-14"
+      },
+      {
+        "id": "FOR-02",
+        "produto": "Milho",
+        "qtd_t": 1200,
+        "categoria": "Grãos",
+        "status": "Em negociação",
+        "preco_centavos": 7850,
+        "origem": "Rondonópolis-MT",
+        "unidade": "t",
+        "atualizado_em": "2025-04-13"
+      },
+      {
+        "id": "FOR-03",
+        "produto": "Fertilizante NPK",
+        "qtd_t": 500,
+        "categoria": "Insumos",
+        "status": "Ativo",
+        "preco_centavos": 398000,
+        "origem": "Uberlândia-MG",
+        "unidade": "t",
+        "atualizado_em": "2025-04-12"
+      },
+      {
+        "id": "FOR-04",
+        "produto": "Farelo de soja",
+        "qtd_t": 800,
+        "categoria": "Subprodutos",
+        "status": "Ativo",
+        "preco_centavos": 142000,
+        "origem": "Santos-SP",
+        "unidade": "t",
+        "atualizado_em": "2025-04-11"
+      },
+      {
+        "id": "FOR-05",
+        "produto": "Ureia",
+        "qtd_t": 300,
+        "categoria": "Insumos",
+        "status": "Pausado",
+        "preco_centavos": 425000,
+        "origem": "Paranaguá-PR",
+        "unidade": "t",
+        "atualizado_em": "2025-04-10"
+      },
+      {
+        "id": "FOR-06",
+        "produto": "Trigo",
+        "qtd_t": 1000,
+        "categoria": "Grãos",
+        "status": "Ativo",
+        "preco_centavos": 9200,
+        "origem": "Cascavel-PR",
+        "unidade": "t",
+        "atualizado_em": "2025-04-09"
+      },
+      {
+        "id": "FOR-07",
+        "produto": "Óleo de soja",
+        "qtd_t": 400,
+        "categoria": "Subprodutos",
+        "status": "Em negociação",
+        "preco_centavos": 560000,
+        "origem": "Rio Grande-RS",
+        "unidade": "t",
+        "atualizado_em": "2025-04-08"
+      },
+      {
+        "id": "FOR-08",
+        "produto": "Semente de milho",
+        "qtd_t": 200,
+        "categoria": "Insumos",
+        "status": "Ativo",
+        "preco_centavos": 230000,
+        "origem": "Londrina-PR",
+        "unidade": "t",
+        "atualizado_em": "2025-04-07"
+      }
+    ]
+  },
+  "DEM-A": {
+    "REFERENCE_DATE": "2025-04-14T18:00:00-03:00",
+    "valido": {
+      "produto": "Soja em grão",
+      "quantidade_milesimos": 500000,
+      "unidade": "t",
+      "local": "Goiânia-GO",
+      "data": "2025-04-20",
+      "frequencia": "semanal",
+      "fim": "2025-05-20"
+    }
+  },
+  "NEG-A": {
+    "REFERENCE_DATE": "2025-04-10T10:00:00-03:00",
+    "id": "NG-2048",
+    "expiresAt": "2025-04-10T12:18:00-03:00",
+    "quantidade_t": 500,
+    "destino": "Goiânia-GO",
+    "entrega": "2025-04-20",
+    "propostas": [
+      {
+        "id": "PROP-1",
+        "fornecedor": "AgroBrasil",
+        "preco_t_centavos": 490000,
+        "total_centavos": 245000000,
+        "prazo_dias": 12,
+        "frete": "CIF incluso",
+        "expiresAt": "2025-04-10T12:18:00-03:00",
+        "origem": "Sorriso-MT",
+        "reputacao_demo": 4.8,
+        "avaliacoes_demo": 124,
+        "verificado_demo": true,
+        "destaque_ilustrativo": true
+      },
+      {
+        "id": "PROP-2",
+        "fornecedor": "CoopAgro",
+        "preco_t_centavos": 512000,
+        "total_centavos": 256000000,
+        "prazo_dias": 14,
+        "frete": "FOB a combinar",
+        "expiresAt": "2025-04-10T12:18:00-03:00",
+        "origem": "Rondonópolis-MT",
+        "reputacao_demo": 4.6,
+        "avaliacoes_demo": 98,
+        "verificado_demo": false,
+        "destaque_ilustrativo": false
+      },
+      {
+        "id": "PROP-3",
+        "fornecedor": "CampoFértil",
+        "preco_t_centavos": 542000,
+        "total_centavos": 271000000,
+        "prazo_dias": 10,
+        "frete": "CIF incluso",
+        "expiresAt": "2025-04-10T12:18:00-03:00",
+        "origem": "Uberlândia-MG",
+        "reputacao_demo": 4.4,
+        "avaliacoes_demo": 76,
+        "verificado_demo": false,
+        "destaque_ilustrativo": false
+      }
+    ],
+    "produto": "Soja em grão",
+    "descricao": "Fornecimento demonstrativo de soja em grão, qualidade padrão de exportação.",
+    "modalidade": "Leilão reverso ilustrativo",
+    "publicada_em": "2025-04-10T09:00:00-03:00"
+  },
+  "PED-A": {
+    "REFERENCE_DATE": "2025-04-14T18:00:00-03:00",
+    "id": "PD-4578",
+    "fornecedor": "AgroBrasil",
+    "destino": "Santos-SP",
+    "frete_centavos": 820000,
+    "itens": [
+      {
+        "produto": "Soja",
+        "qtd_milesimos": 24000,
+        "preco_centavos": 245000,
+        "unidade": "t"
+      },
+      {
+        "produto": "Fertilizante",
+        "qtd_milesimos": 100000,
+        "preco_centavos": 32000,
+        "unidade": "un"
+      },
+      {
+        "produto": "Milho",
+        "qtd_milesimos": 28000,
+        "preco_centavos": 128500,
+        "unidade": "t"
+      }
+    ],
+    "subtotal_centavos": 12678000,
+    "total_centavos": 13498000,
+    "eventos": [
+      {
+        "status": "criado",
+        "data": "2025-04-10T09:15:00-03:00"
+      },
+      {
+        "status": "confirmado",
+        "data": "2025-04-10T11:30:00-03:00"
+      },
+      {
+        "status": "preparacao",
+        "data": "2025-04-11T16:20:00-03:00"
+      },
+      {
+        "status": "em_transporte",
+        "data": "2025-04-12T08:40:00-03:00"
+      }
+    ],
+    "previsao": "2025-04-15",
+    "transportadora": "TransLog demo",
+    "contato": "Contato comercial demonstrativo (sem envio real)",
+    "codigo_rastreio_historico": "DEMO-PED-4578",
+    "servico_frete": {
+      "descricao": "Serviço de transporte - incluído no frete",
+      "valor_centavos": 820000,
+      "origem": "Sorriso-MT",
+      "destino": "Santos-SP"
+    }
+  },
+  "FRT-A": {
+    "REFERENCE_DATE": "2025-04-14T08:00:00-03:00",
+    "cargas": [
+      {
+        "id": "FRT-01",
+        "origem": "Sorriso-MT",
+        "destino": "Santos-SP",
+        "coleta": "2025-04-14",
+        "prazo": "2025-04-18",
+        "carga": "Soja",
+        "peso_kg": 24000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-02",
+        "origem": "Rondonópolis-MT",
+        "destino": "Paranaguá-PR",
+        "coleta": "2025-04-15",
+        "prazo": "2025-04-20",
+        "carga": "Milho",
+        "peso_kg": 28000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-03",
+        "origem": "Uberlândia-MG",
+        "destino": "Goiânia-GO",
+        "coleta": "2025-04-16",
+        "prazo": "2025-04-19",
+        "carga": "Fertilizante",
+        "peso_kg": 22000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-04",
+        "origem": "Sapezal-MT",
+        "destino": "Santos-SP",
+        "coleta": "2025-04-17",
+        "prazo": "2025-04-22",
+        "carga": "Soja",
+        "peso_kg": 26000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-05",
+        "origem": "Luís Eduardo Magalhães-BA",
+        "destino": "Suape-PE",
+        "coleta": "2025-04-17",
+        "prazo": "2025-04-23",
+        "carga": "Farelo de soja",
+        "peso_kg": 30000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-06",
+        "origem": "Rio Verde-GO",
+        "destino": "Santos-SP",
+        "coleta": "2025-04-18",
+        "prazo": "2025-04-24",
+        "carga": "Milho",
+        "peso_kg": 28000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-07",
+        "origem": "Primavera do Leste-MT",
+        "destino": "Paranaguá-PR",
+        "coleta": "2025-04-18",
+        "prazo": "2025-04-23",
+        "carga": "Soja",
+        "peso_kg": 25000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-08",
+        "origem": "Uberaba-MG",
+        "destino": "Santos-SP",
+        "coleta": "2025-04-19",
+        "prazo": "2025-04-25",
+        "carga": "Açúcar",
+        "peso_kg": 29000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-09",
+        "origem": "Campo Grande-MS",
+        "destino": "Paranaguá-PR",
+        "coleta": "2025-04-20",
+        "prazo": "2025-04-27",
+        "carga": "Milho",
+        "peso_kg": 32000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-10",
+        "origem": "Sinop-MT",
+        "destino": "Santos-SP",
+        "coleta": "2025-04-21",
+        "prazo": "2025-04-26",
+        "carga": "Soja",
+        "peso_kg": 27000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-11",
+        "origem": "Balsas-MA",
+        "destino": "Itaqui-MA",
+        "coleta": "2025-04-21",
+        "prazo": "2025-04-28",
+        "carga": "Milho",
+        "peso_kg": 30000,
+        "status": "Aceitando cotações"
+      },
+      {
+        "id": "FRT-12",
+        "origem": "Lucas do Rio Verde-MT",
+        "destino": "Santos-SP",
+        "coleta": "2025-04-22",
+        "prazo": "2025-04-29",
+        "carga": "Soja",
+        "peso_kg": 26000,
+        "status": "Aceitando cotações"
+      }
+    ]
+  },
+  "RAS-A": {
+    "REFERENCE_DATE": "2025-09-24T14:30:00-03:00",
+    "id": "FR-1084",
+    "origem": "Sorriso-MT",
+    "destino": "Santos-SP",
+    "quantidade_kg": 24000,
+    "valor_centavos": 19200000,
+    "coleta": "2025-09-20T08:15:00-03:00",
+    "previsao": "2025-09-26T14:30:00-03:00",
+    "ultima_atualizacao": "2025-09-24T12:30:00-03:00",
+    "rota_percentual": 68,
+    "eventos_concluidos": 4,
+    "eventos_total": 5,
+    "motorista": "Motorista demonstrativo",
+    "veiculo": "ABC-1D23",
+    "transportadora": "TransLog demo",
+    "eventos": [
+      {
+        "id": "EV-1",
+        "nome": "Coleta realizada",
+        "data": "2025-09-20T08:15:00-03:00",
+        "concluido": true
+      },
+      {
+        "id": "EV-2",
+        "nome": "Carga em trânsito",
+        "data": "2025-09-21T10:42:00-03:00",
+        "concluido": true
+      },
+      {
+        "id": "EV-3",
+        "nome": "Parada operacional",
+        "data": "2025-09-23T14:10:00-03:00",
+        "concluido": true
+      },
+      {
+        "id": "EV-4",
+        "nome": "Previsão atualizada",
+        "data": "2025-09-23T14:12:00-03:00",
+        "concluido": true,
+        "descricao": "A atualização ocorreu; a entrega prevista continua pendente."
+      },
+      {
+        "id": "EV-5",
+        "nome": "Entrega prevista / confirmação pendente",
+        "data": "2025-09-26T14:30:00-03:00",
+        "concluido": false
+      }
+    ],
+    "documentos": [
+      {
+        "id": "DOC-1",
+        "nome": "CT-e demonstrativo",
+        "acao": "aviso_local_demo",
+        "arquivo_real": null
+      },
+      {
+        "id": "DOC-2",
+        "nome": "Romaneio de carga demonstrativo",
+        "acao": "aviso_local_demo",
+        "arquivo_real": null
+      },
+      {
+        "id": "DOC-3",
+        "nome": "Nota fiscal demonstrativa",
+        "acao": "aviso_local_demo",
+        "arquivo_real": null
+      },
+      {
+        "id": "DOC-4",
+        "nome": "Comprovante de coleta demonstrativo",
+        "acao": "aviso_local_demo",
+        "arquivo_real": null
+      }
+    ]
+  },
+  "FOR-PAG": {
+    "REFERENCE_DATE": "2025-04-14T18:00:00-03:00",
+    "itens": [
+      {
+        "id": "FOR-01",
+        "produto": "Soja em grão",
+        "qtd_t": 2500,
+        "categoria": "Grãos",
+        "status": "Ativo",
+        "preco_centavos": 15200,
+        "origem": "Sorriso-MT",
+        "unidade": "t",
+        "atualizado_em": "2025-04-14"
+      },
+      {
+        "id": "FOR-02",
+        "produto": "Milho",
+        "qtd_t": 1200,
+        "categoria": "Grãos",
+        "status": "Em negociação",
+        "preco_centavos": 7850,
+        "origem": "Rondonópolis-MT",
+        "unidade": "t",
+        "atualizado_em": "2025-04-13"
+      },
+      {
+        "id": "FOR-03",
+        "produto": "Fertilizante NPK",
+        "qtd_t": 500,
+        "categoria": "Insumos",
+        "status": "Ativo",
+        "preco_centavos": 398000,
+        "origem": "Uberlândia-MG",
+        "unidade": "t",
+        "atualizado_em": "2025-04-12"
+      },
+      {
+        "id": "FOR-04",
+        "produto": "Farelo de soja",
+        "qtd_t": 800,
+        "categoria": "Subprodutos",
+        "status": "Ativo",
+        "preco_centavos": 142000,
+        "origem": "Santos-SP",
+        "unidade": "t",
+        "atualizado_em": "2025-04-11"
+      },
+      {
+        "id": "FOR-05",
+        "produto": "Ureia",
+        "qtd_t": 300,
+        "categoria": "Insumos",
+        "status": "Pausado",
+        "preco_centavos": 425000,
+        "origem": "Paranaguá-PR",
+        "unidade": "t",
+        "atualizado_em": "2025-04-10"
+      },
+      {
+        "id": "FOR-06",
+        "produto": "Trigo",
+        "qtd_t": 1000,
+        "categoria": "Grãos",
+        "status": "Ativo",
+        "preco_centavos": 9200,
+        "origem": "Cascavel-PR",
+        "unidade": "t",
+        "atualizado_em": "2025-04-09"
+      },
+      {
+        "id": "FOR-07",
+        "produto": "Óleo de soja",
+        "qtd_t": 400,
+        "categoria": "Subprodutos",
+        "status": "Em negociação",
+        "preco_centavos": 560000,
+        "origem": "Rio Grande-RS",
+        "unidade": "t",
+        "atualizado_em": "2025-04-08"
+      },
+      {
+        "id": "FOR-08",
+        "produto": "Semente de milho",
+        "qtd_t": 200,
+        "categoria": "Insumos",
+        "status": "Ativo",
+        "preco_centavos": 230000,
+        "origem": "Londrina-PR",
+        "unidade": "t",
+        "atualizado_em": "2025-04-07"
+      },
+      {
+        "id": "FOR-09",
+        "produto": "Soja em grão",
+        "qtd_t": 2500,
+        "categoria": "Grãos",
+        "status": "Ativo",
+        "preco_centavos": 15200,
+        "origem": "Sorriso-MT",
+        "unidade": "t",
+        "atualizado_em": "2025-04-14"
+      },
+      {
+        "id": "FOR-10",
+        "produto": "Milho",
+        "qtd_t": 1200,
+        "categoria": "Grãos",
+        "status": "Em negociação",
+        "preco_centavos": 7850,
+        "origem": "Rondonópolis-MT",
+        "unidade": "t",
+        "atualizado_em": "2025-04-13"
+      },
+      {
+        "id": "FOR-11",
+        "produto": "Fertilizante NPK",
+        "qtd_t": 500,
+        "categoria": "Insumos",
+        "status": "Ativo",
+        "preco_centavos": 398000,
+        "origem": "Uberlândia-MG",
+        "unidade": "t",
+        "atualizado_em": "2025-04-12"
+      },
+      {
+        "id": "FOR-12",
+        "produto": "Farelo de soja",
+        "qtd_t": 800,
+        "categoria": "Subprodutos",
+        "status": "Ativo",
+        "preco_centavos": 142000,
+        "origem": "Santos-SP",
+        "unidade": "t",
+        "atualizado_em": "2025-04-11"
+      }
+    ]
+  },
+  "FOR-VALIDO": {
+    "produto": "Soja em grão",
+    "categoria": "Grãos",
+    "qtd_milesimos": 2000,
+    "unidade": "t",
+    "preco_centavos": 15000,
+    "origem": "Sorriso-MT",
+    "status": "Ativo"
+  }
+}

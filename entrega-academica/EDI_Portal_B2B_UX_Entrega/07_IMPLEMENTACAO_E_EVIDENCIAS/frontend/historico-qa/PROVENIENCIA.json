@@ -1,0 +1,36 @@
+{
+  "arquivo_original": "RESULTADOS_QA_20261025_223831.zip",
+  "sha256_zip": "1780b750637be7c5d6ea98a2442f0b2b3b1e61569a3bd8fc88fcbb0a4669ee5e",
+  "sha256_resultado_json": "203e7bbedb6d88fc99cb49cea2f670a0507c626363223dc428c714e717c0a2ac",
+  "status": "FALHOU",
+  "passaram": 19,
+  "falharam": 14,
+  "avaliacao_66_criterios": false,
+  "conformidade_85": null,
+  "segunda_rodada": {
+    "arquivo_original": "RESULTADOS_QA_20261025_232429.zip",
+    "sha256_zip": "d5ed29df2f13852a6ee3dda0c1600e4f34e6241b35fc68bd56688c1e474f42f7",
+    "sha256_resultado_json": "a092733d41a7bc08cfcd6a86e498110dbd829fda62f8df6a08fb8754112d3184",
+    "status": "FALHOU",
+    "passaram": 31,
+    "falharam": 2,
+    "interacoes_passaram": 12,
+    "layouts_passaram": 19,
+    "hashes_arquivos_conferidos": 7,
+    "todos_hashes_iguais_ao_kit_121": true
+  },
+  "terceira_rodada": {
+    "arquivo_original": "RESULTADOS_QA_20261025_233322.zip",
+    "sha256_zip": "98e96c75a4414980700ab487d52c56fd99c8d73227a5d06c59b7f56255a23c48",
+    "sha256_resultado_json": "8dcb22333dbadc10a717625b0109b445f4050be4f7b71eeffe4566178da5e73b",
+    "status": "PASSOU_TESTES_EXECUTADOS",
+    "passaram": 33,
+    "falharam": 0,
+    "interacoes_passaram": 12,
+    "layouts_passaram": 21,
+    "hashes_conferidos": 7,
+    "todos_hashes_iguais_ao_kit_122": true,
+    "avaliacao_66_criterios": false,
+    "conformidade_85": null
+  }
+}

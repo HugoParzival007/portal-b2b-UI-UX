@@ -1,0 +1,1320 @@
+{
+  "inicio": "2026-10-26T13:04:46.722Z",
+  "browser": "151.0.7922.34",
+  "comparacoes": [
+    {
+      "caso": "vista-home-1440",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 1215,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-home-1440",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 1215,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-1440",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-1440",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-1440",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-1440",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-1440",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 953,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-1440",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 953,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-1440",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-1440",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-1440",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 941,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-1440",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 941,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-1440",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-1440",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-1440",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 932,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-1440",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 932,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-1440",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-1440",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-home-768",
+      "alvo": "dev",
+      "width": 768,
+      "height": 1778,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-home-768",
+      "alvo": "preview",
+      "width": 768,
+      "height": 1778,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-768",
+      "alvo": "dev",
+      "width": 768,
+      "height": 1024,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-768",
+      "alvo": "preview",
+      "width": 768,
+      "height": 1024,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-768",
+      "alvo": "dev",
+      "width": 768,
+      "height": 1034,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-768",
+      "alvo": "preview",
+      "width": 768,
+      "height": 1034,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-768",
+      "alvo": "dev",
+      "width": 768,
+      "height": 1404,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-768",
+      "alvo": "preview",
+      "width": 768,
+      "height": 1404,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-768",
+      "alvo": "dev",
+      "width": 768,
+      "height": 1433,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-768",
+      "alvo": "preview",
+      "width": 768,
+      "height": 1433,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-768",
+      "alvo": "dev",
+      "width": 768,
+      "height": 1544,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-768",
+      "alvo": "preview",
+      "width": 768,
+      "height": 1544,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-768",
+      "alvo": "dev",
+      "width": 768,
+      "height": 1273,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-768",
+      "alvo": "preview",
+      "width": 768,
+      "height": 1273,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-768",
+      "alvo": "dev",
+      "width": 768,
+      "height": 1637,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-768",
+      "alvo": "preview",
+      "width": 768,
+      "height": 1637,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-768",
+      "alvo": "dev",
+      "width": 768,
+      "height": 1024,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-768",
+      "alvo": "preview",
+      "width": 768,
+      "height": 1024,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-home-390",
+      "alvo": "dev",
+      "width": 467,
+      "height": 2416,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-home-390",
+      "alvo": "preview",
+      "width": 467,
+      "height": 2416,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-390",
+      "alvo": "dev",
+      "width": 415,
+      "height": 844,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-390",
+      "alvo": "preview",
+      "width": 415,
+      "height": 844,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-390",
+      "alvo": "dev",
+      "width": 390,
+      "height": 1242,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-390",
+      "alvo": "preview",
+      "width": 390,
+      "height": 1242,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-390",
+      "alvo": "dev",
+      "width": 390,
+      "height": 1790,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-390",
+      "alvo": "preview",
+      "width": 390,
+      "height": 1790,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-390",
+      "alvo": "dev",
+      "width": 390,
+      "height": 1765,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-390",
+      "alvo": "preview",
+      "width": 390,
+      "height": 1765,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-390",
+      "alvo": "dev",
+      "width": 436,
+      "height": 1583,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-390",
+      "alvo": "preview",
+      "width": 436,
+      "height": 1583,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-390",
+      "alvo": "dev",
+      "width": 390,
+      "height": 1283,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-390",
+      "alvo": "preview",
+      "width": 390,
+      "height": 1283,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-390",
+      "alvo": "dev",
+      "width": 390,
+      "height": 1816,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-390",
+      "alvo": "preview",
+      "width": 390,
+      "height": 1816,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-390",
+      "alvo": "dev",
+      "width": 424,
+      "height": 844,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-390",
+      "alvo": "preview",
+      "width": 424,
+      "height": 844,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-abrir",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-abrir",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-publicar",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-publicar",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "demanda-unica-reset-herdado",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "demanda-unica-reset-herdado",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "demanda-criar",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 1215,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "demanda-criar",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 1215,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "negociacao-selecao",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "negociacao-selecao",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "negociacao-confirmacao",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 941,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "negociacao-confirmacao",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 941,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "pedido-rastreamento",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 932,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "pedido-rastreamento",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 932,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "frete-carga-selecionada",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "frete-carga-selecionada",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "frete-enviar",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "frete-enviar",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 900,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "reload-raiz",
+      "alvo": "dev",
+      "width": 1440,
+      "height": 1215,
+      "pixels_diferentes": 0,
+      "igual": true
+    },
+    {
+      "caso": "reload-raiz",
+      "alvo": "preview",
+      "width": 1440,
+      "height": 1215,
+      "pixels_diferentes": 0,
+      "igual": true
+    }
+  ],
+  "funcional": [
+    {
+      "caso": "vista-home-1440",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-home-1440",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-1440",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-1440",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-1440",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-1440",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-1440",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-1440",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-1440",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-1440",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-1440",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-1440",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-1440",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-1440",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-1440",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-1440",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-1440",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-1440",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-home-768",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-home-768",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-768",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-768",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-768",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-768",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-768",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-768",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-768",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-768",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-768",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-768",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-768",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-768",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-768",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-768",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-768",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-768",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-home-390",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-home-390",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-390",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-produtos-390",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-390",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-fornecimentos-390",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-390",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-demandas-390",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-390",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-negociacoes-390",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-390",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-pedidos-390",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-390",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-fretes-390",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-390",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-rastreamento-390",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-390",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "vista-empresas-390",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-abrir",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-abrir",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-invalido",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-invalido",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-publicar",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-publicar",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-editar-aviso",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "fornecimento-editar-aviso",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "modal-cancelar-comportamento-herdado",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "modal-cancelar-comportamento-herdado",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "modal-fundo",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "modal-fundo",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "demanda-unica-reset-herdado",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "demanda-unica-reset-herdado",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "demanda-rascunho-comportamento-herdado",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "demanda-rascunho-comportamento-herdado",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "demanda-invalida",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "demanda-invalida",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "demanda-criar",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "demanda-criar",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "negociacao-selecao",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "negociacao-selecao",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "negociacao-contraproposta",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "negociacao-contraproposta",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "negociacao-confirmacao",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "negociacao-confirmacao",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "pedido-download-aviso",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "pedido-download-aviso",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "pedido-contato-aviso",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "pedido-contato-aviso",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "pedido-rastreamento",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "pedido-rastreamento",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "ocorrencia-aviso",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "ocorrencia-aviso",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "frete-carga-selecionada",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "frete-carga-selecionada",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "frete-invalido",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "frete-invalido",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "frete-enviar",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "frete-enviar",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "produto-cadastro-aviso",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "produto-cadastro-aviso",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "busca-produto",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "busca-produto",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "busca-empresa",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "busca-empresa",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "busca-fornecimento",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "busca-fornecimento",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "busca-demanda",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "busca-demanda",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "busca-negociacao",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "busca-negociacao",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "busca-pedido",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "busca-pedido",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "busca-carga",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "busca-carga",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "busca-sem-resultado",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "busca-sem-resultado",
+      "alvo": "preview",
+      "igual": true
+    },
+    {
+      "caso": "reload-raiz",
+      "alvo": "dev",
+      "igual": true
+    },
+    {
+      "caso": "reload-raiz",
+      "alvo": "preview",
+      "igual": true
+    }
+  ],
+  "erros": [],
+  "assets": [
+    {
+      "alvo": "original",
+      "url": "file:///C:/Portal_B2B/portal-b2b-vite/referencias/prototipo-original.html",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/src/bootstrap.js",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/src/main.js?url&no-inline",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/src/styles.css",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/@vite/client",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/node_modules/vite/dist/client/env.mjs",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/src/main.js?no-inline",
+      "status": 200
+    },
+    {
+      "alvo": "preview",
+      "url": "http://127.0.0.1:56552/",
+      "status": 200
+    },
+    {
+      "alvo": "preview",
+      "url": "http://127.0.0.1:56552/assets/index-HK1a-Nu4.js",
+      "status": 200
+    },
+    {
+      "alvo": "preview",
+      "url": "http://127.0.0.1:56552/assets/index-f_vl_kvX.css",
+      "status": 200
+    },
+    {
+      "alvo": "preview",
+      "url": "http://127.0.0.1:56552/assets/main-BtFO94Tc.js",
+      "status": 200
+    },
+    {
+      "alvo": "original",
+      "url": "file:///C:/Portal_B2B/portal-b2b-vite/referencias/prototipo-original.html",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/src/styles.css",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/@vite/client",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/src/bootstrap.js",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/node_modules/vite/dist/client/env.mjs",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/src/main.js?url&no-inline",
+      "status": 200
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/src/main.js?no-inline",
+      "status": 200
+    },
+    {
+      "alvo": "preview",
+      "url": "http://127.0.0.1:56552/",
+      "status": 200
+    },
+    {
+      "alvo": "preview",
+      "url": "http://127.0.0.1:56552/assets/index-HK1a-Nu4.js",
+      "status": 200
+    },
+    {
+      "alvo": "preview",
+      "url": "http://127.0.0.1:56552/assets/index-f_vl_kvX.css",
+      "status": 200
+    },
+    {
+      "alvo": "preview",
+      "url": "http://127.0.0.1:56552/assets/main-BtFO94Tc.js",
+      "status": 200
+    }
+  ],
+  "persistencia": [
+    {
+      "alvo": "original",
+      "url": "file:///C:/Portal_B2B/portal-b2b-vite/referencias/prototipo-original.html",
+      "recarregar_retorna_home": true,
+      "estado_em_memoria_limpo": true
+    },
+    {
+      "alvo": "dev",
+      "url": "http://127.0.0.1:56551/",
+      "recarregar_retorna_home": true,
+      "estado_em_memoria_limpo": true
+    },
+    {
+      "alvo": "preview",
+      "url": "http://127.0.0.1:56552/",
+      "recarregar_retorna_home": true,
+      "estado_em_memoria_limpo": true
+    }
+  ],
+  "infraestrutura": null,
+  "fonte_sha256": "b46715dc4af8c6219ff2a69fe0dc93181c209515d45f47b052e22bf35f597488",
+  "css_js_extraidos_iguais": true,
+  "script_classico_dist_igual": true,
+  "assets_falhos": [],
+  "aprovado": true,
+  "fim": "2026-10-26T13:05:04.758Z"
+}

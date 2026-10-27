@@ -1,0 +1,74 @@
+# Matriz de resultado R2
+
+66 IDs, pesos 1. Obrigações literais e provas completas no JSON/CSV.
+
+| ID | A | B | Nota | Humano exigido |
+|---|---|---|---:|---|
+| UX-GLB-01 | PASSOU | PASSOU | 1 | não |
+| UX-GLB-02 | PASSOU | PASSOU | 1 | não |
+| UX-GLB-03 | PASSOU | PASSOU | 1 | não |
+| UX-GLB-04 | PASSOU | PASSOU | 1 | não |
+| UX-GLB-05 | PASSOU | PASSOU | 1 | não |
+| UX-GLB-06 | PASSOU | PASSOU | 1 | não |
+| UX-GLB-07 | PASSOU | PASSOU | 1 | não |
+| UX-GLB-08 | NAO_COMPROVADO | NAO_COMPROVADO | 0 | sim |
+| UX-GLB-09 | NAO_COMPROVADO | NAO_COMPROVADO | 0 | sim |
+| UX-GLB-10 | NAO_COMPROVADO | NAO_COMPROVADO | 0 | sim |
+| UX-GLB-11 | NAO_COMPROVADO | NAO_COMPROVADO | 0 | sim |
+| UX-GLB-12 | PASSOU | PASSOU | 1 | não |
+| UX-DASH-01 | NAO_COMPROVADO | NAO_COMPROVADO | 0 | sim |
+| UX-DASH-02 | PASSOU | PASSOU | 1 | não |
+| UX-DASH-03 | NAO_COMPROVADO | NAO_COMPROVADO | 0 | sim |
+| UX-DASH-04 | PASSOU | PASSOU | 1 | não |
+| UX-DASH-05 | PASSOU | PASSOU | 1 | não |
+| UX-DASH-06 | PASSOU | PASSOU | 1 | não |
+| UX-DASH-07 | PASSOU | PASSOU | 1 | não |
+| UX-FOR-01 | PASSOU | PASSOU | 1 | não |
+| UX-FOR-02 | PASSOU | PASSOU | 1 | não |
+| UX-FOR-03 | PASSOU | PASSOU | 1 | não |
+| UX-FOR-04 | PASSOU | PASSOU | 1 | não |
+| UX-FOR-05 | PASSOU | PASSOU | 1 | não |
+| UX-FOR-06 | PASSOU | PASSOU | 1 | não |
+| UX-FOR-07 | PASSOU | PASSOU | 1 | não |
+| UX-FOR-08 | PASSOU | PASSOU | 1 | não |
+| UX-DEM-01 | PASSOU | PASSOU | 1 | não |
+| UX-DEM-02 | PASSOU | PASSOU | 1 | não |
+| UX-DEM-03 | PASSOU | PASSOU | 1 | não |
+| UX-DEM-04 | PASSOU | PASSOU | 1 | não |
+| UX-DEM-05 | PASSOU | PASSOU | 1 | não |
+| UX-DEM-06 | PASSOU | PASSOU | 1 | não |
+| UX-DEM-07 | PASSOU | PASSOU | 1 | não |
+| UX-DEM-08 | PASSOU | PASSOU | 1 | não |
+| UX-NEG-01 | PASSOU | PASSOU | 1 | não |
+| UX-NEG-02 | PASSOU | PASSOU | 1 | não |
+| UX-NEG-03 | NAO_COMPROVADO | NAO_COMPROVADO | 0 | sim |
+| UX-NEG-04 | PASSOU | PASSOU | 1 | não |
+| UX-NEG-05 | PASSOU | PASSOU | 1 | não |
+| UX-NEG-06 | PASSOU | PASSOU | 1 | não |
+| UX-NEG-07 | PASSOU | PASSOU | 1 | não |
+| UX-NEG-08 | PASSOU | PASSOU | 1 | não |
+| UX-PED-01 | PASSOU | PASSOU | 1 | não |
+| UX-PED-02 | PASSOU | PASSOU | 1 | não |
+| UX-PED-03 | PASSOU | PASSOU | 1 | não |
+| UX-PED-04 | PASSOU | PASSOU | 1 | não |
+| UX-PED-05 | PASSOU | PASSOU | 1 | não |
+| UX-PED-06 | PASSOU | PASSOU | 1 | não |
+| UX-PED-07 | PASSOU | PASSOU | 1 | não |
+| UX-FRT-01 | PASSOU | PASSOU | 1 | não |
+| UX-FRT-02 | PASSOU | PASSOU | 1 | não |
+| UX-FRT-03 | PASSOU | PASSOU | 1 | não |
+| UX-FRT-04 | PASSOU | PASSOU | 1 | não |
+| UX-FRT-05 | PASSOU | PASSOU | 1 | não |
+| UX-FRT-06 | PASSOU | PASSOU | 1 | não |
+| UX-FRT-07 | PASSOU | PASSOU | 1 | não |
+| UX-FRT-08 | PASSOU | PASSOU | 1 | não |
+| UX-RAS-01 | PASSOU | PASSOU | 1 | não |
+| UX-RAS-02 | PASSOU | PASSOU | 1 | não |
+| UX-RAS-03 | PASSOU | PASSOU | 1 | não |
+| UX-RAS-04 | PASSOU | PASSOU | 1 | não |
+| UX-RAS-05 | PASSOU | PASSOU | 1 | não |
+| UX-RAS-06 | NAO_COMPROVADO | NAO_COMPROVADO | 0 | sim |
+| UX-RAS-07 | PASSOU | PASSOU | 1 | não |
+| UX-RAS-08 | PASSOU | PASSOU | 1 | não |
+
+Soma = 58; C = 87.878787878788%. Prontidão: BLOQUEADA. Homologação: NÃO REALIZADA.

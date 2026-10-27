@@ -1,0 +1,49 @@
+{
+  "navegador_reexecutado": false,
+  "etapas": [
+    {
+      "etapa": "testes",
+      "comando": [
+        "C:\\Users\\Hugo_eonix\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\04_AGENTES_E_SCRIPTS\\testar_calculadora_ponderada.py"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "pesos-iguais",
+      "comando": [
+        "C:\\Users\\Hugo_eonix\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\04_AGENTES_E_SCRIPTS\\calcular_conformidade_ponderada.py",
+        "--inventario",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\03_EXPERIMENTO\\01_INVENTARIO_CRITERIOS.csv",
+        "--resultado",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\frontend\\evidencias-66\\avaliacao66-2026-10-26T12-25-13-533Z\\RESULTADO_66.json",
+        "--pesos",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\03_EXPERIMENTO\\10_PESOS_IGUAIS_1_0_0.json",
+        "--saida",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\CONTINUIDADE_AUTONOMA\\reanalise-20261026T124333990687Z\\pesos-iguais.json"
+      ],
+      "codigo": 1
+    },
+    {
+      "etapa": "proposta-criticos-2",
+      "comando": [
+        "C:\\Users\\Hugo_eonix\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\04_AGENTES_E_SCRIPTS\\calcular_conformidade_ponderada.py",
+        "--inventario",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\03_EXPERIMENTO\\01_INVENTARIO_CRITERIOS.csv",
+        "--resultado",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\frontend\\evidencias-66\\avaliacao66-2026-10-26T12-25-13-533Z\\RESULTADO_66.json",
+        "--pesos",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\03_EXPERIMENTO\\11_PROPOSTA_PESOS_CRITICOS_1_0_0.json",
+        "--saida",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\CONTINUIDADE_AUTONOMA\\reanalise-20261026T124333990687Z\\proposta-criticos-2.json"
+      ],
+      "codigo": 1
+    }
+  ],
+  "rodada": "avaliacao66-2026-10-26T12-25-13-533Z",
+  "resultado_original_sha256": "a161bee0cacc6effe75c7e6c6af3ad79f9d8201842177c7991a0f901943fa3b7",
+  "arquivos_prova_conferidos": 609,
+  "codigo_final": 1
+}

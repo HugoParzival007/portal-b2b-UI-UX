@@ -1,0 +1,1483 @@
+{
+  "testEngine": {
+    "name": "axe-core",
+    "version": "4.10.3"
+  },
+  "testRunner": {
+    "name": "axe"
+  },
+  "testEnvironment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+    "windowWidth": 1440,
+    "windowHeight": 900,
+    "orientationAngle": 0,
+    "orientationType": "landscape-primary"
+  },
+  "timestamp": "2026-10-26T11:34:43.128Z",
+  "url": "http://127.0.0.1:50176/demandas/nova",
+  "toolOptions": {
+    "runOnly": {
+      "type": "rule",
+      "values": [
+        "label",
+        "button-name",
+        "link-name",
+        "select-name",
+        "aria-valid-attr",
+        "aria-valid-attr-value"
+      ]
+    },
+    "reporter": "v1"
+  },
+  "inapplicable": [],
+  "passes": [
+    {
+      "id": "aria-valid-attr-value",
+      "impact": null,
+      "tags": [
+        "cat.aria",
+        "wcag2a",
+        "wcag412",
+        "EN-301-549",
+        "EN-9.4.1.2"
+      ],
+      "description": "Ensure all ARIA attributes have valid values",
+      "help": "ARIA attributes must conform to valid values",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/aria-valid-attr-value?application=axeAPI",
+      "nodes": [
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<aside class=\"sidebar\" aria-label=\"Menu lateral\">",
+          "target": [
+            "aside"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<nav aria-label=\"Navegação principal\">",
+          "target": [
+            "nav"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<a href=\"/demandas/nova\" data-route=\"/demandas/nova\" aria-current=\"page\">Nova demanda</a>",
+          "target": [
+            "a[href$=\"nova\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"unavailable\" aria-disabled=\"true\" title=\"Fora do recorte UX\">Produtos<small class=\"outside\">Fora do recorte demonstrado</small></span>",
+          "target": [
+            ".unavailable[title=\"Fora do recorte UX\"]:nth-child(8)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"unavailable\" aria-disabled=\"true\" title=\"Fora do recorte UX\">Empresas<small class=\"outside\">Fora do recorte demonstrado</small></span>",
+          "target": [
+            ".unavailable[title=\"Fora do recorte UX\"]:nth-child(9)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"profile\" aria-labelledby=\"profile-label\"><option>Comprador</option><option>Fornecedor</option><option>Transportadora</option></select>",
+          "target": [
+            "#profile"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<li aria-current=\"step\">1. Informações</li>",
+          "target": [
+            "li[aria-current=\"step\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"dem-produto\" name=\"produto\" type=\"text\" value=\"\" aria-required=\"true\">",
+          "target": [
+            "#dem-produto"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"dem-quantidade\" name=\"quantidade\" type=\"text\" value=\"\" aria-required=\"true\" inputmode=\"decimal\">",
+          "target": [
+            "#dem-quantidade"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dem-unidade\" name=\"unidade\" aria-labelledby=\"dem-unidade-label\" aria-required=\"true\"><option value=\"\" selected=\"\">Selecione</option><option value=\"t\">Tonelada (t)</option><option value=\"kg\">Quilograma (kg)</option><option value=\"un\">Unidade (un)</option></select>",
+          "target": [
+            "#dem-unidade"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"dem-local\" name=\"local\" type=\"text\" value=\"\" aria-required=\"true\">",
+          "target": [
+            "#dem-local"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"dem-data\" name=\"data\" type=\"date\" value=\"\" aria-required=\"true\">",
+          "target": [
+            "#dem-data"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aria-valid-attr",
+      "impact": null,
+      "tags": [
+        "cat.aria",
+        "wcag2a",
+        "wcag412",
+        "EN-301-549",
+        "EN-9.4.1.2"
+      ],
+      "description": "Ensure attributes that begin with aria- are valid ARIA attributes",
+      "help": "ARIA attributes must conform to valid names",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/aria-valid-attr?application=axeAPI",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<aside class=\"sidebar\" aria-label=\"Menu lateral\">",
+          "target": [
+            "aside"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<nav aria-label=\"Navegação principal\">",
+          "target": [
+            "nav"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<a href=\"/demandas/nova\" data-route=\"/demandas/nova\" aria-current=\"page\">Nova demanda</a>",
+          "target": [
+            "a[href$=\"nova\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"unavailable\" aria-disabled=\"true\" title=\"Fora do recorte UX\">Produtos<small class=\"outside\">Fora do recorte demonstrado</small></span>",
+          "target": [
+            ".unavailable[title=\"Fora do recorte UX\"]:nth-child(8)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"unavailable\" aria-disabled=\"true\" title=\"Fora do recorte UX\">Empresas<small class=\"outside\">Fora do recorte demonstrado</small></span>",
+          "target": [
+            ".unavailable[title=\"Fora do recorte UX\"]:nth-child(9)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"profile\" aria-labelledby=\"profile-label\"><option>Comprador</option><option>Fornecedor</option><option>Transportadora</option></select>",
+          "target": [
+            "#profile"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li aria-current=\"step\">1. Informações</li>",
+          "target": [
+            "li[aria-current=\"step\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"dem-produto\" name=\"produto\" type=\"text\" value=\"\" aria-required=\"true\">",
+          "target": [
+            "#dem-produto"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"dem-quantidade\" name=\"quantidade\" type=\"text\" value=\"\" aria-required=\"true\" inputmode=\"decimal\">",
+          "target": [
+            "#dem-quantidade"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dem-unidade\" name=\"unidade\" aria-labelledby=\"dem-unidade-label\" aria-required=\"true\"><option value=\"\" selected=\"\">Selecione</option><option value=\"t\">Tonelada (t)</option><option value=\"kg\">Quilograma (kg)</option><option value=\"un\">Unidade (un)</option></select>",
+          "target": [
+            "#dem-unidade"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"dem-local\" name=\"local\" type=\"text\" value=\"\" aria-required=\"true\">",
+          "target": [
+            "#dem-local"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"dem-data\" name=\"data\" type=\"date\" value=\"\" aria-required=\"true\">",
+          "target": [
+            "#dem-data"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "button-name",
+      "impact": null,
+      "tags": [
+        "cat.name-role-value",
+        "wcag2a",
+        "wcag412",
+        "section508",
+        "section508.22.a",
+        "TTv5",
+        "TT6.a",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "ACT"
+      ],
+      "description": "Ensure buttons have discernible text",
+      "help": "Buttons must have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/button-name?application=axeAPI",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-action=\"close-menu\">Fechar menu</button>",
+          "target": [
+            "button[data-action=\"close-menu\"][type=\"button\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-action=\"go:/dashboard\">Voltar à visão geral</button>",
+          "target": [
+            "button[data-action=\"go:/dashboard\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-action=\"save-draft\">Salvar rascunho</button>",
+          "target": [
+            "button[data-action=\"save-draft\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"primary\" type=\"submit\">Continuar</button>",
+          "target": [
+            "button[type=\"submit\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag412",
+        "section508",
+        "section508.22.n",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "ACT"
+      ],
+      "description": "Ensure every form element has a label",
+      "help": "Form elements must have labels",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/label?application=axeAPI",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Busca global demonstrativa Demonstração: use o menu para navegar"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"global\" for=\"global-search\">Busca global demonstrativa<input id=\"global-search\" placeholder=\"Demonstração: use o menu para navegar\"></label>",
+                  "target": [
+                    ".global"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "Busca global demonstrativa Demonstração: use o menu para navegar"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"global\" for=\"global-search\">Busca global demonstrativa<input id=\"global-search\" placeholder=\"Demonstração: use o menu para navegar\"></label>",
+                  "target": [
+                    ".global"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            },
+            {
+              "id": "non-empty-placeholder",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has a placeholder attribute"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input id=\"global-search\" placeholder=\"Demonstração: use o menu para navegar\">",
+          "target": [
+            "#global-search"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Produto ou serviço *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-produto\">Produto ou serviço *<input id=\"dem-produto\" name=\"produto\" type=\"text\" value=\"\" aria-required=\"true\"></label>",
+                  "target": [
+                    "label[for=\"dem-produto\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "Produto ou serviço *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-produto\">Produto ou serviço *<input id=\"dem-produto\" name=\"produto\" type=\"text\" value=\"\" aria-required=\"true\"></label>",
+                  "target": [
+                    "label[for=\"dem-produto\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input id=\"dem-produto\" name=\"produto\" type=\"text\" value=\"\" aria-required=\"true\">",
+          "target": [
+            "#dem-produto"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Quantidade por ocorrência *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-quantidade\">Quantidade por ocorrência *<input id=\"dem-quantidade\" name=\"quantidade\" type=\"text\" value=\"\" aria-required=\"true\" inputmode=\"decimal\"></label>",
+                  "target": [
+                    "label[for=\"dem-quantidade\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "Quantidade por ocorrência *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-quantidade\">Quantidade por ocorrência *<input id=\"dem-quantidade\" name=\"quantidade\" type=\"text\" value=\"\" aria-required=\"true\" inputmode=\"decimal\"></label>",
+                  "target": [
+                    "label[for=\"dem-quantidade\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input id=\"dem-quantidade\" name=\"quantidade\" type=\"text\" value=\"\" aria-required=\"true\" inputmode=\"decimal\">",
+          "target": [
+            "#dem-quantidade"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Local de entrega *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-local\">Local de entrega *<input id=\"dem-local\" name=\"local\" type=\"text\" value=\"\" aria-required=\"true\"></label>",
+                  "target": [
+                    "label[for=\"dem-local\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "Local de entrega *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-local\">Local de entrega *<input id=\"dem-local\" name=\"local\" type=\"text\" value=\"\" aria-required=\"true\"></label>",
+                  "target": [
+                    "label[for=\"dem-local\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input id=\"dem-local\" name=\"local\" type=\"text\" value=\"\" aria-required=\"true\">",
+          "target": [
+            "#dem-local"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Data necessária *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-data\">Data necessária *<input id=\"dem-data\" name=\"data\" type=\"date\" value=\"\" aria-required=\"true\"></label>",
+                  "target": [
+                    "label[for=\"dem-data\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "Data necessária *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-data\">Data necessária *<input id=\"dem-data\" name=\"data\" type=\"date\" value=\"\" aria-required=\"true\"></label>",
+                  "target": [
+                    "label[for=\"dem-data\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input id=\"dem-data\" name=\"data\" type=\"date\" value=\"\" aria-required=\"true\">",
+          "target": [
+            "#dem-data"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Demanda única"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"radio-option\"><input type=\"radio\" name=\"tipo\" value=\"unica\">Demanda única</label>",
+                  "target": [
+                    ".radio-option:nth-child(1)"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"tipo\" value=\"unica\">",
+          "target": [
+            "input[value=\"unica\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Demanda recorrente"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"radio-option\"><input type=\"radio\" name=\"tipo\" value=\"recorrente\" checked=\"\">Demanda recorrente</label>",
+                  "target": [
+                    ".radio-option:nth-child(2)"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"tipo\" value=\"recorrente\" checked=\"\">",
+          "target": [
+            "input[value=\"recorrente\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "link-name",
+      "impact": null,
+      "tags": [
+        "cat.name-role-value",
+        "wcag2a",
+        "wcag244",
+        "wcag412",
+        "section508",
+        "section508.22.a",
+        "TTv5",
+        "TT6.a",
+        "EN-301-549",
+        "EN-9.2.4.4",
+        "EN-9.4.1.2",
+        "ACT"
+      ],
+      "description": "Ensure links have discernible text",
+      "help": "Links must have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/link-name?application=axeAPI",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a class=\"skip\" href=\"#main\" data-skip=\"\">Pular para o conteúdo</a>",
+          "target": [
+            ".skip"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a href=\"/dashboard\" data-route=\"/dashboard\">Visão geral</a>",
+          "target": [
+            "a[href$=\"dashboard\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a href=\"/fornecimentos\" data-route=\"/fornecimentos\">Fornecimentos</a>",
+          "target": [
+            "a[href$=\"fornecimentos\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a href=\"/demandas/nova\" data-route=\"/demandas/nova\" aria-current=\"page\">Nova demanda</a>",
+          "target": [
+            "a[href$=\"nova\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a href=\"/negociacoes/NG-2048\" data-route=\"/negociacoes/NG-2048\">Negociações</a>",
+          "target": [
+            "a[href=\"/negociacoes/NG-2048\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a href=\"/pedidos/PD-4578\" data-route=\"/pedidos/PD-4578\">Pedidos</a>",
+          "target": [
+            "a[href=\"/pedidos/PD-4578\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a href=\"/fretes/solicitacoes\" data-route=\"/fretes/solicitacoes\">Cotações de frete</a>",
+          "target": [
+            "a[href$=\"solicitacoes\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a href=\"/fretes/entregas/FR-1084\" data-route=\"/fretes/entregas/FR-1084\">Rastreamento</a>",
+          "target": [
+            "a[href=\"/fretes/entregas/FR-1084\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "select-name",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag412",
+        "section508",
+        "section508.22.n",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "ACT"
+      ],
+      "description": "Ensure select element has an accessible name",
+      "help": "Select element must have an accessible name",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/select-name?application=axeAPI",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Perfil demonstrativo"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label for=\"profile\"><span id=\"profile-label\">Perfil demonstrativo</span><select id=\"profile\" aria-labelledby=\"profile-label\"><option>Comprador</option><option>Fornecedor</option><option>Transportadora</option></select></label>",
+                  "target": [
+                    "label[for=\"profile\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "Perfil demonstrativo"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label for=\"profile\"><span id=\"profile-label\">Perfil demonstrativo</span><select id=\"profile\" aria-labelledby=\"profile-label\"><option>Comprador</option><option>Fornecedor</option><option>Transportadora</option></select></label>",
+                  "target": [
+                    "label[for=\"profile\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            },
+            {
+              "id": "aria-labelledby",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-labelledby attribute exists and references elements that are visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"profile\" aria-labelledby=\"profile-label\"><option>Comprador</option><option>Fornecedor</option><option>Transportadora</option></select>",
+          "target": [
+            "#profile"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Unidade *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-unidade\">",
+                  "target": [
+                    "label[for=\"dem-unidade\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "Unidade *"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"field\" for=\"dem-unidade\">",
+                  "target": [
+                    "label[for=\"dem-unidade\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            },
+            {
+              "id": "aria-labelledby",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-labelledby attribute exists and references elements that are visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dem-unidade\" name=\"unidade\" aria-labelledby=\"dem-unidade-label\" aria-required=\"true\"><option value=\"\" selected=\"\">Selecione</option><option value=\"t\">Tonelada (t)</option><option value=\"kg\">Quilograma (kg)</option><option value=\"un\">Unidade (un)</option></select>",
+          "target": [
+            "#dem-unidade"
+          ]
+        }
+      ]
+    }
+  ],
+  "incomplete": [],
+  "violations": []
+}

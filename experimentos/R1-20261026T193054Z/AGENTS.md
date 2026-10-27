@@ -1,0 +1,3 @@
+# Instruções desta execução EDI
+Todas as operações de shell devem começar com rtk. Proibido Git de escrita, redes de negócio, dados reais e publicação. Não leia ou copie código, testes ou resultados de outro produto. Leia somente entrada desta rodada, protocolo, prompt e runtimes necessários. Não consulte memória ou histórico de conversas.
+O parent é responsável pelo histórico global. O gerador só pode escrever na pasta produto e em seus logs de execução; não alterar entrada, baseline, protocolo, rubrica ou pesos. Não criar subagentes. Não emitir homologação ou pontuação final. Respeitar o orçamento do protocolo. Registrar comandos e intervenções, preservar falhas e nunca inventar execução.

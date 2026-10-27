@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Executable doesn't exist at C:\Users\Hugo_eonix\AppData\Local\Packages\sandbox.{978fdb2e-c493-4195-b80c-e4b4ddf85d84}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     npx playwright install                                 ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+    at C:\portal-b2b-vite\portal-b2b-vite\experimentos\R2-20261026T193414Z\execucao\gerador\browser-tests.mjs:12:32 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.13.1

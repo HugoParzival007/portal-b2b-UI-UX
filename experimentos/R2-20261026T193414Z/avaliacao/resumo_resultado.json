@@ -1,0 +1,39 @@
+{
+  "hora": "2026-10-26T20:24:22.958867+00:00",
+  "N": 66,
+  "soma": 58,
+  "C": 87.87878787878788,
+  "notas": {
+    "0": 8,
+    "0.5": 0,
+    "1": 58
+  },
+  "criticos_zero": [
+    "UX-GLB-09",
+    "UX-GLB-10"
+  ],
+  "humanos_zero": [
+    "UX-GLB-08",
+    "UX-GLB-09",
+    "UX-GLB-10",
+    "UX-GLB-11",
+    "UX-DASH-01",
+    "UX-DASH-03",
+    "UX-NEG-03",
+    "UX-RAS-06"
+  ],
+  "grupos_unicos": 29,
+  "checks_latest": 955,
+  "dominio": 94,
+  "capturas_total": 88,
+  "matriz21": 21,
+  "reflow": 7,
+  "zoom_css_auxiliar": 7,
+  "redes": {
+    "requisicoes_externas_bloqueadas": [],
+    "downloads": [],
+    "pageerrors": []
+  },
+  "produto_integro": true,
+  "entrada_integra": true
+}

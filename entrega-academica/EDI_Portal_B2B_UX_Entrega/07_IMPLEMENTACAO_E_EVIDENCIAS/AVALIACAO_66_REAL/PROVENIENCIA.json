@@ -1,0 +1,10 @@
+{
+  "anexo_original": "RESULTADOS_66_20261026_083352.zip",
+  "sha256_zip": "7ce4acdc77f0376a6ad2a284acbb9f7f1bebfe01402a472a8f4a82d68c042ed9",
+  "manifesto_arquivos_verificados": 609,
+  "divergencias_hash": 0,
+  "origem": "execução local do usuário; auditoria posterior automatizada",
+  "fontes_produto_instrumento": "idênticas ao snapshot recebido; nenhuma mudança no software após esta execução",
+  "provas_completas": "No anexo original fornecido pelo aluno, preservado separadamente. Este pacote traz resultados, manifestos, logs e relatórios axe, sem duplicar capturas/trace. Os caminhos do manifesto referem-se ao anexo original, não à pasta reduzida deste pacote.",
+  "provas_rodada1": "RESULTADOS_66_20261026_011843.zip, SHA25618beaf7af417fded5cf9d12b853d6fdfa692d6abba7f2cbf283daa8f342eb0ce; rodada preservada com defeitos de instrumento identificados."
+}

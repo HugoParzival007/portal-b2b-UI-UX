@@ -1,0 +1,8 @@
+node_modules/
+evidencias-navegador/
+__pycache__/
+VERSAO.json
+RESULTADOS_QA_*.zip
+
+evidencias-66/
+RESULTADOS_66_*.zip

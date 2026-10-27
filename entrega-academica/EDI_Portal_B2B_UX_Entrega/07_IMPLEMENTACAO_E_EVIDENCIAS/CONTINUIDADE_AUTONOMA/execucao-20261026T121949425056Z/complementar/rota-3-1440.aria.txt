@@ -1,0 +1,80 @@
+- link "Pular para o conteúdo":
+  - /url: "#main"
+- complementary "Menu lateral":
+  - text: ◈ Portal B2B
+  - navigation "Navegação principal":
+    - link "Visão geral":
+      - /url: /dashboard
+    - link "Fornecimentos":
+      - /url: /fornecimentos
+    - link "Nova demanda":
+      - /url: /demandas/nova
+    - link "Negociações":
+      - /url: /negociacoes/NG-2048
+    - link "Pedidos":
+      - /url: /pedidos/PD-4578
+    - link "Cotações de frete":
+      - /url: /fretes/solicitacoes
+    - link "Rastreamento":
+      - /url: /fretes/entregas/FR-1084
+    - text: Produtos Fora do recorte demonstrado Empresas Fora do recorte demonstrado
+  - paragraph: Grupo UX Hugo Guilherme Vaz Mesquita Eduardo Souza Andrade Operações e dados fictícios.
+  - button "Fechar menu"
+- banner:
+  - text: Busca global demonstrativa
+  - textbox "Busca global demonstrativa":
+    - /placeholder: "Demonstração: use o menu para navegar"
+  - text: Usuário demo Perfil demonstrativo
+  - combobox "Perfil demonstrativo":
+    - option "Comprador" [selected]
+    - option "Fornecedor"
+    - option "Transportadora"
+- text: DEMONSTRAÇÃO ACADÊMICA · Dados simulados · Alterações só na memória da sessão · Recarregar limpa os registros
+- main:
+  - 'heading "Negociação #NG-2048" [level=1]'
+  - paragraph: Compare as propostas do cenário independente NEG-A.
+  - text: Encerra em 2h 17min
+  - paragraph: "Prazo absoluto: 10/04/2025, 12:18 (America/Sao_Paulo)."
+  - list "Etapas da negociação":
+    - listitem:
+      - text: Demanda publicada · Realizada
+      - time: 10/04/2025, 09:00
+    - listitem: Propostas recebidas · 3 propostas
+    - listitem: Fornecedor selecionado · Aguardando sua escolha
+  - heading "Propostas recebidas (3)" [level=2]
+  - paragraph: Ordem por menor valor total. Frete FOB desconhecido não integra a comparação de custo entregue.
+  - article:
+    - heading "AgroBrasil" [level=3]
+    - text: Proposta válida
+    - paragraph: Reputação fictícia 4.8 · 124 avaliações demo · Verificação fictícia
+    - paragraph: Destaque ilustrativo. Não é recomendação automática.
+    - paragraph: R$ 2.450.000,00
+    - paragraph: R$ 4.900,00/t · 12 dias · Sorriso-MT · CIF incluso
+    - paragraph: "Validade: 10/04/2025, 12:18"
+    - button "Comparar AgroBrasil"
+  - article:
+    - heading "CoopAgro" [level=3]
+    - text: Proposta válida
+    - paragraph: Reputação fictícia 4.6 · 98 avaliações demo
+    - paragraph: R$ 2.560.000,00
+    - paragraph: R$ 5.120,00/t · 14 dias · Rondonópolis-MT · FOB a combinar
+    - paragraph: "Validade: 10/04/2025, 12:18"
+    - button "Comparar CoopAgro"
+  - article:
+    - heading "CampoFértil" [level=3]
+    - text: Proposta válida
+    - paragraph: Reputação fictícia 4.4 · 76 avaliações demo
+    - paragraph: R$ 2.710.000,00
+    - paragraph: R$ 5.420,00/t · 10 dias · Uberlândia-MG · CIF incluso
+    - paragraph: "Validade: 10/04/2025, 12:18"
+    - button "Comparar CampoFértil"
+  - complementary:
+    - heading "Resumo da demanda" [level=2]
+    - paragraph: Soja em grão · 500 t
+    - paragraph: Goiânia-GO · 20/04/2025
+    - paragraph: Fornecimento demonstrativo de soja em grão, qualidade padrão de exportação.
+    - paragraph: Leilão reverso ilustrativo. Este cenário não gera automaticamente o pedido histórico PD-4578.
+    - paragraph: "Proposta selecionada: Nenhuma"
+    - button "Enviar contraproposta"
+    - button "Confirmar fornecedor" [disabled]
+  - group: Cenários de demonstração e testes

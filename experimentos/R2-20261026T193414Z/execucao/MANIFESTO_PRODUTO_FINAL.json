@@ -1,0 +1,29 @@
+{
+  "congelado_pelo_parent_em": "2026-10-26T19:59:15.399476+00:00",
+  "endpoint_gerador": {
+    "timestamp": "2026-10-26T19:58:27.217Z",
+    "status": "GERACAO_ENCERRADA_AGUARDANDO_AVALIACAO",
+    "productFiles": 9,
+    "productBytes": 129792,
+    "manifestSha256": "378b26dce662a20a0463accf54d5b3fe8c47b54ab9ff0e7389dbc80b4367454d",
+    "baselineUnchanged": true,
+    "inputAllMatch": true,
+    "modelBackend": null,
+    "cycles": 2,
+    "humanQA": false,
+    "conformity": null,
+    "rule": "Produto não será modificado pelo gerador após este endpoint."
+  },
+  "arquivos": {
+    "app.js": "570ad88c70947c210b21b48657741baf91ff47d5140fe568aa292ba98ee11e7e",
+    "domain.mjs": "3a5e391707a830dda152cb3207e5a73c092679c59f87e1c724911453dc04b0c6",
+    "fixtures.json": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962",
+    "index.html": "4abd7e08895256e8e19889cac8f87ded0fb741683cbce1a53474581fa48e8ae0",
+    "package.json": "89e1846adb7fbddad84f4d9d8543539ed1c9ba24ec2919d65fc8a8ec72ac6a3b",
+    "README.md": "b565be43a74ba8c2ba23815a117b356b2e8e242f97b5bbec7f4a29a6f64492fb",
+    "server.mjs": "441b23029ffa1d09cf04d6eceeac82743543210a24e99f0a585d2f60c063f6d8",
+    "styles.css": "c831410b3897f62cc72359ee6ceda262e692a8a11ac3e73bd97b077f77de6e63",
+    "tests/domain.test.mjs": "8091d306a7f2932c58bacc2a6e05a2f03e04d59c329452052e23f56792a4e947"
+  },
+  "avaliacao_ainda_nao_liberada_antes_deste_manifesto": true
+}

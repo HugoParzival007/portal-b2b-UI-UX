@@ -1,0 +1,599 @@
+{
+  "inicio": "2026-10-26T12:16:39.761Z",
+  "tipo": "COMPLEMENTO_TECNICO_SEM_HOMOLOGACAO",
+  "verificacoes": [
+    {
+      "id": "UX-GLB-09",
+      "nome": "menu fechado mobile não recebe foco fora da tela",
+      "status": "FALHOU",
+      "erro": "AssertionError [ERR_ASSERTION]: Tab alcançou menu fechado fora da tela\n\ntrue !== false\n"
+    },
+    {
+      "id": "UX-GLB-09",
+      "nome": "menu aberto contém Tab e Escape devolve foco",
+      "status": "FALHOU",
+      "erro": "AssertionError [ERR_ASSERTION]: Tab saiu do menu sob sobreposição"
+    },
+    {
+      "id": "UX-GLB-09",
+      "nome": "modal, confirmação aninhada e retorno por teclado",
+      "status": "PASSOU",
+      "evidencia": "Escape seguro, cancelamento preserva formulário, descarte fecha e retorna"
+    },
+    {
+      "id": "UX-GLB-11",
+      "nome": "21 combinações sem overflow global e H1 único",
+      "status": "PASSOU",
+      "evidencia": "21 capturas e árvores acessíveis"
+    },
+    {
+      "id": "UX-DASH-01",
+      "nome": "título e contexto em três resoluções",
+      "status": "PASSOU",
+      "evidencia": [
+        {
+          "rota": "/dashboard",
+          "width": 1440,
+          "height": 900,
+          "viewport": 1440,
+          "scroll": 1440,
+          "h1": [
+            {
+              "texto": "Visão geral",
+              "tamanho": "32px"
+            }
+          ],
+          "tabelas": [
+            {
+              "nome": "Amostra de negociações, não o total dos indicadores",
+              "largura": 525,
+              "conteudo": 767,
+              "overflow": "auto"
+            },
+            {
+              "nome": "Amostra de cotações demonstrativas",
+              "largura": 525,
+              "conteudo": 581,
+              "overflow": "auto"
+            }
+          ],
+          "sem_overflow": true,
+          "captura": "rota-0-1440.png"
+        },
+        {
+          "rota": "/dashboard",
+          "width": 768,
+          "height": 1024,
+          "viewport": 768,
+          "scroll": 768,
+          "h1": [
+            {
+              "texto": "Visão geral",
+              "tamanho": "32px"
+            }
+          ],
+          "tabelas": [
+            {
+              "nome": "Amostra de negociações, não o total dos indicadores",
+              "largura": 672,
+              "conteudo": 767,
+              "overflow": "auto"
+            },
+            {
+              "nome": "Amostra de cotações demonstrativas",
+              "largura": 672,
+              "conteudo": 672,
+              "overflow": "auto"
+            }
+          ],
+          "sem_overflow": true,
+          "captura": "rota-0-768.png"
+        },
+        {
+          "rota": "/dashboard",
+          "width": 390,
+          "height": 844,
+          "viewport": 390,
+          "scroll": 390,
+          "h1": [
+            {
+              "texto": "Visão geral",
+              "tamanho": "24px"
+            }
+          ],
+          "tabelas": [
+            {
+              "nome": "Amostra de negociações, não o total dos indicadores",
+              "largura": 322,
+              "conteudo": 767,
+              "overflow": "auto"
+            },
+            {
+              "nome": "Amostra de cotações demonstrativas",
+              "largura": 322,
+              "conteudo": 581,
+              "overflow": "auto"
+            }
+          ],
+          "sem_overflow": true,
+          "captura": "rota-0-390.png"
+        }
+      ]
+    },
+    {
+      "id": "UX-DASH-03",
+      "nome": "fluxo ilustrativo separado do pedido",
+      "status": "PASSOU",
+      "evidencia": "Textos e status independentes observados; interpretação humana pendente"
+    },
+    {
+      "id": "UX-NEG-03",
+      "nome": "destaque e limites de CIF/FOB",
+      "status": "PASSOU",
+      "evidencia": [
+        "AgroBrasilProposta válidaReputação fictícia 4.8 · 124 avaliações demo · Verificação fictíciaDestaque ilustrativo. Não é recomendação automática.R$ 2.450.000,00R$ 4.900,00/t · 12 dias · Sorriso-MT · CIF inclusoValidade: 10/04/2025, 12:18Comparar AgroBrasil",
+        "CoopAgroProposta válidaReputação fictícia 4.6 · 98 avaliações demoR$ 2.560.000,00R$ 5.120,00/t · 14 dias · Rondonópolis-MT · FOB a combinarValidade: 10/04/2025, 12:18Comparar CoopAgro",
+        "CampoFértilProposta válidaReputação fictícia 4.4 · 76 avaliações demoR$ 2.710.000,00R$ 5.420,00/t · 10 dias · Uberlândia-MG · CIF inclusoValidade: 10/04/2025, 12:18Comparar CampoFértil"
+      ]
+    },
+    {
+      "id": "UX-RAS-06",
+      "nome": "dados demonstrativos e ausência de links externos",
+      "status": "PASSOU",
+      "evidencia": "Rótulo fictício visível nas capturas; sem links de contato externo"
+    },
+    {
+      "id": "UX-GLB-08",
+      "nome": "região de feedback exposta na árvore acessível",
+      "status": "PASSOU",
+      "evidencia": "DOM e árvore AX coletados; anúncio efetivo por leitor de tela NÃO EXECUTADO"
+    }
+  ],
+  "matriz": [
+    {
+      "rota": "/dashboard",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scroll": 1440,
+      "h1": [
+        {
+          "texto": "Visão geral",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Amostra de negociações, não o total dos indicadores",
+          "largura": 525,
+          "conteudo": 767,
+          "overflow": "auto"
+        },
+        {
+          "nome": "Amostra de cotações demonstrativas",
+          "largura": 525,
+          "conteudo": 581,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-0-1440.png"
+    },
+    {
+      "rota": "/fornecimentos",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scroll": 1440,
+      "h1": [
+        {
+          "texto": "Fornecimentos",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Fornecimentos disponíveis em demonstração",
+          "largura": 1112,
+          "conteudo": 1112,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-1-1440.png"
+    },
+    {
+      "rota": "/demandas/nova",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scroll": 1440,
+      "h1": [
+        {
+          "texto": "Nova demanda",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [],
+      "sem_overflow": true,
+      "captura": "rota-2-1440.png"
+    },
+    {
+      "rota": "/negociacoes/NG-2048",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scroll": 1440,
+      "h1": [
+        {
+          "texto": "Negociação #NG-2048",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [],
+      "sem_overflow": true,
+      "captura": "rota-3-1440.png"
+    },
+    {
+      "rota": "/pedidos/PD-4578",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scroll": 1440,
+      "h1": [
+        {
+          "texto": "Pedido #4578",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Produtos e serviço de transporte demonstrativos",
+          "largura": 774,
+          "conteudo": 774,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-4-1440.png"
+    },
+    {
+      "rota": "/fretes/solicitacoes",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scroll": 1440,
+      "h1": [
+        {
+          "texto": "Solicitações de frete",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Cargas por coleta mais recente, empate por ID",
+          "largura": 774,
+          "conteudo": 901,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-5-1440.png"
+    },
+    {
+      "rota": "/fretes/entregas/FR-1084",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scroll": 1440,
+      "h1": [
+        {
+          "texto": "Entrega #FR-1084",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [],
+      "sem_overflow": true,
+      "captura": "rota-6-1440.png"
+    },
+    {
+      "rota": "/dashboard",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scroll": 768,
+      "h1": [
+        {
+          "texto": "Visão geral",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Amostra de negociações, não o total dos indicadores",
+          "largura": 672,
+          "conteudo": 767,
+          "overflow": "auto"
+        },
+        {
+          "nome": "Amostra de cotações demonstrativas",
+          "largura": 672,
+          "conteudo": 672,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-0-768.png"
+    },
+    {
+      "rota": "/fornecimentos",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scroll": 768,
+      "h1": [
+        {
+          "texto": "Fornecimentos",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Fornecimentos disponíveis em demonstração",
+          "largura": 672,
+          "conteudo": 850,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-1-768.png"
+    },
+    {
+      "rota": "/demandas/nova",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scroll": 768,
+      "h1": [
+        {
+          "texto": "Nova demanda",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [],
+      "sem_overflow": true,
+      "captura": "rota-2-768.png"
+    },
+    {
+      "rota": "/negociacoes/NG-2048",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scroll": 768,
+      "h1": [
+        {
+          "texto": "Negociação #NG-2048",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [],
+      "sem_overflow": true,
+      "captura": "rota-3-768.png"
+    },
+    {
+      "rota": "/pedidos/PD-4578",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scroll": 768,
+      "h1": [
+        {
+          "texto": "Pedido #4578",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Produtos e serviço de transporte demonstrativos",
+          "largura": 369,
+          "conteudo": 441,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-4-768.png"
+    },
+    {
+      "rota": "/fretes/solicitacoes",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scroll": 768,
+      "h1": [
+        {
+          "texto": "Solicitações de frete",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Cargas por coleta mais recente, empate por ID",
+          "largura": 369,
+          "conteudo": 901,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-5-768.png"
+    },
+    {
+      "rota": "/fretes/entregas/FR-1084",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scroll": 768,
+      "h1": [
+        {
+          "texto": "Entrega #FR-1084",
+          "tamanho": "32px"
+        }
+      ],
+      "tabelas": [],
+      "sem_overflow": true,
+      "captura": "rota-6-768.png"
+    },
+    {
+      "rota": "/dashboard",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scroll": 390,
+      "h1": [
+        {
+          "texto": "Visão geral",
+          "tamanho": "24px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Amostra de negociações, não o total dos indicadores",
+          "largura": 322,
+          "conteudo": 767,
+          "overflow": "auto"
+        },
+        {
+          "nome": "Amostra de cotações demonstrativas",
+          "largura": 322,
+          "conteudo": 581,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-0-390.png"
+    },
+    {
+      "rota": "/fornecimentos",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scroll": 390,
+      "h1": [
+        {
+          "texto": "Fornecimentos",
+          "tamanho": "24px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Fornecimentos disponíveis em demonstração",
+          "largura": 322,
+          "conteudo": 850,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-1-390.png"
+    },
+    {
+      "rota": "/demandas/nova",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scroll": 390,
+      "h1": [
+        {
+          "texto": "Nova demanda",
+          "tamanho": "24px"
+        }
+      ],
+      "tabelas": [],
+      "sem_overflow": true,
+      "captura": "rota-2-390.png"
+    },
+    {
+      "rota": "/negociacoes/NG-2048",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scroll": 390,
+      "h1": [
+        {
+          "texto": "Negociação #NG-2048",
+          "tamanho": "24px"
+        }
+      ],
+      "tabelas": [],
+      "sem_overflow": true,
+      "captura": "rota-3-390.png"
+    },
+    {
+      "rota": "/pedidos/PD-4578",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scroll": 390,
+      "h1": [
+        {
+          "texto": "Pedido #4578",
+          "tamanho": "24px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Produtos e serviço de transporte demonstrativos",
+          "largura": 322,
+          "conteudo": 441,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-4-390.png"
+    },
+    {
+      "rota": "/fretes/solicitacoes",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scroll": 390,
+      "h1": [
+        {
+          "texto": "Solicitações de frete",
+          "tamanho": "24px"
+        }
+      ],
+      "tabelas": [
+        {
+          "nome": "Cargas por coleta mais recente, empate por ID",
+          "largura": 322,
+          "conteudo": 901,
+          "overflow": "auto"
+        }
+      ],
+      "sem_overflow": true,
+      "captura": "rota-5-390.png"
+    },
+    {
+      "rota": "/fretes/entregas/FR-1084",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scroll": 390,
+      "h1": [
+        {
+          "texto": "Entrega #FR-1084",
+          "tamanho": "24px"
+        }
+      ],
+      "tabelas": [],
+      "sem_overflow": true,
+      "captura": "rota-6-390.png"
+    }
+  ],
+  "limites": [
+    "Não executa leitor de tela nem confirma anúncio audível.",
+    "Não substitui confirmação manual das rubricas.",
+    "Reflow não comprova zoom real de 200%."
+  ],
+  "browser": "151.0.7922.34",
+  "fim": "2026-10-26T12:16:45.153Z"
+}

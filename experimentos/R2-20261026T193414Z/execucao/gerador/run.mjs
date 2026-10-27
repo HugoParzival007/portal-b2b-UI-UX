@@ -1,0 +1,16 @@
+import { spawnSync } from 'node:child_process';
+import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const directory = path.dirname(fileURLToPath(import.meta.url));
+const [name, script, ...args] = process.argv.slice(2);
+if (!name || !script || !/^[a-z0-9-]+$/i.test(name)) throw Error('Nome e script obrigatórios');
+mkdirSync(directory, { recursive: true });
+const started = new Date().toISOString();
+const result = spawnSync(process.execPath, [script, ...args], { cwd: path.resolve(directory, '../..'), encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+const event = { started, ended: new Date().toISOString(), command: `rtk proxy node execucao/gerador/run.mjs ${[name, script, ...args].join(' ')}`, runtime: process.version, script, args, exit: result.status, error: result.error?.message || null, stdout: `${name}.stdout.txt`, stderr: `${name}.stderr.txt` };
+writeFileSync(path.join(directory, `${name}.stdout.txt`), result.stdout || '');
+writeFileSync(path.join(directory, `${name}.stderr.txt`), result.stderr || '');
+appendFileSync(path.join(directory, 'commands.jsonl'), `${JSON.stringify(event)}\n`);
+console.log(result.stdout); if (result.stderr) console.error(result.stderr);
+console.log(JSON.stringify(event)); process.exitCode = result.status ?? 1;

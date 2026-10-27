@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-10-26T19:58:27.217Z",
+  "status": "GERACAO_ENCERRADA_AGUARDANDO_AVALIACAO",
+  "productFiles": 9,
+  "productBytes": 129792,
+  "manifestSha256": "378b26dce662a20a0463accf54d5b3fe8c47b54ab9ff0e7389dbc80b4367454d",
+  "baselineUnchanged": true,
+  "inputAllMatch": true,
+  "modelBackend": null,
+  "cycles": 2,
+  "humanQA": false,
+  "conformity": null,
+  "rule": "Produto não será modificado pelo gerador após este endpoint."
+}

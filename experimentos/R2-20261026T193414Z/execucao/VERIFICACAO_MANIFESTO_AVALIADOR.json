@@ -1,0 +1,22 @@
+{
+  "verificado_em": "2026-10-26T20:28:44.046127+00:00",
+  "manifesto_original_sha256": "7a5df915cb7d824bb9cee7763ab56a7d31f02aeccad23ad9db01a9a90784d2da",
+  "arquivos_manifestados": 323,
+  "coincidentes": 321,
+  "ausentes": [],
+  "divergencias": [
+    {
+      "arquivo": "avaliacao/AVALIACAO_66_R2.csv",
+      "sha256_manifesto": "a8dd9874513ae380e3f67abfacd49010e7f187a14fda5bca7f00f87eb2d0e8df",
+      "sha256_atual": "625014503d6e95d04f7015fbd4f2a5e68f31bd8b0d1bd8babd9c970b8abdc5f8",
+      "derivado_parent": true
+    },
+    {
+      "arquivo": "avaliacao/RESUMO_VERIFICADO.json",
+      "sha256_manifesto": "10de047d67a68d573546c908973ba02e1b511afb7bbf9db8cc2a3b2724270c0f",
+      "sha256_atual": "0f8e9a4d7e0acb454bb2cac401e608b0462ac1424fb32507a806d982a71499c5",
+      "derivado_parent": true
+    }
+  ],
+  "explicacao": "O manifesto do avaliador foi preservado no estado original. CSV e resumo derivados pelo parent foram consolidados depois; as fontes brutas do avaliador não foram alteradas. O manifesto do pacote será calculado sobre os bytes finais."
+}

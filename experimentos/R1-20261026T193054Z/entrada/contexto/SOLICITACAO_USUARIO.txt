@@ -1,0 +1,377 @@
+use subagent-orchestration
+use token-economy
+use memory-management
+use caveman full
+use code-review-graph
+review-delta
+
+# MISSÃO — EDI: FECHAMENTO EXPERIMENTAL E ENTREGA ACADÊMICA
+
+Atue como especialista sênior em Engenharia de Requisitos,
+Engenharia de Software, experimentação científica,
+LLMs para geração de código e avaliação independente
+de conformidade.
+
+OBJETIVO:
+Resolver as pendências identificadas na auditoria EDI
+de 26/10/2026, executar um experimento confirmatório
+reproduzível e consolidar os entregáveis acadêmicos
+exigidos pelo professor.
+
+NÃO recomeçar o projeto.
+NÃO reescrever documentos já aprovados sem necessidade.
+NÃO reutilizar resultados antigos como se fossem novos.
+
+## 1. CONTEXTO
+
+O grupo possui:
+
+- Processo de análise de requisitos.
+- Modelo reutilizável em Markdown.
+- Guia de preenchimento.
+- Software de demonstração.
+- Instrumentos automatizados de avaliação.
+- Relatório experimental exploratório.
+- Apresentação acadêmica.
+
+Resultados anteriores:
+
+- Piloto: 58/66 = 87,88%, pesos iguais.
+- Simulação secundária: 69/79 = 87,34%.
+- 61 testes direcionados aprovados.
+
+Esses resultados não constituem uma nova execução
+confirmatória de geração controlada.
+
+Pendências identificadas:
+
+- R1 com aprovado=false.
+- Modelo e ambiente não preenchidos.
+- Baseline formal R1 ausente.
+- Oito critérios sem comprovação integral.
+- GLB-09 e GLB-10 críticos no protocolo do grupo.
+- Evidência insuficiente para reconstruir a geração.
+- Slides principais 1.2.3 e suplementos 1.2.5.
+- EXECUTAR_EDI.py não existe no pacote.
+
+Auditoria de referência:
+
+C:\Users\Hugo_eonix\.codex\visualizations\2026\10\26\01a17989-bc36-7092-8682-40c30e90a139\auditoria-edi\PARECER_EDI.md
+
+Verificar a existência real desse arquivo antes de utilizá-lo.
+
+## 2. AGENTES E REGRAS
+
+Ler AGENTS.md e instruções locais.
+
+Consultar memórias somente sobre o projeto acadêmico EDI.
+
+Usar subagent-orchestration para selecionar a
+menor delegação necessária.
+
+Priorizar:
+- investigação read-only;
+- especificação;
+- execução controlada;
+- avaliação independente;
+- revisão final.
+
+Nenhum avaliador deve alterar o produto para
+favorecer o resultado.
+
+Evitar escritas paralelas nos mesmos arquivos.
+
+Manter separação entre quem gera o software e quem
+avalia a conformidade.
+
+## 3. PREPARAÇÃO DO EXPERIMENTO
+
+Localizar os artefatos atuais por busca direcionada.
+
+Verificar:
+- Documento Markdown de requisitos preenchido.
+- Modelo de requisitos.
+- Guia de preenchimento.
+- Critérios de avaliação.
+- Pesos e fórmulas.
+- Código original.
+- Scripts existentes.
+- Evidências do piloto.
+- Relatório e apresentação.
+
+Não presumir nomes ou caminhos inexistentes.
+
+Antes da execução, definir e registrar:
+
+1. Hipótese científica.
+2. Hipótese nula e alternativa.
+3. Variáveis e controles.
+4. Entrada fornecida à LLM.
+5. Modelo e versão, quando identificáveis.
+6. Ambiente e dependências.
+7. Prompt de geração.
+8. Critérios de avaliação.
+9. Pesos definidos previamente.
+10. Fórmula de conformidade.
+11. Limite mínimo de 85%.
+12. Regras para aprovação e rejeição.
+13. Tratamento de critérios sem evidência.
+14. Regras de intervenção humana.
+15. Procedimento de reprodução.
+
+Usar os 66 critérios de pesos iguais como referência
+principal, salvo justificativa metodológica anterior
+ao novo experimento.
+
+Não modificar pesos depois de conhecer o resultado.
+
+Resolver a baseline formal R1 antes da geração.
+
+Se os oito critérios pendentes exigirem evidência
+humana, especificar o teste e o registro necessário.
+
+Não declarar aprovação de GLB-09 e GLB-10 sem
+evidências correspondentes.
+
+## 4. CONGELAMENTO DOS INSUMOS
+
+Criar identificação única para a execução.
+
+Registrar hashes SHA-256 dos insumos relevantes.
+
+Preservar os documentos e resultados anteriores.
+
+Criar diretório novo para o experimento confirmatório.
+
+Manter separação entre:
+- entrada congelada;
+- execução;
+- produto gerado;
+- evidências;
+- avaliação;
+- relatório final.
+
+Não alterar silenciosamente o Markdown depois
+de iniciar a execução.
+
+## 5. EXECUÇÃO REAL DA GERAÇÃO
+
+Utilizar uma LLM de geração de software de forma
+controlada e rastreável.
+
+Fornecer o documento Markdown previsto no protocolo.
+
+Registrar:
+- entrada exata;
+- modelo utilizado;
+- prompt utilizado;
+- parâmetros disponíveis;
+- data da execução;
+- arquivos produzidos;
+- comandos executados;
+- erros;
+- correções e intervenções;
+- versão final do produto gerado.
+
+Não reconstruir ou inventar logs históricos ausentes.
+
+Não atribuir ao modelo código feito manualmente.
+
+Se houver intervenção corretiva, registrar claramente
+o que foi produzido pela LLM e o que foi alterado
+posteriormente.
+
+Não reaproveitar software anterior como se fosse
+uma geração nova.
+
+Se a execução real não for possível, declarar o
+bloqueio específico e preservar o status pendente.
+
+## 6. AVALIAÇÃO INDEPENDENTE
+
+Avaliar o produto gerado contra a especificação
+congelada.
+
+Aplicar os 66 critérios previamente definidos.
+
+Para cada critério, registrar:
+
+- Identificador.
+- Descrição.
+- Resultado.
+- Evidência.
+- Método de verificação.
+- Arquivo ou funcionalidade correspondente.
+- Justificativa.
+- Necessidade de avaliação humana.
+
+Concluir os testes humanos previstos sempre que
+for possível executá-los de verdade.
+
+Não confundir testes unitários do avaliador com
+conformidade do software gerado.
+
+Calcular o percentual obtido usando a fórmula
+congelada antes da geração.
+
+Apresentar:
+- Numerador.
+- Denominador.
+- Percentual.
+- Critérios aprovados.
+- Critérios reprovados.
+- Critérios não comprovados.
+- Resultado da regra de bloqueio por criticidade.
+
+Se o resultado for inferior a 85%, apresentar
+o resultado real.
+
+Uma nova iteração poderá ser executada, mas deverá
+ser registrada como nova rodada, sem substituir
+ou esconder a anterior.
+
+Diferenciar:
+- piloto exploratório;
+- experimento confirmatório;
+- melhorias posteriores.
+
+## 7. RELATÓRIO TÉCNICO FINAL
+
+Atualizar o relatório utilizando o método científico.
+
+Incluir:
+
+1. Problema de pesquisa.
+2. Objetivo do experimento.
+3. Hipóteses.
+4. Metodologia.
+5. Instrumentos utilizados.
+6. Ambiente experimental.
+7. Insumos congelados.
+8. Procedimento executado.
+9. Geração pela LLM.
+10. Evidências de execução.
+11. Avaliação dos 66 critérios.
+12. Resultados calculados.
+13. Limitações e ameaças à validade.
+14. Discussão.
+15. Conclusão.
+16. Reprodutibilidade.
+
+Separar explicitamente os números do piloto e
+os números do experimento confirmatório.
+
+Não declarar >=85% para o experimento confirmatório
+sem que os resultados reais sustentem a afirmação.
+
+## 8. CONSOLIDAÇÃO DOS SLIDES
+
+Somente depois da avaliação, atualizar a apresentação.
+
+Consolidar a versão 1.2.5 em uma apresentação principal.
+
+Evitar suplementos contraditórios.
+
+Garantir que os slides apresentem:
+
+- Processo criado.
+- Modelo Markdown.
+- Instruções de preenchimento.
+- Exemplo real de documento preenchido.
+- Geração efetiva com LLM.
+- Procedimento experimental.
+- Critérios de avaliação.
+- Fórmula de conformidade.
+- Resultados.
+- Evidências.
+- Limitações.
+- Conclusão.
+
+Não apresentar o piloto como experimento confirmatório.
+
+Não afirmar que o objetivo >=85% foi comprovado
+se a avaliação confirmatória não sustentar isso.
+
+Preservar nomes e contribuições dos integrantes:
+Hugo Guilherme Vaz Mesquita
+Eduardo Souza Andrade
+
+## 9. AUDITORIA FINAL
+
+Comparar todos os entregáveis com o enunciado
+original do professor.
+
+Verificar consistência entre:
+
+- Markdown de requisitos.
+- Software produzido.
+- Matriz de avaliação.
+- Relatório.
+- Slides.
+- Evidências.
+
+Apontar contradições e pendências reais.
+
+Não adicionar exigências do protocolo do grupo
+como se fossem exigências literais do professor.
+
+Identificar o que ficou:
+ATENDIDO,
+PARCIALMENTE ATENDIDO,
+NÃO COMPROVADO,
+ou BLOQUEADO.
+
+Não forçar aprovação.
+
+## 10. RESTRIÇÕES
+
+- Preservar documentação e evidências antigas.
+- Não inventar resultados.
+- Não simular geração real sem identificação.
+- Não alterar pesos após avaliar.
+- Não modificar insumos congelados.
+- Não mascarar critérios reprovados.
+- Não executar commit, push, merge ou rebase.
+- Não modificar o projeto original quando for
+  possível trabalhar em diretório de execução novo.
+- Validar mudanças de maneira direcionada.
+- Evitar logs extensos no contexto.
+- Não alterar a implementação só para atingir
+  artificialmente o percentual desejado.
+
+## 11. RESULTADO ESPERADO
+
+Entregar:
+
+A. Baseline R1 e protocolo pré-registrado.
+
+B. Pacote reprodutível de geração LLM.
+
+C. Software gerado na nova execução, se viável.
+
+D. Evidências e avaliação dos 66 critérios.
+
+E. Resultado real de conformidade.
+
+F. Relatório técnico atualizado.
+
+G. Slides finais consolidados.
+
+H. Checklist de atendimento ao professor.
+
+I. Relação de pendências remanescentes.
+
+CONCLUSÃO OBRIGATÓRIA:
+
+Declarar claramente se foi comprovada ou não
+a geração de software por LLM com conformidade >=85%.
+
+Justificar com evidências da execução efetivamente
+realizada, não com os resultados históricos do piloto.
+
+INICIE:
+Leia a auditoria existente, identifique os artefatos
+atuais e prepare o protocolo de execução confirmatória.
+
+Execute as etapas viáveis, preservando a separação entre
+baseline, geração e avaliação independente.

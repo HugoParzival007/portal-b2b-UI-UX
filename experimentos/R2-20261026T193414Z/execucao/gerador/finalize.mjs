@@ -1,0 +1,21 @@
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const product = path.join(root, 'produto');
+function walk(directory) { return readdirSync(directory, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(directory, e.name)) : [path.join(directory, e.name)]); }
+const files = walk(product).sort().map(file => { const bytes = readFileSync(file); return { path: path.relative(product, file).replaceAll('\\', '/'), bytes: bytes.length, sha256: hash(bytes) }; });
+const manifest = { version: 'R2', generatedAt: new Date().toISOString(), files };
+writeFileSync(path.join(root, 'execucao/gerador/PRODUTO_MANIFEST_SHA256.json'), JSON.stringify(manifest, null, 2));
+const baseline = JSON.parse(readFileSync(path.join(root, 'BASELINE_R2.json'), 'utf8'));
+const input = Object.entries(baseline.arquivos).map(([name, expected]) => ({ name, expected, actual: hash(readFileSync(path.join(root, name))) }));
+const before = JSON.parse(readFileSync(path.join(root, 'execucao/gerador/baseline-before.json'), 'utf8'));
+const baselineHash = hash(readFileSync(path.join(root, 'BASELINE_R2.json')));
+const report = { timestamp: new Date().toISOString(), phase: 'after', baseline: baselineHash, baselineUnchanged: baselineHash === before.baseline, files: input.map(f => ({ ...f, match: f.expected === f.actual })) };
+writeFileSync(path.join(root, 'execucao/gerador/baseline-after.json'), JSON.stringify(report, null, 2));
+const endpoint = { timestamp: new Date().toISOString(), status: 'GERACAO_ENCERRADA_AGUARDANDO_AVALIACAO', productFiles: files.length, productBytes: files.reduce((s, f) => s + f.bytes, 0), manifestSha256: hash(readFileSync(path.join(root, 'execucao/gerador/PRODUTO_MANIFEST_SHA256.json'))), baselineUnchanged: report.baselineUnchanged, inputAllMatch: report.files.every(f => f.match), modelBackend: null, cycles: 2, humanQA: false, conformity: null, rule: 'Produto não será modificado pelo gerador após este endpoint.' };
+writeFileSync(path.join(root, 'execucao/gerador/ENDPOINT.json'), JSON.stringify(endpoint, null, 2));
+console.log(JSON.stringify(endpoint, null, 2));
+if (!endpoint.baselineUnchanged || !endpoint.inputAllMatch) process.exitCode = 1;

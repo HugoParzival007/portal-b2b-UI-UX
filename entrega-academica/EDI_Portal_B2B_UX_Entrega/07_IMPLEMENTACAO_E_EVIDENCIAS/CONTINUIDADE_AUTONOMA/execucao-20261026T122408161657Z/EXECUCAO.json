@@ -1,0 +1,119 @@
+{
+  "inicio": "2026-10-26T12:24:08.184686+00:00",
+  "etapas": [
+    {
+      "etapa": "auditoria-fontes",
+      "comando": [
+        "C:\\Users\\Hugo_eonix\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "auditar_continuidade.py",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\CONTINUIDADE_AUTONOMA\\execucao-20261026T122408161657Z\\AUDITORIA_FONTES.json"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "testes-pontuacao",
+      "comando": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--test",
+        "tests/avaliacao66/scoring.test.mjs"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "testes-modelo",
+      "comando": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "test"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "verificar-dependencias",
+      "comando": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "-e",
+        "const a=require('playwright/package.json'),b=require('axe-core/package.json');if(a.version!=='1.62.1'||b.version!=='4.10.3')process.exit(1);console.log(a.version,b.version)"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "instalacao-npm",
+      "estado": "REUTILIZADAS_VERSOES_FIXADAS"
+    },
+    {
+      "etapa": "verificar-browser",
+      "comando": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "-e",
+        "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({headless:true,...(process.env.B2B_CHROMIUM_EXECUTABLE?{executablePath:process.env.B2B_CHROMIUM_EXECUTABLE}:{})});console.log(b.version());await b.close()})().catch(e=>{console.error(e.message);process.exit(1)})"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "build",
+      "comando": [
+        "C:\\Users\\Hugo_eonix\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "build.py"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "avaliacao-66",
+      "estado": "REUTILIZADA_COM_HASHES_E_PROVAS_CONFERIDOS",
+      "rodada": "avaliacao66-2026-10-26T12-19-51-117Z",
+      "codigo": 1
+    },
+    {
+      "etapa": "complemento",
+      "comando": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "tests/continuidade.mjs",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\CONTINUIDADE_AUTONOMA\\execucao-20261026T122408161657Z\\complementar"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "zoom-nativo",
+      "comando": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "tests/zoom-real.mjs",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\CONTINUIDADE_AUTONOMA\\execucao-20261026T122408161657Z\\zoom-nativo"
+      ],
+      "codigo": 0
+    }
+  ],
+  "qa_humano_independente": false,
+  "homologado": false,
+  "resultado": {
+    "N": 66,
+    "pontos": 58,
+    "C_automatico": 87.87878787878788,
+    "limiar_numerico_85": true,
+    "criterios_com_nota_1": 58,
+    "criterios_com_nota_05": 0,
+    "criterios_nao_comprovados": [
+      "UX-GLB-08",
+      "UX-GLB-09",
+      "UX-GLB-10",
+      "UX-GLB-11",
+      "UX-DASH-01",
+      "UX-DASH-03",
+      "UX-NEG-03",
+      "UX-RAS-06"
+    ],
+    "divergencias_observadas": [],
+    "criticos_com_zero": [
+      "UX-GLB-09",
+      "UX-GLB-10"
+    ],
+    "conformidade_formal": null,
+    "hipotese_confirmatoria": "INCONCLUSIVA",
+    "homologado": false,
+    "motivo": "Medição exploratória automática. Baseline aprovada, QA humano independente e revisão dos subaceites manuais não foram presumidos."
+  },
+  "rodada": "evidencias-66\\avaliacao66-2026-10-26T12-19-51-117Z",
+  "versao_produto": "1.2.4",
+  "versao_instrumento": "2.0.1",
+  "fim": "2026-10-26T12:24:23.063819+00:00",
+  "codigo_final": 1
+}

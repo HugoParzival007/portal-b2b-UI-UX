@@ -1,0 +1,137 @@
+{
+  "inicio": "2026-10-26T12:27:10.544Z",
+  "metodo": "chrome.tabs.setZoom(2) + chrome.tabs.getZoom, Chromium real, perfil temporário próprio",
+  "qa_humano": false,
+  "rotas": [
+    {
+      "rota": "/dashboard",
+      "zoom": 2,
+      "antes": {
+        "innerWidth": 1422,
+        "outerWidth": 1440,
+        "dpr": 1
+      },
+      "depois": {
+        "innerWidth": 711,
+        "outerWidth": 1440,
+        "dpr": 2,
+        "scroll": 711,
+        "h1": "Visão geral",
+        "cssZoom": "1"
+      },
+      "captura": "zoom-200-rota-0.png"
+    },
+    {
+      "rota": "/fornecimentos",
+      "zoom": 2,
+      "antes": {
+        "innerWidth": 1422,
+        "outerWidth": 1440,
+        "dpr": 1
+      },
+      "depois": {
+        "innerWidth": 711,
+        "outerWidth": 1440,
+        "dpr": 2,
+        "scroll": 711,
+        "h1": "Fornecimentos",
+        "cssZoom": "1"
+      },
+      "captura": "zoom-200-rota-1.png"
+    },
+    {
+      "rota": "/demandas/nova",
+      "zoom": 2,
+      "antes": {
+        "innerWidth": 1422,
+        "outerWidth": 1440,
+        "dpr": 1
+      },
+      "depois": {
+        "innerWidth": 711,
+        "outerWidth": 1440,
+        "dpr": 2,
+        "scroll": 711,
+        "h1": "Nova demanda",
+        "cssZoom": "1"
+      },
+      "captura": "zoom-200-rota-2.png"
+    },
+    {
+      "rota": "/negociacoes/NG-2048",
+      "zoom": 2,
+      "antes": {
+        "innerWidth": 1422,
+        "outerWidth": 1440,
+        "dpr": 1
+      },
+      "depois": {
+        "innerWidth": 711,
+        "outerWidth": 1440,
+        "dpr": 2,
+        "scroll": 711,
+        "h1": "Negociação #NG-2048",
+        "cssZoom": "1"
+      },
+      "captura": "zoom-200-rota-3.png"
+    },
+    {
+      "rota": "/pedidos/PD-4578",
+      "zoom": 2,
+      "antes": {
+        "innerWidth": 1422,
+        "outerWidth": 1440,
+        "dpr": 1
+      },
+      "depois": {
+        "innerWidth": 711,
+        "outerWidth": 1440,
+        "dpr": 2,
+        "scroll": 711,
+        "h1": "Pedido #4578",
+        "cssZoom": "1"
+      },
+      "captura": "zoom-200-rota-4.png"
+    },
+    {
+      "rota": "/fretes/solicitacoes",
+      "zoom": 2,
+      "antes": {
+        "innerWidth": 1422,
+        "outerWidth": 1440,
+        "dpr": 1
+      },
+      "depois": {
+        "innerWidth": 711,
+        "outerWidth": 1440,
+        "dpr": 2,
+        "scroll": 711,
+        "h1": "Solicitações de frete",
+        "cssZoom": "1"
+      },
+      "captura": "zoom-200-rota-5.png"
+    },
+    {
+      "rota": "/fretes/entregas/FR-1084",
+      "zoom": 2,
+      "antes": {
+        "innerWidth": 1422,
+        "outerWidth": 1440,
+        "dpr": 1
+      },
+      "depois": {
+        "innerWidth": 711,
+        "outerWidth": 1440,
+        "dpr": 2,
+        "scroll": 711,
+        "h1": "Entrega #FR-1084",
+        "cssZoom": "1"
+      },
+      "captura": "zoom-200-rota-6.png"
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "status": "PASSOU",
+  "limite": "Prova técnica de zoom nativo e layout; inspeção humana e ações primárias completas continuam pendentes.",
+  "fim": "2026-10-26T12:27:12.734Z"
+}

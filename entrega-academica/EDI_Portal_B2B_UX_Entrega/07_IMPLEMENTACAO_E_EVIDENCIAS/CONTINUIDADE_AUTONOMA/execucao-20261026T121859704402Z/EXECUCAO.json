@@ -1,0 +1,78 @@
+{
+  "inicio": "2026-10-26T12:18:59.704694+00:00",
+  "etapas": [
+    {
+      "etapa": "auditoria-fontes",
+      "comando": [
+        "C:\\Users\\Hugo_eonix\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "auditar_continuidade.py",
+        "C:\\Portal_B2B\\Portal_B2B_UX_Pacote_Atualizado\\EDI_Portal_B2B_UX_Entrega\\07_IMPLEMENTACAO_E_EVIDENCIAS\\CONTINUIDADE_AUTONOMA\\execucao-20261026T121859704402Z\\AUDITORIA_FONTES.json"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "testes-pontuacao",
+      "comando": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--test",
+        "tests/avaliacao66/scoring.test.mjs"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "testes-modelo",
+      "comando": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "test"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "verificar-dependencias",
+      "comando": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "-e",
+        "const a=require('playwright/package.json'),b=require('axe-core/package.json');if(a.version!=='1.62.1'||b.version!=='4.10.3')process.exit(1);console.log(a.version,b.version)"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "instalacao-npm",
+      "estado": "REUTILIZADAS_VERSOES_FIXADAS"
+    },
+    {
+      "etapa": "verificar-browser",
+      "comando": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "-e",
+        "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({headless:true,...(process.env.B2B_CHROMIUM_EXECUTABLE?{executablePath:process.env.B2B_CHROMIUM_EXECUTABLE}:{})});console.log(b.version());await b.close()})().catch(e=>{console.error(e.message);process.exit(1)})()"
+      ],
+      "codigo": 1
+    },
+    {
+      "etapa": "instalacao-browser",
+      "comando": [
+        "C:\\Program Files\\nodejs\\npx.cmd",
+        "playwright",
+        "install",
+        "chromium"
+      ],
+      "codigo": 0
+    },
+    {
+      "etapa": "validar-browser-instalado",
+      "comando": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "-e",
+        "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({headless:true,...(process.env.B2B_CHROMIUM_EXECUTABLE?{executablePath:process.env.B2B_CHROMIUM_EXECUTABLE}:{})});console.log(b.version());await b.close()})().catch(e=>{console.error(e.message);process.exit(1)})()"
+      ],
+      "codigo": 1
+    }
+  ],
+  "qa_humano_independente": false,
+  "homologado": false,
+  "resultado": null,
+  "erro": "validar-browser-instalado retornou 1",
+  "fim": "2026-10-26T12:19:03.064298+00:00",
+  "codigo_final": 2
+}

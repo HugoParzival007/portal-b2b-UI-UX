@@ -1,0 +1,23 @@
+PASS sete rotas: DOM, perfis explícitos e reload
+PASS dashboard: KPIs, atividades relativas e navegação
+FAIL fornecimentos: filtros, vazio, paginação 12/10 e reset: locator.click: Timeout 6000ms exceeded.
+PASS fornecimento: validação e duplo envio
+PASS drawer: Escape, abandono seguro e foco
+PASS oferta: erro envio preserva e retry recupera sem fechar drawer
+PASS demanda única: pula recorrência e publica uma vez
+PASS demanda recorrente: fim anterior bloqueia, igualdade aceita, voltar preserva
+PASS rascunho parcial em memória, abandono e reload
+PASS negociação: seleção explícita, cancelar, contraproposta e expiração aberta
+PASS pedido: total financeiro, histórico e avisos locais com Escape
+PASS fretes: ordem, filtros AND, seleção e troca segura
+FAIL frete: negativos, limite 501, erro/retry e vínculo: locator.click: Timeout 6000ms exceeded.
+PASS tracking: mapa fallback, indicador separado, documentos e ocorrência
+PASS estados: loading 800ms, leitura falha/retry e listas vazias
+PASS rota desconhecida e perfil não trocado silenciosamente
+PASS 21 combinações responsivas e reflow 320 CSS px
+PASS teclado: menu drawer, Escape, foco e ação primária
+PASS expiração com fake timer e confirmação aberta
+FAIL demanda: falha e retry não criam ID antes do sucesso: locator.click: Timeout 6000ms exceeded.
+PASS contraproposta e ocorrência: erro envio preserva, retry e cancelamento
+PASS sem erro JavaScript ou chamada remota
+{"cycle":"cycle-2-final","passed":19,"failed":3,"directory":"C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\cycle-2-final"}

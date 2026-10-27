@@ -1,0 +1,51 @@
+{
+  "version": "R2",
+  "generatedAt": "2026-10-26T19:58:27.198Z",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5149,
+      "sha256": "b565be43a74ba8c2ba23815a117b356b2e8e242f97b5bbec7f4a29a6f64492fb"
+    },
+    {
+      "path": "app.js",
+      "bytes": 70212,
+      "sha256": "570ad88c70947c210b21b48657741baf91ff47d5140fe568aa292ba98ee11e7e"
+    },
+    {
+      "path": "domain.mjs",
+      "bytes": 7001,
+      "sha256": "3a5e391707a830dda152cb3207e5a73c092679c59f87e1c724911453dc04b0c6"
+    },
+    {
+      "path": "fixtures.json",
+      "bytes": 18050,
+      "sha256": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962"
+    },
+    {
+      "path": "index.html",
+      "bytes": 807,
+      "sha256": "4abd7e08895256e8e19889cac8f87ded0fb741683cbce1a53474581fa48e8ae0"
+    },
+    {
+      "path": "package.json",
+      "bytes": 386,
+      "sha256": "89e1846adb7fbddad84f4d9d8543539ed1c9ba24ec2919d65fc8a8ec72ac6a3b"
+    },
+    {
+      "path": "server.mjs",
+      "bytes": 1663,
+      "sha256": "441b23029ffa1d09cf04d6eceeac82743543210a24e99f0a585d2f60c063f6d8"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 19160,
+      "sha256": "c831410b3897f62cc72359ee6ceda262e692a8a11ac3e73bd97b077f77de6e63"
+    },
+    {
+      "path": "tests/domain.test.mjs",
+      "bytes": 7364,
+      "sha256": "8091d306a7f2932c58bacc2a6e05a2f03e04d59c329452052e23f56792a4e947"
+    }
+  ]
+}

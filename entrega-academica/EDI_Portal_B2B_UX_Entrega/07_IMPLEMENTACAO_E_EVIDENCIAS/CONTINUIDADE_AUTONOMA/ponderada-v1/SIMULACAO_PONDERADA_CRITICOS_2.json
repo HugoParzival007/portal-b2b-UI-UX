@@ -1,0 +1,503 @@
+{
+  "schema": "edi-reanalise-ponderada-1.0",
+  "versao_calculadora": "1.0.0",
+  "rodada_original": "avaliacao66-2026-10-26T12-25-13-533Z",
+  "versao_produto": "1.2.5",
+  "instrumento_coleta": "2.0.1",
+  "N": 66,
+  "formula": "100 * soma(peso_i * nota_i) / soma(peso_i)",
+  "pesos_versao": "1.0.0",
+  "pesos_situacao": "PROPOSTA_PENDENTE_CONFIRMACAO",
+  "pesos_aprovados": false,
+  "definida_apos_conhecer_resultados": true,
+  "soma_pesos": "79",
+  "homologado": false,
+  "conformidade_formal": null,
+  "situacao": "SIMULACAO_SEM_APROVACAO",
+  "soma_notas": "58",
+  "soma_pontos_ponderados": "69",
+  "C_ponderado": "87.341772151898734177215189873417721518987341772152",
+  "C_ponderado_fracao": "6900/79",
+  "C_simples": "87.878787878787878787878787878787878787878787878788",
+  "limiar_numerico_85": true,
+  "criticos_com_zero": [
+    "UX-GLB-09",
+    "UX-GLB-10"
+  ],
+  "barreira_criticos_satisfeita": false,
+  "distribuicao_criticidade": {
+    "NORMAL": 53,
+    "CRITICO": 13
+  },
+  "resultados": [
+    {
+      "id": "UX-GLB-01",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-GLB-02",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-GLB-03",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-GLB-04",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-GLB-05",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-GLB-06",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-GLB-07",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-GLB-08",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "0",
+      "pontos_ponderados": "0"
+    },
+    {
+      "id": "UX-GLB-09",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "0",
+      "pontos_ponderados": "0"
+    },
+    {
+      "id": "UX-GLB-10",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "0",
+      "pontos_ponderados": "0"
+    },
+    {
+      "id": "UX-GLB-11",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "0",
+      "pontos_ponderados": "0"
+    },
+    {
+      "id": "UX-GLB-12",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-DASH-01",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "0",
+      "pontos_ponderados": "0"
+    },
+    {
+      "id": "UX-DASH-02",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DASH-03",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "0",
+      "pontos_ponderados": "0"
+    },
+    {
+      "id": "UX-DASH-04",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DASH-05",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DASH-06",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DASH-07",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FOR-01",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FOR-02",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FOR-03",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FOR-04",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FOR-05",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FOR-06",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-FOR-07",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FOR-08",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DEM-01",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DEM-02",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DEM-03",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DEM-04",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DEM-05",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-DEM-06",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DEM-07",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-DEM-08",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-NEG-01",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-NEG-02",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-NEG-03",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "0",
+      "pontos_ponderados": "0"
+    },
+    {
+      "id": "UX-NEG-04",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-NEG-05",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-NEG-06",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-NEG-07",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-NEG-08",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-PED-01",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-PED-02",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-PED-03",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-PED-04",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-PED-05",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-PED-06",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-PED-07",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FRT-01",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FRT-02",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FRT-03",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FRT-04",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FRT-05",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FRT-06",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-FRT-07",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-FRT-08",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-RAS-01",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-RAS-02",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-RAS-03",
+      "criticidade": "CRITICO",
+      "peso": "2",
+      "nota": "1",
+      "pontos_ponderados": "2"
+    },
+    {
+      "id": "UX-RAS-04",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-RAS-05",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-RAS-06",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "0",
+      "pontos_ponderados": "0"
+    },
+    {
+      "id": "UX-RAS-07",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    },
+    {
+      "id": "UX-RAS-08",
+      "criticidade": "NORMAL",
+      "peso": "1",
+      "nota": "1",
+      "pontos_ponderados": "1"
+    }
+  ],
+  "limite": "Reanálise das notas originais; não altera A/B, não é nova execução de navegador nem homologação.",
+  "proveniencia_sha256": {
+    "inventario": "17fce127ecdcd029b2a0fa03faeb642a8cf7b9178924add42b595e960267864e",
+    "pesos": "a9bb8048b15575c2ae88d3cf83c7396d7f06a007bb1761c12ff5e8787d7dba19",
+    "resultado_original": "a161bee0cacc6effe75c7e6c6af3ad79f9d8201842177c7991a0f901943fa3b7",
+    "calculadora": "0c9cf8d23dee928129865c450a15960cb8c66907b0f32d346fd919f1abd4052c"
+  }
+}

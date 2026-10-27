@@ -1,0 +1,131 @@
+- link "Pular para o conteúdo":
+  - /url: "#main"
+- banner:
+  - button "Menu"
+  - text: Busca global demonstrativa
+  - textbox "Busca global demonstrativa":
+    - /placeholder: "Demonstração: use o menu para navegar"
+  - text: Usuário demo Perfil demonstrativo
+  - combobox "Perfil demonstrativo":
+    - option "Comprador" [selected]
+    - option "Fornecedor"
+    - option "Transportadora"
+- text: DEMONSTRAÇÃO ACADÊMICA · Dados simulados · Alterações só na memória da sessão · Recarregar limpa os registros
+- main:
+  - heading "Visão geral" [level=1]
+  - paragraph: Acompanhe suas demandas, negociações, pedidos e fretes.
+  - button "Nova demanda"
+  - region "Demandas ativas":
+    - text: Demandas ativas
+    - strong: "12"
+    - text: abril/2025 · base 10 · +20%
+  - region "Negociações abertas":
+    - text: Negociações abertas
+    - strong: "8"
+    - text: abril/2025 · base 7 · +14%
+  - region "Pedidos em andamento":
+    - text: Pedidos em andamento
+    - strong: "15"
+    - text: abril/2025 · base 14 · +7%
+  - region "Cotações de frete":
+    - text: Cotações de frete
+    - strong: "6"
+    - text: abril/2025 · base 4 · +50%
+  - heading "Fluxo operacional" [level=2]
+  - paragraph: Visão ilustrativa do fluxo, independente do status de um pedido específico.
+  - heading "1. Demanda" [level=3]
+  - text: Concluída
+  - heading "2. Negociação" [level=3]
+  - text: Em andamento
+  - heading "3. Pedido e entrega" [level=3]
+  - text: Pendente
+  - heading "Negociações recentes" [level=2]
+  - region "Amostra de negociações, não o total dos indicadores":
+    - table "Amostra de negociações, não o total dos indicadores":
+      - caption: Amostra de negociações, não o total dos indicadores
+      - rowgroup:
+        - row "Produto / serviço Tipo Fornecedor Valor Status Atualização Ação":
+          - columnheader "Produto / serviço"
+          - columnheader "Tipo"
+          - columnheader "Fornecedor"
+          - columnheader "Valor"
+          - columnheader "Status"
+          - columnheader "Atualização"
+          - columnheader "Ação"
+      - rowgroup:
+        - row "Soja em grão Compra AgroBrasil R$ 2.450.000,00 Em negociação 14/04/2025 Abrir NG-2048":
+          - cell "Soja em grão"
+          - cell "Compra"
+          - cell "AgroBrasil"
+          - cell "R$ 2.450.000,00"
+          - cell "Em negociação"
+          - cell "14/04/2025"
+          - cell "Abrir NG-2048":
+            - button "Abrir NG-2048"
+        - row "Fertilizante NPK Compra CampoFértil R$ 320.000,00 Aguardando cotação 12/04/2025 Detalhe indisponível":
+          - cell "Fertilizante NPK"
+          - cell "Compra"
+          - cell "CampoFértil"
+          - cell "R$ 320.000,00"
+          - cell "Aguardando cotação"
+          - cell "12/04/2025"
+          - cell "Detalhe indisponível"
+        - row "Milho Compra CoopAgro R$ 1.285.000,00 Em negociação 10/04/2025 Detalhe indisponível":
+          - cell "Milho"
+          - cell "Compra"
+          - cell "CoopAgro"
+          - cell "R$ 1.285.000,00"
+          - cell "Em negociação"
+          - cell "10/04/2025"
+          - cell "Detalhe indisponível"
+  - heading "Cotações recentes" [level=2]
+  - region "Amostra de cotações demonstrativas":
+    - table "Amostra de cotações demonstrativas":
+      - caption: Amostra de cotações demonstrativas
+      - rowgroup:
+        - row "Origem Destino Carga Menor valor Status":
+          - columnheader "Origem"
+          - columnheader "Destino"
+          - columnheader "Carga"
+          - columnheader "Menor valor"
+          - columnheader "Status"
+      - rowgroup:
+        - row "Sorriso-MT Santos-SP Soja 24 t R$ 8.200,00 Cotações recebidas":
+          - cell "Sorriso-MT"
+          - cell "Santos-SP"
+          - cell "Soja 24 t"
+          - cell "R$ 8.200,00"
+          - cell "Cotações recebidas"
+        - row "Rondonópolis-MT Paranaguá-PR Milho 28 t R$ 9.450,00 Aguardando cotações":
+          - cell "Rondonópolis-MT"
+          - cell "Paranaguá-PR"
+          - cell "Milho 28 t"
+          - cell "R$ 9.450,00"
+          - cell "Aguardando cotações"
+        - row "Uberlândia-MG Santos-SP Fertilizante 22 t R$ 7.980,00 Cotações recebidas":
+          - cell "Uberlândia-MG"
+          - cell "Santos-SP"
+          - cell "Fertilizante 22 t"
+          - cell "R$ 7.980,00"
+          - cell "Cotações recebidas"
+  - button "Acessar cotações de frete"
+  - heading "Atividade recente" [level=2]
+  - list:
+    - listitem:
+      - text: Nova proposta recebida na negociação de soja
+      - time: há 2 horas
+      - button "Abrir NG-2048"
+    - listitem:
+      - text: Cotação de frete recebida para Sorriso-MT a Santos-SP
+      - time: há 4 horas
+      - text: Sem detalhe neste recorte
+    - listitem:
+      - text: "Atualização do pedido #4578 de AgroBrasil"
+      - time: há 6 horas
+      - button "Abrir PD-4578"
+    - listitem:
+      - text: Entrega demo de outro cenário concluída
+      - time: há 1 dia
+      - text: Sem detalhe neste recorte
+  - paragraph: Cenários de detalhe e widgets têm relógios próprios e independentes.
+  - group: Cenários de demonstração e testes

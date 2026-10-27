@@ -1,0 +1,11 @@
+{
+  "zip_sha256": "7ce4acdc77f0376a6ad2a284acbb9f7f1bebfe01402a472a8f4a82d68c042ed9",
+  "rodada": "avaliacao66-2026-10-26T11-34-10-029Z",
+  "arquivos_verificados": 609,
+  "divergencias_hash": [],
+  "N": 66,
+  "pontos_recalculados": 58,
+  "ids_unicos": 66,
+  "subaceites": 132,
+  "fontes_inalteradas": true
+}

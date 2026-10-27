@@ -1,0 +1,129 @@
+{
+  "cycle": "cycle-2-final",
+  "timestamp": "2026-10-26T19:55:19.225Z",
+  "browser": "Chromium headless via runtime Playwright local",
+  "results": [
+    {
+      "name": "sete rotas: DOM, perfis explícitos e reload",
+      "started": "2026-10-26T19:54:29.496Z",
+      "status": "PASS"
+    },
+    {
+      "name": "dashboard: KPIs, atividades relativas e navegação",
+      "started": "2026-10-26T19:54:31.986Z",
+      "status": "PASS"
+    },
+    {
+      "name": "fornecimentos: filtros, vazio, paginação 12/10 e reset",
+      "started": "2026-10-26T19:54:32.217Z",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Próxima página', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" type=\"button\" data-action=\"next-page\" aria-label=\"Próxima página\">›</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div id=\"toast\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">Cenário FOR-PAG carregado explicitamente.</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div id=\"toast\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">Cenário FOR-PAG carregado explicitamente.</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    11 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div id=\"toast\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">Cenário FOR-PAG carregado explicitamente.</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "stack": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Próxima página', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" type=\"button\" data-action=\"next-page\" aria-label=\"Próxima página\">›</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div id=\"toast\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">Cenário FOR-PAG carregado explicitamente.</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div id=\"toast\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">Cenário FOR-PAG carregado explicitamente.</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    11 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div id=\"toast\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">Cenário FOR-PAG carregado explicitamente.</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:52:178\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:48:1"
+    },
+    {
+      "name": "fornecimento: validação e duplo envio",
+      "started": "2026-10-26T19:54:39.399Z",
+      "status": "PASS"
+    },
+    {
+      "name": "drawer: Escape, abandono seguro e foco",
+      "started": "2026-10-26T19:54:40.425Z",
+      "status": "PASS"
+    },
+    {
+      "name": "oferta: erro envio preserva e retry recupera sem fechar drawer",
+      "started": "2026-10-26T19:54:40.937Z",
+      "status": "PASS"
+    },
+    {
+      "name": "demanda única: pula recorrência e publica uma vez",
+      "started": "2026-10-26T19:54:42.258Z",
+      "status": "PASS"
+    },
+    {
+      "name": "demanda recorrente: fim anterior bloqueia, igualdade aceita, voltar preserva",
+      "started": "2026-10-26T19:54:42.979Z",
+      "status": "PASS"
+    },
+    {
+      "name": "rascunho parcial em memória, abandono e reload",
+      "started": "2026-10-26T19:54:44.111Z",
+      "status": "PASS"
+    },
+    {
+      "name": "negociação: seleção explícita, cancelar, contraproposta e expiração aberta",
+      "started": "2026-10-26T19:54:44.935Z",
+      "status": "PASS"
+    },
+    {
+      "name": "pedido: total financeiro, histórico e avisos locais com Escape",
+      "started": "2026-10-26T19:54:46.208Z",
+      "status": "PASS"
+    },
+    {
+      "name": "fretes: ordem, filtros AND, seleção e troca segura",
+      "started": "2026-10-26T19:54:46.673Z",
+      "status": "PASS"
+    },
+    {
+      "name": "frete: negativos, limite 501, erro/retry e vínculo",
+      "started": "2026-10-26T19:54:47.455Z",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tentar novamente', exact: true })\u001b[22m\n",
+      "stack": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tentar novamente', exact: true })\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:85:915\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:84:1"
+    },
+    {
+      "name": "tracking: mapa fallback, indicador separado, documentos e ocorrência",
+      "started": "2026-10-26T19:54:54.396Z",
+      "status": "PASS"
+    },
+    {
+      "name": "estados: loading 800ms, leitura falha/retry e listas vazias",
+      "started": "2026-10-26T19:54:55.167Z",
+      "status": "PASS"
+    },
+    {
+      "name": "rota desconhecida e perfil não trocado silenciosamente",
+      "started": "2026-10-26T19:55:04.133Z",
+      "status": "PASS"
+    },
+    {
+      "name": "21 combinações responsivas e reflow 320 CSS px",
+      "started": "2026-10-26T19:55:04.430Z",
+      "status": "PASS"
+    },
+    {
+      "name": "teclado: menu drawer, Escape, foco e ação primária",
+      "started": "2026-10-26T19:55:10.148Z",
+      "status": "PASS"
+    },
+    {
+      "name": "expiração com fake timer e confirmação aberta",
+      "started": "2026-10-26T19:55:10.445Z",
+      "status": "PASS"
+    },
+    {
+      "name": "demanda: falha e retry não criam ID antes do sucesso",
+      "started": "2026-10-26T19:55:10.621Z",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tentar novamente', exact: true })\u001b[22m\n",
+      "stack": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Tentar novamente', exact: true })\u001b[22m\n\n    at C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:113:350\n    at async test (C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R2-20261026T193414Z\\execucao\\gerador\\browser-tests.mjs:31:9)\n    at async file:///C:/portal-b2b-vite/portal-b2b-vite/experimentos/R2-20261026T193414Z/execucao/gerador/browser-tests.mjs:112:1"
+    },
+    {
+      "name": "contraproposta e ocorrência: erro envio preserva, retry e cancelamento",
+      "started": "2026-10-26T19:55:17.251Z",
+      "status": "PASS"
+    },
+    {
+      "name": "sem erro JavaScript ou chamada remota",
+      "started": "2026-10-26T19:55:18.783Z",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "limitations": [
+    "Testes internos do gerador; não constituem avaliação independente ou confirmação humana de UX.",
+    "Zoom real de navegador e auditoria humana de contraste/teclado não comprovados por estes instrumentos."
+  ]
+}

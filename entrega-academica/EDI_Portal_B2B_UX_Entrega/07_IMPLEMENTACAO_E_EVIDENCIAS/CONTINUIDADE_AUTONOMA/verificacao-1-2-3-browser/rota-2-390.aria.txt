@@ -1,0 +1,80 @@
+- link "Pular para o conteúdo":
+  - /url: "#main"
+- complementary "Menu lateral":
+  - text: ◈ Portal B2B
+  - navigation "Navegação principal":
+    - link "Visão geral":
+      - /url: /dashboard
+    - link "Fornecimentos":
+      - /url: /fornecimentos
+    - link "Nova demanda":
+      - /url: /demandas/nova
+    - link "Negociações":
+      - /url: /negociacoes/NG-2048
+    - link "Pedidos":
+      - /url: /pedidos/PD-4578
+    - link "Cotações de frete":
+      - /url: /fretes/solicitacoes
+    - link "Rastreamento":
+      - /url: /fretes/entregas/FR-1084
+    - text: Produtos Fora do recorte demonstrado Empresas Fora do recorte demonstrado
+  - paragraph: Grupo UX Hugo Guilherme Vaz Mesquita Eduardo Souza Andrade Operações e dados fictícios.
+  - button "Fechar menu"
+- banner:
+  - button "Menu"
+  - text: Busca global demonstrativa
+  - textbox "Busca global demonstrativa":
+    - /placeholder: "Demonstração: use o menu para navegar"
+  - text: Usuário demo Perfil demonstrativo
+  - combobox "Perfil demonstrativo":
+    - option "Comprador" [selected]
+    - option "Fornecedor"
+    - option "Transportadora"
+- text: DEMONSTRAÇÃO ACADÊMICA · Dados simulados · Alterações só na memória da sessão · Recarregar limpa os registros
+- main:
+  - heading "Nova demanda" [level=1]
+  - paragraph: Informe sua necessidade de compra.
+  - button "Voltar à visão geral"
+  - list:
+    - listitem: 1. Informações
+    - listitem: 2. Recorrência
+    - listitem: 3. Revisão
+  - text: Produto ou serviço *
+  - textbox "Produto ou serviço *"
+  - text: Quantidade por ocorrência *
+  - textbox "Quantidade por ocorrência *"
+  - text: Unidade *
+  - combobox "Unidade *":
+    - option "Selecione" [selected]
+    - option "Tonelada (t)"
+    - option "Quilograma (kg)"
+    - option "Unidade (un)"
+  - text: Local de entrega *
+  - textbox "Local de entrega *"
+  - text: Data necessária *
+  - textbox "Data necessária *"
+  - group "Tipo de demanda":
+    - text: Tipo de demanda
+    - radio "Demanda única"
+    - text: Demanda única
+    - radio "Demanda recorrente" [checked]
+    - text: Demanda recorrente
+  - button "Salvar rascunho"
+  - button "Continuar"
+  - paragraph: Rascunho só em memória. Recarregar ou restaurar o demo apaga o rascunho.
+  - heading "Resumo da demanda" [level=2]
+  - term: Produto
+  - definition: Não informado
+  - term: Quantidade
+  - definition: Não informado
+  - term: Local
+  - definition: Não informado
+  - term: Primeira entrega
+  - definition: Não informado
+  - term: Tipo
+  - definition: Recorrente
+  - term: Frequência
+  - definition: Não informado
+  - term: Data final
+  - definition: Não informado
+  - group: Cenários de demonstração e testes

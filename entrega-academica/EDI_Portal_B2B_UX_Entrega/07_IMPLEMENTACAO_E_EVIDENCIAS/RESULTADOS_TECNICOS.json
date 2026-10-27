@@ -1,0 +1,202 @@
+{
+  "piloto": "EXP-UX-01",
+  "tipo": "VERIFICACAO_INTERNA_EXPLORATORIA",
+  "horario_utc": "2026-10-26T00:55:45.572660+00:00",
+  "ambiente": {
+    "python": "3.12.14",
+    "node": "v24.22.1",
+    "plataforma": "linux",
+    "arquitetura": "x64",
+    "playwright_pacote": "1.62.1",
+    "browser_executavel": "AUSENTE"
+  },
+  "resultados": {
+    "testes_regras": {
+      "executados": 24,
+      "aprovados": 24,
+      "fonte": "evidencias/testes_modelo.tap"
+    },
+    "rotas_http": {
+      "executadas": 7,
+      "http200": 7,
+      "fonte": "evidencias/http_rotas.log"
+    },
+    "e2e": {
+      "executados": 33,
+      "aprovados": 33,
+      "falhos": 0,
+      "interacoes": {
+        "executadas": 12,
+        "aprovadas": 12,
+        "falhas": 0
+      },
+      "layouts": {
+        "executados": 21,
+        "aprovados": 21,
+        "falhos": 0
+      },
+      "situacao": "PASSOU_TESTES_EXECUTADOS",
+      "fonte": "frontend/historico-qa/resultado_recebido_20261025_233322.json",
+      "versao_avaliada": "1.2.2",
+      "hashes_conferidos": 7,
+      "commit_avaliado": "a8cd8871e357fd21092a553697f89f8972a42c02",
+      "qa_humano_independente": false
+    },
+    "avaliacao_66_criterios": "NAO_REALIZADA",
+    "conformidade_software": null,
+    "meta_85_comprovada": false,
+    "qa_humano_independente": false,
+    "e2e_anterior_ambiente_local": {
+      "executados": 0,
+      "situacao": "BLOQUEADO",
+      "fonte": "frontend/evidencias-navegador/resultado.json"
+    },
+    "e2e_primeira_rodada_recebida": {
+      "executados": 33,
+      "aprovados": 19,
+      "falhos": 14,
+      "interacoes": {
+        "executadas": 12,
+        "aprovadas": 4,
+        "falhas": 8
+      },
+      "layouts": {
+        "executados": 21,
+        "aprovados": 15,
+        "falhos": 6
+      },
+      "situacao": "FALHOU",
+      "origem": "execucao_windows_enviada_pelo_usuario",
+      "fonte": "frontend/historico-qa/resultado_recebido_20261025.json",
+      "codigo_avaliado": "kit anterior; sem hash do arquivo executado no JSON recebido",
+      "correcao_1_2_1": "PRODUZIDA; RETESTE_BROWSER_PENDENTE"
+    },
+    "e2e_segunda_rodada_recebida": {
+      "executados": 33,
+      "aprovados": 31,
+      "falhos": 2,
+      "interacoes": {
+        "executadas": 12,
+        "aprovadas": 12,
+        "falhas": 0
+      },
+      "layouts": {
+        "executados": 21,
+        "aprovados": 19,
+        "falhos": 2
+      },
+      "situacao": "FALHOU",
+      "fonte": "frontend/historico-qa/resultado_recebido_20261025_232429.json",
+      "codigo_avaliado": "1.2.1, sete hashes iguais ao kit entregue",
+      "commit_avaliado": "3f509f466319d7be4faf22311b4e26aa502bbdb3",
+      "correcao_1_2_2": "CSS_PRODUZIDO; RETESTE_BROWSER_PENDENTE"
+    }
+  },
+  "sha256_frontend": {
+    "servir.py": "5a0a02fdca3741762ddadad754c4a8b4ce2a48d7f8133635ae3e5c07a646fb9b",
+    "build.py": "6ef463e4b8ce3907d35e9230e5df0008d557005751593f1f667edfddf4802675",
+    "VERSAO.json": "3a126ed25f60d4d92ff5a868aa6fcdff9005e7f8ff736adcccef3b3fcc6791c9",
+    "REVISAO_RESULTADOS_QA.md": "1b8cec21eb78be85d2dc6fcf2f6e5a1fc5993d5dd86b122b0ae2ca0b7d2752f9",
+    "README.md": "9cd8b89cbca173d29ae0a8862d8ae9b8d2dab644369ad4875103724e12b7a0dd",
+    "COMO_CONCLUIR_OS_TESTES.txt": "133f79fed71db84f826a4f5cc401278c6046f92fd114e58038f9edd308bd5f85",
+    "Portal_B2B_Demonstracao.html": "63930d1c937889d0c8bb09bf29fede63eaaa1bfa93634272499f76a2b8ce02fb",
+    "package.json": "2e764204a3d78619b90e2b20a5cae41cdbe01940af016b1d9e9c3db346ddf40f",
+    ".gitignore": "eabbcbe0045d5aa66a9f44abcfd917e83f4a1030646d35932510e51ded497e62",
+    "EXECUTAR_TESTES_WINDOWS.cmd": "1813a47014e584b3eb2a1f23fdd70757240dc98f18dd8949ca620993239688d1",
+    "historico-qa/resultado_recebido_20261025_232429.json": "a092733d41a7bc08cfcd6a86e498110dbd829fda62f8df6a08fb8754112d3184",
+    "historico-qa/resultado_recebido_20261025.json": "203e7bbedb6d88fc99cb49cea2f670a0507c626363223dc428c714e717c0a2ac",
+    "historico-qa/REVISAO_RODADA_2.md": "aab2263c5adbd8c3f091148c236458593becd0e9d47409733a8d48334f8e2f63",
+    "historico-qa/REVISAO_RODADA_1.md": "939b7f252167c3235f7cc24ee699eb4167c904d2ab4a6484b404cc939bee9181",
+    "historico-qa/PROVENIENCIA.json": "38186210c73440ce870561c4acbaa78d85ade02b11a6a711148ee2e1095b5e62",
+    "historico-qa/resultado_recebido_20261025_233322.json": "8dcb22333dbadc10a717625b0109b445f4050be4f7b71eeffe4566178da5e73b",
+    "src/app.js": "3c759a8f88ea0ba25ada3dd320964f3a8018ce614b3096d68d4956d7b8d936ad",
+    "src/model.mjs": "4fdef90bc0085ef9691ac2a05c1de735a0d268a48ab8b9cd75c1aed1d1dbf4f5",
+    "src/fixtures.json": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962",
+    "src/style.css": "ad4975ac6e358d63064cc8f9a3e0ad87a8aae8c086490d90cfd80acae6e291c0",
+    "tests/model.test.mjs": "1c9672d85388a2ea47e39515aedf2026d4cb4e6ad2d32c790acffe4b527403c3",
+    "tests/e2e.mjs": "ab60ba55c6786fbe0c585472073ed5c7e28e89f17eab3ae1a0da29d2e48e4f93",
+    "tests/http_routes.py": "846f11083b5ecb3955652c8aa006ebcc8c8e7c660b1ff93bd1e6c939625dc5ec"
+  },
+  "commit_final": "a8cd8871e357fd21092a553697f89f8972a42c02",
+  "commit_implementacao_inicial": "c4a6f3def8f856a13b8e302e546951dace8bdf17",
+  "autorizacao_browser_cloud_recebida": true,
+  "bloqueio_cloud_apos_autorizacao": "ERR_CONNECTION_REFUSED no servidor local e protocolo file:// não permitido",
+  "executor_windows_preparado": true,
+  "executor_windows_executado_neste_ambiente": false,
+  "rodada_recebida_utc": "2026-10-26T02:33:04.810Z",
+  "revisao_utc": "2026-10-26T02:31:26.974462+00:00",
+  "reteste_1_2_1": {
+    "regras": {
+      "passaram": 24,
+      "falharam": 0,
+      "fonte": "evidencias/reteste_121_modelo.tap"
+    },
+    "http": {
+      "rotas": 7,
+      "html_completo": true,
+      "fonte": "evidencias/reteste_121_http.log"
+    },
+    "e2e": "PENDENTE"
+  },
+  "reteste_1_2_2": {
+    "sintaxe_runner": "PASSOU",
+    "http": {
+      "rotas": 7,
+      "html_completo": true,
+      "fonte": "evidencias/reteste_122_http.log"
+    },
+    "e2e": "PASSOU_33_CASOS",
+    "testes_regras": "NAO_REEXECUTADOS_NESTA_ETAPA; modelo e app preservados"
+  },
+  "ambiente_e2e_recebido": {
+    "node": "v22.23.2",
+    "browser_reportado": "151.0.7922.34",
+    "python": "MSYS2/UCRT64 no Windows",
+    "versao_so": "NAO_INFORMADA"
+  },
+  "executor_windows_executado_pelo_usuario": true,
+  "commit_documentacao_atual": "61f271c3954eb3b2bc3f1a29ccf05f524415711f",
+  "atualizacao_26_10_2026": {
+    "produto": "1.2.3",
+    "instrumento": "2.0.1",
+    "rodada": "avaliacao66-2026-10-26T11-34-10-029Z",
+    "inicio_utc": "2026-10-26T11:34:10.033Z",
+    "fim_utc": "2026-10-26T11:36:00.060Z",
+    "ambiente": {
+      "node": "v24.13.1",
+      "so": "win32",
+      "so_release": "10.0.26300",
+      "arquitetura": "x64",
+      "browser": "151.0.7922.34",
+      "playwright": "1.62.1",
+      "axe": "4.10.3"
+    },
+    "N": 66,
+    "pontos": 58,
+    "C_automatico": 87.87878787878788,
+    "nao_comprovados": [
+      "UX-GLB-08",
+      "UX-GLB-09",
+      "UX-GLB-10",
+      "UX-GLB-11",
+      "UX-DASH-01",
+      "UX-DASH-03",
+      "UX-NEG-03",
+      "UX-RAS-06"
+    ],
+    "criticos_com_zero": [
+      "UX-GLB-09",
+      "UX-GLB-10"
+    ],
+    "falhas_automaticas": 0,
+    "subaceites_rotinas_executadas": 132,
+    "testes_modelo_passaram": 26,
+    "testes_instrumento_passaram": 5,
+    "provas_hash_verificados": 609,
+    "divergencias_hash": 0,
+    "fonte": "AVALIACAO_66_REAL/rodada_2/RESULTADO_66.json",
+    "conformidade_formal": null,
+    "homologado": false
+  },
+  "nota_campos_anteriores": "Campos anteriores preservam o histórico1.2.2; estado atual em atualizacao_26_10_2026."
+}

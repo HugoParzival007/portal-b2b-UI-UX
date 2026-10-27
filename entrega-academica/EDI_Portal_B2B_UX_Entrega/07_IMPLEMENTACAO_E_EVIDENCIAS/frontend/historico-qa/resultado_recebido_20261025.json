@@ -1,0 +1,163 @@
+{
+  "execucao": "rodada-2026-10-26T01-31-19-073Z",
+  "tipo": "TESTES_INTERNOS_E2E",
+  "qa_humano_independente": false,
+  "inicio": "2026-10-26T01:31:19.075Z",
+  "status": "FALHOU",
+  "casos": [
+    {
+      "nome": "Dashboard: quatro KPIs e amostras rotuladas",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Perfil exige troca explícita e URL desconhecida tem retorno",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.inputValue: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Oferta: inválidos bloqueiam e envio válido insere uma vez",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Fornecimentos: busca ignora acentos, vazio e limpar",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Paginação: 10+2 registros e retorno à base8",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Demanda recorrente: três etapas, data inválida e igualdade aceita",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Demanda única pula recorrência e navegação com descarte cancelado preserva URL",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Falha de envio preserva oferta e botão local permite retry",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Negociação: seleção explícita, cancelamento e vencimento",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Cenário', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Cotação: datas, observações e vínculo à carga",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Troca de carga pede escolha e conserva ou descarta formulário",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Ocorrência: validação e protocolo vinculado",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 1 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 2 1440x900",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Layout 3 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 4 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 5 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 6 1440x900",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Layout 7 1440x900",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 1 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 2 768x1024",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Layout 3 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 4 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 5 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 6 768x1024",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Layout 7 768x1024",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 1 390x844",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 2 390x844",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Layout 3 390x844",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 4 390x844",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 5 390x844",
+      "status": "PASSOU"
+    },
+    {
+      "nome": "Layout 6 390x844",
+      "status": "FALHOU",
+      "erro": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Perfil demonstrativo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Layout 7 390x844",
+      "status": "PASSOU"
+    }
+  ],
+  "python": "C:\\msys64\\ucrt64\\bin\\python.exe",
+  "browser": "151.0.7922.34",
+  "node": "v22.23.2",
+  "servidor_local": "http://127.0.0.1:57883",
+  "escopo": "Testes internos selecionados e matriz de layout. Não avalia integralmente os 66 critérios nem homologa 85%.",
+  "fim": "2026-10-26T01:38:29.600Z",
+  "aprovados": 19,
+  "falhos": 14
+}

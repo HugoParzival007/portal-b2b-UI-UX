@@ -1,0 +1,11 @@
+{
+  "versao_conversao": "1.0.0",
+  "fonte": "PROTOTIPO_ANTERIOR_PRESERVADO.html",
+  "sha256_original": "b46715dc4af8c6219ff2a69fe0dc93181c209515d45f47b052e22bf35f597488",
+  "css_sha256": "8f789eb8bc20fcb224e118a9c5e5b2382d88b118ff22530d6dcf3d61c5063be4",
+  "javascript_sha256": "368bca8e9e6d2a6cff5e1cc57bbe325d24624a3c3f5f875eff0c7a3a59dc68f7",
+  "extracao": "Conteúdo CSS e JavaScript extraído sem reescrita; restante do HTML preservado, exceto referências de carregamento.",
+  "navegacao": "Estado JavaScript; sem hash, History API ou rotas HTTP por vista",
+  "dados": "Mocks originais; somente estado em memória",
+  "backend": false
+}

@@ -1,0 +1,106 @@
+{
+  "gerado": "2026-10-26T13:09:16.659400+00:00",
+  "arquivos": [
+    {
+      "arquivo": ".gitignore",
+      "sha256": "0eec516583fe20124d9c5bf9f7e292a6cad73cc12baf5603f945b278f63e6ec7",
+      "bytes": 174
+    },
+    {
+      "arquivo": "dist/assets/index-f_vl_kvX.css",
+      "sha256": "a4c12c42902d3431050ac921554b3c3631f3ad81c6fcec1c586dc98b42c0781c",
+      "bytes": 10860
+    },
+    {
+      "arquivo": "dist/assets/index-HK1a-Nu4.js",
+      "sha256": "0558f3724a13f357f3e1ea5045cbbd027f37968262797e919124ad2274669309",
+      "bytes": 781
+    },
+    {
+      "arquivo": "dist/assets/main-BtFO94Tc.js",
+      "sha256": "368bca8e9e6d2a6cff5e1cc57bbe325d24624a3c3f5f875eff0c7a3a59dc68f7",
+      "bytes": 20616
+    },
+    {
+      "arquivo": "dist/index.html",
+      "sha256": "e1e0e51f93665eb08ade875276a839222507683425191aa99ddc347eacffe5e9",
+      "bytes": 1354
+    },
+    {
+      "arquivo": "docs/build.log",
+      "sha256": "6c3e03d66f2ce8fc2f02726f92c3440c7dfcd095c159798bc22d1817142ca571",
+      "bytes": 874
+    },
+    {
+      "arquivo": "docs/CONVERSAO_E_VALIDACAO.md",
+      "sha256": "c6ae38217ef59d375052f88e56751909938b90877a86d2c87f915b34bbfed428",
+      "bytes": 9217
+    },
+    {
+      "arquivo": "docs/PLANO_CONVERSAO.md",
+      "sha256": "10d820c4d5a3a8f0f62a05be4a1ba15151fcd9f09fcdd78f7614ed31159c2035",
+      "bytes": 1172
+    },
+    {
+      "arquivo": "docs/RESUMO_VALIDACAO.json",
+      "sha256": "59d805c149bd9044ca34d6afeeffc002f49111d9743604fc96b15ce8228c4530",
+      "bytes": 957
+    },
+    {
+      "arquivo": "docs/VALIDACAO.json",
+      "sha256": "129d9c13bd522c1f9a0c7efb485f7e4ce02be573c7420015770a14f23414a911",
+      "bytes": 26520
+    },
+    {
+      "arquivo": "index.html",
+      "sha256": "2d7cd6bbca9a5e02ed63e7c605946c4f7fd237f39b91a125f068f7d50226ffd9",
+      "bytes": 1307
+    },
+    {
+      "arquivo": "package-lock.json",
+      "sha256": "495ccafb616a77037e936ec9fdd94411e248e2174075120b066b5dc78eba07ac",
+      "bytes": 27373
+    },
+    {
+      "arquivo": "package.json",
+      "sha256": "fc2a465f1062304508015a04d3a46e8f14a86bdd6eb4555e48b79a47362c3a91",
+      "bytes": 477
+    },
+    {
+      "arquivo": "README.md",
+      "sha256": "c3d99e77b21f83282ac5954b7508ff53dbe28d643cd5b74259939eddd39e49e5",
+      "bytes": 5093
+    },
+    {
+      "arquivo": "referencias/ORIGEM.json",
+      "sha256": "fbdd2a7aa6a538ad3ace228d24fc6afc35b7caa9c2be5ff12aa21b61b69d6a72",
+      "bytes": 652
+    },
+    {
+      "arquivo": "referencias/prototipo-original.html",
+      "sha256": "b46715dc4af8c6219ff2a69fe0dc93181c209515d45f47b052e22bf35f597488",
+      "bytes": 32837
+    },
+    {
+      "arquivo": "src/bootstrap.js",
+      "sha256": "fa368729099e30c60031157fa29425435e2cc7eb9b1263453f6ec47dc54d0667",
+      "bytes": 381
+    },
+    {
+      "arquivo": "src/main.js",
+      "sha256": "368bca8e9e6d2a6cff5e1cc57bbe325d24624a3c3f5f875eff0c7a3a59dc68f7",
+      "bytes": 20616
+    },
+    {
+      "arquivo": "src/styles.css",
+      "sha256": "8f789eb8bc20fcb224e118a9c5e5b2382d88b118ff22530d6dcf3d61c5063be4",
+      "bytes": 10983
+    },
+    {
+      "arquivo": "tests/fidelity.mjs",
+      "sha256": "eefe2d3e6f6e9e9af27267ca56483a4aa0526d28c7c8f86184b53e8c9147a210",
+      "bytes": 15114
+    }
+  ],
+  "nota": "Inclui fonte e build; exclui node_modules, evidências e o próprio manifesto. Evidências têm pacote separado."
+}

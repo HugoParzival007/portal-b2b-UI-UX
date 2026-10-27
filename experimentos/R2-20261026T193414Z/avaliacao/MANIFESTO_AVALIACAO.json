@@ -1,0 +1,1623 @@
+{
+  "hora": "2026-10-26T20:24:26.401292+00:00",
+  "arquivos": [
+    {
+      "arquivo": "avaliacao/AVALIACAO_66_R2.csv",
+      "bytes": 61230,
+      "sha256": "a8dd9874513ae380e3f67abfacd49010e7f187a14fda5bca7f00f87eb2d0e8df"
+    },
+    {
+      "arquivo": "avaliacao/RELATORIO_OPERACIONAL_FINAL.md",
+      "bytes": 9920,
+      "sha256": "5c1106624a698f853bed9429581d3d226b06e8f843ad3faa31e5483d607807fe"
+    },
+    {
+      "arquivo": "avaliacao/RESUMO_VERIFICADO.json",
+      "bytes": 2727,
+      "sha256": "10de047d67a68d573546c908973ba02e1b511afb7bbf9db8cc2a3b2724270c0f"
+    },
+    {
+      "arquivo": "avaliacao/matriz_observada.json",
+      "bytes": 225152,
+      "sha256": "d4c3c6fb88a6b9e88fea21be643f7ac7ed011ef2bd600fa395a72c40dae0c16d"
+    },
+    {
+      "arquivo": "avaliacao/matriz_preparada.json",
+      "bytes": 75214,
+      "sha256": "2aadbd763d62833122c362fd4ffc227668123600ffc0dfb7b9fb899768a8b72b"
+    },
+    {
+      "arquivo": "avaliacao/matriz_resumo.md",
+      "bytes": 3287,
+      "sha256": "a02fe1e4511c2a9dd98772c7f8f7c20a9783a59806d886cac444891c95f21916"
+    },
+    {
+      "arquivo": "avaliacao/resultado_66_criterios.csv",
+      "bytes": 133955,
+      "sha256": "6123ea56c785028f8d8a984f0a2b04ad4309fa1688ba3836162d682b52fa6358"
+    },
+    {
+      "arquivo": "avaliacao/resultado_final.json",
+      "bytes": 234510,
+      "sha256": "543db2775f85088e590603709adeaf59b20e6abc28920f222870e8ba92a91b6f"
+    },
+    {
+      "arquivo": "avaliacao/resumo_resultado.json",
+      "bytes": 718,
+      "sha256": "543b4c9a91c3067018d5e5af6af136675bef59fde8cb2cdaa051532aa84819af"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_1440x900.html",
+      "bytes": 11898,
+      "sha256": "934afbaf9355981314d4107861bd87af890755f6682e106f3ae7e6b3b605e245"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_1440x900.json",
+      "bytes": 6098,
+      "sha256": "e7143f8a45a28ba8775e18e584cf8ebdc9bbc539a126d3ab31e7a499091c1de4"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_1440x900.png",
+      "bytes": 141835,
+      "sha256": "8401de9e1718fb53b537abe1b062a591b6140bdbc5699876e7560de82236ed95"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_320x844.html",
+      "bytes": 11898,
+      "sha256": "934afbaf9355981314d4107861bd87af890755f6682e106f3ae7e6b3b605e245"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_320x844.json",
+      "bytes": 5976,
+      "sha256": "7f381f2f2e7617f55cdd4f77b869bae842364cb8818fc0fa27ebf847b02dc32b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_320x844.png",
+      "bytes": 98094,
+      "sha256": "5fd5cb7c33beeb086b39b36ae0ff8ddf87bb9ba35092b8d7fe3c62baedcff2dc"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_390x844.html",
+      "bytes": 11898,
+      "sha256": "934afbaf9355981314d4107861bd87af890755f6682e106f3ae7e6b3b605e245"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_390x844.json",
+      "bytes": 5976,
+      "sha256": "fb56b4fc9176beb45b0fc7deb43c7c899c9d3e7df2b1c84a6670d9052d5f8a7d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_390x844.png",
+      "bytes": 100990,
+      "sha256": "4ad4c1e0289dbea306f0a4cf7921aabfc5327c6da55a0d9a1d7930a897a444f9"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_768x1024.html",
+      "bytes": 11898,
+      "sha256": "934afbaf9355981314d4107861bd87af890755f6682e106f3ae7e6b3b605e245"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_768x1024.json",
+      "bytes": 6097,
+      "sha256": "2178de2cce8b7c54400e7b62d22ca41382ae8a1dd9e762a27be6ab7d9abeb5cf"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_768x1024.png",
+      "bytes": 113667,
+      "sha256": "514756e3ee789423db5dc6cb1c803e9485c900d3c0c883071d6f547c4e028b3c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_dados.html",
+      "bytes": 11898,
+      "sha256": "934afbaf9355981314d4107861bd87af890755f6682e106f3ae7e6b3b605e245"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_dados.json",
+      "bytes": 6085,
+      "sha256": "b1e0c53b3042fc39a07031287c92795731fe32b81a44eb78732eb96bd6609868"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_dados.png",
+      "bytes": 141835,
+      "sha256": "8401de9e1718fb53b537abe1b062a591b6140bdbc5699876e7560de82236ed95"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_zoom200.html",
+      "bytes": 11915,
+      "sha256": "ac70de9c3ec99014b0fada56b747b8b6b7e18377c1e91f00b415cb6954605498"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_zoom200.json",
+      "bytes": 6085,
+      "sha256": "b1e0c53b3042fc39a07031287c92795731fe32b81a44eb78732eb96bd6609868"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_dashboard_zoom200.png",
+      "bytes": 394127,
+      "sha256": "c06bedfabe390f0196234737b3295422632ecf4f78cc0bd05235fecdd6b06f27"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_1440x900.html",
+      "bytes": 9817,
+      "sha256": "cf15abab5a5da111de5d27e83f4373b846cdbcd1c37dbaeb699e8a4ce53ee3ea"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_1440x900.json",
+      "bytes": 4260,
+      "sha256": "efee2ed381aab467837d2036c8b546e676f4375e77e7b7657df3047c5bf5c6c5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_1440x900.png",
+      "bytes": 110433,
+      "sha256": "7d0a5e07e2a7ba8e408c6a989b8902f0b1151e1960ceefbcd9198cb5312ab84f"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_320x844.html",
+      "bytes": 9817,
+      "sha256": "cf15abab5a5da111de5d27e83f4373b846cdbcd1c37dbaeb699e8a4ce53ee3ea"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_320x844.json",
+      "bytes": 4144,
+      "sha256": "9e688228afd56f3b30e5621d08dcc3c53c62cae5cf81173e825a86392244611b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_320x844.png",
+      "bytes": 82902,
+      "sha256": "de40eaecf9029cf7308240cee6d1e262de043d980d4329823828dd54df254e7c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_390x844.html",
+      "bytes": 9817,
+      "sha256": "cf15abab5a5da111de5d27e83f4373b846cdbcd1c37dbaeb699e8a4ce53ee3ea"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_390x844.json",
+      "bytes": 4144,
+      "sha256": "e6e0c96c941874287632cc91d0d14b7aff2ad25c86d756b29c003c157fa6396a"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_390x844.png",
+      "bytes": 83380,
+      "sha256": "054483b6a24f49a481d287cbb71350ea00ceab917c1e42efa2abd663d03b2406"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_768x1024.html",
+      "bytes": 9817,
+      "sha256": "cf15abab5a5da111de5d27e83f4373b846cdbcd1c37dbaeb699e8a4ce53ee3ea"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_768x1024.json",
+      "bytes": 4259,
+      "sha256": "e3a97d4ea7cddb1e5ab1e899c5c30f15b6ef8186fe7954a779639bc87599538d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_768x1024.png",
+      "bytes": 90047,
+      "sha256": "c27865d815956b755fe3651394947bc3d819bbc5a8ee02375999913e28a72c1c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_campos_tipos_resumo.html",
+      "bytes": 7923,
+      "sha256": "91a982deed5cde7ac4a834cfc2eae629caece58385c84b20bdcef4813ef2c945"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_campos_tipos_resumo.json",
+      "bytes": 4183,
+      "sha256": "959dc70c99671225499c5853d3f6702388567acf0474e931f36e1f5af2135216"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_campos_tipos_resumo.png",
+      "bytes": 105308,
+      "sha256": "ccfb410e9b73596585ddf79fb0cf353317150fa8e9e0ccd57bcf8a94395217e6"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_datas_limites.html",
+      "bytes": 8177,
+      "sha256": "9b197b071205fc7f4706239d15fe0732ea61ed953c6be68d29c29b55db0c44c0"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_datas_limites.json",
+      "bytes": 4403,
+      "sha256": "b034c17a2520a7f704eb6f47db0e52c07873ac89f42e778c70b084e8a3161a19"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_datas_limites.png",
+      "bytes": 114490,
+      "sha256": "52f5e4edb3fe7dd8c91928533914f1445c0242f9de7a46b1b4ff58a6ec90e419"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_rascunho_publicacao.html",
+      "bytes": 6602,
+      "sha256": "d538b6db8a442941d6c80bea91b5d667ab41742bac510aa1a3d0aa21eaccc57d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_rascunho_publicacao.json",
+      "bytes": 3677,
+      "sha256": "906562c8f2713570a330047dcc0ae527f43df72fdb158d77ae2aefa60bc6c816"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_rascunho_publicacao.png",
+      "bytes": 96544,
+      "sha256": "67ca2e49d1b2abd0d5013ea5a8cb9215606cd4659ebfb46e3dba01c518409aef"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_zoom200.html",
+      "bytes": 9834,
+      "sha256": "247a43cbc0fd5f15faa2988386a97a4f4d5a104c3d3801e6e9949c321e858867"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_zoom200.json",
+      "bytes": 4260,
+      "sha256": "efee2ed381aab467837d2036c8b546e676f4375e77e7b7657df3047c5bf5c6c5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_demanda_zoom200.png",
+      "bytes": 336662,
+      "sha256": "1242bcdbc4c2e027b2abff3059ec56167191bbaf84d77c472df91e75175e01ec"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_estados_globais_sete_telas.html",
+      "bytes": 10786,
+      "sha256": "3075f7c32da7290a524c6baacd2a6943538d1954bd1b71c43867ce54e7d4e9f0"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_estados_globais_sete_telas.json",
+      "bytes": 3177,
+      "sha256": "fe32ebe1116918b4c1229f5019e746639a001e708db228187ab336d511f1c2ef"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_estados_globais_sete_telas.png",
+      "bytes": 243518,
+      "sha256": "023e8976b55e38efc40fd4d2a89454aa183b86ad0a82535c425a42dde317c84a"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimento_formulario.html",
+      "bytes": 15567,
+      "sha256": "e1f8196270ad1d123bd53b707369fc2a210a40894bef10ecbabe7489996ff0d4"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimento_formulario.json",
+      "bytes": 7365,
+      "sha256": "e8ac2e846931ee8ccc5c616d22d2f5f7d8b45c057f40732382106d5d8b71c8e1"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimento_formulario.png",
+      "bytes": 169355,
+      "sha256": "4a1c02798b1e00c15a92cddc40bf903ea47415676f714e9ebf62b5078a00158a"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_1440x900.html",
+      "bytes": 11338,
+      "sha256": "d33aa3832da8b998c7b706ac99f28668dcec74c4fa780fca5f146f2f9c6fb44b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_1440x900.json",
+      "bytes": 4776,
+      "sha256": "ae796a165bf14fd73176c8dfbe0874f6fe83f6adbdf221d97bce769a02d24368"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_1440x900.png",
+      "bytes": 122260,
+      "sha256": "51e73bbe60f63e3bf61eb184a5da77406c28e8e014de4c76c284ae44787cfd47"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_320x844.html",
+      "bytes": 11338,
+      "sha256": "d33aa3832da8b998c7b706ac99f28668dcec74c4fa780fca5f146f2f9c6fb44b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_320x844.json",
+      "bytes": 4654,
+      "sha256": "1ffda8e62c8bb3922b874ae36b6e120e6036f9492b9b19315d4d9e9e33c5d786"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_320x844.png",
+      "bytes": 63291,
+      "sha256": "fdf38e27a43d208c510cfc668b0ac11de232f4f484b12a77e3f5fd7c78e1b368"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_390x844.html",
+      "bytes": 11338,
+      "sha256": "d33aa3832da8b998c7b706ac99f28668dcec74c4fa780fca5f146f2f9c6fb44b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_390x844.json",
+      "bytes": 4654,
+      "sha256": "4a546af386c9258b42e53cc33b520e59ba180cb37f8552c92da03a24e5c81f5a"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_390x844.png",
+      "bytes": 65148,
+      "sha256": "97d8af9d295ce43b323a6d5c798f68710a892f86d9c10d6dbfc2e77a174290bc"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_768x1024.html",
+      "bytes": 11338,
+      "sha256": "d33aa3832da8b998c7b706ac99f28668dcec74c4fa780fca5f146f2f9c6fb44b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_768x1024.json",
+      "bytes": 4775,
+      "sha256": "eb52d3839f3ef1796068963e339c5048d3ebdd119304b68d7df9b2da74d79c44"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_768x1024.png",
+      "bytes": 92258,
+      "sha256": "b95a6bec5d8f0b40ab9550c8896e24e149bc5227e87c102edebdc634e9f89e52"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_filtros_paginacao.html",
+      "bytes": 11405,
+      "sha256": "8d37ae2ead8a3e835dfe70443acc22686d76e61da5d8668d3e01e9d61fe6cdc9"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_filtros_paginacao.json",
+      "bytes": 5191,
+      "sha256": "84abb2c9e16a46a290992c4a4dd7e876b44e916696dbeaa28189a68ccde3ae29"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_filtros_paginacao.png",
+      "bytes": 139117,
+      "sha256": "e7866e3a93033b64a0e54d99247c28528431c2dc1b71140b532b81485c3de7fc"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_zoom200.html",
+      "bytes": 11355,
+      "sha256": "4ea92a16798fefe5f081891578b64ecf75ff19dfd9099f6c2954461deca620b5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_zoom200.json",
+      "bytes": 4776,
+      "sha256": "e0f67e2e85435df67ae24f51c237f299e5149a1f651e47e99911c6401605a3be"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fornecimentos_zoom200.png",
+      "bytes": 280137,
+      "sha256": "3a76a7cb8ee688367d586162c8db87a55ff9353b455abd03cd65fbaf42dec593"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_1440x900.html",
+      "bytes": 13019,
+      "sha256": "ba4b37f38d8274b6037ef8d060ccb13b828d48cfd3e725505025131b04bb7164"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_1440x900.json",
+      "bytes": 5607,
+      "sha256": "b3ad92e537c22fce91dc9541ec551f1e604792bf21a87d58584c65a10524b698"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_1440x900.png",
+      "bytes": 167002,
+      "sha256": "125f6b674d8aaa9dcc7c2611600be00ba7c7255718b74aa40f08ec9e5f9b1bb6"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_320x844.html",
+      "bytes": 13019,
+      "sha256": "ba4b37f38d8274b6037ef8d060ccb13b828d48cfd3e725505025131b04bb7164"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_320x844.json",
+      "bytes": 5485,
+      "sha256": "6d6367ee390eb3754ae530773b537c1babaa1a0c7516c99f76163ee14fc23641"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_320x844.png",
+      "bytes": 83187,
+      "sha256": "13ed4d1c5d027f20bd6e27d074246e6debc05fc00cacdfaa8964a5618831b1ea"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_390x844.html",
+      "bytes": 13019,
+      "sha256": "ba4b37f38d8274b6037ef8d060ccb13b828d48cfd3e725505025131b04bb7164"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_390x844.json",
+      "bytes": 5485,
+      "sha256": "445782291eeb528931408b3673569a81adf3a8bd5f1680cf588de3b441baa222"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_390x844.png",
+      "bytes": 87095,
+      "sha256": "8d3a57cce90cff40f66d172dfc5ec6e5ae3811c07471628e09b6ed236d3e609c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_768x1024.html",
+      "bytes": 13019,
+      "sha256": "ba4b37f38d8274b6037ef8d060ccb13b828d48cfd3e725505025131b04bb7164"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_768x1024.json",
+      "bytes": 5606,
+      "sha256": "52cd95b0241cac65a5d31e7f85c366a5c34732b63812f9b408c3db708eaad015"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_768x1024.png",
+      "bytes": 100031,
+      "sha256": "8cfaf0db1fbb7d1fe44986b36eda95f3a7cc45564e314ea0c9099b0577a21d84"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_envio_falha_duplo.html",
+      "bytes": 15615,
+      "sha256": "87c746f74767ca350af6c43f765cc5be5e354f28eebb8a18528a489112fe30c6"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_envio_falha_duplo.json",
+      "bytes": 6858,
+      "sha256": "8eba469d1684d781a12b710a27418601972b5d856a444c55b2843608dc0cb696"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_envio_falha_duplo.png",
+      "bytes": 213543,
+      "sha256": "6e7434a24e9c922e3462a3e9f25f431e41729f5dc9e75d12eeac1760eb33309e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_filtros_selecao.html",
+      "bytes": 15471,
+      "sha256": "c882b037b3965dda22ca85f0d207a8c3a8e378459d2db44e14883afb51c9c573"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_filtros_selecao.json",
+      "bytes": 3411,
+      "sha256": "9ce6e97c453d3a993b39aef1efe5169291a50fbe29bd23f34a37286b13fc3c29"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_filtros_selecao.png",
+      "bytes": 202851,
+      "sha256": "745e8c914439288417cddec075c75bc3950b63d8138fc6ac434e29123765cf1e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_validacoes_limites.html",
+      "bytes": 15847,
+      "sha256": "f48bd58c3d022c12baef9052d6fb84da7389892466da9dcf82b628984deaa896"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_validacoes_limites.json",
+      "bytes": 7000,
+      "sha256": "02f9167b0e06e34dcd48568322b0d83d9d66df99abf633dc544743210b3053d1"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_validacoes_limites.png",
+      "bytes": 217446,
+      "sha256": "a15fa365ab45419e00d89e9bed20c5c308ec8d0cc1d1d465dcc7b47d91b66a87"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_zoom200.html",
+      "bytes": 13036,
+      "sha256": "7136707dae8ba12b2f7b6f294f36697130446cf9d91d96eca73dc3532bcea56e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_zoom200.json",
+      "bytes": 5607,
+      "sha256": "b3ad92e537c22fce91dc9541ec551f1e604792bf21a87d58584c65a10524b698"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_fretes_zoom200.png",
+      "bytes": 259936,
+      "sha256": "fa8fda941cc1f0830eeceee928cdcc8bef7c489aa159e1dbaf8d25475c5f30c5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_matriz_visual_auxiliar.html",
+      "bytes": 11353,
+      "sha256": "776bd50ff0986d067f6f6b3a81bdcb71bf659924c5ba4966be6fbeaaa18da3fe"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_matriz_visual_auxiliar.json",
+      "bytes": 2494,
+      "sha256": "c1498c8d3c79cfeb43eddf7234d0b586f002635d70187e45cd7fb1f874f7829c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_matriz_visual_auxiliar.png",
+      "bytes": 123153,
+      "sha256": "e3830f4c81c7bfaaa8361583a3dadcbe9b23372baddcbb77930856372473151a"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_navegacao_shell.html",
+      "bytes": 39,
+      "sha256": "a7fe83ec64bb23eb28090598db3d166ed98e52e39d1afbbfd74c579553f93e4e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_navegacao_shell.json",
+      "bytes": 233,
+      "sha256": "85d0a6390a2baf490157bc65412de830bfdb67afc1a1f2af9f8385dd456b0fb5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_navegacao_shell.png",
+      "bytes": 5851,
+      "sha256": "99db2a93b06fa1bf617f5c495e02dcf6c0b76961108491217e2cf4fed8699d35"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_1440x900.html",
+      "bytes": 10413,
+      "sha256": "c95b86026ad324ab025dd033d91bab35ba94042f1c3f707ed7724890eb3c4455"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_1440x900.json",
+      "bytes": 5584,
+      "sha256": "1269642120b00411ee954e6527815e5cec28f494d271cb044f54d543e864434c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_1440x900.png",
+      "bytes": 148751,
+      "sha256": "bbc9a7c0c9e249a9c30aa5eb2e9b44887d1c5ea644884d153945658a4e89abf0"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_320x844.html",
+      "bytes": 10413,
+      "sha256": "c95b86026ad324ab025dd033d91bab35ba94042f1c3f707ed7724890eb3c4455"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_320x844.json",
+      "bytes": 5462,
+      "sha256": "533aaa159e6d97e0a0608375762bd76663039668ccb1326eab386a53467d5715"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_320x844.png",
+      "bytes": 118232,
+      "sha256": "e833b6bdf90ddab5155b3b42f59ee64ba5aeaf539b579a8888a6d7770b6718fb"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_390x844.html",
+      "bytes": 10413,
+      "sha256": "c95b86026ad324ab025dd033d91bab35ba94042f1c3f707ed7724890eb3c4455"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_390x844.json",
+      "bytes": 5462,
+      "sha256": "ba6c4644d969f0262abb147d03b59b5fc2615f9bfcdca75c229818fba63eadbb"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_390x844.png",
+      "bytes": 119052,
+      "sha256": "e0a921f26c2f500bc6fec9918ce0e358a6c08dafca4a410d2e80fd0859d60949"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_768x1024.html",
+      "bytes": 10413,
+      "sha256": "c95b86026ad324ab025dd033d91bab35ba94042f1c3f707ed7724890eb3c4455"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_768x1024.json",
+      "bytes": 5583,
+      "sha256": "3c38f40906ea270b5e953961037d7f206fe7c284dbbf5232433cd7b68ba4284b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_768x1024.png",
+      "bytes": 130223,
+      "sha256": "6c23dc85cf8f18a1d51dbbb171109ffa884750dabea9c47b60d62218007ecb51"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_contraproposta.html",
+      "bytes": 10658,
+      "sha256": "5c75cc58aafc17b448f41960166563c11dc7a76c620ca316baae8e4fea72ea42"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_contraproposta.json",
+      "bytes": 3070,
+      "sha256": "dcb7e73575c3a4cdbd97e6b67a11d1410a9b766088a52093e4fd7c5c18b8ddf4"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_contraproposta.png",
+      "bytes": 158351,
+      "sha256": "39dda59a3afb1f76dadfd3149f7dad1eb0694c416b8cf5998ad4b931f773d062"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_expiracao.html",
+      "bytes": 12183,
+      "sha256": "8467e5ad2198957d48966cd76ce163a4b1b0e043663f267047da779c5fa72247"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_expiracao.json",
+      "bytes": 3113,
+      "sha256": "16dc1455540b1a642590a114c848d6cc3fac8de78877fceac280b8dd5bc4d421"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_expiracao.png",
+      "bytes": 169166,
+      "sha256": "89c8a1e3a6234291012cb532e08b0551b09d9e8bd3152faa9c11995f6f22415e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_propostas_ordenacao.html",
+      "bytes": 10349,
+      "sha256": "ab65558eebddc736f5b95de58e253910c3aa9b36eca586d16441e75b1fd1f728"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_propostas_ordenacao.json",
+      "bytes": 2862,
+      "sha256": "e220562f5eb169fbebd5f5c205ed1ea537a83c4aa305f4881eb40d52f8a66f09"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_propostas_ordenacao.png",
+      "bytes": 150048,
+      "sha256": "51dfc03b9f1703821a9d6260e63d79f8208a0721dac7434b9ae82d0d0ddbc500"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_selecao.html",
+      "bytes": 10681,
+      "sha256": "2978ceca857a6ba4b336f8493f02d059674cab0f607da09c0579455f310575b5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_selecao.json",
+      "bytes": 6189,
+      "sha256": "2e9aa94655417c0908194a383f50a1b50001c74d6bf2aca69f5bf9bc124f749c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_selecao.png",
+      "bytes": 172682,
+      "sha256": "3cc8dc0c22d175eb6ec6ce740e1e8d0ad396b9b2b88b33d85ca4b3ccd8a6a368"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_zoom200.html",
+      "bytes": 10430,
+      "sha256": "badf4f5d2a413985be51f339265c348195535aa132b5acfdf58907c78d672e4e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_zoom200.json",
+      "bytes": 5584,
+      "sha256": "401871f67c9fd5012ca4ecd07a15a2d89bf15721606cd3204eb26dee8e52931c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_negociacao_zoom200.png",
+      "bytes": 478780,
+      "sha256": "edd7e4b4486b6d28addbe73ec888e19782faffdb8b84ee169c647110f2743579"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_1440x900.html",
+      "bytes": 9422,
+      "sha256": "bc6d907b2e8506040e62bea6c3d7b6b06678786235acf9ad2cf9f910cb5141d2"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_1440x900.json",
+      "bytes": 5418,
+      "sha256": "c11e91c0fd9bd1605185fc62eac9a8b57df22edc8ff1693892e76465f03cca94"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_1440x900.png",
+      "bytes": 137337,
+      "sha256": "f6a52c4e5211b4d9ebc231f8c5582a0fcf87ca50b2999e7aa8f55cad8ac730af"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_320x844.html",
+      "bytes": 9422,
+      "sha256": "bc6d907b2e8506040e62bea6c3d7b6b06678786235acf9ad2cf9f910cb5141d2"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_320x844.json",
+      "bytes": 5296,
+      "sha256": "33a0183def7240a10d458a0fddc8a0442f4e36160ffbb57fc4af75101ee6bb88"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_320x844.png",
+      "bytes": 99036,
+      "sha256": "da3e5e71ab68f082e8ea412ae5a8949929921e271b4af914866ea478e9fde4d3"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_390x844.html",
+      "bytes": 9422,
+      "sha256": "bc6d907b2e8506040e62bea6c3d7b6b06678786235acf9ad2cf9f910cb5141d2"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_390x844.json",
+      "bytes": 5296,
+      "sha256": "6ab5bfb3d7ac0d2a6a41ef844a477c3abb1d3204e095f760abc913ae59199bb3"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_390x844.png",
+      "bytes": 100289,
+      "sha256": "c8f29fad4175d612695fd586d881e443715854fa63e954cc2b071cadd84b7206"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_768x1024.html",
+      "bytes": 9422,
+      "sha256": "bc6d907b2e8506040e62bea6c3d7b6b06678786235acf9ad2cf9f910cb5141d2"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_768x1024.json",
+      "bytes": 5417,
+      "sha256": "19bed22f837b6bd838b1b15d8aa0e772ea2a2148e95e89602e71927362a650b4"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_768x1024.png",
+      "bytes": 111323,
+      "sha256": "8e21673fc3702f067005b43b81ea45f7dfc86fdd329a5b5459374f7e24eb8a72"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_avisos.html",
+      "bytes": 9431,
+      "sha256": "3b4224eca4c1c909005549db3b1dd3992b2abd533088283060faed1cdb474899"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_avisos.json",
+      "bytes": 2786,
+      "sha256": "05c427f0d2f22ef5591b90c9f86f6c203ddc583106f9eff71d056ddc402faaac"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_avisos.png",
+      "bytes": 138923,
+      "sha256": "663f05fb2711b892948707a7a3697c3cac79672b825ca30f63ff14c98a3ac816"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_dados_financas.html",
+      "bytes": 9422,
+      "sha256": "bc6d907b2e8506040e62bea6c3d7b6b06678786235acf9ad2cf9f910cb5141d2"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_dados_financas.json",
+      "bytes": 5418,
+      "sha256": "c11e91c0fd9bd1605185fc62eac9a8b57df22edc8ff1693892e76465f03cca94"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_dados_financas.png",
+      "bytes": 137337,
+      "sha256": "f6a52c4e5211b4d9ebc231f8c5582a0fcf87ca50b2999e7aa8f55cad8ac730af"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_zoom200.html",
+      "bytes": 9439,
+      "sha256": "cbe9afe7a309fcbd357e81bb4b66dc45d4019487349d5b07a9ad78c84e7a9d15"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_zoom200.json",
+      "bytes": 5418,
+      "sha256": "c11e91c0fd9bd1605185fc62eac9a8b57df22edc8ff1693892e76465f03cca94"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_pedido_zoom200.png",
+      "bytes": 405240,
+      "sha256": "048e2d976ddafa77494ad956e93052cf0e88993343dbb6f369eedb50fd761486"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_1440x900.html",
+      "bytes": 10791,
+      "sha256": "e00576554cd0be9b91bf2254bcdc1db8fcad6034522f0600fd66458558f3859c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_1440x900.json",
+      "bytes": 5654,
+      "sha256": "a8216b531e1851bc1f9a5b00c8bcec2cb53a2d2e87f07860f2316a90a461b30d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_1440x900.png",
+      "bytes": 231848,
+      "sha256": "0c7e7336dc08ee090acf3afef4239f4ad081149f0f9464457589a31224d9b7d5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_320x844.html",
+      "bytes": 10791,
+      "sha256": "e00576554cd0be9b91bf2254bcdc1db8fcad6034522f0600fd66458558f3859c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_320x844.json",
+      "bytes": 5532,
+      "sha256": "b895296047cc78a9644722f77887da1d53aa6d54f6beddb7ff912fd8cacff2dc"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_320x844.png",
+      "bytes": 149567,
+      "sha256": "0bcc6ae5d978b87805bb42411bec7630432c7197285ca3f27593aa5e91a6ec46"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_390x844.html",
+      "bytes": 10791,
+      "sha256": "e00576554cd0be9b91bf2254bcdc1db8fcad6034522f0600fd66458558f3859c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_390x844.json",
+      "bytes": 5532,
+      "sha256": "2bcc61ff7d2b96cc762a9dc60d8fb38c49192273fc82eb35c58b0e481aae1211"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_390x844.png",
+      "bytes": 159163,
+      "sha256": "bfd9b32c068fb9c8c418b0e7368f61e54b7d4a059a27196b719bf4ec75236f15"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_768x1024.html",
+      "bytes": 10791,
+      "sha256": "e00576554cd0be9b91bf2254bcdc1db8fcad6034522f0600fd66458558f3859c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_768x1024.json",
+      "bytes": 5653,
+      "sha256": "3b29ca76ff11df0ee4fbcf8967dccd0f88008198da8bb7a11b14d45bcc17c88c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_768x1024.png",
+      "bytes": 179640,
+      "sha256": "758e91c6d18200761062a411d187a2a080d5dff95183bdc77911889428e77cc5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_zoom200.html",
+      "bytes": 10808,
+      "sha256": "b48c5700ddb683cb2ae6eca4b4b005d002c3c10c583da3549c39511dc4982d81"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_zoom200.json",
+      "bytes": 5654,
+      "sha256": "a8216b531e1851bc1f9a5b00c8bcec2cb53a2d2e87f07860f2316a90a461b30d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_rastreio_zoom200.png",
+      "bytes": 522873,
+      "sha256": "8ce1c21b937ba1b767a28a6c86b3c93072ffa4210e168f7595227da69831b341"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_tracking_dados_tempo.html",
+      "bytes": 10793,
+      "sha256": "2f7570349673aaff6c1a7a91bbf0e04605e5c7de33edc89ab764a8ee81611bef"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_tracking_dados_tempo.json",
+      "bytes": 3199,
+      "sha256": "7ed668263e0d0926b0e134e836a275441ce2babd2756c8c164cf99cbade7b92e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_tracking_dados_tempo.png",
+      "bytes": 244531,
+      "sha256": "b5fa423931192cda4cba51d797290ea16cf69193d56632cdcebf34e8d2f08403"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_tracking_mapa_documentos.html",
+      "bytes": 9570,
+      "sha256": "0f157da107f2b3bfb16a9532c6aafa560e52d7199931ab57bd6f364b33786dc1"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_tracking_mapa_documentos.json",
+      "bytes": 3146,
+      "sha256": "63bad9dcd72142a69a5abba80ff3f63935cc5c1fbbfb5f89e3c9c782d592f9f0"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_tracking_mapa_documentos.png",
+      "bytes": 158892,
+      "sha256": "86011e81abfff3a26d94a212e44ec088d850fd34d512b70ebfde02625340c3e6"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_tracking_ocorrencia.html",
+      "bytes": 11594,
+      "sha256": "f08bea5974fc537cc76e8c8694193ab7bd3253a314d11422f31ffae0b8e2cc8c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_tracking_ocorrencia.json",
+      "bytes": 7115,
+      "sha256": "15703f45daad34a48e42a27b8c32213e0baf5762af43298e4d97058059976e0b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_tracking_ocorrencia.png",
+      "bytes": 263839,
+      "sha256": "b48fd038e9919f6055b82a4027ae8cf1e341a4e7101049ac9c0beb70de5161a6"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_dashboard.html",
+      "bytes": 8926,
+      "sha256": "084830122fb6b9ab74f8b1272ee80b7d3c05254ae057a8b6633c9b4a67c2bd27"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_dashboard.json",
+      "bytes": 2712,
+      "sha256": "bac6d2959b35671965aa6f148fa5d9f09bd7c4700f1a707b116874ded61314bd"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_dashboard.png",
+      "bytes": 121846,
+      "sha256": "46d3e8a361c520ca47c9e188a9d9f508c7602db6901cbb1c6fab3c42dfe15f3b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_demanda.html",
+      "bytes": 9825,
+      "sha256": "8ec679c0a9955740172537b9982973400102545c1c031c0f360009f078cea515"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_demanda.json",
+      "bytes": 2465,
+      "sha256": "3a60b0b426d205c371aad2c980979f37956146e4f377acf5c2d9b15663f24447"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_demanda.png",
+      "bytes": 123744,
+      "sha256": "56a8edd0b893e0f9c4950dc768f8e04b83197807ed29b65dd0c4ff432feb6a0e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_fornecimentos.html",
+      "bytes": 8169,
+      "sha256": "93f17079d3e7343516ffe7f80f09eb05cc56e11d131d2ff05b7e64a1144bec8d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_fornecimentos.json",
+      "bytes": 2015,
+      "sha256": "681f69b1357b59e2164a242638f09335d89d97d282cb2a34fd00adaa8c288c77"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_fornecimentos.png",
+      "bytes": 92884,
+      "sha256": "06aa05ce8b17364624f3965401bef9b5f4422e49568bd48d43873a7503f8e30e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_fretes.html",
+      "bytes": 7772,
+      "sha256": "3b0f9a59c6aea1920f63191606085d34205d1af7f8ef111319d148905186ec31"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_fretes.json",
+      "bytes": 1895,
+      "sha256": "6cf3bb6e09c570656cd095889f1a2945eb4674b5d9d1644ca66fc78e8da89829"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_fretes.png",
+      "bytes": 93440,
+      "sha256": "271c464676538687fa91487cf299e49239f93505c5e7b200216d672cfa5e1238"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_negociacao.html",
+      "bytes": 7843,
+      "sha256": "0f6554be842cb4e43044a3a0f35566ecf7d1b0cc6ac307deccec4789afe113b9"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_negociacao.json",
+      "bytes": 2389,
+      "sha256": "51bd04a99bb75fb66d77d14ff7baf40a127827c6b46c2f7dcef1a8ed65359aa1"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_negociacao.png",
+      "bytes": 120710,
+      "sha256": "d48bea59cef6fdfc455094d8daab2479a145bc058fda285c1f24cac825e32dd5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_pedido.html",
+      "bytes": 8196,
+      "sha256": "5e0ed21ee3abdb98bf2eeb33b81bda9f9860bdcda50a4c3f43173c9e08cb4dc2"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_pedido.json",
+      "bytes": 2591,
+      "sha256": "05d801f9a281e46ebc2cd74047f1eb355cfbc5682832855cab27ef58897d88e2"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_pedido.png",
+      "bytes": 127006,
+      "sha256": "a7d97bc8234828df4b362613c6bc67257e0c33d6d6fdd799010ab3096123d3f6"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_rastreio.html",
+      "bytes": 9755,
+      "sha256": "1e9db6810cd5516e9ff4356a43212c09a1b35db53c4ddfe6129bfb294b64d0d2"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_rastreio.json",
+      "bytes": 2870,
+      "sha256": "1e2f934819d6cf50bb4c217e4f5b60815e0314f9520fe05c8d02017f915331d6"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-06-45-154Z_vazio_rastreio.png",
+      "bytes": 221775,
+      "sha256": "5d720e43cda5b0a65ddfd9fcf43dc2183afe24bd0d50c8afce9a7d4d51a9810e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_dashboard_dados.html",
+      "bytes": 13019,
+      "sha256": "ba4b37f38d8274b6037ef8d060ccb13b828d48cfd3e725505025131b04bb7164"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_dashboard_dados.json",
+      "bytes": 5607,
+      "sha256": "b3ad92e537c22fce91dc9541ec551f1e604792bf21a87d58584c65a10524b698"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_dashboard_dados.png",
+      "bytes": 167002,
+      "sha256": "125f6b674d8aaa9dcc7c2611600be00ba7c7255718b74aa40f08ec9e5f9b1bb6"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_fornecimento_formulario.html",
+      "bytes": 11877,
+      "sha256": "aecef71a845acad343b0abbca95c6a0828a455d03b90dbe68dae1c7f3bc508dc"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_fornecimento_formulario.json",
+      "bytes": 5505,
+      "sha256": "f17af34301fdb545bd7a10f6320ab9f97b01eb4b5bc684c5ba8b536f025dd934"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_fornecimento_formulario.png",
+      "bytes": 144694,
+      "sha256": "d20a3e3e263b15da8c48fe2ae5cd855159475a9f16724b1d3a395de88abecf00"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_fretes_envio_falha_duplo.html",
+      "bytes": 15885,
+      "sha256": "6ca091c18ab849ce253f2fa1aee8d1aaf2e0e00e667d841cd5101c7fab8d7ac3"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_fretes_envio_falha_duplo.json",
+      "bytes": 6201,
+      "sha256": "57cb610bd49efdbe590a0c93a0d07865698a40d57cf27c99679cccc12a8e5c4e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_fretes_envio_falha_duplo.png",
+      "bytes": 230581,
+      "sha256": "ce2665ddafdffd9f275d97a6756d72ad58ee4503986d669148d7bf0cc2ca8731"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_navegacao_shell.html",
+      "bytes": 11885,
+      "sha256": "797e7dad1c6d407748fef026af762c32a5f8f02c971a23048d81a90a9a6e2e6a"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_navegacao_shell.json",
+      "bytes": 6085,
+      "sha256": "b1e0c53b3042fc39a07031287c92795731fe32b81a44eb78732eb96bd6609868"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_navegacao_shell.png",
+      "bytes": 141835,
+      "sha256": "8401de9e1718fb53b537abe1b062a591b6140bdbc5699876e7560de82236ed95"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_negociacao_expiracao.html",
+      "bytes": 12446,
+      "sha256": "5a867a0ed65e0db759a94fad54b6cac6031a007490bf88e9c9002c6d217a9151"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_negociacao_expiracao.json",
+      "bytes": 3577,
+      "sha256": "581bfbd9dde89df7c9e9ec9959b94a82d645039fb1f13c81f967446dc0cd5f32"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-09-23-845Z_negociacao_expiracao.png",
+      "bytes": 184737,
+      "sha256": "93b14e75ec0b011a4117222856364b729c6b7a353de19d24cb5270f87475341d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_conferencia_exata_fixtures.html",
+      "bytes": 10791,
+      "sha256": "e00576554cd0be9b91bf2254bcdc1db8fcad6034522f0600fd66458558f3859c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_conferencia_exata_fixtures.json",
+      "bytes": 5654,
+      "sha256": "a8216b531e1851bc1f9a5b00c8bcec2cb53a2d2e87f07860f2316a90a461b30d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_conferencia_exata_fixtures.png",
+      "bytes": 231848,
+      "sha256": "0c7e7336dc08ee090acf3afef4239f4ad081149f0f9464457589a31224d9b7d5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_datas_fuso_dispositivo.html",
+      "bytes": 10349,
+      "sha256": "91b1ebbaf5a2844d2c91add2c937cd73a18ec4ea014f036dfce7191f286b2440"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_datas_fuso_dispositivo.json",
+      "bytes": 2862,
+      "sha256": "9c3df494336b787dd48c72960fe7bc66982896eba865804d606a1338121e7cb1"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_datas_fuso_dispositivo.png",
+      "bytes": 149717,
+      "sha256": "f21aa3a9405f05c03ead9b6cd4df4c5eb61302bf3ffbe31a29c943b25c8d8a98"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_empate_propostas.html",
+      "bytes": 10349,
+      "sha256": "e534269e7aec19f8bf04463b515a438436972271bb2fbe513b05e65065cf350d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_empate_propostas.json",
+      "bytes": 2862,
+      "sha256": "b888ca1de814b475bc53d27ca4f062373db4b1d1477af2fdacfaea83f76dd24e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_empate_propostas.png",
+      "bytes": 150007,
+      "sha256": "85e28bd0f035e02071c3b3bae175b42f27dcf3ec436da93aae2ab83ea81ec31c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_empate_propostas_fixture_controlada.html",
+      "bytes": 10349,
+      "sha256": "e534269e7aec19f8bf04463b515a438436972271bb2fbe513b05e65065cf350d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_empate_propostas_fixture_controlada.json",
+      "bytes": 2862,
+      "sha256": "b888ca1de814b475bc53d27ca4f062373db4b1d1477af2fdacfaea83f76dd24e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_empate_propostas_fixture_controlada.png",
+      "bytes": 150007,
+      "sha256": "85e28bd0f035e02071c3b3bae175b42f27dcf3ec436da93aae2ab83ea81ec31c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_fuso_America_Los_Angeles.html",
+      "bytes": 8177,
+      "sha256": "322be2d5ccf28d4cfd862afd1b85f1d5b41ca93c94b6456ef9248072f9c0e96b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_fuso_America_Los_Angeles.json",
+      "bytes": 4403,
+      "sha256": "4abfbcdeaafe4c6b5f3efef48875ff67468af6a1430f94d769483c074994c063"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_fuso_America_Los_Angeles.png",
+      "bytes": 114574,
+      "sha256": "66ccf47d4bd59595cd788b5aa1869f6e662319956fd9e1106ab089b6b4afb57d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_fuso_Asia_Tokyo.html",
+      "bytes": 8177,
+      "sha256": "322be2d5ccf28d4cfd862afd1b85f1d5b41ca93c94b6456ef9248072f9c0e96b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_fuso_Asia_Tokyo.json",
+      "bytes": 4403,
+      "sha256": "4abfbcdeaafe4c6b5f3efef48875ff67468af6a1430f94d769483c074994c063"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_fuso_Asia_Tokyo.png",
+      "bytes": 114574,
+      "sha256": "66ccf47d4bd59595cd788b5aa1869f6e662319956fd9e1106ab089b6b4afb57d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_counter-form.html",
+      "bytes": 10594,
+      "sha256": "b613e9673f21b3683613300939102647b81f2ff803c8781b19028e2861ecdb86"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_counter-form.json",
+      "bytes": 6101,
+      "sha256": "cdc313a66b84fb42ab1d744cd3bc7e8b49b3c543beeec765a9752ef6a8f68870"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_counter-form.png",
+      "bytes": 171057,
+      "sha256": "66511d246c1bda9d5bd787d5a68740699e7b0937f37fa54afb9f57934174789e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_demand-form.html",
+      "bytes": 6602,
+      "sha256": "807eed1f78f9452d6c544b02b0a9da097f8eec101445add3f59504a4c0142b4e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_demand-form.json",
+      "bytes": 2559,
+      "sha256": "7a045c75dfb1f1ce736e30aa290f2192c72ca90963f34a604b18e832f8949b1d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_demand-form.png",
+      "bytes": 97509,
+      "sha256": "f120a25a30e32ff57f5ad0dc8116fa97f2f09a23faa26459269413501c996a5d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_falha_todos_formularios.html",
+      "bytes": 11007,
+      "sha256": "e14ddcd17be34e0e43030718e5fef5cd71ef5724c216a58da7fde75ecfe98864"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_falha_todos_formularios.json",
+      "bytes": 6217,
+      "sha256": "c1a51c298aa2448a4f4644bb0d1b1e699449aeb89d61a3fc8489b3e391ca1b02"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_falha_todos_formularios.png",
+      "bytes": 252843,
+      "sha256": "ae7d836a93aa9ed57619b2aa23cb6d93d93e671d7694b8c65558d2425d4bd818"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_incident-form.html",
+      "bytes": 11007,
+      "sha256": "e14ddcd17be34e0e43030718e5fef5cd71ef5724c216a58da7fde75ecfe98864"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_incident-form.json",
+      "bytes": 6217,
+      "sha256": "c1a51c298aa2448a4f4644bb0d1b1e699449aeb89d61a3fc8489b3e391ca1b02"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_incident-form.png",
+      "bytes": 252843,
+      "sha256": "ae7d836a93aa9ed57619b2aa23cb6d93d93e671d7694b8c65558d2425d4bd818"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_quote-form.html",
+      "bytes": 15885,
+      "sha256": "6ca091c18ab849ce253f2fa1aee8d1aaf2e0e00e667d841cd5101c7fab8d7ac3"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_quote-form.json",
+      "bytes": 6201,
+      "sha256": "57cb610bd49efdbe590a0c93a0d07865698a40d57cf27c99679cccc12a8e5c4e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_quote-form.png",
+      "bytes": 230581,
+      "sha256": "ce2665ddafdffd9f275d97a6756d72ad58ee4503986d669148d7bf0cc2ca8731"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_supply-form.html",
+      "bytes": 11794,
+      "sha256": "e979ccb1c044421c3ab7833b4234b87a377b8bce27f11d03f9d887de584215a5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_supply-form.json",
+      "bytes": 5337,
+      "sha256": "f64aa1e226504f617dcb497786c0c0876848fd50b0f6a231c67ea0558730b232"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_loading_supply-form.png",
+      "bytes": 144694,
+      "sha256": "d20a3e3e263b15da8c48fe2ae5cd855159475a9f16724b1d3a395de88abecf00"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_navegacao_shell.html",
+      "bytes": 11338,
+      "sha256": "d33aa3832da8b998c7b706ac99f28668dcec74c4fa780fca5f146f2f9c6fb44b"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_navegacao_shell.json",
+      "bytes": 4776,
+      "sha256": "ae796a165bf14fd73176c8dfbe0874f6fe83f6adbdf221d97bce769a02d24368"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_navegacao_shell.png",
+      "bytes": 122260,
+      "sha256": "51e73bbe60f63e3bf61eb184a5da77406c28e8e014de4c76c284ae44787cfd47"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_vazios_perfis_e_limpeza.html",
+      "bytes": 13040,
+      "sha256": "f9d9fee910bfc5144091e527ccd1c45b1ba5306fc445429975f42da8e6387313"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_vazios_perfis_e_limpeza.json",
+      "bytes": 5651,
+      "sha256": "2359501a43280f7c6f907c106d270f3d5e8229a3348de6c6cab11e891cffa316"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-11-31-836Z_vazios_perfis_e_limpeza.png",
+      "bytes": 167002,
+      "sha256": "125f6b674d8aaa9dcc7c2611600be00ba7c7255718b74aa40f08ec9e5f9b1bb6"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_complementos_shell_labels_teclado.html",
+      "bytes": 13019,
+      "sha256": "ba4b37f38d8274b6037ef8d060ccb13b828d48cfd3e725505025131b04bb7164"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_complementos_shell_labels_teclado.json",
+      "bytes": 2910,
+      "sha256": "b7a500cd172302eef30d2a39f613ff58ec3ff42dbaf63aa9bf712709bdc071e7"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_complementos_shell_labels_teclado.png",
+      "bytes": 167038,
+      "sha256": "177a3c13be9b7d2f478736a03b089c8753959ab6aa702e1aa57ab499b65ddd07"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_payload_demanda_unica_sem_recorrencia.html",
+      "bytes": 6583,
+      "sha256": "cec610d42822b7ac0cd9bfb26a6db56ebaedd6d468cdddec73526f2a0c7806c2"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_payload_demanda_unica_sem_recorrencia.json",
+      "bytes": 3377,
+      "sha256": "349e2ba3e7133a94434b952c8edc0e960ea09da02d85ec846b7b9a9be475998c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_payload_demanda_unica_sem_recorrencia.png",
+      "bytes": 83543,
+      "sha256": "a03f5b91d8f4f88da1df9a667f396cd80cef95c23e0cde9acbede9fb9873e485"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_relogio_2025-09-23.html",
+      "bytes": 10791,
+      "sha256": "965193e428c46c9d3d52a21d71be596d51268677a5d4f9c43653c734864dc2e0"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_relogio_2025-09-23.json",
+      "bytes": 5654,
+      "sha256": "46c9052a8cfe21aec714b4e5abd992a034524fa949867695ec736b38141485ab"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_relogio_2025-09-23.png",
+      "bytes": 231881,
+      "sha256": "9128018aadc4dab354eda443a8f559360e22db71d998dd95dadb2843873ab3be"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_relogio_2025-09-25.html",
+      "bytes": 10788,
+      "sha256": "0d158bdbdbee9e52d1a5e8ce95f4bafbea12049cd98c10137808b39abac3994f"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_relogio_2025-09-25.json",
+      "bytes": 5648,
+      "sha256": "2e770b8bd728b4233d4b52e20a5aa65c1f9b5f91589827a1eac29dc32add2feb"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_relogio_2025-09-25.png",
+      "bytes": 231564,
+      "sha256": "882a4cfcf70fe3500bc573ac8f798316f4f5a24b761bef80dd56d18dc9c5560f"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_tracking_relogio_atraso_avanco.html",
+      "bytes": 10788,
+      "sha256": "0d158bdbdbee9e52d1a5e8ce95f4bafbea12049cd98c10137808b39abac3994f"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_tracking_relogio_atraso_avanco.json",
+      "bytes": 5648,
+      "sha256": "2e770b8bd728b4233d4b52e20a5aa65c1f9b5f91589827a1eac29dc32add2feb"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-14-44-174Z_tracking_relogio_atraso_avanco.png",
+      "bytes": 231564,
+      "sha256": "882a4cfcf70fe3500bc573ac8f798316f4f5a24b761bef80dd56d18dc9c5560f"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-15-50-682Z_complementos_shell_labels_teclado.html",
+      "bytes": 15977,
+      "sha256": "e3b34bf2e5cd8bcde25a283779e3525911104786b5ae6f6fae5acfbedd3abaa0"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-15-50-682Z_complementos_shell_labels_teclado.json",
+      "bytes": 7262,
+      "sha256": "9c958adc790ecd443ac901bd840066d1cb1fea0ffe9ea11c21eef169f516d495"
+    },
+    {
+      "arquivo": "evidencias/avaliador/2026-10-26T20-15-50-682Z_complementos_shell_labels_teclado.png",
+      "bytes": 217198,
+      "sha256": "e87f10189bff13425d6a8f7a40e58550559b77986b6573a33e5324bc95ee7e56"
+    },
+    {
+      "arquivo": "evidencias/avaliador/COMANDOS_AVALIACAO.md",
+      "bytes": 3642,
+      "sha256": "ccf1d88106bd12d7c1bbe2cee5e996c60f0f5b653b89ceb1d956f05f15ac078d"
+    },
+    {
+      "arquivo": "evidencias/avaliador/VERIFICACAO_ENTREGA.json",
+      "bytes": 544,
+      "sha256": "164730dd87ed2f6ae2387ab11d39f49bbdc34d85f430e099bc6089f85b762559"
+    },
+    {
+      "arquivo": "evidencias/avaliador/auditoria_dom_complementar.json",
+      "bytes": 1486,
+      "sha256": "52231c65db2d7cfa65dc2cff5f2590880dccec90b2a6ca786d5b355e88bd2189"
+    },
+    {
+      "arquivo": "evidencias/avaliador/baseline_pos_avaliacao.json",
+      "bytes": 2563,
+      "sha256": "d539557e652de8c407cde95e15b85e786cbf1cc569478aec40ebd4b7714f1410"
+    },
+    {
+      "arquivo": "evidencias/avaliador/baseline_pre_avaliacao.json",
+      "bytes": 6785,
+      "sha256": "baf32241d2682dbe5532ff8a9a98a244730e56c4fd261fd75f82c38daf27b7cb"
+    },
+    {
+      "arquivo": "evidencias/avaliador/bootstrap.html",
+      "bytes": 11898,
+      "sha256": "934afbaf9355981314d4107861bd87af890755f6682e106f3ae7e6b3b605e245"
+    },
+    {
+      "arquivo": "evidencias/avaliador/bootstrap.json",
+      "bytes": 6098,
+      "sha256": "e7143f8a45a28ba8775e18e584cf8ebdc9bbc539a126d3ab31e7a499091c1de4"
+    },
+    {
+      "arquivo": "evidencias/avaliador/bootstrap.png",
+      "bytes": 141835,
+      "sha256": "8401de9e1718fb53b537abe1b062a591b6140bdbc5699876e7560de82236ed95"
+    },
+    {
+      "arquivo": "evidencias/avaliador/bootstrap_trace.zip",
+      "bytes": 201061,
+      "sha256": "f7aa17004f4950834b21e6c2aa440454bdabadb2bf886eb9bf93e8017bdee985"
+    },
+    {
+      "arquivo": "evidencias/avaliador/dominio.json",
+      "bytes": 58889,
+      "sha256": "4e1713dd2f15b8aadc32c3a8315dfc5be54b458ec5f6907fc033c0071b77ecf5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/dominio_tentativa01.json",
+      "bytes": 59487,
+      "sha256": "702936d1faa6a68b5906e1750a5388e90e29070081c998d2dd07ce1862282cba"
+    },
+    {
+      "arquivo": "evidencias/avaliador/eventos.jsonl",
+      "bytes": 11259,
+      "sha256": "db738f51769520a290f4f59d962d8bc9c2072084e7ba95c5b0ecb760e3fd4581"
+    },
+    {
+      "arquivo": "evidencias/avaliador/fixture_empate_propostas.json",
+      "bytes": 18050,
+      "sha256": "e657316db2edc264fd76c80c93899a6a2bfa2ce3c13101e30210d6b6b2398f9a"
+    },
+    {
+      "arquivo": "evidencias/avaliador/indice_capturas.csv",
+      "bytes": 25811,
+      "sha256": "b33b314b030eb1243aa18f51b48015f406d0546c52ff547ca248dffe07aecb42"
+    },
+    {
+      "arquivo": "evidencias/avaliador/indice_capturas.json",
+      "bytes": 63510,
+      "sha256": "e05faa14edd9fdf8f879855ff27e1832a96218b8d957bc0e44f002c5236c6235"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-06-45-154Z.json",
+      "bytes": 458889,
+      "sha256": "aec1d9d150d37048023e9d98273dbdec177939a81950cd27ba0da6e58e29b941"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-06-45-154Z_trace.zip",
+      "bytes": 46760988,
+      "sha256": "0d9a0d99825a2c6a9ce01de975386a619cc21b158214c07f1d403cd7a1c0e625"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-09-23-845Z.json",
+      "bytes": 86174,
+      "sha256": "883a4c6b2fdaf066ba52d65ae90457e17c933add94a768660568284974f8ac3c"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-09-23-845Z_trace.zip",
+      "bytes": 18375238,
+      "sha256": "28fbe9b10c15dd6cd928c057de2ff482a8712df61ec2ed65079be040814ddd47"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-11-31-836Z.json",
+      "bytes": 77093,
+      "sha256": "04ee006d80a41da61b6d5e966020745da0f5ce4d70665132bca15d5ef5f8a853"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-11-31-836Z_trace.zip",
+      "bytes": 13081545,
+      "sha256": "4090518b4d49fb977dc86c1c0e6fa2c7b51d6e7a91eb3181f5b8f3068eddacec"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-14-44-174Z.json",
+      "bytes": 23671,
+      "sha256": "9c96fe4fdd6dc0aa224929f511bb20049833eba1859c70474c78599c129a1783"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-14-44-174Z_trace.zip",
+      "bytes": 2026826,
+      "sha256": "48784ea004215272a8389cb238be8025692134c7c0beba96f9e122a41e277c9e"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-15-50-682Z.json",
+      "bytes": 20828,
+      "sha256": "ccf94c6b71203fcf2e77e8da98b86006982fadeb4abc2a7c3c9f43adc6e4aaef"
+    },
+    {
+      "arquivo": "evidencias/avaliador/navegador_2026-10-26T20-15-50-682Z_trace.zip",
+      "bytes": 2186499,
+      "sha256": "41a2f04830be8ee9bcee4eea7a039ade73f8ab4ee8693916b86b14730c1d9777"
+    },
+    {
+      "arquivo": "evidencias/avaliador/payload_demanda_unica_observado.json",
+      "bytes": 335,
+      "sha256": "a610ef36391c22dde9559aaaeb3a5d4bb3eeaae4855f7b53aa300196db30c405"
+    },
+    {
+      "arquivo": "evidencias/avaliador/preparacao.json",
+      "bytes": 2456,
+      "sha256": "d9c1ac738966bcb24d3a3a7016b422fce4c65688428a6ae0dde2c9c163762bcb"
+    },
+    {
+      "arquivo": "evidencias/avaliador/produto_antes.json",
+      "bytes": 1200,
+      "sha256": "727f740529f5cdc5d9c73585a8b736384247ac1c387bed2348902548386fc8a5"
+    },
+    {
+      "arquivo": "evidencias/avaliador/produto_depois.json",
+      "bytes": 891,
+      "sha256": "e22ce431d9804c4ce8391250e9c9387c96dc74471907845859bbfec705a6e611"
+    },
+    {
+      "arquivo": "evidencias/avaliador/rede_e_erros.json",
+      "bytes": 86,
+      "sha256": "a2460572706d78fcbf88e85ca2d9fcbc59f89d4d8fe1f65575b25c00022760b8"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/PLANO_AVALIACAO.md",
+      "bytes": 5476,
+      "sha256": "bf721ebdd505e49ae9073537be1f7ae5adfc02413e287de48dbca515d2129baf"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/README_REPRODUCAO.md",
+      "bytes": 3868,
+      "sha256": "f48b30fcf5ff9c800caf3942e1c524d4632cc8842b640613054743209a1c7864"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/adjudicar.py",
+      "bytes": 24369,
+      "sha256": "5c5a75eb32fbf0788746628df62e298f46bd00e0c85612647cf97f7059ef057d"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/ajustar_instrumento.py",
+      "bytes": 1765,
+      "sha256": "fe654356f02523f2939a442220b9df32526d41781c852b3742180571770fc6fd"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/ajustar_instrumento02.py",
+      "bytes": 1412,
+      "sha256": "df16ad3ff820b4c7b6c73723abdaf4616696c0033935ee00de58af8c4c271014"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/ajustar_instrumento03.py",
+      "bytes": 912,
+      "sha256": "5990c5b502667991a7f1361ecd25316d5b062b8eeebc41aac51169def510e888"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/ajustar_instrumento04.py",
+      "bytes": 997,
+      "sha256": "b7da339f986f7b908cefd66401c632495e5013203485e4d9eb2b8070a92838a3"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/bootstrap.cjs",
+      "bytes": 949,
+      "sha256": "f9e0a0360fdc8647b66e0e4c7e234b4241cf915166a502fecbf174660b003f76"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/consolidar.py",
+      "bytes": 1673,
+      "sha256": "aa16f5229b7fafdaf48614cc35584bfb56eff7d79ed9b01c8af7cfd5c0282d8d"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/dominio.mjs",
+      "bytes": 8508,
+      "sha256": "bc48f934797939d53fe75525ce099e233e2ce256f8109c8bdac603e397574ee8"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/entregar.py",
+      "bytes": 5581,
+      "sha256": "f946ac6e31a3aeda3c0b3c060d4cb4b3b7c23ecaa6e46b5e478b8382878235e0"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/harness.cjs",
+      "bytes": 4168,
+      "sha256": "337a9c7150f5f1680f81b01c00fa9878c5331ca3ce9154a675aa9f1ca65a0951"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/navegador.cjs",
+      "bytes": 54865,
+      "sha256": "672fd1d19e11f5c2b2f227c230d7b87bfdd9fb299fc2d3c03aaca6e5ce34d197"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/package.json",
+      "bytes": 259,
+      "sha256": "d59cd7d2b444e5eb19962ce3af9a31d71600b3bb63358e6c46f3471e22139210"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/preparar.py",
+      "bytes": 2807,
+      "sha256": "d75eb7f53fdbd3ae5c3ae0fb410112a4b70d76accda313c71e3ed345007e422e"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/verificar_entrega.py",
+      "bytes": 3355,
+      "sha256": "ed1f6bbb5e064b253cf31fc45414edec7b9bda48d235df511d275bceced07465"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/versoes/navegador_tentativa01.cjs",
+      "bytes": 40620,
+      "sha256": "a5ff0455bd84578de32d8f2d5da7f11442c324d7b931fbd1aa2ba89d6bc0eafe"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/versoes/navegador_tentativa02.cjs",
+      "bytes": 40848,
+      "sha256": "28e8a1e25e7aefcc82653eba5a851c38e9eede07762088d1de9b4dc30631138b"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/versoes/navegador_tentativa03.cjs",
+      "bytes": 40902,
+      "sha256": "d997a956f3101d1efb518ce6b74cb8144f63d354715373c5ab95c06b6c63223e"
+    },
+    {
+      "arquivo": "instrumentos/avaliador/versoes/navegador_tentativa04.cjs",
+      "bytes": 54594,
+      "sha256": "b9460a08ddc400f4b962d2b3f10e9d00db577b500c51a18472387d06ef2d4344"
+    }
+  ],
+  "total": 323,
+  "total_bytes": 100742188,
+  "nota": "Manifesto não inclui a si próprio. Produto e entrada possuem manifestos próprios conferidos."
+}

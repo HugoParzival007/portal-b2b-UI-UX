@@ -1,0 +1,44 @@
+{
+  "versao": "1.0.0",
+  "html_original_sha256": "b46715dc4af8c6219ff2a69fe0dc93181c209515d45f47b052e22bf35f597488",
+  "browser": "151.0.7922.34",
+  "inicio": "2026-10-26T13:04:46.722Z",
+  "fim": "2026-10-26T13:05:04.758Z",
+  "node": "24.13.1",
+  "vite": "8.3.5",
+  "playwright": "1.62.1",
+  "build_real": true,
+  "npm_ci_real": true,
+  "vistas": 9,
+  "resolucoes": [
+    [
+      1440,
+      900
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "comparacoes_visuais": 74,
+  "pixels_diferentes": 0,
+  "comparacoes_dom_estado": 114,
+  "erros_console": 0,
+  "assets_falhos": 0,
+  "qa_humano": false,
+  "github": {
+    "autenticacao_disponivel": true,
+    "repositorio_destino": null,
+    "push_executado": false
+  },
+  "vercel": {
+    "projeto_vinculado": false,
+    "deploy_executado": false,
+    "url": null
+  },
+  "relatorio": "evidencias/2026-10-26T13-04-46-721Z/RESULTADO.json"
+}

@@ -1,0 +1,2811 @@
+{
+  "tipo": "AVALIACAO_AUTOMATICA_EXPLORATORIA_66",
+  "versao_instrumento": "2.0.1",
+  "versao_produto": "1.2.3",
+  "rodada": "avaliacao66-2026-10-26T11-34-10-029Z",
+  "inicio": "2026-10-26T11:34:10.033Z",
+  "avaliador": {
+    "tipo": "SCRIPT_AUTOMATICO",
+    "nome": "Executor A/B dos 66 critérios",
+    "qa_humano_independente": false
+  },
+  "aprovacoes_presumidas": false,
+  "baseline_anterior_execucao": {
+    "sha256": {
+      "Portal_B2B_Demonstracao.html": "e359aa1a83380892ce0d0bff79dd2f6ee452a7ec6cbb41cb70e5e0d962f7bd4d",
+      "src/app.js": "3ddfbf23ab67a693641ce671fe5b63280a394f884b0a24490d922f36763f4eab",
+      "src/model.mjs": "a5b5a1c88377ad1297761d77fb22c3fd3513d02be6cda3ee0cf95707109c013c",
+      "src/style.css": "ad4975ac6e358d63064cc8f9a3e0ad87a8aae8c086490d90cfd80acae6e291c0",
+      "src/fixtures.json": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962",
+      "package.json": "37a3b04c307b87bda55d19d462ffd495bd238a8aba302151bff7a53ca3e9ff1b",
+      "servir.py": "5a0a02fdca3741762ddadad754c4a8b4ce2a48d7f8133635ae3e5c07a646fb9b",
+      "tests/avaliacao66/runner.mjs": "2662405afd47fa0bcf1d66991b3440a7012c1874651222a2bd1f69a172d75a2b",
+      "tests/avaliacao66/cases.mjs": "1a651807916a0ae7e0c3e3fbc088c8ea6979b7c0a2beff6ca288645c8025e815",
+      "tests/avaliacao66/scoring.mjs": "7666fdfb661c0a190769feb04e4293480f4ab5db24e7802847be89ffc8b389c2",
+      "tests/avaliacao66/criterios.json": "52d46a82b80676d5e96257ac9683eaa85b412d48cf354a83907c998b7cb75159",
+      "tests/avaliacao66/inventario-original.csv": "17fce127ecdcd029b2a0fa03faeb642a8cf7b9178924add42b595e960267864e",
+      "tests/avaliacao66/rubricas-originais.md": "2757e11d17fd7f3a07dae32bc6c3717262c35dcb3bbb219d79c6949d55dd2a8e",
+      "tests/avaliacao66/contratos-originais.md": "5b27efd3286492e9e78970195d3932df7931bcc10d136b53b0cd51dfa6b64401",
+      "tests/avaliacao66/fixtures-oraculo.json": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962",
+      "tests/avaliacao66/configuracao-formal-original.json": "71b11eff1b6dd1b83e1f2c93363bdead22ed8552205731d3dbb9e3a11f8de555",
+      "package-lock.json": "503e2ec4fb5f6350db430644d76856dbecae21394784bb309447e3a7300f1f73",
+      "tests/avaliacao66/scoring.test.mjs": "601e183a74689948036787129a22b6a8bf0dca6a15e3acce2e00f03877a103ce",
+      "tests/avaliacao66/protocolo-original.md": "6b744eeaa64c37b227d9cce0767670c17c30c06ae0f3d44679e8c0cb3b2107c3",
+      "INSTRUCOES_AVALIACAO_66.md": "c4c28b544d575f23b92a248128bdb803e998748a5e7c6af5d6e35c64c8aa4573",
+      "EXECUTAR_AVALIACAO_COMPLETA_WINDOWS.cmd": "e9c4cba782152e1af965b70665438e874bc8d53ee40d1b916a4b23f9abb2e437",
+      "tests/avaliacao66/referencias/portal_b2b_01_dashboard.png": "fc72c48ebeeaf7909ef84f8617eccd5054fac6536c36fe028c5be53d1ba97cb0",
+      "tests/avaliacao66/referencias/portal_b2b_02_fornecimentos.png": "879114142bfd34f9b0893daef10eb145ff5e85c45d2096e206dabd5b9875dbde",
+      "tests/avaliacao66/referencias/portal_b2b_03_demanda.png": "71ef020aff4c6a904e46c3f249cad363e24f69ca17052dcd16235fbdf159baa8",
+      "tests/avaliacao66/referencias/portal_b2b_04_negociacao.png": "6f87ad4c2b4c8f521e4ec52d18f261cd494de0a30b48ed0f9b7dbf7a6558e5aa",
+      "tests/avaliacao66/referencias/portal_b2b_05_pedido.png": "3278da1c8621255c0377dd733225e98225cb1e044f84ceea5c8e0de497e8b859",
+      "tests/avaliacao66/referencias/portal_b2b_06_fretes.png": "655d57649a1a5b0af673b73215e8ae0a028b6852af9d6bbbbcd3d11ab9da7c5f",
+      "tests/avaliacao66/referencias/portal_b2b_07_rastreamento.png": "158015818e13aa3b6df693f9102d6543884dbce1eeba8753f2ad163ed774b9c6"
+    },
+    "aprovada_por_humano": false
+  },
+  "ambiente": {
+    "node": "v24.13.1",
+    "so": "win32",
+    "so_release": "10.0.26300",
+    "arquitetura": "x64",
+    "browser": "151.0.7922.34",
+    "playwright": "1.62.1",
+    "axe": "4.10.3",
+    "python": "C:\\Users\\Hugo_eonix\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
+  },
+  "N": 66,
+  "alteracao_requisitos": false,
+  "alteracao_software": false,
+  "arquivos_copiados_antes_execucao": [
+    "Portal_B2B_Demonstracao.html",
+    "src/app.js",
+    "src/model.mjs",
+    "src/style.css",
+    "src/fixtures.json",
+    "package.json",
+    "servir.py",
+    "tests/avaliacao66/runner.mjs",
+    "tests/avaliacao66/cases.mjs",
+    "tests/avaliacao66/scoring.mjs",
+    "tests/avaliacao66/criterios.json",
+    "tests/avaliacao66/inventario-original.csv",
+    "tests/avaliacao66/rubricas-originais.md",
+    "tests/avaliacao66/contratos-originais.md",
+    "tests/avaliacao66/fixtures-oraculo.json",
+    "tests/avaliacao66/configuracao-formal-original.json",
+    "package-lock.json",
+    "tests/avaliacao66/scoring.test.mjs",
+    "tests/avaliacao66/protocolo-original.md",
+    "INSTRUCOES_AVALIACAO_66.md",
+    "EXECUTAR_AVALIACAO_COMPLETA_WINDOWS.cmd",
+    "tests/avaliacao66/referencias/portal_b2b_01_dashboard.png",
+    "tests/avaliacao66/referencias/portal_b2b_02_fornecimentos.png",
+    "tests/avaliacao66/referencias/portal_b2b_03_demanda.png",
+    "tests/avaliacao66/referencias/portal_b2b_04_negociacao.png",
+    "tests/avaliacao66/referencias/portal_b2b_05_pedido.png",
+    "tests/avaliacao66/referencias/portal_b2b_06_fretes.png",
+    "tests/avaliacao66/referencias/portal_b2b_07_rastreamento.png"
+  ],
+  "resultados": [
+    {
+      "id": "UX-GLB-01",
+      "titulo": "Shell persistente",
+      "criticidade": "NORMAL",
+      "esperado_a": "Cada rota mantém marca, cabeçalho, usuário e menu com o mesmo alinhamento e nomes",
+      "esperado_b": "Recarregar a URL e voltar no navegador preserva o shell e o item ativo; nenhum conteúdo fica escondido pelo cabeçalho",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-01-A/final.png",
+          "UX-GLB-01-A/final.html",
+          "UX-GLB-01-A/acoes.json",
+          "UX-GLB-01-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-01-B/final.png",
+          "UX-GLB-01-B/final.html",
+          "UX-GLB-01-B/acoes.json",
+          "UX-GLB-01-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-GLB-02",
+      "titulo": "Navegação entre sete telas",
+      "criticidade": "CRITICO",
+      "esperado_a": "Todos os destinos internos definidos em NAV-01 abrem o contexto esperado e permitem retorno",
+      "esperado_b": "Produtos/Empresas e ações fora do recorte ficam indisponíveis com explicação; URL desconhecida mostra mensagem e retorno ao dashboard",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-02-A/final.png",
+          "UX-GLB-02-A/final.html",
+          "UX-GLB-02-A/acoes.json",
+          "UX-GLB-02-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-02-B/final.png",
+          "UX-GLB-02-B/final.html",
+          "UX-GLB-02-B/acoes.json",
+          "UX-GLB-02-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-GLB-03",
+      "titulo": "Busca contextual distinta",
+      "criticidade": "NORMAL",
+      "esperado_a": "A lista local filtra o campo previsto sem alterar a busca global nem navegar para outra tela",
+      "esperado_b": "Limpar consulta restaura dados e preserva o perfil; campo global é demonstrativo, sem promessa de busca real",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-03-A/final.png",
+          "UX-GLB-03-A/final.html",
+          "UX-GLB-03-A/acoes.json",
+          "UX-GLB-03-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-03-B/final.png",
+          "UX-GLB-03-B/final.html",
+          "UX-GLB-03-B/acoes.json",
+          "UX-GLB-03-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-GLB-04",
+      "titulo": "Sinalização de demonstração",
+      "criticidade": "CRITICO",
+      "esperado_a": "Antes e após cada ação o usuário encontra indicação visível de simulação; não há confirmação de transação real",
+      "esperado_b": "Mapa, documentos e seletor de perfil também são identificados como demonstração, sem autenticação/GPS real",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-04-A/final.png",
+          "UX-GLB-04-A/final.html",
+          "UX-GLB-04-A/acoes.json",
+          "UX-GLB-04-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-04-B/final.png",
+          "UX-GLB-04-B/final.html",
+          "UX-GLB-04-B/acoes.json",
+          "UX-GLB-04-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-GLB-05",
+      "titulo": "Estados de carregamento",
+      "criticidade": "NORMAL",
+      "esperado_a": "Durante a espera existe loading identificável; o conteúdo é exibido ao terminar a espera",
+      "esperado_b": "Enviar formulário durante loading não cria segunda operação; carregamento não elimina valores já digitados",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-05-A/final.png",
+          "UX-GLB-05-A/final.html",
+          "UX-GLB-05-A/acoes.json",
+          "UX-GLB-05-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-05-B/final.png",
+          "UX-GLB-05-B/final.html",
+          "UX-GLB-05-B/acoes.json",
+          "UX-GLB-05-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-GLB-06",
+      "titulo": "Estados de erro e nova tentativa",
+      "criticidade": "NORMAL",
+      "esperado_a": "Erro informa falha e oferece Tentar novamente, sem anunciar sucesso",
+      "esperado_b": "Desativar a falha e repetir mantém dados digitados e conclui uma única operação, sem loop automático",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-06-A/final.png",
+          "UX-GLB-06-A/final.html",
+          "UX-GLB-06-A/acoes.json",
+          "UX-GLB-06-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-06-B/final.png",
+          "UX-GLB-06-B/final.html",
+          "UX-GLB-06-B/acoes.json",
+          "UX-GLB-06-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-GLB-07",
+      "titulo": "Estados vazios",
+      "criticidade": "NORMAL",
+      "esperado_a": "Cada lista vazia apresenta mensagem de ausência, sem tabela quebrada nem indicador de sucesso falso",
+      "esperado_b": "Quando há filtro ativo, Limpar filtros restaura dados; quando não há dados, ação de cadastro aparece somente no contexto permitido",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-07-A/final.png",
+          "UX-GLB-07-A/final.html",
+          "UX-GLB-07-A/acoes.json",
+          "UX-GLB-07-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-07-B/final.png",
+          "UX-GLB-07-B/final.html",
+          "UX-GLB-07-B/acoes.json",
+          "UX-GLB-07-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-GLB-08",
+      "titulo": "Feedback de ações",
+      "criticidade": "NORMAL",
+      "esperado_a": "Cada ação concluída apresenta mensagem textual de sucesso ou falha compatível com o estado local",
+      "esperado_b": "Mensagem é anunciável por tecnologia assistiva, não depende só de cor e não apaga dados em falha",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-08-A/final.png",
+          "UX-GLB-08-A/final.html",
+          "UX-GLB-08-A/acoes.json",
+          "UX-GLB-08-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-08-B/final.png",
+          "UX-GLB-08-B/final.html",
+          "UX-GLB-08-B/acoes.json",
+          "UX-GLB-08-B/trace.zip"
+        ]
+      },
+      "nota": 0
+    },
+    {
+      "id": "UX-GLB-09",
+      "titulo": "Acesso por teclado",
+      "criticidade": "CRITICO",
+      "esperado_a": "Tab alcança links/inputs/botões, Enter/Espaço ativa controles adequados, sem armadilha de teclado",
+      "esperado_b": "Drawers/modais recebem foco, fecham por Escape quando seguro e devolvem foco ao gatilho; ordem acompanha a leitura",
+      "A": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-09-A/final.png",
+          "UX-GLB-09-A/final.html",
+          "UX-GLB-09-A/acoes.json",
+          "UX-GLB-09-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-09-B/final.png",
+          "UX-GLB-09-B/final.html",
+          "UX-GLB-09-B/acoes.json",
+          "UX-GLB-09-B/trace.zip"
+        ]
+      },
+      "nota": 0
+    },
+    {
+      "id": "UX-GLB-10",
+      "titulo": "Foco visível e labels",
+      "criticidade": "CRITICO",
+      "esperado_a": "Inputs têm labels associados, botões nome acessível, foco visível e erros relacionados ao campo",
+      "esperado_b": "Textos atendem os limites de contraste definidos em QUAL-01, status usam texto/ícone e semântica de página/tabela é validada manualmente",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-10-A/A-0.axe.json",
+          "UX-GLB-10-A/A-1.axe.json",
+          "UX-GLB-10-A/A-2.axe.json",
+          "UX-GLB-10-A/A-3.axe.json",
+          "UX-GLB-10-A/A-4.axe.json",
+          "UX-GLB-10-A/A-5.axe.json",
+          "UX-GLB-10-A/A-6.axe.json",
+          "UX-GLB-10-A/final.png",
+          "UX-GLB-10-A/final.html",
+          "UX-GLB-10-A/acoes.json",
+          "UX-GLB-10-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "NAO_COMPROVADO",
+        "motivo": "Error: axe incompleto nas sete rotas: rota 0: color-contrast; rota 1: color-contrast; rota 2: color-contrast; rota 3: color-contrast; rota 4: color-contrast; rota 5: color-contrast; rota 6: color-contrast; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-10-B/contraste-0.axe.json",
+          "UX-GLB-10-B/contraste-1.axe.json",
+          "UX-GLB-10-B/contraste-2.axe.json",
+          "UX-GLB-10-B/contraste-3.axe.json",
+          "UX-GLB-10-B/contraste-4.axe.json",
+          "UX-GLB-10-B/contraste-5.axe.json",
+          "UX-GLB-10-B/contraste-6.axe.json",
+          "UX-GLB-10-B/final.png",
+          "UX-GLB-10-B/final.html",
+          "UX-GLB-10-B/acoes.json",
+          "UX-GLB-10-B/trace.zip"
+        ]
+      },
+      "nota": 0
+    },
+    {
+      "id": "UX-GLB-11",
+      "titulo": "Layout em três resoluções",
+      "criticidade": "NORMAL",
+      "esperado_a": "Todas as 21 combinações permitem ler dados e usar ações primárias sem corte nem scroll horizontal da página",
+      "esperado_b": "Zoom de 200% em desktop e reflow em 320 CSS px preservam conteúdo essencial; tabelas podem ter scroll próprio identificado",
+      "A": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-11-A/tela-0-1440.png",
+          "UX-GLB-11-A/tela-1-1440.png",
+          "UX-GLB-11-A/tela-2-1440.png",
+          "UX-GLB-11-A/tela-3-1440.png",
+          "UX-GLB-11-A/tela-4-1440.png",
+          "UX-GLB-11-A/tela-5-1440.png",
+          "UX-GLB-11-A/tela-6-1440.png",
+          "UX-GLB-11-A/tela-0-768.png",
+          "UX-GLB-11-A/tela-1-768.png",
+          "UX-GLB-11-A/tela-2-768.png",
+          "UX-GLB-11-A/tela-3-768.png",
+          "UX-GLB-11-A/tela-4-768.png",
+          "UX-GLB-11-A/tela-5-768.png",
+          "UX-GLB-11-A/tela-6-768.png",
+          "UX-GLB-11-A/tela-0-390.png",
+          "UX-GLB-11-A/tela-1-390.png",
+          "UX-GLB-11-A/tela-2-390.png",
+          "UX-GLB-11-A/tela-3-390.png",
+          "UX-GLB-11-A/tela-4-390.png",
+          "UX-GLB-11-A/tela-5-390.png",
+          "UX-GLB-11-A/tela-6-390.png",
+          "UX-GLB-11-A/final.png",
+          "UX-GLB-11-A/final.html",
+          "UX-GLB-11-A/acoes.json",
+          "UX-GLB-11-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-11-B/reflow-0.png",
+          "UX-GLB-11-B/reflow-1.png",
+          "UX-GLB-11-B/reflow-2.png",
+          "UX-GLB-11-B/reflow-3.png",
+          "UX-GLB-11-B/reflow-4.png",
+          "UX-GLB-11-B/reflow-5.png",
+          "UX-GLB-11-B/reflow-6.png",
+          "UX-GLB-11-B/final.png",
+          "UX-GLB-11-B/final.html",
+          "UX-GLB-11-B/acoes.json",
+          "UX-GLB-11-B/trace.zip"
+        ]
+      },
+      "nota": 0
+    },
+    {
+      "id": "UX-GLB-12",
+      "titulo": "Coerência de fixtures",
+      "criticidade": "CRITICO",
+      "esperado_a": "IDs são únicos; referências existem; quantidades, valores, fornecedor, destino e datas concordam dentro de cada cenário",
+      "esperado_b": "Eventos relativos usam o relógio do cenário e não o relógio real; cenários independentes não são ligados como a mesma operação",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-12-A/final.png",
+          "UX-GLB-12-A/final.html",
+          "UX-GLB-12-A/acoes.json",
+          "UX-GLB-12-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-GLB-12-B/final.png",
+          "UX-GLB-12-B/final.html",
+          "UX-GLB-12-B/acoes.json",
+          "UX-GLB-12-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DASH-01",
+      "titulo": "Título e apresentação",
+      "criticidade": "NORMAL",
+      "esperado_a": "H1 Visão geral e texto de contexto da página estão presentes",
+      "esperado_b": "Título sem duplicação de H1 e apresentação continuam legíveis nas três resoluções",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-01-A/final.png",
+          "UX-DASH-01-A/final.html",
+          "UX-DASH-01-A/acoes.json",
+          "UX-DASH-01-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-01-B/dashboard-1440.png",
+          "UX-DASH-01-B/dashboard-768.png",
+          "UX-DASH-01-B/dashboard-390.png",
+          "UX-DASH-01-B/final.png",
+          "UX-DASH-01-B/final.html",
+          "UX-DASH-01-B/acoes.json",
+          "UX-DASH-01-B/trace.zip"
+        ]
+      },
+      "nota": 0
+    },
+    {
+      "id": "UX-DASH-02",
+      "titulo": "Quatro indicadores",
+      "criticidade": "NORMAL",
+      "esperado_a": "Quatro cards exibem 12 demandas, 8 negociações, 15 pedidos e 6 cotações com rótulos corretos",
+      "esperado_b": "Período abril/2025, bases anteriores 10/7/14/4 e variações arredondadas 20/14/7/50% são explícitos; tabela é amostra, não total dos KPIs",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-02-A/final.png",
+          "UX-DASH-02-A/final.html",
+          "UX-DASH-02-A/acoes.json",
+          "UX-DASH-02-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-02-B/final.png",
+          "UX-DASH-02-B/final.html",
+          "UX-DASH-02-B/acoes.json",
+          "UX-DASH-02-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DASH-03",
+      "titulo": "Fluxo operacional",
+      "criticidade": "NORMAL",
+      "esperado_a": "Demanda concluída, Negociação em andamento e Pedido/entrega pendente aparecem nessa ordem",
+      "esperado_b": "Texto informa que é visão ilustrativa de fluxo; não altera nem substitui status de pedido específico",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-03-A/final.png",
+          "UX-DASH-03-A/final.html",
+          "UX-DASH-03-A/acoes.json",
+          "UX-DASH-03-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-03-B/final.png",
+          "UX-DASH-03-B/final.html",
+          "UX-DASH-03-B/acoes.json",
+          "UX-DASH-03-B/trace.zip"
+        ]
+      },
+      "nota": 0
+    },
+    {
+      "id": "UX-DASH-04",
+      "titulo": "Negociações recentes",
+      "criticidade": "NORMAL",
+      "esperado_a": "A tabela apresenta produto/serviço, tipo, fornecedor, valor, status e atualização legíveis",
+      "esperado_b": "A ação Abrir do cenário NG-2048 chega à negociação correspondente; ações de registros sem detalhe no recorte são indisponíveis e explicadas",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-04-A/final.png",
+          "UX-DASH-04-A/final.html",
+          "UX-DASH-04-A/acoes.json",
+          "UX-DASH-04-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-04-B/final.png",
+          "UX-DASH-04-B/final.html",
+          "UX-DASH-04-B/acoes.json",
+          "UX-DASH-04-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DASH-05",
+      "titulo": "Cotações recentes",
+      "criticidade": "NORMAL",
+      "esperado_a": "Cada registro mostra origem, destino, carga, menor valor e status da fixture",
+      "esperado_b": "Registros são amostra rotulada; acesso a Fretes abre a lista aprovada sem sugerir contratação efetiva",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-05-A/final.png",
+          "UX-DASH-05-A/final.html",
+          "UX-DASH-05-A/acoes.json",
+          "UX-DASH-05-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-05-B/final.png",
+          "UX-DASH-05-B/final.html",
+          "UX-DASH-05-B/acoes.json",
+          "UX-DASH-05-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DASH-06",
+      "titulo": "Atividades recentes",
+      "criticidade": "NORMAL",
+      "esperado_a": "Eventos aparecem do mais recente ao mais antigo, com tempo relativo coerente",
+      "esperado_b": "Atividade de PD-4578 identifica AgroBrasil, igual ao pedido; eventos sem objeto do recorte não criam links quebrados",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-06-A/final.png",
+          "UX-DASH-06-A/final.html",
+          "UX-DASH-06-A/acoes.json",
+          "UX-DASH-06-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-06-B/final.png",
+          "UX-DASH-06-B/final.html",
+          "UX-DASH-06-B/acoes.json",
+          "UX-DASH-06-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DASH-07",
+      "titulo": "Ação nova demanda",
+      "criticidade": "NORMAL",
+      "esperado_a": "Abre /demandas/nova na etapa Informações sem submissão automática",
+      "esperado_b": "Voltar ao dashboard funciona por navegação; alterações não salvas recebem a regra de abandono DEC-UX-04",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-07-A/final.png",
+          "UX-DASH-07-A/final.html",
+          "UX-DASH-07-A/acoes.json",
+          "UX-DASH-07-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DASH-07-B/final.png",
+          "UX-DASH-07-B/final.html",
+          "UX-DASH-07-B/acoes.json",
+          "UX-DASH-07-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FOR-01",
+      "titulo": "Indicadores de fornecimento",
+      "criticidade": "NORMAL",
+      "esperado_a": "KPIs calculados exibem cinco ativos, 6900 t disponíveis, dois em negociação e três abaixo de 500 t",
+      "esperado_b": "Contagens representam a mesma lista completa antes de filtros; publicar item válido recalcula KPIs com a regra de estoque proposta",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-01-A/final.png",
+          "UX-FOR-01-A/final.html",
+          "UX-FOR-01-A/acoes.json",
+          "UX-FOR-01-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-01-B/final.png",
+          "UX-FOR-01-B/final.html",
+          "UX-FOR-01-B/acoes.json",
+          "UX-FOR-01-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FOR-02",
+      "titulo": "Inventário em tabela",
+      "criticidade": "NORMAL",
+      "esperado_a": "Oito linhas exibem produto, categoria, origem, quantidade/unidade, preço, status e atualização",
+      "esperado_b": "Valores e unidades são formatados em pt-BR sem corte; coluna de ações tem nomes acessíveis",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-02-A/final.png",
+          "UX-FOR-02-A/final.html",
+          "UX-FOR-02-A/acoes.json",
+          "UX-FOR-02-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-02-B/fornecimentos-formatos.png",
+          "UX-FOR-02-B/final.png",
+          "UX-FOR-02-B/final.html",
+          "UX-FOR-02-B/acoes.json",
+          "UX-FOR-02-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FOR-03",
+      "titulo": "Filtrar fornecimentos",
+      "criticidade": "NORMAL",
+      "esperado_a": "Somente registros que atendem simultaneamente aos filtros ficam visíveis",
+      "esperado_b": "Busca sem resultados mostra vazio; limpar restaura oito linhas; comparação textual ignora maiúsculas e acentos",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-03-A/final.png",
+          "UX-FOR-03-A/final.html",
+          "UX-FOR-03-A/acoes.json",
+          "UX-FOR-03-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-03-B/final.png",
+          "UX-FOR-03-B/final.html",
+          "UX-FOR-03-B/acoes.json",
+          "UX-FOR-03-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FOR-04",
+      "titulo": "Painel de inclusão",
+      "criticidade": "NORMAL",
+      "esperado_a": "Drawer abre sobre a lista, com título, Fechar e foco inicial previsível",
+      "esperado_b": "Escape/Fechar devolvem foco; com alterações há escolha Descartar ou Continuar editando",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-04-A/final.png",
+          "UX-FOR-04-A/final.html",
+          "UX-FOR-04-A/acoes.json",
+          "UX-FOR-04-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-04-B/final.png",
+          "UX-FOR-04-B/final.html",
+          "UX-FOR-04-B/acoes.json",
+          "UX-FOR-04-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FOR-05",
+      "titulo": "Campos do fornecimento",
+      "criticidade": "NORMAL",
+      "esperado_a": "Produto, quantidade, unidade, preço e origem são campos obrigatórios com labels visíveis",
+      "esperado_b": "Quantidade aceita até três casas decimais e preço até duas; unidade é explicitada junto ao preço e compatível com a fixture",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-05-A/final.png",
+          "UX-FOR-05-A/final.html",
+          "UX-FOR-05-A/acoes.json",
+          "UX-FOR-05-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-05-B/final.png",
+          "UX-FOR-05-B/final.html",
+          "UX-FOR-05-B/acoes.json",
+          "UX-FOR-05-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FOR-06",
+      "titulo": "Validações obrigatórias",
+      "criticidade": "CRITICO",
+      "esperado_a": "Nenhum item é criado; campos inválidos recebem mensagem textual e foco no primeiro erro",
+      "esperado_b": "Corrigir para soja, 2 t, R$150,00/t e Sorriso-MT permite envio; dupla ativação não duplica registro",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-06-A/final.png",
+          "UX-FOR-06-A/final.html",
+          "UX-FOR-06-A/acoes.json",
+          "UX-FOR-06-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-06-B/final.png",
+          "UX-FOR-06-B/final.html",
+          "UX-FOR-06-B/acoes.json",
+          "UX-FOR-06-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FOR-07",
+      "titulo": "Publicação demonstrativa",
+      "criticidade": "NORMAL",
+      "esperado_a": "Um registro novo aparece na lista em memória e há mensagem Fornecimento publicado em demonstração",
+      "esperado_b": "Drawer fecha, KPIs são atualizados e mudança permanece na sessão; reset demo restaura fixture original",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-07-A/final.png",
+          "UX-FOR-07-A/final.html",
+          "UX-FOR-07-A/acoes.json",
+          "UX-FOR-07-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-07-B/final.png",
+          "UX-FOR-07-B/final.html",
+          "UX-FOR-07-B/acoes.json",
+          "UX-FOR-07-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FOR-08",
+      "titulo": "Paginação coerente",
+      "criticidade": "NORMAL",
+      "esperado_a": "Página 1 exibe 1-10 de 12, página 2 exibe 11-12 de 12 e controles respeitam limites",
+      "esperado_b": "Filtrar redefine página para 1 e total visível; após reset explícito com FOR-A, a base de oito itens não permite avançar",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-08-A/final.png",
+          "UX-FOR-08-A/final.html",
+          "UX-FOR-08-A/acoes.json",
+          "UX-FOR-08-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FOR-08-B/final.png",
+          "UX-FOR-08-B/final.html",
+          "UX-FOR-08-B/acoes.json",
+          "UX-FOR-08-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DEM-01",
+      "titulo": "Wizard de três etapas",
+      "criticidade": "NORMAL",
+      "esperado_a": "Stepper contém Informações, Recorrência e Revisão; dados básicos ficam na etapa 1 e frequência/fim somente na etapa 2",
+      "esperado_b": "Demanda única pula a etapa 2, marcada Não aplicável; voltar preserva dados e etapas futuras não pulam validações",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-01-A/final.png",
+          "UX-DEM-01-A/final.html",
+          "UX-DEM-01-A/acoes.json",
+          "UX-DEM-01-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-01-B/final.png",
+          "UX-DEM-01-B/final.html",
+          "UX-DEM-01-B/acoes.json",
+          "UX-DEM-01-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DEM-02",
+      "titulo": "Campos iniciais",
+      "criticidade": "NORMAL",
+      "esperado_a": "Todos os cinco campos são obrigatórios; quantidade deve ser positiva e a data não anterior ao relógio fixo",
+      "esperado_b": "Dados inválidos impedem continuar, não geram demanda e recebem erro acessível; unidade t/kg/un é preservada",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-02-A/final.png",
+          "UX-DEM-02-A/final.html",
+          "UX-DEM-02-A/acoes.json",
+          "UX-DEM-02-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-02-B/final.png",
+          "UX-DEM-02-B/final.html",
+          "UX-DEM-02-B/acoes.json",
+          "UX-DEM-02-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DEM-03",
+      "titulo": "Seleção tipo de demanda",
+      "criticidade": "NORMAL",
+      "esperado_a": "Apenas uma opção fica selecionada e seu estado é perceptível",
+      "esperado_b": "Ao mudar para única, campos de recorrência deixam de ser exigidos; resumo reflete a seleção imediatamente",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-03-A/final.png",
+          "UX-DEM-03-A/final.html",
+          "UX-DEM-03-A/acoes.json",
+          "UX-DEM-03-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-03-B/final.png",
+          "UX-DEM-03-B/final.html",
+          "UX-DEM-03-B/acoes.json",
+          "UX-DEM-03-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DEM-04",
+      "titulo": "Campos condicionais",
+      "criticidade": "NORMAL",
+      "esperado_a": "Frequência semanal/quinzenal/mensal e data final ficam obrigatórias; quantidade é rotulada por ocorrência",
+      "esperado_b": "Voltar e escolher única remove recorrência do payload demonstrativo sem bloquear revisão",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-04-A/final.png",
+          "UX-DEM-04-A/final.html",
+          "UX-DEM-04-A/acoes.json",
+          "UX-DEM-04-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-04-B/final.png",
+          "UX-DEM-04-B/final.html",
+          "UX-DEM-04-B/acoes.json",
+          "UX-DEM-04-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DEM-05",
+      "titulo": "Validação de datas",
+      "criticidade": "CRITICO",
+      "esperado_a": "Avanço é bloqueado com mensagem Data final não pode anteceder a primeira entrega",
+      "esperado_b": "Fim 20/04/2025 é aceito e fim 21/04 também; datas são locais ao cenário, sem mudança por fuso do dispositivo",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-05-A/final.png",
+          "UX-DEM-05-A/final.html",
+          "UX-DEM-05-A/acoes.json",
+          "UX-DEM-05-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-05-B/final.png",
+          "UX-DEM-05-B/final.html",
+          "UX-DEM-05-B/acoes.json",
+          "UX-DEM-05-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DEM-06",
+      "titulo": "Resumo dinâmico",
+      "criticidade": "NORMAL",
+      "esperado_a": "Resumo apresenta os valores atuais e usa Não informado em campos vazios",
+      "esperado_b": "Voltar e editar atualiza revisão sem dados antigos; quantidade/unidade e datas mantêm formatação",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-06-A/final.png",
+          "UX-DEM-06-A/final.html",
+          "UX-DEM-06-A/acoes.json",
+          "UX-DEM-06-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-06-B/final.png",
+          "UX-DEM-06-B/final.html",
+          "UX-DEM-06-B/acoes.json",
+          "UX-DEM-06-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DEM-07",
+      "titulo": "Guardar rascunho",
+      "criticidade": "NORMAL",
+      "esperado_a": "Rascunho em memória da sessão pode ser reaberto sem perda dos campos preenchidos",
+      "esperado_b": "Recarregar/resetar o demo limpa rascunho e aviso explica essa limitação antes de salvar; não afirma armazenamento no servidor",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-07-A/final.png",
+          "UX-DEM-07-A/final.html",
+          "UX-DEM-07-A/acoes.json",
+          "UX-DEM-07-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-07-B/final.png",
+          "UX-DEM-07-B/final.html",
+          "UX-DEM-07-B/acoes.json",
+          "UX-DEM-07-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-DEM-08",
+      "titulo": "Revisão e conclusão",
+      "criticidade": "NORMAL",
+      "esperado_a": "Revisão exibe os dados e Publicar demanda cria uma única demanda demo com ID e confirmação",
+      "esperado_b": "Falha injetada preserva conteúdo e não cria ID; correção/retry conclui; resultado não dispara matching real",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-08-A/final.png",
+          "UX-DEM-08-A/final.html",
+          "UX-DEM-08-A/acoes.json",
+          "UX-DEM-08-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-DEM-08-B/final.png",
+          "UX-DEM-08-B/final.html",
+          "UX-DEM-08-B/acoes.json",
+          "UX-DEM-08-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-NEG-01",
+      "titulo": "Identificação e fase",
+      "criticidade": "NORMAL",
+      "esperado_a": "ID, etapas e prazo absoluto/contador usam o cenário NEG-A e seu relógio fixo",
+      "esperado_b": "Ao avançar fake timer até encerramento, contador não fica negativo e ações indisponíveis explicam o prazo",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-01-A/final.png",
+          "UX-NEG-01-A/final.html",
+          "UX-NEG-01-A/acoes.json",
+          "UX-NEG-01-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-01-B/final.png",
+          "UX-NEG-01-B/final.html",
+          "UX-NEG-01-B/acoes.json",
+          "UX-NEG-01-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-NEG-02",
+      "titulo": "Três propostas",
+      "criticidade": "NORMAL",
+      "esperado_a": "Três fornecedores exibem reputação demo, total, preço unitário, prazo, origem e CIF/FOB da fixture",
+      "esperado_b": "Avaliações/verificação são rotuladas fictícias; total por proposta equivale a 500 t vezes preço por t",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-02-A/final.png",
+          "UX-NEG-02-A/final.html",
+          "UX-NEG-02-A/acoes.json",
+          "UX-NEG-02-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-02-B/final.png",
+          "UX-NEG-02-B/final.html",
+          "UX-NEG-02-B/acoes.json",
+          "UX-NEG-02-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-NEG-03",
+      "titulo": "Destaque de proposta",
+      "criticidade": "NORMAL",
+      "esperado_a": "Destaque visual é percebido junto do preço e informa Destaque ilustrativo; não é recomendação automática",
+      "esperado_b": "CIF e FOB permanecem explícitos; o sistema não classifica custo posto no destino sem frete conhecido",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-03-A/final.png",
+          "UX-NEG-03-A/final.html",
+          "UX-NEG-03-A/acoes.json",
+          "UX-NEG-03-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-03-B/final.png",
+          "UX-NEG-03-B/final.html",
+          "UX-NEG-03-B/acoes.json",
+          "UX-NEG-03-B/trace.zip"
+        ]
+      },
+      "nota": 0
+    },
+    {
+      "id": "UX-NEG-04",
+      "titulo": "Ordenação de propostas",
+      "criticidade": "NORMAL",
+      "esperado_a": "Ordem é AgroBrasil 2450000, CoopAgro 2560000, CampoFértil 2710000 em BRL",
+      "esperado_b": "Ordenação preserva seleção e foco; empate usa ID crescente; texto esclarece que não inclui frete FOB desconhecido",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-04-A/final.png",
+          "UX-NEG-04-A/final.html",
+          "UX-NEG-04-A/acoes.json",
+          "UX-NEG-04-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-04-B/final.png",
+          "UX-NEG-04-B/final.html",
+          "UX-NEG-04-B/acoes.json",
+          "UX-NEG-04-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-NEG-05",
+      "titulo": "Resumo da demanda",
+      "criticidade": "NORMAL",
+      "esperado_a": "Mostra soja, 500 t, Goiânia-GO, 20/04/2025 e descrição da fixture",
+      "esperado_b": "Modalidade é ilustrativa; a negociação não é ligada ao pedido PD-4578, que pertence a outro cenário",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-05-A/final.png",
+          "UX-NEG-05-A/final.html",
+          "UX-NEG-05-A/acoes.json",
+          "UX-NEG-05-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-05-B/final.png",
+          "UX-NEG-05-B/final.html",
+          "UX-NEG-05-B/acoes.json",
+          "UX-NEG-05-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-NEG-06",
+      "titulo": "Contraoferta simulada",
+      "criticidade": "NORMAL",
+      "esperado_a": "Modal mostra destinatário e campos valor positivo, prazo em dias positivo e mensagem até 500 caracteres; confirmar registra ação demo",
+      "esperado_b": "Sem seleção, com valor inválido ou negociação vencida, envio é bloqueado; cancelar não registra contraproposta",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-06-A/final.png",
+          "UX-NEG-06-A/final.html",
+          "UX-NEG-06-A/acoes.json",
+          "UX-NEG-06-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-06-B/final.png",
+          "UX-NEG-06-B/final.html",
+          "UX-NEG-06-B/acoes.json",
+          "UX-NEG-06-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-NEG-07",
+      "titulo": "Seleção de fornecedor",
+      "criticidade": "CRITICO",
+      "esperado_a": "Diálogo mostra fornecedor, total, prazo e frete; confirmar muda para fornecedor selecionado",
+      "esperado_b": "Cancelar mantém estado; dupla confirmação não gera duas seleções; o mock não cria automaticamente o pedido histórico",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-07-A/final.png",
+          "UX-NEG-07-A/final.html",
+          "UX-NEG-07-A/acoes.json",
+          "UX-NEG-07-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-07-B/final.png",
+          "UX-NEG-07-B/final.html",
+          "UX-NEG-07-B/acoes.json",
+          "UX-NEG-07-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-NEG-08",
+      "titulo": "Validade de proposta",
+      "criticidade": "CRITICO",
+      "esperado_a": "Seleção e contraproposta ficam bloqueadas com motivo textual",
+      "esperado_b": "Proposta válida antes do limite permite confirmação; a transição ocorre ao atingir expiresAt mesmo com a tela aberta",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-08-A/final.png",
+          "UX-NEG-08-A/final.html",
+          "UX-NEG-08-A/acoes.json",
+          "UX-NEG-08-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-NEG-08-B/final.png",
+          "UX-NEG-08-B/final.html",
+          "UX-NEG-08-B/acoes.json",
+          "UX-NEG-08-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-PED-01",
+      "titulo": "Identificação e status",
+      "criticidade": "NORMAL",
+      "esperado_a": "ID #4578 e status Em andamento ficam destacados",
+      "esperado_b": "Status corresponde ao evento Em transporte do cenário PED-A, não ao fluxo ilustrativo do dashboard",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-01-A/final.png",
+          "UX-PED-01-A/final.html",
+          "UX-PED-01-A/acoes.json",
+          "UX-PED-01-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-01-B/final.png",
+          "UX-PED-01-B/final.html",
+          "UX-PED-01-B/acoes.json",
+          "UX-PED-01-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-PED-02",
+      "titulo": "Linha do tempo",
+      "criticidade": "NORMAL",
+      "esperado_a": "Criado, Confirmado, Preparação, Em transporte e Entregue aparecem na ordem aprovada",
+      "esperado_b": "Entregue permanece previsto/pendente; eventos realizados e estimados são distinguíveis sem depender só de cor",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-02-A/final.png",
+          "UX-PED-02-A/final.html",
+          "UX-PED-02-A/acoes.json",
+          "UX-PED-02-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-02-B/final.png",
+          "UX-PED-02-B/final.html",
+          "UX-PED-02-B/acoes.json",
+          "UX-PED-02-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-PED-03",
+      "titulo": "Itens e quantidades",
+      "criticidade": "NORMAL",
+      "esperado_a": "Soja 24 t x 2450, fertilizante 100 un x 320 e milho 28 t x 1285 têm totais 58800, 32000 e 35980",
+      "esperado_b": "Serviço frete de 8200 é rotulado incluído no frete, fora do subtotal de produtos; quantidades/unidades ficam explícitas",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-03-A/final.png",
+          "UX-PED-03-A/final.html",
+          "UX-PED-03-A/acoes.json",
+          "UX-PED-03-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-03-B/final.png",
+          "UX-PED-03-B/final.html",
+          "UX-PED-03-B/acoes.json",
+          "UX-PED-03-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-PED-04",
+      "titulo": "Cálculo de subtotal e total",
+      "criticidade": "CRITICO",
+      "esperado_a": "Subtotal 12678000 centavos + frete 820000 = total 13498000 centavos; nunca soma frete duas vezes",
+      "esperado_b": "Teste com centavos e quantidade fracionária segue arredondamento por linha definido em DADOS-01, sem float ingênuo",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-04-A/final.png",
+          "UX-PED-04-A/final.html",
+          "UX-PED-04-A/acoes.json",
+          "UX-PED-04-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-04-B/final.png",
+          "UX-PED-04-B/final.html",
+          "UX-PED-04-B/acoes.json",
+          "UX-PED-04-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-PED-05",
+      "titulo": "Fornecedor e entrega",
+      "criticidade": "NORMAL",
+      "esperado_a": "AgroBrasil e destino Santos-SP, transportadora demo e previsão pertencem ao cenário PED-A",
+      "esperado_b": "Contatos são explicitamente fictícios, sem links que enviem mensagem real; rastreio histórico é indisponível com explicação, separado de FR-1084",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-05-A/final.png",
+          "UX-PED-05-A/final.html",
+          "UX-PED-05-A/acoes.json",
+          "UX-PED-05-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-05-B/final.png",
+          "UX-PED-05-B/final.html",
+          "UX-PED-05-B/acoes.json",
+          "UX-PED-05-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-PED-06",
+      "titulo": "Histórico consistente",
+      "criticidade": "NORMAL",
+      "esperado_a": "Eventos aparecem do mais recente ao mais antigo, com data/hora e descrição consistentes",
+      "esperado_b": "Eventos futuros são previsões, não fatos; timezone America/Sao_Paulo acompanha a interpretação temporal",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-06-A/final.png",
+          "UX-PED-06-A/final.html",
+          "UX-PED-06-A/acoes.json",
+          "UX-PED-06-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-06-B/final.png",
+          "UX-PED-06-B/final.html",
+          "UX-PED-06-B/acoes.json",
+          "UX-PED-06-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-PED-07",
+      "titulo": "Ações de cabeçalho",
+      "criticidade": "NORMAL",
+      "esperado_a": "Cada botão abre aviso acessível de demonstração com ação Fechar e sem envio/download real prometido",
+      "esperado_b": "Aviso informa que o recurso produtivo está fora do recorte; teclado fecha e retorna foco; nenhum contato externo é acionado",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-07-A/final.png",
+          "UX-PED-07-A/final.html",
+          "UX-PED-07-A/acoes.json",
+          "UX-PED-07-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-PED-07-B/final.png",
+          "UX-PED-07-B/final.html",
+          "UX-PED-07-B/acoes.json",
+          "UX-PED-07-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FRT-01",
+      "titulo": "Filtros de carga",
+      "criticidade": "NORMAL",
+      "esperado_a": "Quatro filtros aceitam valores e Buscar cargas aplica a consulta local",
+      "esperado_b": "Limpar filtros remove restrições; os campos possuem labels e funcionam por teclado",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-01-A/final.png",
+          "UX-FRT-01-A/final.html",
+          "UX-FRT-01-A/acoes.json",
+          "UX-FRT-01-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-01-B/final.png",
+          "UX-FRT-01-B/final.html",
+          "UX-FRT-01-B/acoes.json",
+          "UX-FRT-01-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FRT-02",
+      "titulo": "Listagem de fretes",
+      "criticidade": "NORMAL",
+      "esperado_a": "Tabela apresenta origem/destino, carga, peso, coleta, prazo e status",
+      "esperado_b": "Ordem inicial é coleta mais recente primeiro, com ID crescente em empate; contador reflete resultado filtrado",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-02-A/final.png",
+          "UX-FRT-02-A/final.html",
+          "UX-FRT-02-A/acoes.json",
+          "UX-FRT-02-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-02-B/final.png",
+          "UX-FRT-02-B/final.html",
+          "UX-FRT-02-B/acoes.json",
+          "UX-FRT-02-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FRT-03",
+      "titulo": "Filtragem correta",
+      "criticidade": "NORMAL",
+      "esperado_a": "Aparecem somente cargas que satisfazem todos os campos preenchidos; data exige igualdade de dia",
+      "esperado_b": "Consulta incompatível exibe vazio; limpar restaura 12 cargas; maiúsculas/acentos não alteram correspondência textual",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-03-A/final.png",
+          "UX-FRT-03-A/final.html",
+          "UX-FRT-03-A/acoes.json",
+          "UX-FRT-03-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-03-B/final.png",
+          "UX-FRT-03-B/final.html",
+          "UX-FRT-03-B/acoes.json",
+          "UX-FRT-03-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FRT-04",
+      "titulo": "Seleção de carga",
+      "criticidade": "NORMAL",
+      "esperado_a": "Painel mostra origem, destino, peso e datas da linha atualmente selecionada",
+      "esperado_b": "Sem seleção, não há envio habilitado; seleção e cabeçalho do painel indicam o mesmo ID",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-04-A/final.png",
+          "UX-FRT-04-A/final.html",
+          "UX-FRT-04-A/acoes.json",
+          "UX-FRT-04-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-04-B/final.png",
+          "UX-FRT-04-B/final.html",
+          "UX-FRT-04-B/acoes.json",
+          "UX-FRT-04-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FRT-05",
+      "titulo": "Formulário cotação",
+      "criticidade": "NORMAL",
+      "esperado_a": "Valor BRL, data estimada de entrega, validade e observações estão presentes; os três primeiros são obrigatórios",
+      "esperado_b": "Observações são opcionais, limite 500 e contador; 501 caracteres são rejeitados sem truncamento silencioso; datas têm rótulos inequívocos",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-05-A/final.png",
+          "UX-FRT-05-A/final.html",
+          "UX-FRT-05-A/acoes.json",
+          "UX-FRT-05-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-05-B/final.png",
+          "UX-FRT-05-B/final.html",
+          "UX-FRT-05-B/acoes.json",
+          "UX-FRT-05-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FRT-06",
+      "titulo": "Validação do envio",
+      "criticidade": "CRITICO",
+      "esperado_a": "Envio é impedido e mensagem indica o campo inválido; nenhuma cotação é criada",
+      "esperado_b": "Limites de igualdade são aceitos; valor até duas casas, data estimada não excede prazo da carga; campo obrigatório vazio bloqueia",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-06-A/final.png",
+          "UX-FRT-06-A/final.html",
+          "UX-FRT-06-A/acoes.json",
+          "UX-FRT-06-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-06-B/final.png",
+          "UX-FRT-06-B/final.html",
+          "UX-FRT-06-B/acoes.json",
+          "UX-FRT-06-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FRT-07",
+      "titulo": "Envio com feedback",
+      "criticidade": "NORMAL",
+      "esperado_a": "Uma cotação demo com ID fica vinculada à carga e há feedback de sucesso",
+      "esperado_b": "Duplo clique não duplica; falha injetada não registra sucesso e preserva dados para retry",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-07-A/final.png",
+          "UX-FRT-07-A/final.html",
+          "UX-FRT-07-A/acoes.json",
+          "UX-FRT-07-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-07-B/final.png",
+          "UX-FRT-07-B/final.html",
+          "UX-FRT-07-B/acoes.json",
+          "UX-FRT-07-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-FRT-08",
+      "titulo": "Mudança de carga segura",
+      "criticidade": "CRITICO",
+      "esperado_a": "Confirmação oferece Descartar e trocar ou Continuar editando; continuar mantém carga e dados originais",
+      "esperado_b": "Descartar troca carga, limpa formulário e impede atribuir valores/rascunho à carga errada",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-08-A/final.png",
+          "UX-FRT-08-A/final.html",
+          "UX-FRT-08-A/acoes.json",
+          "UX-FRT-08-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-FRT-08-B/final.png",
+          "UX-FRT-08-B/final.html",
+          "UX-FRT-08-B/acoes.json",
+          "UX-FRT-08-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-RAS-01",
+      "titulo": "Identificação da entrega",
+      "criticidade": "NORMAL",
+      "esperado_a": "ID, Em transporte, 68% da rota e 4 de 5 eventos são exibidos como indicadores diferentes",
+      "esperado_b": "Nenhum cálculo deriva 68% de 4/5; entrega confirmada permanece pendente na fixture",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-01-A/final.png",
+          "UX-RAS-01-A/final.html",
+          "UX-RAS-01-A/acoes.json",
+          "UX-RAS-01-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-01-B/final.png",
+          "UX-RAS-01-B/final.html",
+          "UX-RAS-01-B/acoes.json",
+          "UX-RAS-01-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-RAS-02",
+      "titulo": "Resumo de viagem",
+      "criticidade": "NORMAL",
+      "esperado_a": "Previsão 26/09/2025 14:30, TransLog demo e veículo ABC-1D23 estão presentes",
+      "esperado_b": "Texto relativo deriva de 24/09/2025 14:30 -03:00; atraso/avanço do relógio altera relativo sem alterar data absoluta",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-02-A/final.png",
+          "UX-RAS-02-A/final.html",
+          "UX-RAS-02-A/acoes.json",
+          "UX-RAS-02-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-02-B/final.png",
+          "UX-RAS-02-B/final.html",
+          "UX-RAS-02-B/acoes.json",
+          "UX-RAS-02-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-RAS-03",
+      "titulo": "Mapa demonstrativo",
+      "criticidade": "CRITICO",
+      "esperado_a": "Mapa identifica origem Sorriso, destino Santos, trajeto e veículo com aviso Dados simulados",
+      "esperado_b": "Falha do mapa preserva origem/destino, último evento e atualização em texto; controles não prometem GPS real",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-03-A/final.png",
+          "UX-RAS-03-A/final.html",
+          "UX-RAS-03-A/acoes.json",
+          "UX-RAS-03-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-03-B/final.png",
+          "UX-RAS-03-B/final.html",
+          "UX-RAS-03-B/acoes.json",
+          "UX-RAS-03-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-RAS-04",
+      "titulo": "Linha do tempo",
+      "criticidade": "NORMAL",
+      "esperado_a": "Coleta, trânsito, parada, previsão atualizada e confirmação pendente aparecem em ordem temporal",
+      "esperado_b": "Cada evento mostra horário; a atualização da previsão é evento ocorrido, mas a entrega prevista permanece pendente; última atualização é explícita e evento antigo não sugere tempo real",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-04-A/final.png",
+          "UX-RAS-04-A/final.html",
+          "UX-RAS-04-A/acoes.json",
+          "UX-RAS-04-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-04-B/final.png",
+          "UX-RAS-04-B/final.html",
+          "UX-RAS-04-B/acoes.json",
+          "UX-RAS-04-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-RAS-05",
+      "titulo": "Dados da carga",
+      "criticidade": "NORMAL",
+      "esperado_a": "Soja, 24 t/24000 kg, valor 192000 BRL, origem, destino e coleta conferem com fixture",
+      "esperado_b": "Conversão t/kg é exata; a carga de setembro é cenário independente das cotações e pedido de abril",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-05-A/final.png",
+          "UX-RAS-05-A/final.html",
+          "UX-RAS-05-A/acoes.json",
+          "UX-RAS-05-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-05-B/final.png",
+          "UX-RAS-05-B/final.html",
+          "UX-RAS-05-B/acoes.json",
+          "UX-RAS-05-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-RAS-06",
+      "titulo": "Motorista e veículo",
+      "criticidade": "NORMAL",
+      "esperado_a": "Cartão mostra motorista demonstrativo, placa e transportadora da fixture",
+      "esperado_b": "Não apresenta CPF/CNH/telefone reais nem links externos ativos; rótulo de dado fictício fica visível",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-06-A/final.png",
+          "UX-RAS-06-A/final.html",
+          "UX-RAS-06-A/acoes.json",
+          "UX-RAS-06-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "NAO_COMPROVADO",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas; o instrumento original prevê confirmação manual não realizada nesta automação",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": true,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-06-B/final.png",
+          "UX-RAS-06-B/final.html",
+          "UX-RAS-06-B/acoes.json",
+          "UX-RAS-06-B/trace.zip"
+        ]
+      },
+      "nota": 0
+    },
+    {
+      "id": "UX-RAS-07",
+      "titulo": "Documentos simulados",
+      "criticidade": "NORMAL",
+      "esperado_a": "Cada item informa tipo e que a ação é demonstração; abre aviso local sem afirmar emissão fiscal",
+      "esperado_b": "Nenhum recurso privado é baixado, nenhum link externo é acionado e o aviso é acessível por teclado",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-07-A/final.png",
+          "UX-RAS-07-A/final.html",
+          "UX-RAS-07-A/acoes.json",
+          "UX-RAS-07-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-07-B/final.png",
+          "UX-RAS-07-B/final.html",
+          "UX-RAS-07-B/acoes.json",
+          "UX-RAS-07-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    },
+    {
+      "id": "UX-RAS-08",
+      "titulo": "Reportar ocorrência",
+      "criticidade": "NORMAL",
+      "esperado_a": "Formulário exige tipo e descrição de 1 a 500 caracteres; envio gera protocolo demo vinculado a FR-1084",
+      "esperado_b": "Vazio/501 caracteres bloqueiam; cancelar não cria registro; falha preserva dados e não anuncia sucesso",
+      "A": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-08-A/final.png",
+          "UX-RAS-08-A/final.html",
+          "UX-RAS-08-A/acoes.json",
+          "UX-RAS-08-A/trace.zip"
+        ]
+      },
+      "B": {
+        "status": "PASSOU",
+        "tecnico_status": "PASSOU",
+        "motivo": "Assertions do subaceite concluídas",
+        "falha_observada": false,
+        "origem_divergencia": null,
+        "manual_pendente": false,
+        "evidencia_suficiente": true,
+        "infrastructure": false,
+        "evidencias": [
+          "UX-RAS-08-B/final.png",
+          "UX-RAS-08-B/final.html",
+          "UX-RAS-08-B/acoes.json",
+          "UX-RAS-08-B/trace.zip"
+        ]
+      },
+      "nota": 1
+    }
+  ],
+  "servidor_local": "http://127.0.0.1:50176",
+  "insumos_inalterados": true,
+  "fim": "2026-10-26T11:36:00.060Z",
+  "execucao_iniciada": true,
+  "erro_global": null,
+  "subaceites_executados": 132,
+  "situacao": "CONCLUIDO_EXPLORATORIO",
+  "resumo": {
+    "N": 66,
+    "pontos": 58,
+    "C_automatico": 87.87878787878788,
+    "limiar_numerico_85": true,
+    "criterios_com_nota_1": 58,
+    "criterios_com_nota_05": 0,
+    "criterios_nao_comprovados": [
+      "UX-GLB-08",
+      "UX-GLB-09",
+      "UX-GLB-10",
+      "UX-GLB-11",
+      "UX-DASH-01",
+      "UX-DASH-03",
+      "UX-NEG-03",
+      "UX-RAS-06"
+    ],
+    "divergencias_observadas": [],
+    "criticos_com_zero": [
+      "UX-GLB-09",
+      "UX-GLB-10"
+    ],
+    "conformidade_formal": null,
+    "hipotese_confirmatoria": "INCONCLUSIVA",
+    "homologado": false,
+    "motivo": "Medição exploratória automática. Baseline aprovada, QA humano independente e revisão dos subaceites manuais não foram presumidos."
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "nome": "Visão geral",
+    "menu": true
+  },
+  {
+    "nome": "Fornecimentos",
+    "menu": true
+  },
+  {
+    "nome": "Nova demanda",
+    "menu": true
+  },
+  {
+    "nome": "Negociações",
+    "menu": true
+  },
+  {
+    "nome": "Pedidos",
+    "menu": true
+  },
+  {
+    "nome": "Cotações de frete",
+    "menu": true
+  },
+  {
+    "nome": "Rastreamento",
+    "menu": true
+  },
+  {
+    "nome": "Fechar menu",
+    "menu": true
+  },
+  {
+    "nome": "Visão geral",
+    "menu": true
+  },
+  {
+    "nome": "Fornecimentos",
+    "menu": true
+  },
+  {
+    "nome": "Nova demanda",
+    "menu": true
+  },
+  {
+    "nome": "Negociações",
+    "menu": true
+  },
+  {
+    "nome": "Pedidos",
+    "menu": true
+  }
+]

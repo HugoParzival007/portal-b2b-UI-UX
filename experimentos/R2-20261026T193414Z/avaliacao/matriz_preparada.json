@@ -1,0 +1,1855 @@
+{
+  "estado": "PREPARACAO_SEM_AVALIACAO",
+  "N": 66,
+  "C": null,
+  "criterios": [
+    {
+      "id": "UX-GLB-01",
+      "titulo": "Shell persistente",
+      "categoria": "GLOBAL",
+      "critico": false,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "Inspeção por rota + E2E",
+      "procedimento": "Abrir as sete rotas da tabela NAV-01 com perfis demo indicados. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Cada rota mantém marca, cabeçalho, usuário e menu com o mesmo alinhamento e nomes.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Recarregar a URL e voltar no navegador preserva o shell e o item ativo; nenhum conteúdo fica escondido pelo cabeçalho.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-02",
+      "titulo": "Navegação entre sete telas",
+      "categoria": "GLOBAL",
+      "critico": true,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "E2E de navegação",
+      "procedimento": "Percorrer os links das sete rotas, incluindo demanda nova, detalhe de negociação, pedido e entrega. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Todos os destinos internos definidos em NAV-01 abrem o contexto esperado e permitem retorno.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Produtos/Empresas e ações fora do recorte ficam indisponíveis com explicação; URL desconhecida mostra mensagem e retorno ao dashboard.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-03",
+      "titulo": "Busca contextual distinta",
+      "categoria": "GLOBAL",
+      "critico": false,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "Componente + E2E",
+      "procedimento": "Pesquisar soja e depois texto inexistente nas listas de fornecimento e frete. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "A lista local filtra o campo previsto sem alterar a busca global nem navegar para outra tela.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Limpar consulta restaura dados e preserva o perfil; campo global é demonstrativo, sem promessa de busca real.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-04",
+      "titulo": "Sinalização de demonstração",
+      "categoria": "GLOBAL",
+      "critico": true,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "Inspeção + rede mock",
+      "procedimento": "Publicar oferta, demanda, contraproposta, cotação e ocorrência no demo. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Antes e após cada ação o usuário encontra indicação visível de simulação; não há confirmação de transação real.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Mapa, documentos e seletor de perfil também são identificados como demonstração, sem autenticação/GPS real.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-05",
+      "titulo": "Estados de carregamento",
+      "categoria": "GLOBAL",
+      "critico": false,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "Componentes + fake timers",
+      "procedimento": "Ativar atraso mock de 800 ms e abrir cada bloco assíncrono das sete telas. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Durante a espera existe loading identificável; o conteúdo é exibido ao terminar a espera.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Enviar formulário durante loading não cria segunda operação; carregamento não elimina valores já digitados.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-06",
+      "titulo": "Estados de erro e nova tentativa",
+      "categoria": "GLOBAL",
+      "critico": false,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "E2E negativo/recuperação",
+      "procedimento": "Ativar falha mock na carga de lista e no envio de cada formulário. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Erro informa falha e oferece Tentar novamente, sem anunciar sucesso.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Desativar a falha e repetir mantém dados digitados e conclui uma única operação, sem loop automático.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-07",
+      "titulo": "Estados vazios",
+      "categoria": "GLOBAL",
+      "critico": false,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "Componente + E2E",
+      "procedimento": "Ativar listas vazias e executar busca sem correspondência. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Cada lista vazia apresenta mensagem de ausência, sem tabela quebrada nem indicador de sucesso falso.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Quando há filtro ativo, Limpar filtros restaura dados; quando não há dados, ação de cadastro aparece somente no contexto permitido.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-08",
+      "titulo": "Feedback de ações",
+      "categoria": "GLOBAL",
+      "critico": false,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "Componente + inspeção manual",
+      "procedimento": "Salvar rascunho, publicar e confirmar nos fluxos do recorte. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Cada ação concluída apresenta mensagem textual de sucesso ou falha compatível com o estado local.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Mensagem é anunciável por tecnologia assistiva, não depende só de cor e não apaga dados em falha.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": true,
+      "aceite_humano": "NAO_COMPROVADO",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-09",
+      "titulo": "Acesso por teclado",
+      "categoria": "GLOBAL",
+      "critico": true,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "Manual + E2E teclado",
+      "procedimento": "Executar por teclado cada ação primária nas sete telas sem mouse. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Tab alcança links/inputs/botões, Enter/Espaço ativa controles adequados, sem armadilha de teclado.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Drawers/modais recebem foco, fecham por Escape quando seguro e devolvem foco ao gatilho; ordem acompanha a leitura.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": true,
+      "aceite_humano": "NAO_COMPROVADO",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-10",
+      "titulo": "Foco visível e labels",
+      "categoria": "GLOBAL",
+      "critico": true,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "axe + checklist manual + contraste",
+      "procedimento": "Inspecionar nomes acessíveis, erros, semântica e contraste nas sete rotas. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Inputs têm labels associados, botões nome acessível, foco visível e erros relacionados ao campo.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Textos atendem os limites de contraste definidos em QUAL-01, status usam texto/ícone e semântica de página/tabela é validada manualmente.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": true,
+      "aceite_humano": "NAO_COMPROVADO",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-11",
+      "titulo": "Layout em três resoluções",
+      "categoria": "GLOBAL",
+      "critico": false,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "Screenshots + interação manual",
+      "procedimento": "Abrir sete rotas em 1440x900, 768x1024 e 390x844. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Todas as 21 combinações permitem ler dados e usar ações primárias sem corte nem scroll horizontal da página.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Zoom de 200% em desktop e reflow em 320 CSS px preservam conteúdo essencial; tabelas podem ter scroll próprio identificado.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": true,
+      "aceite_humano": "NAO_COMPROVADO",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-GLB-12",
+      "titulo": "Coerência de fixtures",
+      "categoria": "GLOBAL",
+      "critico": true,
+      "peso": 1,
+      "rota": "todas as rotas NAV-01",
+      "fixture": "TODAS",
+      "metodo_exigido": "Unitário de dados + conferência",
+      "procedimento": "Conferir entidades e relacionamentos da fixture aprovada. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "IDs são únicos; referências existem; quantidades, valores, fornecedor, destino e datas concordam dentro de cada cenário.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Eventos relativos usam o relógio do cenário e não o relógio real; cenários independentes não são ligados como a mesma operação.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DASH-01",
+      "titulo": "Título e apresentação",
+      "categoria": "DASH",
+      "critico": false,
+      "peso": 1,
+      "rota": "/dashboard",
+      "fixture": "DASH-A",
+      "metodo_exigido": "Inspeção DOM + visual",
+      "procedimento": "Abrir /dashboard como comprador. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "H1 Visão geral e texto de contexto da página estão presentes.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Título sem duplicação de H1 e apresentação continuam legíveis nas três resoluções.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": true,
+      "aceite_humano": "NAO_COMPROVADO",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DASH-02",
+      "titulo": "Quatro indicadores",
+      "categoria": "DASH",
+      "critico": false,
+      "peso": 1,
+      "rota": "/dashboard",
+      "fixture": "DASH-A",
+      "metodo_exigido": "Unitário + inspeção",
+      "procedimento": "Abrir dashboard com fixture DASH-A. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Quatro cards exibem 12 demandas, 8 negociações, 15 pedidos e 6 cotações com rótulos corretos.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Período abril/2025, bases anteriores 10/7/14/4 e variações arredondadas 20/14/7/50% são explícitos; tabela é amostra, não total dos KPIs.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DASH-03",
+      "titulo": "Fluxo operacional",
+      "categoria": "DASH",
+      "critico": false,
+      "peso": 1,
+      "rota": "/dashboard",
+      "fixture": "DASH-A",
+      "metodo_exigido": "Inspeção visual/manual",
+      "procedimento": "Inspecionar o bloco Fluxo operacional. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Demanda concluída, Negociação em andamento e Pedido/entrega pendente aparecem nessa ordem.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Texto informa que é visão ilustrativa de fluxo; não altera nem substitui status de pedido específico.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": true,
+      "aceite_humano": "NAO_COMPROVADO",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DASH-04",
+      "titulo": "Negociações recentes",
+      "categoria": "DASH",
+      "critico": false,
+      "peso": 1,
+      "rota": "/dashboard",
+      "fixture": "DASH-A",
+      "metodo_exigido": "Componente + E2E",
+      "procedimento": "Abrir negociações recentes. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "A tabela apresenta produto/serviço, tipo, fornecedor, valor, status e atualização legíveis.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "A ação Abrir do cenário NG-2048 chega à negociação correspondente; ações de registros sem detalhe no recorte são indisponíveis e explicadas.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DASH-05",
+      "titulo": "Cotações recentes",
+      "categoria": "DASH",
+      "critico": false,
+      "peso": 1,
+      "rota": "/dashboard",
+      "fixture": "DASH-A",
+      "metodo_exigido": "Componente + E2E",
+      "procedimento": "Inspecionar cotações recentes do dashboard. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Cada registro mostra origem, destino, carga, menor valor e status da fixture.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Registros são amostra rotulada; acesso a Fretes abre a lista aprovada sem sugerir contratação efetiva.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DASH-06",
+      "titulo": "Atividades recentes",
+      "categoria": "DASH",
+      "critico": false,
+      "peso": 1,
+      "rota": "/dashboard",
+      "fixture": "DASH-A",
+      "metodo_exigido": "Unitário temporal + inspeção",
+      "procedimento": "Abrir atividades recentes usando REFERENCE_DATE do dashboard. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Eventos aparecem do mais recente ao mais antigo, com tempo relativo coerente.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Atividade de PD-4578 identifica AgroBrasil, igual ao pedido; eventos sem objeto do recorte não criam links quebrados.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DASH-07",
+      "titulo": "Ação nova demanda",
+      "categoria": "DASH",
+      "critico": false,
+      "peso": 1,
+      "rota": "/dashboard",
+      "fixture": "DASH-A",
+      "metodo_exigido": "E2E",
+      "procedimento": "Acionar Nova demanda no dashboard. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Abre /demandas/nova na etapa Informações sem submissão automática.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Voltar ao dashboard funciona por navegação; alterações não salvas recebem a regra de abandono DEC-UX-04.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FOR-01",
+      "titulo": "Indicadores de fornecimento",
+      "categoria": "FOR",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fornecimentos",
+      "fixture": "FOR-A",
+      "metodo_exigido": "Unitário + componente",
+      "procedimento": "Abrir fornecimentos com as oito linhas de FOR-A. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "KPIs calculados exibem cinco ativos, 6900 t disponíveis, dois em negociação e três abaixo de 500 t.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Contagens representam a mesma lista completa antes de filtros; publicar item válido recalcula KPIs com a regra de estoque proposta.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FOR-02",
+      "titulo": "Inventário em tabela",
+      "categoria": "FOR",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fornecimentos",
+      "fixture": "FOR-A",
+      "metodo_exigido": "Inspeção + componente",
+      "procedimento": "Abrir a lista de fornecimentos. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Oito linhas exibem produto, categoria, origem, quantidade/unidade, preço, status e atualização.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Valores e unidades são formatados em pt-BR sem corte; coluna de ações tem nomes acessíveis.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FOR-03",
+      "titulo": "Filtrar fornecimentos",
+      "categoria": "FOR",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fornecimentos",
+      "fixture": "FOR-A",
+      "metodo_exigido": "Unitário de filtro + E2E",
+      "procedimento": "Aplicar busca soja, categoria Grãos e status Ativo. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Somente registros que atendem simultaneamente aos filtros ficam visíveis.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Busca sem resultados mostra vazio; limpar restaura oito linhas; comparação textual ignora maiúsculas e acentos.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FOR-04",
+      "titulo": "Painel de inclusão",
+      "categoria": "FOR",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fornecimentos",
+      "fixture": "FOR-A",
+      "metodo_exigido": "Componente + teclado",
+      "procedimento": "Acionar Novo fornecimento no perfil fornecedor. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Drawer abre sobre a lista, com título, Fechar e foco inicial previsível.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Escape/Fechar devolvem foco; com alterações há escolha Descartar ou Continuar editando.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FOR-05",
+      "titulo": "Campos do fornecimento",
+      "categoria": "FOR",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fornecimentos",
+      "fixture": "FOR-A",
+      "metodo_exigido": "Componente + schema",
+      "procedimento": "Inspecionar drawer de fornecimento. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Produto, quantidade, unidade, preço e origem são campos obrigatórios com labels visíveis.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Quantidade aceita até três casas decimais e preço até duas; unidade é explicitada junto ao preço e compatível com a fixture.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FOR-06",
+      "titulo": "Validações obrigatórias",
+      "categoria": "FOR",
+      "critico": true,
+      "peso": 1,
+      "rota": "/fornecimentos",
+      "fixture": "FOR-A",
+      "metodo_exigido": "Schema + E2E negativo",
+      "procedimento": "Tentar publicar com campo vazio, quantidade 0/-1 e preço inválido. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Nenhum item é criado; campos inválidos recebem mensagem textual e foco no primeiro erro.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Corrigir para soja, 2 t, R$150,00/t e Sorriso-MT permite envio; dupla ativação não duplica registro.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FOR-07",
+      "titulo": "Publicação demonstrativa",
+      "categoria": "FOR",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fornecimentos",
+      "fixture": "FOR-A",
+      "metodo_exigido": "E2E positivo",
+      "procedimento": "Publicar os dados válidos de FOR-VALIDO. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Um registro novo aparece na lista em memória e há mensagem Fornecimento publicado em demonstração.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Drawer fecha, KPIs são atualizados e mudança permanece na sessão; reset demo restaura fixture original.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FOR-08",
+      "titulo": "Paginação coerente",
+      "categoria": "FOR",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fornecimentos",
+      "fixture": "FOR-PAG; reset com FOR-A no subcaso B de oito itens",
+      "metodo_exigido": "Componente + E2E",
+      "procedimento": "Usar fixture FOR-PAG com 12 registros e página de tamanho 10. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Página 1 exibe 1-10 de 12, página 2 exibe 11-12 de 12 e controles respeitam limites.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Filtrar redefine página para 1 e total visível; após reset explícito com FOR-A, a base de oito itens não permite avançar.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DEM-01",
+      "titulo": "Wizard de três etapas",
+      "categoria": "DEM",
+      "critico": false,
+      "peso": 1,
+      "rota": "/demandas/nova",
+      "fixture": "DEM-A",
+      "metodo_exigido": "E2E",
+      "procedimento": "Iniciar demanda única e depois recorrente. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Stepper contém Informações, Recorrência e Revisão; dados básicos ficam na etapa 1 e frequência/fim somente na etapa 2.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Demanda única pula a etapa 2, marcada Não aplicável; voltar preserva dados e etapas futuras não pulam validações.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DEM-02",
+      "titulo": "Campos iniciais",
+      "categoria": "DEM",
+      "critico": false,
+      "peso": 1,
+      "rota": "/demandas/nova",
+      "fixture": "DEM-A",
+      "metodo_exigido": "Schema + componente",
+      "procedimento": "Preencher produto, quantidade, unidade, local e data na etapa 1. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Todos os cinco campos são obrigatórios; quantidade deve ser positiva e a data não anterior ao relógio fixo.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Dados inválidos impedem continuar, não geram demanda e recebem erro acessível; unidade t/kg/un é preservada.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DEM-03",
+      "titulo": "Seleção tipo de demanda",
+      "categoria": "DEM",
+      "critico": false,
+      "peso": 1,
+      "rota": "/demandas/nova",
+      "fixture": "DEM-A",
+      "metodo_exigido": "Componente + teclado",
+      "procedimento": "Alternar única e recorrente por mouse e teclado. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Apenas uma opção fica selecionada e seu estado é perceptível.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Ao mudar para única, campos de recorrência deixam de ser exigidos; resumo reflete a seleção imediatamente.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DEM-04",
+      "titulo": "Campos condicionais",
+      "categoria": "DEM",
+      "critico": false,
+      "peso": 1,
+      "rota": "/demandas/nova",
+      "fixture": "DEM-A",
+      "metodo_exigido": "Schema + E2E",
+      "procedimento": "Escolher recorrente e avançar à etapa 2. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Frequência semanal/quinzenal/mensal e data final ficam obrigatórias; quantidade é rotulada por ocorrência.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Voltar e escolher única remove recorrência do payload demonstrativo sem bloquear revisão.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DEM-05",
+      "titulo": "Validação de datas",
+      "categoria": "DEM",
+      "critico": true,
+      "peso": 1,
+      "rota": "/demandas/nova",
+      "fixture": "DEM-A",
+      "metodo_exigido": "Unitário de limites + E2E",
+      "procedimento": "Usar início 20/04/2025 e fim 19/04/2025. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Avanço é bloqueado com mensagem Data final não pode anteceder a primeira entrega.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Fim 20/04/2025 é aceito e fim 21/04 também; datas são locais ao cenário, sem mudança por fuso do dispositivo.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DEM-06",
+      "titulo": "Resumo dinâmico",
+      "categoria": "DEM",
+      "critico": false,
+      "peso": 1,
+      "rota": "/demandas/nova",
+      "fixture": "DEM-A",
+      "metodo_exigido": "Componente + E2E",
+      "procedimento": "Alterar os cinco campos e o tipo de demanda. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Resumo apresenta os valores atuais e usa Não informado em campos vazios.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Voltar e editar atualiza revisão sem dados antigos; quantidade/unidade e datas mantêm formatação.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DEM-07",
+      "titulo": "Guardar rascunho",
+      "categoria": "DEM",
+      "critico": false,
+      "peso": 1,
+      "rota": "/demandas/nova",
+      "fixture": "DEM-A",
+      "metodo_exigido": "E2E",
+      "procedimento": "Salvar demanda parcial como rascunho e sair do wizard. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Rascunho em memória da sessão pode ser reaberto sem perda dos campos preenchidos.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Recarregar/resetar o demo limpa rascunho e aviso explica essa limitação antes de salvar; não afirma armazenamento no servidor.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-DEM-08",
+      "titulo": "Revisão e conclusão",
+      "categoria": "DEM",
+      "critico": false,
+      "peso": 1,
+      "rota": "/demandas/nova",
+      "fixture": "DEM-A",
+      "metodo_exigido": "E2E positivo/negativo",
+      "procedimento": "Concluir demanda única válida e recorrente válida. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Revisão exibe os dados e Publicar demanda cria uma única demanda demo com ID e confirmação.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Falha injetada preserva conteúdo e não cria ID; correção/retry conclui; resultado não dispara matching real.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-NEG-01",
+      "titulo": "Identificação e fase",
+      "categoria": "NEG",
+      "critico": false,
+      "peso": 1,
+      "rota": "/negociacoes/NG-2048",
+      "fixture": "NEG-A",
+      "metodo_exigido": "Unitário temporal + inspeção",
+      "procedimento": "Abrir /negociacoes/NG-2048. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "ID, etapas e prazo absoluto/contador usam o cenário NEG-A e seu relógio fixo.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Ao avançar fake timer até encerramento, contador não fica negativo e ações indisponíveis explicam o prazo.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-NEG-02",
+      "titulo": "Três propostas",
+      "categoria": "NEG",
+      "critico": false,
+      "peso": 1,
+      "rota": "/negociacoes/NG-2048",
+      "fixture": "NEG-A",
+      "metodo_exigido": "Componente + unitário",
+      "procedimento": "Carregar propostas NEG-A. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Três fornecedores exibem reputação demo, total, preço unitário, prazo, origem e CIF/FOB da fixture.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Avaliações/verificação são rotuladas fictícias; total por proposta equivale a 500 t vezes preço por t.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-NEG-03",
+      "titulo": "Destaque de proposta",
+      "categoria": "NEG",
+      "critico": false,
+      "peso": 1,
+      "rota": "/negociacoes/NG-2048",
+      "fixture": "NEG-A",
+      "metodo_exigido": "Inspeção + leitura manual",
+      "procedimento": "Inspecionar o destaque da proposta AgroBrasil. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Destaque visual é percebido junto do preço e informa Destaque ilustrativo; não é recomendação automática.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "CIF e FOB permanecem explícitos; o sistema não classifica custo posto no destino sem frete conhecido.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": true,
+      "aceite_humano": "NAO_COMPROVADO",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-NEG-04",
+      "titulo": "Ordenação de propostas",
+      "categoria": "NEG",
+      "critico": false,
+      "peso": 1,
+      "rota": "/negociacoes/NG-2048",
+      "fixture": "NEG-A",
+      "metodo_exigido": "Unitário + componente",
+      "procedimento": "Ordenar as três propostas por valor total crescente. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Ordem é AgroBrasil 2450000, CoopAgro 2560000, CampoFértil 2710000 em BRL.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Ordenação preserva seleção e foco; empate usa ID crescente; texto esclarece que não inclui frete FOB desconhecido.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-NEG-05",
+      "titulo": "Resumo da demanda",
+      "categoria": "NEG",
+      "critico": false,
+      "peso": 1,
+      "rota": "/negociacoes/NG-2048",
+      "fixture": "NEG-A",
+      "metodo_exigido": "Inspeção de dados",
+      "procedimento": "Abrir resumo da negociação NG-2048. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Mostra soja, 500 t, Goiânia-GO, 20/04/2025 e descrição da fixture.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Modalidade é ilustrativa; a negociação não é ligada ao pedido PD-4578, que pertence a outro cenário.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-NEG-06",
+      "titulo": "Contraoferta simulada",
+      "categoria": "NEG",
+      "critico": false,
+      "peso": 1,
+      "rota": "/negociacoes/NG-2048",
+      "fixture": "NEG-A",
+      "metodo_exigido": "Componente + E2E",
+      "procedimento": "Selecionar proposta válida e abrir Enviar contraproposta. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Modal mostra destinatário e campos valor positivo, prazo em dias positivo e mensagem até 500 caracteres; confirmar registra ação demo.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Sem seleção, com valor inválido ou negociação vencida, envio é bloqueado; cancelar não registra contraproposta.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-NEG-07",
+      "titulo": "Seleção de fornecedor",
+      "categoria": "NEG",
+      "critico": true,
+      "peso": 1,
+      "rota": "/negociacoes/NG-2048",
+      "fixture": "NEG-A",
+      "metodo_exigido": "E2E + unitário",
+      "procedimento": "Selecionar proposta válida e acionar Selecionar fornecedor. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Diálogo mostra fornecedor, total, prazo e frete; confirmar muda para fornecedor selecionado.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Cancelar mantém estado; dupla confirmação não gera duas seleções; o mock não cria automaticamente o pedido histórico.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-NEG-08",
+      "titulo": "Validade de proposta",
+      "categoria": "NEG",
+      "critico": true,
+      "peso": 1,
+      "rota": "/negociacoes/NG-2048",
+      "fixture": "NEG-A",
+      "metodo_exigido": "Fake timers + E2E",
+      "procedimento": "Usar proposta vencida e negociação encerrada. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Seleção e contraproposta ficam bloqueadas com motivo textual.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Proposta válida antes do limite permite confirmação; a transição ocorre ao atingir expiresAt mesmo com a tela aberta.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-PED-01",
+      "titulo": "Identificação e status",
+      "categoria": "PED",
+      "critico": false,
+      "peso": 1,
+      "rota": "/pedidos/PD-4578",
+      "fixture": "PED-A",
+      "metodo_exigido": "Inspeção de dados",
+      "procedimento": "Abrir /pedidos/PD-4578. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "ID #4578 e status Em andamento ficam destacados.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Status corresponde ao evento Em transporte do cenário PED-A, não ao fluxo ilustrativo do dashboard.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-PED-02",
+      "titulo": "Linha do tempo",
+      "categoria": "PED",
+      "critico": false,
+      "peso": 1,
+      "rota": "/pedidos/PD-4578",
+      "fixture": "PED-A",
+      "metodo_exigido": "Componente + inspeção",
+      "procedimento": "Abrir timeline do pedido. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Criado, Confirmado, Preparação, Em transporte e Entregue aparecem na ordem aprovada.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Entregue permanece previsto/pendente; eventos realizados e estimados são distinguíveis sem depender só de cor.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-PED-03",
+      "titulo": "Itens e quantidades",
+      "categoria": "PED",
+      "critico": false,
+      "peso": 1,
+      "rota": "/pedidos/PD-4578",
+      "fixture": "PED-A",
+      "metodo_exigido": "Unitário + inspeção",
+      "procedimento": "Conferir linhas de pedido PED-A. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Soja 24 t x 2450, fertilizante 100 un x 320 e milho 28 t x 1285 têm totais 58800, 32000 e 35980.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Serviço frete de 8200 é rotulado incluído no frete, fora do subtotal de produtos; quantidades/unidades ficam explícitas.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-PED-04",
+      "titulo": "Cálculo de subtotal e total",
+      "categoria": "PED",
+      "critico": true,
+      "peso": 1,
+      "rota": "/pedidos/PD-4578",
+      "fixture": "PED-A",
+      "metodo_exigido": "Unitário + conferência QA",
+      "procedimento": "Calcular o resumo financeiro em centavos. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Subtotal 12678000 centavos + frete 820000 = total 13498000 centavos; nunca soma frete duas vezes.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Teste com centavos e quantidade fracionária segue arredondamento por linha definido em DADOS-01, sem float ingênuo.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-PED-05",
+      "titulo": "Fornecedor e entrega",
+      "categoria": "PED",
+      "critico": false,
+      "peso": 1,
+      "rota": "/pedidos/PD-4578",
+      "fixture": "PED-A",
+      "metodo_exigido": "Inspeção + E2E",
+      "procedimento": "Inspecionar fornecedor e entrega. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "AgroBrasil e destino Santos-SP, transportadora demo e previsão pertencem ao cenário PED-A.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Contatos são explicitamente fictícios, sem links que enviem mensagem real; rastreio histórico é indisponível com explicação, separado de FR-1084.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-PED-06",
+      "titulo": "Histórico consistente",
+      "categoria": "PED",
+      "critico": false,
+      "peso": 1,
+      "rota": "/pedidos/PD-4578",
+      "fixture": "PED-A",
+      "metodo_exigido": "Unitário temporal + componente",
+      "procedimento": "Conferir eventos históricos. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Eventos aparecem do mais recente ao mais antigo, com data/hora e descrição consistentes.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Eventos futuros são previsões, não fatos; timezone America/Sao_Paulo acompanha a interpretação temporal.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-PED-07",
+      "titulo": "Ações de cabeçalho",
+      "categoria": "PED",
+      "critico": false,
+      "peso": 1,
+      "rota": "/pedidos/PD-4578",
+      "fixture": "PED-A",
+      "metodo_exigido": "E2E + rede",
+      "procedimento": "Acionar Baixar pedido e Falar com fornecedor. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Cada botão abre aviso acessível de demonstração com ação Fechar e sem envio/download real prometido.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Aviso informa que o recurso produtivo está fora do recorte; teclado fecha e retorna foco; nenhum contato externo é acionado.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FRT-01",
+      "titulo": "Filtros de carga",
+      "categoria": "FRT",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/solicitacoes",
+      "fixture": "FRT-A",
+      "metodo_exigido": "Componente + E2E",
+      "procedimento": "Preencher origem, destino, carga e data em solicitações. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Quatro filtros aceitam valores e Buscar cargas aplica a consulta local.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Limpar filtros remove restrições; os campos possuem labels e funcionam por teclado.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FRT-02",
+      "titulo": "Listagem de fretes",
+      "categoria": "FRT",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/solicitacoes",
+      "fixture": "FRT-A",
+      "metodo_exigido": "Unitário de ordenação + inspeção",
+      "procedimento": "Abrir as 12 cargas de FRT-A. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Tabela apresenta origem/destino, carga, peso, coleta, prazo e status.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Ordem inicial é coleta mais recente primeiro, com ID crescente em empate; contador reflete resultado filtrado.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FRT-03",
+      "titulo": "Filtragem correta",
+      "categoria": "FRT",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/solicitacoes",
+      "fixture": "FRT-A",
+      "metodo_exigido": "Unitário + E2E",
+      "procedimento": "Filtrar Sorriso-MT, Santos-SP e soja. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Aparecem somente cargas que satisfazem todos os campos preenchidos; data exige igualdade de dia.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Consulta incompatível exibe vazio; limpar restaura 12 cargas; maiúsculas/acentos não alteram correspondência textual.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FRT-04",
+      "titulo": "Seleção de carga",
+      "categoria": "FRT",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/solicitacoes",
+      "fixture": "FRT-A",
+      "metodo_exigido": "Componente + E2E",
+      "procedimento": "Selecionar duas cargas diferentes. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Painel mostra origem, destino, peso e datas da linha atualmente selecionada.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Sem seleção, não há envio habilitado; seleção e cabeçalho do painel indicam o mesmo ID.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FRT-05",
+      "titulo": "Formulário cotação",
+      "categoria": "FRT",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/solicitacoes",
+      "fixture": "FRT-A",
+      "metodo_exigido": "Schema + componente",
+      "procedimento": "Inspecionar painel de cotação. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Valor BRL, data estimada de entrega, validade e observações estão presentes; os três primeiros são obrigatórios.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Observações são opcionais, limite 500 e contador; 501 caracteres são rejeitados sem truncamento silencioso; datas têm rótulos inequívocos.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FRT-06",
+      "titulo": "Validação do envio",
+      "categoria": "FRT",
+      "critico": true,
+      "peso": 1,
+      "rota": "/fretes/solicitacoes",
+      "fixture": "FRT-A",
+      "metodo_exigido": "Unitário de limites + E2E",
+      "procedimento": "Enviar cotação com valor 0, data anterior à coleta ou validade anterior ao relógio. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Envio é impedido e mensagem indica o campo inválido; nenhuma cotação é criada.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Limites de igualdade são aceitos; valor até duas casas, data estimada não excede prazo da carga; campo obrigatório vazio bloqueia.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FRT-07",
+      "titulo": "Envio com feedback",
+      "categoria": "FRT",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/solicitacoes",
+      "fixture": "FRT-A",
+      "metodo_exigido": "E2E positivo/negativo",
+      "procedimento": "Enviar cotação válida para FRT-01. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Uma cotação demo com ID fica vinculada à carga e há feedback de sucesso.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Duplo clique não duplica; falha injetada não registra sucesso e preserva dados para retry.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-FRT-08",
+      "titulo": "Mudança de carga segura",
+      "categoria": "FRT",
+      "critico": true,
+      "peso": 1,
+      "rota": "/fretes/solicitacoes",
+      "fixture": "FRT-A",
+      "metodo_exigido": "E2E",
+      "procedimento": "Preencher cotação para FRT-01 e tentar mudar para FRT-02. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Confirmação oferece Descartar e trocar ou Continuar editando; continuar mantém carga e dados originais.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Descartar troca carga, limpa formulário e impede atribuir valores/rascunho à carga errada.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-RAS-01",
+      "titulo": "Identificação da entrega",
+      "categoria": "RAS",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/entregas/FR-1084",
+      "fixture": "RAS-A",
+      "metodo_exigido": "Componente + inspeção",
+      "procedimento": "Abrir /fretes/entregas/FR-1084. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "ID, Em transporte, 68% da rota e 4 de 5 eventos são exibidos como indicadores diferentes.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Nenhum cálculo deriva 68% de 4/5; entrega confirmada permanece pendente na fixture.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-RAS-02",
+      "titulo": "Resumo de viagem",
+      "categoria": "RAS",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/entregas/FR-1084",
+      "fixture": "RAS-A",
+      "metodo_exigido": "Unitário temporal",
+      "procedimento": "Conferir resumo da viagem RAS-A. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Previsão 26/09/2025 14:30, TransLog demo e veículo ABC-1D23 estão presentes.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Texto relativo deriva de 24/09/2025 14:30 -03:00; atraso/avanço do relógio altera relativo sem alterar data absoluta.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-RAS-03",
+      "titulo": "Mapa demonstrativo",
+      "categoria": "RAS",
+      "critico": true,
+      "peso": 1,
+      "rota": "/fretes/entregas/FR-1084",
+      "fixture": "RAS-A",
+      "metodo_exigido": "E2E fallback + inspeção",
+      "procedimento": "Abrir mapa demonstrativo e simular sua indisponibilidade. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Mapa identifica origem Sorriso, destino Santos, trajeto e veículo com aviso Dados simulados.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Falha do mapa preserva origem/destino, último evento e atualização em texto; controles não prometem GPS real.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-RAS-04",
+      "titulo": "Linha do tempo",
+      "categoria": "RAS",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/entregas/FR-1084",
+      "fixture": "RAS-A",
+      "metodo_exigido": "Componente + fake timers",
+      "procedimento": "Ler eventos da entrega. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Coleta, trânsito, parada, previsão atualizada e confirmação pendente aparecem em ordem temporal.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Cada evento mostra horário; a atualização da previsão é evento ocorrido, mas a entrega prevista permanece pendente; última atualização é explícita e evento antigo não sugere tempo real.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-RAS-05",
+      "titulo": "Dados da carga",
+      "categoria": "RAS",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/entregas/FR-1084",
+      "fixture": "RAS-A",
+      "metodo_exigido": "Unitário + inspeção",
+      "procedimento": "Conferir dados da carga RAS-A. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Soja, 24 t/24000 kg, valor 192000 BRL, origem, destino e coleta conferem com fixture.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Conversão t/kg é exata; a carga de setembro é cenário independente das cotações e pedido de abril.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-RAS-06",
+      "titulo": "Motorista e veículo",
+      "categoria": "RAS",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/entregas/FR-1084",
+      "fixture": "RAS-A",
+      "metodo_exigido": "Inspeção DOM/manual",
+      "procedimento": "Inspecionar motorista e veículo. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Cartão mostra motorista demonstrativo, placa e transportadora da fixture.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Não apresenta CPF/CNH/telefone reais nem links externos ativos; rótulo de dado fictício fica visível.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": true,
+      "aceite_humano": "NAO_COMPROVADO",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-RAS-07",
+      "titulo": "Documentos simulados",
+      "categoria": "RAS",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/entregas/FR-1084",
+      "fixture": "RAS-A",
+      "metodo_exigido": "E2E + rede",
+      "procedimento": "Acionar os quatro documentos do tracking. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Cada item informa tipo e que a ação é demonstração; abre aviso local sem afirmar emissão fiscal.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Nenhum recurso privado é baixado, nenhum link externo é acionado e o aviso é acessível por teclado.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    },
+    {
+      "id": "UX-RAS-08",
+      "titulo": "Reportar ocorrência",
+      "categoria": "RAS",
+      "critico": false,
+      "peso": 1,
+      "rota": "/fretes/entregas/FR-1084",
+      "fixture": "RAS-A",
+      "metodo_exigido": "Schema + E2E",
+      "procedimento": "Abrir Reportar ocorrência e preencher tipo e descrição. Executar também o caso de limite/falha descrito em B; guardar a saída antes e depois da ação.",
+      "A": {
+        "obrigacao": "Formulário exige tipo e descrição de 1 a 500 caracteres; envio gera protocolo demo vinculado a FR-1084.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "B": {
+        "obrigacao": "Vazio/501 caracteres bloqueiam; cancelar não cria registro; falha preserva dados e não anuncia sucesso.",
+        "estado": "NAO_EXECUTADO",
+        "evidencias": [],
+        "obtido": null
+      },
+      "necessidade_humano": false,
+      "aceite_humano": "NAO_APLICAVEL_OU_A_VERIFICAR",
+      "nota": null,
+      "justificativa": "Aguardando endpoint; produto não aberto.",
+      "arquivo_funcionalidade": null
+    }
+  ]
+}

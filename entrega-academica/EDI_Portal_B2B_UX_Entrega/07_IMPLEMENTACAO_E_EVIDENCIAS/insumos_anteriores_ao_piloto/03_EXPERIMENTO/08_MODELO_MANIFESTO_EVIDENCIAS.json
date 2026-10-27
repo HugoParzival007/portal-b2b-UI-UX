@@ -1,0 +1,16 @@
+{
+  "rodada": "PREENCHER",
+  "commit_final": "PREENCHER",
+  "revisor": "PREENCHER",
+  "revisao_humana_realizada": false,
+  "arquivos": [
+    {
+      "path": "evidencias/arquivo_real.ext",
+      "sha256": "HASH_REAL",
+      "criterios": [
+        "UX-GLB-01"
+      ]
+    }
+  ],
+  "aviso": "MODELO NAO EXECUTADO. Preencher apenas após coleta e revisão humana."
+}

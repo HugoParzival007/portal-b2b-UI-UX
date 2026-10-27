@@ -1,0 +1,97 @@
+- link "Pular para o conteúdo":
+  - /url: "#main"
+- complementary "Menu lateral":
+  - text: ◈ Portal B2B
+  - navigation "Navegação principal":
+    - link "Visão geral":
+      - /url: /dashboard
+    - link "Fornecimentos":
+      - /url: /fornecimentos
+    - link "Nova demanda":
+      - /url: /demandas/nova
+    - link "Negociações":
+      - /url: /negociacoes/NG-2048
+    - link "Pedidos":
+      - /url: /pedidos/PD-4578
+    - link "Cotações de frete":
+      - /url: /fretes/solicitacoes
+    - link "Rastreamento":
+      - /url: /fretes/entregas/FR-1084
+    - text: Produtos Fora do recorte demonstrado Empresas Fora do recorte demonstrado
+  - paragraph: Grupo UX Hugo Guilherme Vaz Mesquita Eduardo Souza Andrade Operações e dados fictícios.
+  - button "Fechar menu"
+- banner:
+  - button "Menu"
+  - text: Busca global demonstrativa
+  - textbox "Busca global demonstrativa":
+    - /placeholder: "Demonstração: use o menu para navegar"
+  - text: Usuário demo Perfil demonstrativo
+  - combobox "Perfil demonstrativo":
+    - option "Comprador" [selected]
+    - option "Fornecedor"
+    - option "Transportadora"
+- text: DEMONSTRAÇÃO ACADÊMICA · Dados simulados · Alterações só na memória da sessão · Recarregar limpa os registros
+- main:
+  - 'heading "Entrega #FR-1084" [level=1]'
+  - paragraph: Acompanhamento demonstrativo. Sem GPS ou atualização em tempo real.
+  - button "Reportar ocorrência"
+  - region "Status da entrega":
+    - text: Status da entrega
+    - strong: Em transporte
+  - region "Progresso da rota":
+    - text: Progresso da rota
+    - strong: 68%
+    - text: Indicador de distância, independente dos eventos
+  - region "Eventos ocorridos":
+    - text: Eventos ocorridos
+    - strong: 4 de 5
+    - text: Entrega confirmada permanece pendente
+  - region "Previsão de chegada":
+    - text: Previsão de chegada
+    - strong: 26/09/2025 14:30
+    - text: em 2 dias
+  - heading "Mapa demonstrativo" [level=2]
+  - img "Trajeto demonstrativo de Sorriso para Santos, veículo ABC-1D23":
+    - paragraph: Dados simulados. Esquema de trajeto, sem GPS real.
+  - paragraph: "Origem: Sorriso-MT · destino: Santos-SP"
+  - paragraph: "Último evento ocorrido: Previsão atualizada. Última atualização: 24/09/2025, 12:30."
+  - heading "Linha do tempo" [level=2]
+  - list:
+    - listitem:
+      - text: Ocorrido
+      - strong: Coleta realizada
+      - time: 20/09/2025, 08:15
+    - listitem:
+      - text: Ocorrido
+      - strong: Carga em trânsito
+      - time: 21/09/2025, 10:42
+    - listitem:
+      - text: Ocorrido
+      - strong: Parada operacional
+      - time: 23/09/2025, 14:10
+    - listitem:
+      - text: Ocorrido
+      - strong: Previsão atualizada
+      - time: 23/09/2025, 14:12
+      - text: A atualização ocorreu; a entrega prevista continua pendente.
+    - listitem:
+      - text: Previsto / pendente
+      - strong: Entrega prevista / confirmação pendente
+      - time: 26/09/2025, 14:30
+  - paragraph: A atualização da previsão ocorreu. A entrega futura continua pendente.
+  - heading "Dados da carga" [level=2]
+  - paragraph: Soja · 24 t / 24.000 kg · R$ 192.000,00
+  - paragraph: "Coleta: 20/09/2025, 08:15"
+  - paragraph: Origem Sorriso-MT · destino Santos-SP
+  - paragraph: Cenário de setembro independente dos pedidos e cotações de abril.
+  - heading "Motorista e veículo" [level=2]
+  - paragraph: Motorista demonstrativo · Dados fictícios
+  - paragraph: ABC-1D23 · TransLog demo
+  - paragraph: Sem CPF, CNH, telefone real ou contato externo.
+  - heading "Documentos simulados" [level=2]
+  - button "CT-e demonstrativo"
+  - button "Romaneio de carga demonstrativo"
+  - button "Nota fiscal demonstrativa"
+  - button "Comprovante de coleta demonstrativo"
+  - paragraph: Ações abrem aviso local. Nenhum documento fiscal é emitido ou baixado.
+  - group: Cenários de demonstração e testes

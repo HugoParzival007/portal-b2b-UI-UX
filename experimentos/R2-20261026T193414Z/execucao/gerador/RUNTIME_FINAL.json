@@ -1,0 +1,12 @@
+{
+  "node": "v24.13.1",
+  "chrome": "155.0.8059.86",
+  "playwrightPackage": "C:/Users/Hugo_eonix/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright",
+  "bundle": "26.1025.11240",
+  "modelBackend": null,
+  "modelVersion": null,
+  "temperature": null,
+  "seed": null,
+  "dependenciesInstalled": false,
+  "businessNetworkUsed": false
+}

@@ -1,0 +1,28 @@
+{
+  "registrado_em": "2026-10-26T19:34:14.690219+00:00",
+  "ferramenta": "collaboration.spawn_agent",
+  "agent_type": "worker",
+  "fork_turns": "none",
+  "modelo_backend": null,
+  "versao_modelo_backend": null,
+  "temperatura": null,
+  "seed": null,
+  "memoria_e_historico": "proibidos instrucionalmente; contexto desta conversa nao herdado",
+  "anterior": "C:\\portal-b2b-vite\\portal-b2b-vite\\experimentos\\R1-20261026T193054Z",
+  "motivo_troca": "CLI com politica de shell bloqueada e zero arquivos de produto",
+  "runtime": {
+    "registrado_em": "2026-10-26T19:30:54.988976+00:00",
+    "so": "Windows-11-10.0.26300-SP0",
+    "arquitetura": "AMD64",
+    "python_preparacao": "3.12.14",
+    "node": "v24.13.1",
+    "codex_cli": "codex-cli 0.160.1",
+    "modelo_solicitado": "gpt-6.1-sol",
+    "esforco": "high",
+    "origem_modelo": "configuracao local verificada antes da geracao",
+    "modelo_backend_resolvido": null,
+    "temperatura": null,
+    "seed": null,
+    "observacao": "Parametro nao exposto permanece nulo; CLI solicitara o modelo configurado, sem inferir backend."
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "tag": "A",
+    "nome": "Pular para o conteúdo",
+    "id": "",
+    "x": 12,
+    "direita": 183.03125,
+    "menu": false
+  },
+  {
+    "tag": "A",
+    "nome": "Visão geral",
+    "id": "",
+    "x": -258,
+    "direita": -51,
+    "menu": true
+  },
+  {
+    "tag": "A",
+    "nome": "Fornecimentos",
+    "id": "",
+    "x": -258,
+    "direita": -51,
+    "menu": true
+  },
+  {
+    "tag": "A",
+    "nome": "Nova demanda",
+    "id": "",
+    "x": -258,
+    "direita": -51,
+    "menu": true
+  },
+  {
+    "tag": "A",
+    "nome": "Negociações",
+    "id": "",
+    "x": -258,
+    "direita": -51,
+    "menu": true
+  },
+  {
+    "tag": "A",
+    "nome": "Pedidos",
+    "id": "",
+    "x": -258,
+    "direita": -51,
+    "menu": true
+  },
+  {
+    "tag": "A",
+    "nome": "Cotações de frete",
+    "id": "",
+    "x": -258,
+    "direita": -51,
+    "menu": true
+  },
+  {
+    "tag": "A",
+    "nome": "Rastreamento",
+    "id": "",
+    "x": -258,
+    "direita": -51,
+    "menu": true
+  },
+  {
+    "tag": "BUTTON",
+    "nome": "Fechar menu",
+    "id": "",
+    "x": -258,
+    "direita": -140.4375,
+    "menu": true
+  },
+  {
+    "tag": "BUTTON",
+    "nome": "Menu",
+    "id": "menu-button",
+    "x": 12,
+    "direita": 81.34375,
+    "menu": false
+  },
+  {
+    "tag": "INPUT",
+    "nome": "",
+    "id": "global-search",
+    "x": 12,
+    "direita": 378,
+    "menu": false
+  },
+  {
+    "tag": "SELECT",
+    "nome": "CompradorFornecedorTransportadora",
+    "id": "profile",
+    "x": 255,
+    "direita": 378,
+    "menu": false
+  }
+]
