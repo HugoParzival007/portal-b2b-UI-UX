@@ -1,0 +1,21 @@
+{
+ "total": 94,
+ "aprovados": 80,
+ "reprovados": [
+  "LAYOUT-dashboard-320x568",
+  "LAYOUT-dashboard-zoom400-1280",
+  "LAYOUT-supplies-320x568",
+  "LAYOUT-supplies-zoom400-1280",
+  "LAYOUT-demand-320x568",
+  "LAYOUT-demand-zoom400-1280",
+  "LAYOUT-negotiation-320x568",
+  "LAYOUT-negotiation-zoom400-1280",
+  "LAYOUT-order-320x568",
+  "LAYOUT-order-zoom400-1280",
+  "LAYOUT-freight-320x568",
+  "LAYOUT-freight-zoom400-1280",
+  "LAYOUT-tracking-320x568",
+  "LAYOUT-tracking-zoom400-1280"
+ ],
+ "erros_runtime": 0
+}

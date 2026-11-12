@@ -1,0 +1,1522 @@
+{
+  "resumo": {
+    "base": "http://127.0.0.1:4279",
+    "data": "2026-11-12T18:23:39.637Z",
+    "total": 93,
+    "aprovados": 93,
+    "reprovados": [],
+    "log_execucao": []
+  },
+  "resultados": [
+    {
+      "id": "AXE-dashboard-1440x900",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-dashboard-390x844",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-supplies-1440x900",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-supplies-390x844",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-demand-1440x900",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-demand-390x844",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-negotiation-1440x900",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-negotiation-390x844",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-order-1440x900",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-order-390x844",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-freight-1440x900",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-freight-390x844",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-tracking-1440x900",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-tracking-390x844",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ],
+        "axe": "4.12.1"
+      }
+    },
+    {
+      "id": "AXE-drawer-fornecimento",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "id": "AXE-menu-mobile-aberto",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "violacoes": [],
+        "incompletos": [
+          "color-contrast"
+        ]
+      }
+    },
+    {
+      "id": "FOCO-escape-retorno-fornecimento",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "foco_inicial_no_dialog": true,
+        "antes": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "new-supply",
+          "text": "+ Novo fornecimento",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "depois": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "new-supply",
+          "text": "+ Novo fornecimento",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "FOCO-escape-retorno-detalhes",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "foco_inicial_no_dialog": true,
+        "antes": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "supply-details",
+          "text": "Detalhes",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "depois": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "supply-details",
+          "text": "Detalhes",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "FOCO-escape-retorno-ocorrencia",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "foco_inicial_no_dialog": true,
+        "antes": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "incident",
+          "text": "△ Reportar ocorrência",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "depois": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "incident",
+          "text": "△ Reportar ocorrência",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "FOCO-escape-retorno-documento",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "foco_inicial_no_dialog": true,
+        "antes": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "document",
+          "text": "▤ CT-e demonstrativo",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "depois": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "document",
+          "text": "▤ CT-e demonstrativo",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "FOCO-escape-retorno-notificacoes",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "foco_inicial_no_dialog": true,
+        "antes": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "notifications",
+          "text": "♧",
+          "inMain": false,
+          "inDialog": false,
+          "body": false
+        },
+        "depois": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "notifications",
+          "text": "♧",
+          "inMain": false,
+          "inDialog": false,
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "FOCO-escape-retorno-baixar-pedido",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "foco_inicial_no_dialog": true,
+        "antes": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "download-order",
+          "text": "↓ Baixar pedido",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "depois": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "download-order",
+          "text": "↓ Baixar pedido",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "FOCO-escape-retorno-contraproposta",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "foco_inicial_no_dialog": true,
+        "antes": {
+          "tag": "BUTTON",
+          "id": "counteroffer-btn",
+          "action": "counteroffer",
+          "text": "Enviar contraproposta",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "depois": {
+          "tag": "BUTTON",
+          "id": "counteroffer-btn",
+          "action": "counteroffer",
+          "text": "Enviar contraproposta",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "FOCO-escape-confirmacao-descarte",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "confirmFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "",
+          "text": "Continuar editando",
+          "inMain": false,
+          "inDialog": true,
+          "body": false
+        },
+        "afterConfirm": {
+          "tag": "TEXTAREA",
+          "id": "incident-descricao",
+          "action": "",
+          "text": "",
+          "inMain": false,
+          "inDialog": true,
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "FOCO-pos-sucesso-fornecimento",
+      "criterio": "UX-GLB-09/GLB-08",
+      "ok": true,
+      "detalhe": {
+        "foco_depois": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "new-supply",
+          "text": "+ Novo fornecimento",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "toast": "Fornecimento publicado em demonstração. ID DEMO-FOR-001."
+      }
+    },
+    {
+      "id": "FOCO-pos-sucesso-ocorrencia",
+      "criterio": "UX-GLB-09/GLB-08",
+      "ok": true,
+      "detalhe": {
+        "foco_depois": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "incident",
+          "text": "△ Reportar ocorrência",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "toast": "Ocorrência DEMO-OCOR-001 registrada em demonstração para FR-1084."
+      }
+    },
+    {
+      "id": "FOCO-pos-sucesso-contraproposta",
+      "criterio": "UX-GLB-09/GLB-08",
+      "ok": true,
+      "detalhe": {
+        "foco_depois": {
+          "tag": "BUTTON",
+          "id": "counteroffer-btn",
+          "action": "counteroffer",
+          "text": "Enviar contraproposta",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "toast": "Contraproposta DEMO-CONTRA-001 registrada em demonstração para CoopAgro."
+      }
+    },
+    {
+      "id": "FOCO-pos-sucesso-demanda",
+      "criterio": "UX-GLB-09/GLB-08",
+      "ok": true,
+      "detalhe": {
+        "foco_depois": {
+          "tag": "H1",
+          "id": "",
+          "action": "",
+          "text": "Demanda publicada em demonstração",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "toast": "Demanda DEMO-DEM-001 publicada em demonstração. Sem matching real."
+      }
+    },
+    {
+      "id": "FOCO-pos-sucesso-cotacao",
+      "criterio": "UX-GLB-09/GLB-08",
+      "ok": true,
+      "detalhe": {
+        "foco_depois": {
+          "tag": "DIV",
+          "id": "quote-sent",
+          "action": "",
+          "text": "Cotação enviada em demonstração: DEMO-CO",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "toast": "Cotação DEMO-COT-001 enviada em demonstração para FRT-12."
+      }
+    },
+    {
+      "id": "FOCO-pos-sucesso-selecionar-fornecedor",
+      "criterio": "UX-GLB-09/GLB-08",
+      "ok": true,
+      "detalhe": {
+        "foco_depois": {
+          "tag": "MAIN",
+          "id": "main",
+          "action": "",
+          "text": "← Voltar à visão geral\nNegociação #NG-20",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "toast": "Fornecedor CoopAgro selecionado em demonstração. Não foi criado pedido histórico"
+      }
+    },
+    {
+      "id": "FOCO-navegacao-por-link-lateral",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "tag": "H1",
+        "id": "",
+        "action": "",
+        "text": "Trocar contexto demonstrativo",
+        "inMain": true,
+        "inDialog": false,
+        "body": false
+      }
+    },
+    {
+      "id": "FOCO-wizard-continuar",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "foco": {
+          "tag": "H2",
+          "id": "",
+          "action": "",
+          "text": "Revisão da demanda",
+          "inMain": true,
+          "inDialog": false,
+          "body": false
+        },
+        "h2": "Revisão da demanda"
+      }
+    },
+    {
+      "id": "FOCO-troca-perfil-select",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "tag": "SELECT",
+        "id": "profile",
+        "action": "",
+        "text": "Comprador\nFornecedor\nTransportadora",
+        "inMain": false,
+        "inDialog": false,
+        "body": false
+      }
+    },
+    {
+      "id": "FOCO-checkbox-controle-demo",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "tag": "INPUT",
+        "id": "",
+        "action": "",
+        "text": "",
+        "inMain": false,
+        "inDialog": false,
+        "body": false
+      }
+    },
+    {
+      "id": "FOCO-paginacao-proxima",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "tag": "MAIN",
+        "id": "main",
+        "action": "",
+        "text": "Fornecimentos\n\nGerencie os produtos disp",
+        "inMain": true,
+        "inDialog": false,
+        "body": false
+      }
+    },
+    {
+      "id": "FOCO-falha-envio-mantem-foco",
+      "criterio": "UX-GLB-08/GLB-09",
+      "ok": true,
+      "detalhe": {
+        "foco": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "",
+          "text": "Tentar novamente",
+          "inMain": false,
+          "inDialog": true,
+          "body": false
+        },
+        "dados_preservados": true,
+        "role": "alert",
+        "texto": "Falha no envio simulado. Os dados foram preservados; nenhuma"
+      }
+    },
+    {
+      "id": "FOCO-menu-mobile-escape",
+      "criterio": "UX-GLB-09",
+      "ok": true,
+      "detalhe": {
+        "aberto": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "close-menu",
+          "text": "×",
+          "inMain": false,
+          "inDialog": false,
+          "body": false
+        },
+        "fechado": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "toggle-menu",
+          "text": "☰ Menu",
+          "inMain": false,
+          "inDialog": false,
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "TAB-dashboard-1440x900",
+      "criterio": "UX-GLB-09/GLB-10",
+      "ok": true,
+      "detalhe": {
+        "foco_visitados": 23,
+        "voltou_ao_inicio_sem_armadilha": true,
+        "foco_fora_da_tela_ou_oculto": [],
+        "sem_indicador": []
+      }
+    },
+    {
+      "id": "TAB-negotiation-1440x900",
+      "criterio": "UX-GLB-09/GLB-10",
+      "ok": true,
+      "detalhe": {
+        "foco_visitados": 19,
+        "voltou_ao_inicio_sem_armadilha": true,
+        "foco_fora_da_tela_ou_oculto": [],
+        "sem_indicador": []
+      }
+    },
+    {
+      "id": "TAB-dashboard-768x1024",
+      "criterio": "UX-GLB-09/GLB-10",
+      "ok": true,
+      "detalhe": {
+        "foco_visitados": 15,
+        "voltou_ao_inicio_sem_armadilha": true,
+        "foco_fora_da_tela_ou_oculto": [],
+        "sem_indicador": []
+      }
+    },
+    {
+      "id": "TAB-negotiation-768x1024",
+      "criterio": "UX-GLB-09/GLB-10",
+      "ok": true,
+      "detalhe": {
+        "foco_visitados": 11,
+        "voltou_ao_inicio_sem_armadilha": true,
+        "foco_fora_da_tela_ou_oculto": [],
+        "sem_indicador": []
+      }
+    },
+    {
+      "id": "TAB-dashboard-390x844",
+      "criterio": "UX-GLB-09/GLB-10",
+      "ok": true,
+      "detalhe": {
+        "foco_visitados": 14,
+        "voltou_ao_inicio_sem_armadilha": true,
+        "foco_fora_da_tela_ou_oculto": [],
+        "sem_indicador": []
+      }
+    },
+    {
+      "id": "TAB-negotiation-390x844",
+      "criterio": "UX-GLB-09/GLB-10",
+      "ok": true,
+      "detalhe": {
+        "foco_visitados": 10,
+        "voltou_ao_inicio_sem_armadilha": true,
+        "foco_fora_da_tela_ou_oculto": [],
+        "sem_indicador": []
+      }
+    },
+    {
+      "id": "TAB-dashboard-320x568",
+      "criterio": "UX-GLB-09/GLB-10",
+      "ok": true,
+      "detalhe": {
+        "foco_visitados": 14,
+        "voltou_ao_inicio_sem_armadilha": true,
+        "foco_fora_da_tela_ou_oculto": [],
+        "sem_indicador": []
+      }
+    },
+    {
+      "id": "TAB-negotiation-320x568",
+      "criterio": "UX-GLB-09/GLB-10",
+      "ok": true,
+      "detalhe": {
+        "foco_visitados": 10,
+        "voltou_ao_inicio_sem_armadilha": true,
+        "foco_fora_da_tela_ou_oculto": [],
+        "sem_indicador": []
+      }
+    },
+    {
+      "id": "LAYOUT-dashboard-1440x900",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 1440,
+        "scrollWidth": 1440,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          },
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-dashboard-768x1024",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          },
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-dashboard-390x844",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 390,
+        "scrollWidth": 390,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          },
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-dashboard-320x568",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          },
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-dashboard-zoom200-1440",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 720,
+        "scrollWidth": 720,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          },
+          {
+            "rolagem_propria": false,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-dashboard-zoom400-1280",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          },
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-supplies-1440x900",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 1440,
+        "scrollWidth": 1440,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": false,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-supplies-768x1024",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-supplies-390x844",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 390,
+        "scrollWidth": 390,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-supplies-320x568",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-supplies-zoom200-1440",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 720,
+        "scrollWidth": 720,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-supplies-zoom400-1280",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-demand-1440x900",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 1440,
+        "scrollWidth": 1440,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-demand-768x1024",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-demand-390x844",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 390,
+        "scrollWidth": 390,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-demand-320x568",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-demand-zoom200-1440",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 720,
+        "scrollWidth": 720,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-demand-zoom400-1280",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-negotiation-1440x900",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 1440,
+        "scrollWidth": 1440,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-negotiation-768x1024",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-negotiation-390x844",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 390,
+        "scrollWidth": 390,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-negotiation-320x568",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-negotiation-zoom200-1440",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 720,
+        "scrollWidth": 720,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-negotiation-zoom400-1280",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-order-1440x900",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 1440,
+        "scrollWidth": 1440,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-order-768x1024",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-order-390x844",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 390,
+        "scrollWidth": 390,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-order-320x568",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-order-zoom200-1440",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 720,
+        "scrollWidth": 720,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": false,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-order-zoom400-1280",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-freight-1440x900",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 1440,
+        "scrollWidth": 1440,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": false,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-freight-768x1024",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-freight-390x844",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 390,
+        "scrollWidth": 390,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-freight-320x568",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-freight-zoom200-1440",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 720,
+        "scrollWidth": 720,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-freight-zoom400-1280",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": [
+          {
+            "rolagem_propria": true,
+            "identificado": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "LAYOUT-tracking-1440x900",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 1440,
+        "scrollWidth": 1440,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-tracking-768x1024",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 768,
+        "scrollWidth": 768,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-tracking-390x844",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 390,
+        "scrollWidth": 390,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-tracking-320x568",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-tracking-zoom200-1440",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 720,
+        "scrollWidth": 720,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "LAYOUT-tracking-zoom400-1280",
+      "criterio": "UX-GLB-11",
+      "ok": true,
+      "detalhe": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "scrolls": false,
+        "fora_da_viewport": [],
+        "cortados": [],
+        "sobreposicao_em_passos": [],
+        "tabelas": []
+      }
+    },
+    {
+      "id": "CONTEUDO-DASH-01",
+      "criterio": "UX-DASH-01",
+      "ok": true,
+      "detalhe": {
+        "h1": [
+          "Visão geral"
+        ],
+        "contexto": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar."
+      }
+    },
+    {
+      "id": "CONTEUDO-DASH-03",
+      "criterio": "UX-DASH-03",
+      "ok": true,
+      "detalhe": {
+        "passos": [
+          "1 Demanda Concluído Registro da necessidade de compra.",
+          "2 Negociação Em andamento Comparação e recebimento de propostas.",
+          "3 Pedido e entrega Pendente Emissão e acompanhamento ilustrativos."
+        ],
+        "texto": "Visão ilustrativa do fluxo; não substitui o status de um pedido específico."
+      }
+    },
+    {
+      "id": "CONTEUDO-NEG-03",
+      "criterio": "UX-NEG-03",
+      "ok": true,
+      "detalhe": {
+        "badge": "★ Destaque ilustrativo — sem recomendação automática",
+        "badgeNoBlocoDoPreco": true,
+        "fretes": [
+          "Frete CIF incluso",
+          "Frete FOB a combinar",
+          "Frete CIF incluso"
+        ],
+        "preco": "R$ 2.450.000,00",
+        "avisoCusto": true
+      }
+    },
+    {
+      "id": "CONTEUDO-RAS-06",
+      "criterio": "UX-RAS-06",
+      "ok": true,
+      "detalhe": {
+        "texto": "Motorista e veículo Motorista Motorista demonstrativo Placa ABC-1D23 Transportadora TransLog demo Dados fictícios. Sem CPF, CNH, telefone real ou contatos externos.",
+        "links": [],
+        "externos": 0
+      }
+    },
+    {
+      "id": "CONTEUDO-GLB-08-feedback-textual",
+      "criterio": "UX-GLB-08",
+      "ok": true,
+      "detalhe": {
+        "toast": {
+          "role": "status",
+          "live": "polite"
+        },
+        "announcer": {
+          "role": "status",
+          "live": "polite"
+        }
+      }
+    },
+    {
+      "id": "CONTRASTE-texto-computado",
+      "criterio": "UX-GLB-10",
+      "ok": true,
+      "detalhe": {
+        "falhas": [],
+        "total": 0
+      }
+    }
+  ]
+}

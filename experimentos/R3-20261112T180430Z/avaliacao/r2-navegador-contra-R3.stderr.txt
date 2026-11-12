@@ -1,0 +1,21 @@
+node:fs:483
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'C:\Projetos\portal-b2b-UI-UX\experimentos\R3-20261112T180430Z\entrada\02_ESTUDO_DE_CASO_UX\07_FIXTURES_DEMO.json'
+    at Object.readFileSync (node:fs:483:20)
+    at Object.<anonymous> (C:\Projetos\portal-b2b-UI-UX\experimentos\R3-20261112T180430Z\instrumentos\avaliador\navegador.cjs:3:30)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Projetos\\portal-b2b-UI-UX\\experimentos\\R3-20261112T180430Z\\entrada\\02_ESTUDO_DE_CASO_UX\\07_FIXTURES_DEMO.json'
+}
+
+Node.js v24.22.1

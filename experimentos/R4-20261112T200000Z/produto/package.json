@@ -1,0 +1,13 @@
+{
+  "name": "portal-b2b-ux-r4-candidata",
+  "version": "4.0.0-candidata",
+  "private": true,
+  "type": "module",
+  "description": "Portal B2B UX — candidata R4 derivada da R3 (não homologada)",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check app.js && node --check domain.mjs && node --check server.mjs && node --check perfis.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

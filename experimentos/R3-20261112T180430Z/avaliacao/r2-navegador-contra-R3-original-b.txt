@@ -1,0 +1,30 @@
+﻿{"grupo":"navegacao_shell","status":"PASSOU","checks":77}
+{"grupo":"dashboard_dados","status":"PASSOU","checks":42}
+{"grupo":"fornecimentos_filtros_paginacao","status":"PASSOU","checks":71}
+{"grupo":"fornecimento_formulario","status":"PASSOU","checks":36}
+{"grupo":"demanda_campos_tipos_resumo","status":"PASSOU","checks":40}
+{"grupo":"demanda_datas_limites","status":"PASSOU","checks":6}
+{"grupo":"demanda_rascunho_publicacao","status":"FALHOU","checks":16,"erro":"ProductAssertion: Texto contém DEMONSTRAÇÃO R2; obtido \"DEMONSTRAÇÃO R3 (candidata) • Dados fictícios, somente em memória. Sem transações, GPS ou autenticação reais. Resetar demo\""}
+{"grupo":"negociacao_propostas_ordenacao","status":"PASSOU","checks":38}
+{"grupo":"negociacao_contraproposta","status":"PASSOU","checks":14}
+{"grupo":"negociacao_selecao","status":"PASSOU","checks":16}
+{"grupo":"negociacao_expiracao","status":"PASSOU","checks":12}
+{"grupo":"pedido_dados_financas","status":"PASSOU","checks":28}
+{"grupo":"pedido_avisos","status":"PASSOU","checks":7}
+{"grupo":"fretes_filtros_selecao","status":"PASSOU","checks":28}
+{"grupo":"fretes_validacoes_limites","status":"PASSOU","checks":22}
+{"grupo":"fretes_envio_falha_duplo","status":"PASSOU","checks":15}
+{"grupo":"tracking_dados_tempo","status":"PASSOU","checks":27}
+{"grupo":"tracking_mapa_documentos","status":"PASSOU","checks":22}
+{"grupo":"tracking_ocorrencia","status":"PASSOU","checks":13}
+{"grupo":"estados_globais_sete_telas","status":"PASSOU","checks":63}
+{"grupo":"matriz_visual_auxiliar","status":"PASSOU","checks":94}
+{"grupo":"conferencia_exata_fixtures","status":"PASSOU","checks":166}
+{"grupo":"empate_propostas_fixture_controlada","status":"PASSOU","checks":3}
+{"grupo":"datas_fuso_dispositivo","status":"PASSOU","checks":4}
+{"grupo":"loading_falha_todos_formularios","status":"PASSOU","checks":19}
+{"grupo":"vazios_perfis_e_limpeza","status":"PASSOU","checks":11}
+{"grupo":"complementos_shell_labels_teclado","status":"PASSOU","checks":55}
+{"grupo":"payload_demanda_unica_sem_recorrencia","status":"PASSOU","checks":4}
+{"grupo":"tracking_relogio_atraso_avanco","status":"PASSOU","checks":4}
+{"run":"r3-regressao-r2-original-b","grupos":29,"passed":28,"failed":[{"name":"demanda_rascunho_publicacao","status":"FALHOU","error":"ProductAssertion: Texto contém DEMONSTRAÇÃO R2; obtido \"DEMONSTRAÇÃO R3 (candidata) • Dados fictícios, somente em memória. Sem transações, GPS ou autenticação reais. Resetar demo\""}]}

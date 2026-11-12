@@ -1,0 +1,10 @@
+﻿import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('C:/Users/Hugo_eonix/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+const pg = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await pg.goto('http://127.0.0.1:4279/fornecimentos'); await pg.waitForSelector('#main h1');
+await pg.evaluate(() => { window.__log = []; const f = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (o) { const before = scrollY; f.call(this, o); window.__log.push({ el: this.tagName + '#' + this.id + '.' + this.className.toString().slice(0,20), o: JSON.stringify(o), before, after: scrollY }); }; addEventListener('scroll', () => window.__log.push({ scroll: scrollY, stack: new Error().stack.split('\n').length })); });
+await pg.click('[data-action="accept-profile"]'); await pg.waitForTimeout(500);
+console.log(JSON.stringify(await pg.evaluate(() => window.__log), null, 1));
+await b.close();
