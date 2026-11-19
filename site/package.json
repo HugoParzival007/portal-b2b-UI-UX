@@ -8,8 +8,16 @@
     "start": "node server.mjs",
     "test": "node --test \"tests/unit/*.test.mjs\"",
     "e2e:regressao": "node tests/e2e/regressao.mjs --base http://127.0.0.1:4178 --out tests/e2e/evidencias/regressao.json",
+    "e2e:install": "playwright install chromium",
+    "e2e:perfis": "node tests/e2e/perfis.mjs --base http://127.0.0.1:4178",
     "e2e:avaliador": "node tests/e2e/avaliador/navegador.cjs --endpoint-liberado",
     "check": "node --check src/app.js && node --check src/routes.mjs && node --check src/services/fixtures.mjs && node --check src/domain/domain.mjs && node --check src/domain/perfis.mjs && node --check server.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "axe-core": "4.12.1",
+    "playwright": "1.62.1"
+  }
 }

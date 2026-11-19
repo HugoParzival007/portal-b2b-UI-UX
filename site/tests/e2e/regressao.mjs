@@ -1,9 +1,9 @@
 // Instrumento R3: teclado, foco, axe, layout/reflow, console e checagens de conteúdo.
-// Uso: node regressao.mjs --base http://127.0.0.1:4178 --out resultado.json [--shots pasta] (Playwright/axe locais; ver PLAYWRIGHT_MODULE_PATH, AXE_PATH, BROWSER_EXECUTABLE)
-// Dependências externas (não copiadas): PLAYWRIGHT_MODULE_PATH, AXE_PATH, BROWSER_EXECUTABLE.
+// Uso: node regressao.mjs --base http://127.0.0.1:4178 --out resultado.json [--shots pasta] (após npm ci em site/)
+// Dependências: playwright e axe-core (npm ci em site/); Chrome local ou `npx playwright install chromium`. Variáveis opcionais: PLAYWRIGHT_MODULE_PATH, AXE_PATH, BROWSER_EXECUTABLE.
 // Resultado automatizado NÃO substitui homologação humana.
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const require = createRequire(import.meta.url);
@@ -12,9 +12,10 @@ const base = arg('base', 'http://127.0.0.1:4279');
 const outFile = arg('out', 'resultado.json');
 const shots = arg('shots', '');
 const only = arg('only', '');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'C:/Users/Hugo_eonix/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
-const axeSource = readFileSync(process.env.AXE_PATH || 'C:/Users/Hugo_eonix/glintpages/node_modules/axe-core/axe.min.js', 'utf8');
-const executablePath = process.env.BROWSER_EXECUTABLE || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+const axeSource = readFileSync(process.env.AXE_PATH || require.resolve('axe-core/axe.min.js'), 'utf8');
+const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const executablePath = process.env.BROWSER_EXECUTABLE || (existsSync(chrome) ? chrome : undefined); // sem Chrome: Chromium do Playwright (npx playwright install chromium)
 if (shots) mkdirSync(shots, { recursive: true });
 
 const routes = { dashboard: '/dashboard', supplies: '/fornecimentos', demand: '/demandas/nova', negotiation: '/negociacoes/NG-2048', order: '/pedidos/PD-4578', freight: '/fretes/solicitacoes', tracking: '/fretes/entregas/FR-1084' };

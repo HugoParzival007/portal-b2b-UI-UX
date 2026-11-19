@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 let playwright, playwrightResolved;
-for (const candidate of [process.env.PLAYWRIGHT_MODULE_PATH, 'playwright', 'C:/Users/Hugo_eonix/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'].filter(Boolean)) {
+for (const candidate of [process.env.PLAYWRIGHT_MODULE_PATH, 'playwright'].filter(Boolean)) {
   try { playwright = require(candidate); playwrightResolved=require.resolve(candidate); break; } catch {}
 }
 if (!playwright) throw new Error('Instale playwright@1.62.1 ou defina PLAYWRIGHT_MODULE_PATH.');

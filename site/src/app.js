@@ -1,5 +1,5 @@
 import { normalize, money, quantity, decimal, lineTotal, orderTotals, civilDay, dateLabel, relative, stockMetrics, filterSupplies, filterLoads, validateSupply, validateDemand, validateQuote, validateCounter, validateIncident, isExpired } from './domain/domain.mjs';
-import { PROFILES, ROUTE_ROLE as roles, LANDING } from './domain/perfis.mjs';
+import { PROFILES, ROUTE_ROLE as roles, LANDING, canAccess } from './domain/perfis.mjs';
 import { paths, titles, scenarios } from './routes.mjs';
 import { loadFixtures } from './services/fixtures.mjs';
 
@@ -239,13 +239,22 @@ function closeModal(force = false) {
 }
 function notice(title, text) { openModal('notice', title, { text }); }
 dialog.addEventListener('cancel', e => { e.preventDefault(); closeModal(); });
+// Troca explícita de perfil: fica na tela se o novo perfil a possui; senão vai à tela inicial dele (a URL direta incompatível continua protegida por renderMain).
+// O foco permanece no seletor (setas do teclado continuam percorrendo os perfis); a nova tela é anunciada em #announcer.
+function selectProfile(profile) {
+  state.profile = profile;
+  if (canAccess(profile, key())) { render(); return; }
+  state.route = paths[LANDING[profile]]; state.menu = false;
+  history.pushState({}, '', state.route); loadPage(); window.scrollTo({ top: 0 });
+  announce(`Perfil ${profile}: ${titles[key()]}`);
+}
 function bind() {
   bindActions($('#app')); bindContent();
   $('#profile').onchange = e => {
     const profile = e.target.value;
     if (state.sending.size) { e.target.value = state.profile; announce('Aguarde a conclusão do envio demonstrativo antes de trocar de perfil.'); return; }
-    if (dirtyPage()) { e.target.value = state.profile; confirmDiscard(() => { state.demand = state.draft ? copy(state.draft.data) : blankDemand(); state.demandStep = state.draft?.step || 1; state.demandDirty = false; state.quote = blankQuote(); state.profile = profile; render(); }, 'Trocar o contexto descarta alterações não salvas.'); }
-    else { state.profile = profile; render(); }
+    if (dirtyPage()) { e.target.value = state.profile; confirmDiscard(() => { state.demand = state.draft ? copy(state.draft.data) : blankDemand(); state.demandStep = state.draft?.step || 1; state.demandDirty = false; state.quote = blankQuote(); selectProfile(profile); }, 'Trocar o contexto descarta alterações não salvas.'); }
+    else selectProfile(profile);
   };
   $('.demo-tools').ontoggle = e => { state.tools = e.target.open; };
   $$('[data-mock]').forEach(control => { control.onchange = () => {
