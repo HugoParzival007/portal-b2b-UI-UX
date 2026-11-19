@@ -1,10 +1,10 @@
 # Matriz consolidada de requisitos
 
-Estado: 2026-11-12. **Não altera o instrumento histórico.** O denominador permanece **66** (peso 1 cada). R2 histórico: **58/66 = 87,88%** (exploratório). R3/R4: **sem percentual**.
+Estado: 2026-11-12. Meta mínima de conformidade: **≥ 95%** ([CRITERIO_CONCLUSAO](CRITERIO_CONCLUSAO.md)); enunciado: 85%. **Não altera o instrumento histórico.** O denominador permanece **66** (peso 1 cada). R2 histórico: **58/66 = 87,88%** (exploratório). R3/R4: **sem percentual**.
 
 Campos por requisito (esquema): ID estável · origem · descrição · perfil · prioridade · aprovação · critérios A/B · tela/módulo · teste · evidência · dependências. Fonte completa dos campos A/B: [01_INVENTARIO_CRITERIOS.csv](../../entrega-academica/EDI_Portal_B2B_UX_Entrega/03_EXPERIMENTO/01_INVENTARIO_CRITERIOS.csv) e [05_CASOS_E_RUBRICAS.md](../../entrega-academica/EDI_Portal_B2B_UX_Entrega/03_EXPERIMENTO/05_CASOS_E_RUBRICAS.md). Evidência por ID: [AVALIACAO_66_R2.csv](../../experimentos/R2-20261026T193414Z/avaliacao/AVALIACAO_66_R2.csv) e [MATRIZ_R3_CANDIDATA.csv](../../experimentos/R3-20261112T180430Z/avaliacao/MATRIZ_R3_CANDIDATA.csv).
 
-Aprovação de todos os 66: **CANDIDATO_REVISAO** (nenhum aprovado pelo professor). Origem de todos: contrato UX 1.1 + referências visuais (classe PROPOSTA/EQUIPE em [INVENTARIO_FONTES](../INVENTARIO_FONTES.md)).
+Aprovação de todos os 66: **CANDIDATO_REVISAO** (nenhum ratificado; assinatura QA pendente, DEC-TEC-02). Origem de todos: contrato UX 1.1 + referências visuais (classe PROPOSTA/EQUIPE em [INVENTARIO_FONTES](../INVENTARIO_FONTES.md)).
 
 ## A. Requisitos históricos (66) — preservados
 
@@ -103,3 +103,15 @@ Nenhum é requisito confirmado. Cada um precisa de fonte (enunciado, contrato da
 | HIP-08 | Atualização de status de frete pela transportadora | Transportadora | PENDENTE | Hoje só cotação e ocorrência local |
 | HIP-09 | Menu filtrado por perfil | todos | PENDENTE | Conflita com UX-GLB-02 (destinos abertos) |
 | HIP-10 | Estoque por fornecimento integrado | Fornecedor | PENDENTE | Pertence a outro serviço |
+| HIP-11 | Leilão, lances e exibição do modo de negociação (venda direta, leilão direto/reverso) | Comprador, Fornecedor | PENDENTE | Existe na arquitetura (serviços 5–6); não nas sete telas |
+| HIP-12 | Cadastro de transportadoras e histórico de cotações | Transportadora | PENDENTE | Serviço 9 da arquitetura; sem tela |
+
+## E. Lacuna para a meta ≥ 95% (sobre os 66; sem alterar denominador nem pesos)
+| Item | Valor |
+|---|---|
+| Necessário | 63/66 = 95,45% (62/66 = 93,94% não basta) |
+| Histórico R2 | 58/66 = 87,88% |
+| Faltam | +5 pontos, com UX-GLB-09 e UX-GLB-10 (críticos) confirmados |
+| Candidatos | GLB-08, GLB-09, GLB-10, GLB-11, DASH-01, DASH-03, NEG-03, RAS-06 (oito com nota 0 na R2) |
+| Prova exigida | Avaliação independente + homologação humana + rodada de geração controlada; notas anteriores não são transportadas |
+
