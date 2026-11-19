@@ -1,0 +1,79 @@
+{
+  "A": [
+    {
+      "nome": "etapa 1: quantidade rotulada por ocorrência",
+      "ok": true,
+      "obtido": "Quantidade por ocorrência*\n(obrigatório)"
+    },
+    {
+      "nome": "frequência oferece semanal/quinzenal/mensal",
+      "ok": true,
+      "obtido": [
+        "semanal",
+        "quinzenal",
+        "mensal"
+      ]
+    },
+    {
+      "nome": "etapa 2 informa quantidade por ocorrência",
+      "ok": true,
+      "obtido": "Etapa 2 de 3. A quantidade informada (500 t) vale por ocorrência."
+    },
+    {
+      "nome": "frequência e data final obrigatórias (vazias bloqueiam)",
+      "ok": true,
+      "obtido": {
+        "ef": "Selecione a frequência.",
+        "efim": "Informe a data final."
+      }
+    },
+    {
+      "nome": "só frequência (sem data final) ainda bloqueia",
+      "ok": true,
+      "obtido": "Informe a data final."
+    },
+    {
+      "nome": "só data final (sem frequência) ainda bloqueia",
+      "ok": true,
+      "obtido": "Recorrência"
+    },
+    {
+      "nome": "frequência quinzenal aceita e exibida na revisão com quantidade por ocorrência",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSoja em grão\nQuantidade por ocorrência\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nPrimeira entrega\n20/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nQuinzenal\nData final\n20/05/2025"
+    },
+    {
+      "nome": "frequência mensal aceita e exibida na revisão com quantidade por ocorrência",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSoja em grão\nQuantidade por ocorrência\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nPrimeira entrega\n20/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nMensal\nData final\n20/05/2025"
+    },
+    {
+      "nome": "frequência semanal aceita e exibida na revisão com quantidade por ocorrência",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSoja em grão\nQuantidade por ocorrência\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nPrimeira entrega\n20/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nSemanal\nData final\n20/05/2025"
+    }
+  ],
+  "B": [
+    {
+      "nome": "única após recorrente: revisão não bloqueada",
+      "ok": true,
+      "obtido": "Revisão"
+    },
+    {
+      "nome": "payload demonstrativo sem recorrência",
+      "ok": true,
+      "obtido": {
+        "obj": {
+          "id": "DEMO-DEM-001",
+          "produto": "Soja em grão",
+          "quantidade_milesimos": 500000,
+          "unidade": "t",
+          "local": "Goiânia-GO",
+          "data": "2025-04-20",
+          "tipo": "unica"
+        },
+        "pl": "{\n  \"produto\": \"Soja em grão\",\n  \"quantidade_milesimos\": 500000,\n  \"unidade\": \"t\",\n  \"local\": \"Goiânia-GO\",\n  \"data\": \"2025-04-20\",\n  \"tipo\": \"unica\"\n}"
+      }
+    }
+  ]
+}

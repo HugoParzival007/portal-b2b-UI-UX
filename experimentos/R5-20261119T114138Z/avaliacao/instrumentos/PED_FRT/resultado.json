@@ -1,0 +1,217 @@
+{
+ "base": "http://127.0.0.1:4304",
+ "quando": "2026-11-19T12:26:44.528Z",
+ "navegador": "Chrome (executablePath) headless 1440x900",
+ "R": {
+  "UX-PED-01": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "h1=\"Pedido #4578 ◆ Em andamento\" (status em pill dentro do h1)"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "etapa atual=\"● Em transporte Desde 12/04/2025 08:40 Etapa atual (realizado)\"; nota=\"Status atual: Em andamento — corresponde ao último evento realizado do PED-A (“Em transporte”, 12/04/2025 08:40), não ao fluxo ilustrativo do dashboard.\""
+    }
+   ]
+  },
+  "UX-PED-02": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "ordem=Criado|Confirmado|Preparação|Em transporte|Entregue"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "Entregue=\"○ Entregue Previsão: 15/04/2025 Previsto — pendente\" classe=is-planned; realizados com texto \"Realizado\" e ícone ✓/●, previsto com \"Previsto — pendente\" e ○ (não só cor)"
+    }
+   ]
+  },
+  "UX-PED-03": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "linhas=[[\"Soja\",\"24 t\",\"R$ 2.450,00 / t\",\"R$ 58.800,00\"],[\"Fertilizante\",\"100 un\",\"R$ 320,00 / un\",\"R$ 32.000,00\"],[\"Milho\",\"28 t\",\"R$ 1.285,00 / t\",\"R$ 35.980,00\"]]"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "serviço=\"Serviço de transporte - incluído no frete — rota Sorriso-MT → Santos-SP: R$ 8.200,00 Serviço incluído no frete: aparece uma única vez no resumo financeiro, fora do subtotal de produtos.\"; tfoot=\"Subtotal dos produtos R$ 126.780,00\"; frete fora das linhas de produto=true; unidades explícitas"
+    }
+   ]
+  },
+  "UX-PED-04": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "resumo=[[\"Subtotal dos produtos\",\"R$ 126.780,00\"],[\"Frete (serviço de transporte, contado uma vez)\",\"R$ 8.200,00\"],[\"Total do pedido\",\"R$ 134.980,00\"]]; linhas de frete no resumo=1"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "logic.js no navegador: 1,005x100c=101 (esperado 101; float ingênuo daria 100); 1,5x333c=500; 2,5x199c=498; 0,333x1c=0; soma de linhas arredondadas + frete uma vez=1649"
+    }
+   ]
+  },
+  "UX-PED-05": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "fornecedor=\"Fornecedor AgroBrasil Contato comercial demonstrativo (sem envio real) Fictício Sem telefone, e-mail ou link de contato real.\"; entrega=\"Entrega Destino Santos-SP Transportadora TransLog demo Data prevista de entrega 15/04/2025 (previsão) Rastreio DEMO-PED-4578 — rastreio histórico indisponível nesta demonstração; não corresponde à entrega FR-1084.\""
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "links no main=[]; externos/contato=[]; rastreio com explicação de indisponibilidade separada de FR-1084"
+    }
+   ]
+  },
+  "UX-PED-06": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "histórico=[\"12/04/2025 08:40 Em transporte Carga em trânsito para o destino. ● Realizado\",\"11/04/2025 16:20 Preparação Separação dos itens. ● Realizado\",\"10/04/2025 11:30 Confirmado Fornecedor confirmou o pedido. ● Realizado\",\"10/04/2025 09:15 Criado Pedido registrado. ● Realizado\"]"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "nota=\"Previsão (não ocorrida): entrega em 15/04/2025 — evento futuro, não é fato.\"; rodapé cita America/Sao_Paulo; com timezone do navegador Asia/Tokyo os horários permanecem iguais"
+    }
+   ]
+  },
+  "UX-PED-07": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "2 botões abrem <dialog> modal rotulado com \"Demonstração\", botão Fechar e texto \"Nenhum arquivo é baixado e nenhuma mensagem é enviada\""
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "texto \"fora do recorte\"; Escape e Enter(Fechar) fecham e foco volta ao gatilho; requisições externas=0; downloads=0"
+    }
+   ]
+  },
+  "UX-FRT-02": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "colunas=[\"ID\",\"Origem → Destino\",\"Carga\",\"Peso\",\"Coleta\",\"Prazo de entrega\",\"Status\",\"Ação\"]; 12 linhas; linha FRT-01=[\"FRT-01\",\"Sorriso-MT →\\npara\\n Santos-SP\",\"Soja\",\"24 t\",\"14/04/2025\",\"18/04/2025\",\"●\\nAceitando cotações\",\"Selecionar\\ncarga FRT-01\"]"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "ordem inicial=FRT-12,FRT-10,FRT-11,FRT-09,FRT-08,FRT-06,FRT-07,FRT-04,FRT-05,FRT-03,FRT-02,FRT-01 (esperado FRT-12,FRT-10,FRT-11,FRT-09,FRT-08,FRT-06,FRT-07,FRT-04,FRT-05,FRT-03,FRT-02,FRT-01); contador inicial=\"Mostrando 12 cargas encontradas.\"; destino Santos-SP → 6 linhas, contador=\"Mostrando 6 cargas encontradas.\""
+    }
+   ]
+  },
+  "UX-FRT-01": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "valores=[\"Sorriso-MT\",\"Santos-SP\",\"Soja\",\"2025-04-14\"]; resultado=[\"FRT-01\"]; contador=\"Mostrando 1 carga encontrada.\""
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "limpar → 12 cargas e campos vazios; labels=[\"Origem\",\"Destino\",\"Tipo de carga\",\"Data de coleta\"]; Tab entre campos + Enter busca → FRT-01; Tab até Limpar + Enter → 12; data digitada por teclado=2025-04-14 → FRT-01"
+    }
+   ]
+  },
+  "UX-FRT-03": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "Sorriso-MT+Santos-SP+soja=FRT-01; data 2025-04-17=FRT-04,FRT-05; data 2025-04-16=FRT-03; Santos-SP+soja=FRT-12,FRT-10,FRT-04,FRT-01"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "incompatível → \"Nenhuma carga corresponde aos filtros.\n\nLimpar filtros\"; limpar → 12 cargas; SORRISO-mt→FRT-01; rondonopolis→FRT-02; acucar→FRT-08; LUIS EDUARDO→FRT-05"
+    }
+   ]
+  },
+  "UX-FRT-04": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "painel de FRT-01 e FRT-03 = origem, destino, peso, coleta e prazo da linha selecionada ({\"Origem\":\"Uberlândia-MG\",\"Destino\":\"Goiânia-GO\",\"Carga\":\"Fertilizante\",\"Peso\":\"22 t (22.000 kg)\",\"Data de coleta\":\"16/04/2025\",\"Prazo de entrega da carga\":\"19/04/2025\"})"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "sem seleção: botão Enviar desabilitado e sem formulário; cabeçalho \"Cotação para a carga FRT-03\", aria-pressed e linha destacada indicam o mesmo ID"
+    }
+   ]
+  },
+  "UX-FRT-05": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "campos=[\"valor:Valor do frete (R$) * (obrigatório)\",\"entrega:Data estimada de entrega * (obrigatório)\",\"validade:Validade da proposta (último dia) * (obrigatório)\",\"observacoes:Observações (opcional)\"]; envio vazio → erros em valor,entrega,validade; cotações criadas=0"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "contador \"0/500 caracteres\"→\"501/500 caracteres — acima do limite\"; 501 caracteres mantidos (501) e rejeitados: \"Observações têm 501 caracteres; o limite é 500.\", 0 cotações; 500 aceitos (1); vazio aceito (total 2); rótulos de data: \"Data estimada de entrega * (obrigatório)\" / \"Validade da proposta (último dia) * (obrigatório)\""
+    }
+   ]
+  },
+  "UX-FRT-06": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "valor 0 → {\"valor\":\"Valor do frete deve ser maior que zero.\"} cotações=0; valor 0,00 → {\"valor\":\"Valor do frete deve ser maior que zero.\"} cotações=0; entrega anterior à coleta → {\"entrega\":\"Entrega estimada não pode ser anterior à coleta (15/04/2025).\"} cotações=0; validade anterior ao relógio → {\"validade\":\"Validade não pode ser anterior a 14/04/2025 (relógio do cenário).\"} cotações=0"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "vazio: valor → bloqueado=sim; vazio: entrega → bloqueado=sim; vazio: validade → bloqueado=sim; valor 3 casas 10,555 → bloqueado=sim; entrega > prazo → bloqueado=sim; entrega = coleta, validade = relógio, valor 2 casas → aceito=sim; entrega = prazo → aceito=sim; valores gravados em centavos=123456,1"
+    }
+   ]
+  },
+  "UX-FRT-07": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "cotação={\"id\":\"DEMO-COT-001\",\"cargaId\":\"FRT-01\",\"valor_centavos\":450000,\"entrega\":\"2025-04-17\",\"validade\":\"2025-04-16\",\"observacoes\":\"Teste avaliador\"}; feedback=\"✓ Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita.\"; toast=\"✓ Sucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita. ✕\"; tabela marca FRT-01"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "duplo clique: 1 cotação (sem atraso) e 1 (com atraso 800 ms); falha injetada: cotações=0, mensagem=\"Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado.\", sucesso inline=0, dados preservados=true; retry → 1 cotação DEMO-COT-004"
+    }
+   ]
+  },
+  "UX-FRT-08": {
+   "a": [
+    {
+     "ok": true,
+     "detail": "diálogo=\"Trocar de carga? Fechar A cotação em edição para FRT-01 não foi enviada. Descartar os dados e trocar para FRT-02? Continuar editando Descartar e trocar\"; botões=[\"Continuar editando\",\"Descartar e trocar\"]; após Continuar: {\"h3\":\"Cotação para a carga FRT-01\",\"pressed\":[\"FRT-01\"],\"vals\":{\"valor\":\"7777,77\",\"entrega\":\"2025-04-17\",\"validade\":\"2025-04-16\",\"observacoes\":\"rascunho FRT-01\"},\"dataCarga\":\"FRT-01\"}"
+    }
+   ],
+   "b": [
+    {
+     "ok": true,
+     "detail": "após Descartar: painel Cotação para a carga FRT-02, form data-carga=FRT-02, campos={\"valor\":\"\",\"entrega\":\"\",\"validade\":\"\",\"observacoes\":\"\"}; cotações=[[\"DEMO-COT-001\",\"FRT-02\",600000]]; Escape no diálogo mantém Cotação para a carga FRT-03 valor=1"
+    }
+   ]
+  }
+ }
+}

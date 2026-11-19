@@ -1,0 +1,48 @@
+{
+  "eventos": [
+    {
+      "nome": "Coleta realizada",
+      "status": "●\nOcorrido",
+      "time": "2025-09-20T08:15:00-03:00",
+      "shown": "20/09/2025 08:15",
+      "cls": "is-done",
+      "desc": ""
+    },
+    {
+      "nome": "Carga em trânsito",
+      "status": "●\nOcorrido",
+      "time": "2025-09-21T10:42:00-03:00",
+      "shown": "21/09/2025 10:42",
+      "cls": "is-done",
+      "desc": ""
+    },
+    {
+      "nome": "Parada operacional",
+      "status": "●\nOcorrido",
+      "time": "2025-09-23T14:10:00-03:00",
+      "shown": "23/09/2025 14:10",
+      "cls": "is-done",
+      "desc": ""
+    },
+    {
+      "nome": "Previsão atualizada",
+      "status": "●\nOcorrido",
+      "time": "2025-09-23T14:12:00-03:00",
+      "shown": "23/09/2025 14:12",
+      "cls": "is-done",
+      "desc": "A atualização ocorreu; a entrega prevista continua pendente."
+    },
+    {
+      "nome": "Entrega prevista / confirmação pendente",
+      "status": "○\nPendente (previsto)",
+      "time": "2025-09-26T14:30:00-03:00",
+      "shown": "26/09/2025 14:30",
+      "cls": "is-planned",
+      "desc": ""
+    }
+  ],
+  "ordenado": true,
+  "nota": "Última atualização: 24/09/2025 12:30 (há 2 horas no relógio do cenário). Os dados não são em tempo real.",
+  "nota_mais_10dias": "Última atualização: 24/09/2025 12:30 (há 10 dias no relógio do cenário). Os dados não são em tempo real.",
+  "ev5_mais_10dias": "○\nEntrega prevista / confirmação pendente \n○\nPendente (previsto)\n26/09/2025 14:30"
+}

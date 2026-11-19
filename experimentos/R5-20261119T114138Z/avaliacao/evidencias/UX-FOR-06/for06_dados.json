@@ -1,0 +1,107 @@
+{
+  "n0": 8,
+  "casos": [
+    {
+      "nome": "todos vazios",
+      "erros": {
+        "produto": "Informe o produto.",
+        "quantidade": "Informe a quantidade.",
+        "preco": "Informe o preço unitário.",
+        "origem": "Informe a origem."
+      },
+      "foco": {
+        "tag": "INPUT",
+        "id": "f-produto-i16l",
+        "name": "produto",
+        "text": ""
+      },
+      "linhas": 8,
+      "summary": "Corrija 4 campos: Informe o produto. Informe a quantidade. Informe o preço unitário. Informe a origem."
+    },
+    {
+      "nome": "quantidade 0",
+      "erros": {
+        "quantidade": "Quantidade deve ser maior que zero."
+      },
+      "foco": {
+        "tag": "INPUT",
+        "id": "f-quantidade-l68n",
+        "name": "quantidade",
+        "text": ""
+      },
+      "linhas": 8,
+      "summary": "Corrija 1 campo: Quantidade deve ser maior que zero."
+    },
+    {
+      "nome": "quantidade -1",
+      "erros": {
+        "quantidade": "Quantidade deve ser maior que zero."
+      },
+      "foco": {
+        "tag": "INPUT",
+        "id": "f-quantidade-l68n",
+        "name": "quantidade",
+        "text": ""
+      },
+      "linhas": 8,
+      "summary": "Corrija 1 campo: Quantidade deve ser maior que zero."
+    },
+    {
+      "nome": "preço inválido abc",
+      "erros": {
+        "preco": "Preço inválido. Use números, com vírgula para centavos."
+      },
+      "foco": {
+        "tag": "INPUT",
+        "id": "f-preco-336l",
+        "name": "preco",
+        "text": ""
+      },
+      "linhas": 8,
+      "summary": "Corrija 1 campo: Preço inválido. Use números, com vírgula para centavos."
+    },
+    {
+      "nome": "preço 0",
+      "erros": {
+        "preco": "Preço deve ser maior que zero."
+      },
+      "foco": {
+        "tag": "INPUT",
+        "id": "f-preco-336l",
+        "name": "preco",
+        "text": ""
+      },
+      "linhas": 8,
+      "summary": "Corrija 1 campo: Preço deve ser maior que zero."
+    },
+    {
+      "nome": "produto vazio",
+      "erros": {
+        "produto": "Informe o produto."
+      },
+      "foco": {
+        "tag": "INPUT",
+        "id": "f-produto-i16l",
+        "name": "produto",
+        "text": ""
+      },
+      "linhas": 8,
+      "summary": "Corrija 1 campo: Informe o produto."
+    }
+  ],
+  "novos": [
+    [
+      "soja Novo (demo)",
+      "Grãos",
+      "Sorriso-MT",
+      "2 t",
+      "R$ 150,00/t",
+      "Ativo",
+      "14/04/2025",
+      "Ações"
+    ]
+  ],
+  "msg": "✓ Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.",
+  "novosB": 1,
+  "totalFinal": 10
+}

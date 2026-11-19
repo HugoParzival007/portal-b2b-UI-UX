@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "texto": "Nova proposta recebida na negociação de soja",
+      "href": "/negociacoes/NG-2048",
+      "dt": "2025-04-14T16:00:00-03:00",
+      "rel": "há 2 horas"
+    },
+    {
+      "texto": "Cotação de frete recebida para Sorriso-MT a Santos-SP",
+      "href": null,
+      "dt": "2025-04-14T14:00:00-03:00",
+      "rel": "há 4 horas"
+    },
+    {
+      "texto": "Atualização do pedido #4578 de AgroBrasil",
+      "href": "/pedidos/PD-4578",
+      "dt": "2025-04-14T12:00:00-03:00",
+      "rel": "há 6 horas"
+    },
+    {
+      "texto": "Entrega demo de outro cenário concluída",
+      "href": null,
+      "dt": "2025-04-13T18:00:00-03:00",
+      "rel": "há 1 dia"
+    }
+  ],
+  "relogio": "Tempo relativo calculado pelo relógio do cenário (14/04/2025 18:00), não pelo relógio do computador.",
+  "linkRes": [
+    {
+      "href": "/negociacoes/NG-2048",
+      "h1": "Negociação #NG-2048",
+      "agro": true,
+      "quebrado": false
+    },
+    {
+      "href": "/pedidos/PD-4578",
+      "h1": "Pedido #4578 ◆ Em andamento",
+      "agro": true,
+      "quebrado": false
+    }
+  ]
+}

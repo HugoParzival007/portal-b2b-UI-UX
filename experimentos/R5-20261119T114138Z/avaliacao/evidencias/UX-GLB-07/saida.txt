@@ -1,0 +1,20 @@
+PASSOU: A /dashboard #neg-block: mensagem de ausência sem tabela quebrada nem sucesso falso
+PASSOU: B /dashboard #neg-block: ação de cadastro ausente
+PASSOU: A /dashboard #cot-block: mensagem de ausência sem tabela quebrada nem sucesso falso
+PASSOU: B /dashboard #cot-block: ação de cadastro ausente
+PASSOU: A /dashboard #atv-block: mensagem de ausência sem tabela quebrada nem sucesso falso
+PASSOU: B /dashboard #atv-block: ação de cadastro ausente
+PASSOU: A /fornecimentos #for-table: mensagem de ausência sem tabela quebrada nem sucesso falso
+PASSOU: B /fornecimentos #for-table: ação de cadastro presente (Fornecedor publica oferta)
+PASSOU: A /negociacoes/NG-2048 #prop-block: mensagem de ausência sem tabela quebrada nem sucesso falso
+PASSOU: B /negociacoes/NG-2048 #prop-block: ação de cadastro ausente
+PASSOU: A /fretes/solicitacoes #frt-table: mensagem de ausência sem tabela quebrada nem sucesso falso
+PASSOU: B /fretes/solicitacoes #frt-table: ação de cadastro ausente
+PASSOU: A /fretes/entregas/FR-1084 #ras-tl: mensagem de ausência sem tabela quebrada nem sucesso falso
+PASSOU: B /fretes/entregas/FR-1084 #ras-tl: ação de cadastro ausente
+PASSOU: A fornecimentos busca sem correspondência mostra ausência sem tabela
+PASSOU: B fornecimentos: Limpar filtros (no estado vazio) restaura dados
+PASSOU: A fretes busca sem correspondência mostra ausência sem tabela
+PASSOU: B fretes: Limpar filtros (no estado vazio) restaura dados
+OBS ["Cabeçalho mantém \"Propostas recebidas (3)\" com lista vazia"]
+A PASSOU B PASSOU C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-07\resultado.json

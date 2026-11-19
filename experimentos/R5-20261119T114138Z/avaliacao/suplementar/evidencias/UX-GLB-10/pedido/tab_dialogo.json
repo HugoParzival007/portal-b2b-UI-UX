@@ -1,0 +1,426 @@
+[
+  {
+    "n": 1,
+    "el": "input[type=checkbox]",
+    "text": "on",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1021,
+      "y": 189,
+      "w": 20,
+      "h": 20
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_001.png",
+    "pixels": {
+      "pxAnel": 324,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 2,
+    "el": "input[type=checkbox]",
+    "text": "on",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1021,
+      "y": 229,
+      "w": 20,
+      "h": 20
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_002.png",
+    "pixels": {
+      "pxAnel": 324,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 3,
+    "el": "input[type=checkbox]",
+    "text": "on",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1021,
+      "y": 269,
+      "w": 20,
+      "h": 20
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_003.png",
+    "pixels": {
+      "pxAnel": 324,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 4,
+    "el": "input[type=checkbox]",
+    "text": "on",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1021,
+      "y": 309,
+      "w": 20,
+      "h": 20
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_004.png",
+    "pixels": {
+      "pxAnel": 324,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 5,
+    "el": "input[type=checkbox]",
+    "text": "on",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1021,
+      "y": 349,
+      "w": 20,
+      "h": 20
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_005.png",
+    "pixels": {
+      "pxAnel": 324,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 6,
+    "el": "input[type=checkbox]",
+    "text": "on",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1021,
+      "y": 389,
+      "w": 20,
+      "h": 20
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_006.png",
+    "pixels": {
+      "pxAnel": 324,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 7,
+    "el": "button.btn.btn-secondary",
+    "text": "Recarregar tela (sem apagar dados)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1017,
+      "y": 458,
+      "w": 274.65625,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_007.png",
+    "pixels": {
+      "pxAnel": 1887,
+      "pxInterno": 111
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 8,
+    "el": "button.btn.btn-secondary",
+    "text": "+1 min",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1017,
+      "y": 639.5,
+      "w": 69.4375,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_008.png",
+    "pixels": {
+      "pxAnel": 598,
+      "pxInterno": 22
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 9,
+    "el": "button.btn.btn-secondary",
+    "text": "+1 h",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1094.4375,
+      "y": 639.5,
+      "w": 53.359375,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_009.png",
+    "pixels": {
+      "pxAnel": 512,
+      "pxInterno": 16
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 10,
+    "el": "button.btn.btn-secondary",
+    "text": "+1 dia",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1155.796875,
+      "y": 639.5,
+      "w": 64.609375,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_010.png",
+    "pixels": {
+      "pxAnel": 568,
+      "pxInterno": 18
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 11,
+    "el": "button.btn.btn-secondary",
+    "text": "Ir ao prazo da negociação NG-2048",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1017,
+      "y": 683.5,
+      "w": 251.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_011.png",
+    "pixels": {
+      "pxAnel": 1690,
+      "pxInterno": 107
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 12,
+    "el": "button.btn.btn-ghost",
+    "text": "Zerar relógio",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1276.421875,
+      "y": 683.5,
+      "w": 108.140625,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_012.png",
+    "pixels": {
+      "pxAnel": 842,
+      "pxInterno": 45
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 13,
+    "el": "select#ds-select",
+    "text": "FOR-A (8 itens)\nFOR-PAG (12 itens, paginação)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1017,
+      "y": 800,
+      "w": 386,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_013.png",
+    "pixels": {
+      "pxAnel": 2557,
+      "pxInterno": 64
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 14,
+    "el": "button.btn.btn-danger",
+    "text": "Resetar demo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1017,
+      "y": 856,
+      "w": 127.53125,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 1.02,
+    "indicador": "outline",
+    "png": "pedido/tab_dialogo/tab_014.png",
+    "pixels": {
+      "pxAnel": 626,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 15,
+    "dentroDoEscopo": false
+  }
+]

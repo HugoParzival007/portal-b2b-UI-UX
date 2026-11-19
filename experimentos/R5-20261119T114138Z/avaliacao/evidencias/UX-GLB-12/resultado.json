@@ -1,0 +1,98 @@
+{
+  "id": "UX-GLB-12",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T17:40:12.346Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A fixture servida é idêntica à aprovada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A IDs únicos dentro de cada cenário",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A referências (rotas) existem em NAV-01",
+      "pass": true,
+      "detail": "[\"/negociacoes/NG-2048\",\"/negociacoes/NG-2048\",\"/pedidos/PD-4578\"]"
+    },
+    {
+      "name": "A NEG-A: total = quantidade × preço em cada proposta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A DASH NG-2048 concorda com NEG-A (produto, fornecedor, valor)",
+      "pass": true,
+      "detail": "{\"id\":\"NG-2048\",\"produto\":\"Soja em grão\",\"tipo\":\"Compra\",\"fornecedor\":\"AgroBrasil\",\"valor_centavos\":245000000,\"status\":\"Em negociação\",\"atualizado_em\":\"2025-04-14\",\"rota\":\"/negociacoes/NG-2048\"}"
+    },
+    {
+      "name": "A PED-A: subtotal e total concordam (frete uma vez)",
+      "pass": true,
+      "detail": "12678000/12678000"
+    },
+    {
+      "name": "A atividade do pedido: PD-4578 / AgroBrasil concorda com PED-A",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A RAS-A: eventos concluídos e total concordam",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A FRT-A: coleta <= prazo em todas as cargas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A UI dashboard mostra NG-2048 com valor da fixture",
+      "pass": true,
+      "detail": "R$ 2.450.000,00"
+    },
+    {
+      "name": "A UI negociação: totais das propostas = fixture; quantidade e destino",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A UI pedido: subtotal, frete, total, fornecedor e destino = fixture",
+      "pass": true,
+      "detail": "R$ 126.780,00 R$ 134.980,00"
+    },
+    {
+      "name": "A UI rastreamento: quantidade, valor, origem, destino = fixture",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B dashboard: tempo relativo pelo relógio do cenário (ACT-01 16:00 vs ref 18:00 = 2 h)",
+      "pass": true,
+      "detail": "[\"Nova proposta recebida na negociação de soja há 2 horas\",\"Cotação de frete recebida para Sorriso-MT a Santos-SP há 4 horas\",\"Atualização do pedido #4578 de AgroBrasil há 6 horas\",\"Entrega demo de outro cenário concluída há 1 dia\"]"
+    },
+    {
+      "name": "B negociação: contagem até 12:18 a partir de 10:00 do cenário",
+      "pass": true,
+      "detail": "Encerra em02h 17min 59sPrazo: 10/04/2025 12:18 · relógio do cenário: 10/04/2025 10:00"
+    },
+    {
+      "name": "B rastreamento: última atualização relativa ao relógio do cenário (2 h)",
+      "pass": true,
+      "detail": "Última atualização: 24/09/2025 12:30 (há 2 horas no relógio do cenário). Os dados não são em tempo real."
+    },
+    {
+      "name": "B relógio do sistema em 2028 não altera tempos relativos do cenário",
+      "pass": true,
+      "detail": "[\"Nova proposta recebida na negociação de soja há 2 horas\",\"Cotação de frete recebida para Sorriso-MT a Santos-SP há 4 horas\",\"Atualização do pedido #4578 de AgroBrasil há 6 horas\",\"Entrega demo de outro cenário concluída há 1 dia\"]"
+    },
+    {
+      "name": "B cenários independentes não ligados como mesma operação",
+      "pass": true,
+      "detail": "{\"linkPed\":0,\"linkRas\":0,\"negLinks\":0}"
+    }
+  ]
+}

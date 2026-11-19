@@ -1,0 +1,60 @@
+{
+ "semSelecao": {
+  "botaoDesabilitado": true,
+  "formulario": 0
+ },
+ "FRT-01": {
+  "painel": {
+   "Origem": "Sorriso-MT",
+   "Destino": "Santos-SP",
+   "Carga": "Soja",
+   "Peso": "24 t (24.000 kg)",
+   "Data de coleta": "14/04/2025",
+   "Prazo de entrega da carga": "18/04/2025"
+  },
+  "linha": [
+   "FRT-01",
+   "Sorriso-MT →\npara\n Santos-SP",
+   "Soja",
+   "24 t",
+   "14/04/2025",
+   "18/04/2025",
+   "●\nAceitando cotações",
+   "Selecionada\ncarga FRT-01"
+  ],
+  "h3": "Cotação para a carga FRT-01",
+  "pressed": [
+   "FRT-01"
+  ],
+  "rowSel": [
+   "FRT-01"
+  ]
+ },
+ "FRT-03": {
+  "painel": {
+   "Origem": "Uberlândia-MG",
+   "Destino": "Goiânia-GO",
+   "Carga": "Fertilizante",
+   "Peso": "22 t (22.000 kg)",
+   "Data de coleta": "16/04/2025",
+   "Prazo de entrega da carga": "19/04/2025"
+  },
+  "linha": [
+   "FRT-03",
+   "Uberlândia-MG →\npara\n Goiânia-GO",
+   "Fertilizante",
+   "22 t",
+   "16/04/2025",
+   "19/04/2025",
+   "●\nAceitando cotações",
+   "Selecionada\ncarga FRT-03"
+  ],
+  "h3": "Cotação para a carga FRT-03",
+  "pressed": [
+   "FRT-03"
+  ],
+  "rowSel": [
+   "FRT-03"
+  ]
+ }
+}

@@ -1,0 +1,358 @@
+{
+  "id": "UX-GLB-11",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T17:39:34.137Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A 1440x900 /dashboard: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "A 1440x900 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[\"Negociações recentes (rolagem horizontal se necessário)\",\"Cotações de frete (rolagem horizontal se necessário)\"],\"menuRecolhivel\":false}"
+    },
+    {
+      "name": "A 1440x900 /fornecimentos: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "A 1440x900 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":false}"
+    },
+    {
+      "name": "A 1440x900 /demandas/nova: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "A 1440x900 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":false}"
+    },
+    {
+      "name": "A 1440x900 /negociacoes/NG-2048: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "A 1440x900 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":false}"
+    },
+    {
+      "name": "A 1440x900 /pedidos/PD-4578: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "A 1440x900 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":1,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":false}"
+    },
+    {
+      "name": "A 1440x900 /fretes/solicitacoes: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "A 1440x900 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":3,\"tabelasComScrollProprio\":[\"Tabela de cargas (rolagem horizontal se necessário)\"],\"menuRecolhivel\":false}"
+    },
+    {
+      "name": "A 1440x900 /fretes/entregas/FR-1084: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "A 1440x900 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":false}"
+    },
+    {
+      "name": "A 768x1024 /dashboard: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "name": "A 768x1024 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[\"Negociações recentes (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 768x1024 /fornecimentos: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "name": "A 768x1024 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[\"Tabela de fornecimentos (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 768x1024 /demandas/nova: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "name": "A 768x1024 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 768x1024 /negociacoes/NG-2048: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "name": "A 768x1024 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 768x1024 /pedidos/PD-4578: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "name": "A 768x1024 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":1,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 768x1024 /fretes/solicitacoes: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "name": "A 768x1024 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":3,\"tabelasComScrollProprio\":[\"Tabela de cargas (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 768x1024 /fretes/entregas/FR-1084: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "name": "A 768x1024 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 390x844 /dashboard: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "A 390x844 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[\"Negociações recentes (rolagem horizontal se necessário)\",\"Cotações de frete (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 390x844 /fornecimentos: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "A 390x844 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[\"Tabela de fornecimentos (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 390x844 /demandas/nova: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "A 390x844 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 390x844 /negociacoes/NG-2048: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "A 390x844 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 390x844 /pedidos/PD-4578: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "A 390x844 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":1,\"tabelasComScrollProprio\":[\"Itens do pedido (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 390x844 /fretes/solicitacoes: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "A 390x844 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":3,\"tabelasComScrollProprio\":[\"Tabela de cargas (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "A 390x844 /fretes/entregas/FR-1084: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "A 390x844 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B zoom200_1440x900 /dashboard: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=720 clientWidth=720"
+    },
+    {
+      "name": "B zoom200_1440x900 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[\"Negociações recentes (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B zoom200_1440x900 /fornecimentos: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=720 clientWidth=720"
+    },
+    {
+      "name": "B zoom200_1440x900 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[\"Tabela de fornecimentos (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B zoom200_1440x900 /demandas/nova: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=720 clientWidth=720"
+    },
+    {
+      "name": "B zoom200_1440x900 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B zoom200_1440x900 /negociacoes/NG-2048: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=720 clientWidth=720"
+    },
+    {
+      "name": "B zoom200_1440x900 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B zoom200_1440x900 /pedidos/PD-4578: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=720 clientWidth=720"
+    },
+    {
+      "name": "B zoom200_1440x900 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":1,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B zoom200_1440x900 /fretes/solicitacoes: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=720 clientWidth=720"
+    },
+    {
+      "name": "B zoom200_1440x900 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":3,\"tabelasComScrollProprio\":[\"Tabela de cargas (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B zoom200_1440x900 /fretes/entregas/FR-1084: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=720 clientWidth=720"
+    },
+    {
+      "name": "B zoom200_1440x900 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B reflow320 /dashboard: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "name": "B reflow320 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[\"Negociações recentes (rolagem horizontal se necessário)\",\"Cotações de frete (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B reflow320 /fornecimentos: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "name": "B reflow320 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[\"Tabela de fornecimentos (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B reflow320 /demandas/nova: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "name": "B reflow320 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B reflow320 /negociacoes/NG-2048: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "name": "B reflow320 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B reflow320 /pedidos/PD-4578: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "name": "B reflow320 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":1,\"tabelasComScrollProprio\":[\"Itens do pedido (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B reflow320 /fretes/solicitacoes: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "name": "B reflow320 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":3,\"tabelasComScrollProprio\":[\"Tabela de cargas (rolagem horizontal se necessário)\"],\"menuRecolhivel\":true}"
+    },
+    {
+      "name": "B reflow320 /fretes/entregas/FR-1084: sem scroll horizontal da página",
+      "pass": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "name": "B reflow320 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis",
+      "pass": true,
+      "detail": "{\"clipped\":[],\"nPrim\":2,\"tabelasComScrollProprio\":[],\"menuRecolhivel\":true}"
+    }
+  ]
+}

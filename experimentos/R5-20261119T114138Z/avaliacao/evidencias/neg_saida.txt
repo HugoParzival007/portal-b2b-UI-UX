@@ -1,0 +1,51 @@
+UX-NEG-01 A OK  ID NG-2048 no título
+UX-NEG-01 A OK  etapas da negociação (publicada 10/04/2025 09:00, propostas, seleção)
+UX-NEG-01 A OK  prazo absoluto 10/04/2025 12:18 e contador ~2h18 a partir do relógio fixo 10:00
+UX-NEG-01 B OK  contador não fica negativo após prazo (+1 dia)
+UX-NEG-01 B OK  ações indisponíveis explicam o prazo
+UX-NEG-01 B OK  fake timer (clock.runFor 2h18m05s): encerra sem contador negativo
+UX-NEG-02 A OK  três propostas
+UX-NEG-02 A OK  AgroBrasil: reputação, total, unitário, prazo, origem, frete da fixture
+UX-NEG-02 A OK  AgroBrasil: valores iguais à fixture
+UX-NEG-02 B OK  AgroBrasil: total = 500 t × preço/t
+UX-NEG-02 B OK  AgroBrasil: avaliações/verificação rotuladas fictícias
+UX-NEG-02 A OK  CoopAgro: reputação, total, unitário, prazo, origem, frete da fixture
+UX-NEG-02 A OK  CoopAgro: valores iguais à fixture
+UX-NEG-02 B OK  CoopAgro: total = 500 t × preço/t
+UX-NEG-02 B OK  CoopAgro: avaliações/verificação rotuladas fictícias
+UX-NEG-02 A OK  CampoFértil: reputação, total, unitário, prazo, origem, frete da fixture
+UX-NEG-02 A OK  CampoFértil: valores iguais à fixture
+UX-NEG-02 B OK  CampoFértil: total = 500 t × preço/t
+UX-NEG-02 B OK  CampoFértil: avaliações/verificação rotuladas fictícias
+UX-NEG-03 A OK  destaque junto ao preço da AgroBrasil com texto Destaque ilustrativo / não é recomendação automática
+UX-NEG-03 A OK  só uma proposta destacada
+UX-NEG-03 A OK  estilo do destaque (registro para humano)
+UX-NEG-03 B OK  CIF e FOB explícitos em cada proposta
+UX-NEG-03 B OK  sistema declara não calcular custo posto no destino
+UX-NEG-04 A OK  ordem crescente AgroBrasil 2.450.000, CoopAgro 2.560.000, CampoFértil 2.710.000 (BRL)
+UX-NEG-04 A OK  reordenar desc e voltar a crescente reproduz a ordem
+UX-NEG-04 B OK  ordenar pelo select preserva seleção e foco (no select)
+UX-NEG-04 B OK  reordenar com foco no radio mantém foco e seleção em PROP-2
+UX-NEG-04 B OK  empate usa ID crescente
+UX-NEG-04 B OK  texto esclarece que não inclui frete FOB desconhecido
+UX-NEG-05 A OK  resumo: soja, 500 t, Goiânia-GO, 20/04/2025, descrição
+UX-NEG-05 B OK  modalidade rotulada ilustrativa
+UX-NEG-05 B OK  sem vínculo ao pedido PD-4578 (texto declara e não há link)
+UX-NEG-06 B OK  sem seleção: contraproposta bloqueada com motivo
+UX-NEG-06 A OK  modal mostra destinatário e campos valor, prazo, mensagem (até 500)
+UX-NEG-06 A OK  valor positivo, prazo inteiro positivo e mensagem ≤500 validados
+UX-NEG-06 B OK  valor inválido bloqueia envio
+UX-NEG-06 B OK  cancelar não registra contraproposta
+UX-NEG-06 A OK  confirmar (mensagem com 500 caracteres) registra ação demo
+UX-NEG-06 B OK  negociação vencida: envio bloqueado com motivo (modal aberto)
+UX-NEG-06 B OK  negociação vencida: botão Enviar contraproposta desabilitado
+UX-NEG-07 A OK  diálogo mostra fornecedor, total, prazo e frete
+UX-NEG-07 B OK  cancelar mantém estado
+UX-NEG-07 A OK  confirmar muda para fornecedor selecionado
+UX-NEG-07 B OK  dupla confirmação gera uma única seleção
+UX-NEG-07 B OK  mock não cria pedido automaticamente
+UX-NEG-08 A OK  proposta vencida (PROP-3): seleção bloqueada com motivo textual
+UX-NEG-08 A OK  vencida forçada: seleção e contraproposta bloqueadas com motivo
+UX-NEG-08 B OK  proposta válida antes do limite permite confirmação
+UX-NEG-08 A OK  negociação encerrada: seleção e contraproposta bloqueadas com motivo
+UX-NEG-08 B OK  transição ocorre ao atingir expiresAt com a tela aberta (sem recarregar)

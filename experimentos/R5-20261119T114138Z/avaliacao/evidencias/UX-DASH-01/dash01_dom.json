@@ -1,0 +1,65 @@
+[
+  {
+    "vp": "1440x900",
+    "h1count": 1,
+    "h1": "Visão geral",
+    "lead": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período abril/2025.",
+    "h1Box": [
+      256,
+      126,
+      990.046875,
+      40
+    ],
+    "h1Clip": false,
+    "leadBox": [
+      256,
+      174,
+      990.046875,
+      24
+    ],
+    "docOverflowX": false,
+    "vw": 1440
+  },
+  {
+    "vp": "768x1024",
+    "h1count": 1,
+    "h1": "Visão geral",
+    "lead": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período abril/2025.",
+    "h1Box": [
+      24,
+      250,
+      550.046875,
+      40
+    ],
+    "h1Clip": false,
+    "leadBox": [
+      24,
+      298,
+      550.046875,
+      48
+    ],
+    "docOverflowX": false,
+    "vw": 768
+  },
+  {
+    "vp": "390x844",
+    "h1count": 1,
+    "h1": "Visão geral",
+    "lead": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período abril/2025.",
+    "h1Box": [
+      16,
+      348,
+      358,
+      30
+    ],
+    "h1Clip": false,
+    "leadBox": [
+      16,
+      386,
+      358,
+      72
+    ],
+    "docOverflowX": false,
+    "vw": 390
+  }
+]

@@ -1,0 +1,2050 @@
+{
+  "base": "http://127.0.0.1:4311",
+  "browser": "158.0.8127.37",
+  "viewport": "1440x900",
+  "when": "2026-11-19T18:27:51.595Z",
+  "tabOrder": [
+    {
+      "perfil": "comprador",
+      "route": "/dashboard",
+      "count": 27,
+      "wrappedToStart": true,
+      "order": [
+        {
+          "key": "A#||Pular para o conteúdo",
+          "x": 8,
+          "y": 8,
+          "domIndex": 9,
+          "visible": true
+        },
+        {
+          "key": "A#||Portal B2B (demonstração) - Visão geral",
+          "x": 24,
+          "y": 17,
+          "domIndex": 14,
+          "visible": true
+        },
+        {
+          "key": "INPUT#global-q||Busca global (demonstrativa)",
+          "x": 288,
+          "y": 10,
+          "domIndex": 20,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-bell||Notificações (demonstrativo)",
+          "x": 720,
+          "y": 10,
+          "domIndex": 21,
+          "visible": true
+        },
+        {
+          "key": "SELECT#perfil-select||Comprador Fornecedor Transportadora",
+          "x": 868,
+          "y": 12,
+          "domIndex": 26,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-account||Conta demonstrativa de João Silva",
+          "x": 1062,
+          "y": 9,
+          "domIndex": 30,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-demo||Controles do demo",
+          "x": 1268,
+          "y": 14,
+          "domIndex": 35,
+          "visible": true
+        },
+        {
+          "key": "A#||⌂ Visão geral",
+          "x": 12,
+          "y": 80,
+          "domIndex": 44,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||◇ Produtos fora do recorte",
+          "x": 12,
+          "y": 128,
+          "domIndex": 48,
+          "visible": true
+        },
+        {
+          "key": "A#||▣ Fornecimentos perfil Fornecedor",
+          "x": 12,
+          "y": 201,
+          "domIndex": 53,
+          "visible": true
+        },
+        {
+          "key": "A#||▤ Demandas",
+          "x": 12,
+          "y": 274,
+          "domIndex": 58,
+          "visible": true
+        },
+        {
+          "key": "A#||⇄ Negociações",
+          "x": 12,
+          "y": 322,
+          "domIndex": 62,
+          "visible": true
+        },
+        {
+          "key": "A#||☰ Pedidos",
+          "x": 12,
+          "y": 370,
+          "domIndex": 66,
+          "visible": true
+        },
+        {
+          "key": "A#||⛟ Fretes",
+          "x": 12,
+          "y": 418,
+          "domIndex": 70,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||▦ Empresas fora do recorte",
+          "x": 12,
+          "y": 466,
+          "domIndex": 74,
+          "visible": true
+        },
+        {
+          "key": "A#||+ Nova demanda",
+          "x": 1262,
+          "y": 126,
+          "domIndex": 89,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ver todas as operações (indisponível)",
+          "x": 1142,
+          "y": 470,
+          "domIndex": 123,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ver todas (indisponível)",
+          "x": 714,
+          "y": 741,
+          "domIndex": 152,
+          "visible": true
+        },
+        {
+          "key": "DIV#||Negociações recentes (rolagem horizontal se necessário)",
+          "x": 281,
+          "y": 784,
+          "domIndex": 155,
+          "visible": true
+        },
+        {
+          "key": "A#||Abrir negociação NG-2048 (Soja em grão)",
+          "x": 782,
+          "y": 839,
+          "domIndex": 178,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Abrir Fertilizante NPK: indisponível",
+          "x": 782,
+          "y": 881,
+          "domIndex": 189,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Abrir Milho: indisponível",
+          "x": 782,
+          "y": 935,
+          "domIndex": 200,
+          "visible": true
+        },
+        {
+          "key": "A#||Abrir solicitações de frete",
+          "x": 1219,
+          "y": 741,
+          "domIndex": 206,
+          "visible": true
+        },
+        {
+          "key": "DIV#||Cotações de frete (rolagem horizontal se necessário)",
+          "x": 947,
+          "y": 831,
+          "domIndex": 209,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ver todas (indisponível)",
+          "x": 1232,
+          "y": 1166,
+          "domIndex": 248,
+          "visible": true
+        },
+        {
+          "key": "A#||Nova proposta recebida na negociação de soja",
+          "x": 947,
+          "y": 1217,
+          "domIndex": 253,
+          "visible": true
+        },
+        {
+          "key": "A#||Atualização do pedido #4578 de AgroBrasil",
+          "x": 947,
+          "y": 1296,
+          "domIndex": 259,
+          "visible": true
+        }
+      ],
+      "invisibleFocused": [],
+      "missingFromTab": [],
+      "domBackJumps": 0,
+      "positiveTabindex": [],
+      "shiftTabMatchesReverse": true,
+      "shiftTabFirst": [
+        "A#||Atualização do pedido #4578 de AgroBrasil",
+        "A#||Nova proposta recebida na negociação de soja",
+        "BUTTON#||Ver todas (indisponível)",
+        "DIV#||Cotações de frete (rolagem horizontal se necessário)",
+        "A#||Abrir solicitações de frete",
+        "BUTTON#||Abrir Milho: indisponível",
+        "BUTTON#||Abrir Fertilizante NPK: indisponível",
+        "A#||Abrir negociação NG-2048 (Soja em grão)"
+      ]
+    },
+    {
+      "perfil": "fornecedor",
+      "route": "/fornecimentos",
+      "count": 29,
+      "wrappedToStart": true,
+      "order": [
+        {
+          "key": "A#||Pular para o conteúdo",
+          "x": 8,
+          "y": 8,
+          "domIndex": 9,
+          "visible": true
+        },
+        {
+          "key": "A#||Portal B2B (demonstração) - Visão geral",
+          "x": 24,
+          "y": 17,
+          "domIndex": 14,
+          "visible": true
+        },
+        {
+          "key": "INPUT#global-q||Busca global (demonstrativa)",
+          "x": 288,
+          "y": 10,
+          "domIndex": 20,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-bell||Notificações (demonstrativo)",
+          "x": 720,
+          "y": 10,
+          "domIndex": 21,
+          "visible": true
+        },
+        {
+          "key": "SELECT#perfil-select||Comprador Fornecedor Transportadora",
+          "x": 868,
+          "y": 12,
+          "domIndex": 26,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-account||Conta demonstrativa de João Silva",
+          "x": 1062,
+          "y": 9,
+          "domIndex": 30,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-demo||Controles do demo",
+          "x": 1268,
+          "y": 14,
+          "domIndex": 35,
+          "visible": true
+        },
+        {
+          "key": "A#||⌂ Visão geral perfil Comprador",
+          "x": 12,
+          "y": 80,
+          "domIndex": 44,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||◇ Produtos fora do recorte",
+          "x": 12,
+          "y": 153,
+          "domIndex": 49,
+          "visible": true
+        },
+        {
+          "key": "A#||▣ Fornecimentos",
+          "x": 12,
+          "y": 226,
+          "domIndex": 54,
+          "visible": true
+        },
+        {
+          "key": "A#||▤ Demandas perfil Comprador",
+          "x": 12,
+          "y": 274,
+          "domIndex": 58,
+          "visible": true
+        },
+        {
+          "key": "A#||⇄ Negociações perfil Comprador",
+          "x": 12,
+          "y": 347,
+          "domIndex": 63,
+          "visible": true
+        },
+        {
+          "key": "A#||☰ Pedidos perfil Comprador",
+          "x": 12,
+          "y": 420,
+          "domIndex": 68,
+          "visible": true
+        },
+        {
+          "key": "A#||⛟ Fretes perfil Transportadora",
+          "x": 12,
+          "y": 493,
+          "domIndex": 73,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||▦ Empresas fora do recorte",
+          "x": 12,
+          "y": 566,
+          "domIndex": 78,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-novo-for||+ Novo fornecimento",
+          "x": 1233,
+          "y": 126,
+          "domIndex": 92,
+          "visible": true
+        },
+        {
+          "key": "INPUT#for-q|q|",
+          "x": 281,
+          "y": 523,
+          "domIndex": 125,
+          "visible": true
+        },
+        {
+          "key": "SELECT#for-cat|categoria|Todas as categorias Grãos Insumos Subprodutos",
+          "x": 768,
+          "y": 523,
+          "domIndex": 128,
+          "visible": true
+        },
+        {
+          "key": "SELECT#for-st|status|Todos os status Ativo Em negociação Pausado",
+          "x": 1017,
+          "y": 523,
+          "domIndex": 135,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#for-clear||Limpar filtros",
+          "x": 1267,
+          "y": 523,
+          "domIndex": 141,
+          "visible": true
+        },
+        {
+          "key": "DIV#||Tabela de fornecimentos (rolagem horizontal se necessário)",
+          "x": 281,
+          "y": 610,
+          "domIndex": 144,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ações de Soja em grão (FOR-01)",
+          "x": 1324,
+          "y": 663,
+          "domIndex": 169,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ações de Milho (FOR-02)",
+          "x": 1324,
+          "y": 717,
+          "domIndex": 181,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ações de Fertilizante NPK (FOR-03)",
+          "x": 1324,
+          "y": 771,
+          "domIndex": 193,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ações de Farelo de soja (FOR-04)",
+          "x": 1324,
+          "y": 825,
+          "domIndex": 205,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ações de Ureia (FOR-05)",
+          "x": 1324,
+          "y": 879,
+          "domIndex": 217,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ações de Trigo (FOR-06)",
+          "x": 1324,
+          "y": 933,
+          "domIndex": 229,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ações de Óleo de soja (FOR-07)",
+          "x": 1324,
+          "y": 987,
+          "domIndex": 241,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ações de Semente de milho (FOR-08)",
+          "x": 1324,
+          "y": 1041,
+          "domIndex": 253,
+          "visible": true
+        }
+      ],
+      "invisibleFocused": [],
+      "missingFromTab": [],
+      "domBackJumps": 0,
+      "positiveTabindex": [],
+      "shiftTabMatchesReverse": true,
+      "shiftTabFirst": [
+        "BUTTON#||Ações de Semente de milho (FOR-08)",
+        "BUTTON#||Ações de Óleo de soja (FOR-07)",
+        "BUTTON#||Ações de Trigo (FOR-06)",
+        "BUTTON#||Ações de Ureia (FOR-05)",
+        "BUTTON#||Ações de Farelo de soja (FOR-04)",
+        "BUTTON#||Ações de Fertilizante NPK (FOR-03)",
+        "BUTTON#||Ações de Milho (FOR-02)",
+        "BUTTON#||Ações de Soja em grão (FOR-01)"
+      ]
+    },
+    {
+      "perfil": "comprador",
+      "route": "/demandas/nova",
+      "count": 27,
+      "wrappedToStart": true,
+      "order": [
+        {
+          "key": "A#||Pular para o conteúdo",
+          "x": 8,
+          "y": 8,
+          "domIndex": 9,
+          "visible": true
+        },
+        {
+          "key": "A#||Portal B2B (demonstração) - Visão geral",
+          "x": 24,
+          "y": 17,
+          "domIndex": 14,
+          "visible": true
+        },
+        {
+          "key": "INPUT#global-q||Busca global (demonstrativa)",
+          "x": 288,
+          "y": 10,
+          "domIndex": 20,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-bell||Notificações (demonstrativo)",
+          "x": 720,
+          "y": 10,
+          "domIndex": 21,
+          "visible": true
+        },
+        {
+          "key": "SELECT#perfil-select||Comprador Fornecedor Transportadora",
+          "x": 868,
+          "y": 12,
+          "domIndex": 26,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-account||Conta demonstrativa de João Silva",
+          "x": 1062,
+          "y": 9,
+          "domIndex": 30,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-demo||Controles do demo",
+          "x": 1268,
+          "y": 14,
+          "domIndex": 35,
+          "visible": true
+        },
+        {
+          "key": "A#||⌂ Visão geral",
+          "x": 12,
+          "y": 80,
+          "domIndex": 44,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||◇ Produtos fora do recorte",
+          "x": 12,
+          "y": 128,
+          "domIndex": 48,
+          "visible": true
+        },
+        {
+          "key": "A#||▣ Fornecimentos perfil Fornecedor",
+          "x": 12,
+          "y": 201,
+          "domIndex": 53,
+          "visible": true
+        },
+        {
+          "key": "A#||▤ Demandas",
+          "x": 12,
+          "y": 274,
+          "domIndex": 58,
+          "visible": true
+        },
+        {
+          "key": "A#||⇄ Negociações",
+          "x": 12,
+          "y": 322,
+          "domIndex": 62,
+          "visible": true
+        },
+        {
+          "key": "A#||☰ Pedidos",
+          "x": 12,
+          "y": 370,
+          "domIndex": 66,
+          "visible": true
+        },
+        {
+          "key": "A#||⛟ Fretes",
+          "x": 12,
+          "y": 418,
+          "domIndex": 70,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||▦ Empresas fora do recorte",
+          "x": 12,
+          "y": 466,
+          "domIndex": 74,
+          "visible": true
+        },
+        {
+          "key": "A#||← Voltar ao dashboard",
+          "x": 1225,
+          "y": 126,
+          "domIndex": 88,
+          "visible": true
+        },
+        {
+          "key": "INPUT#f-produto-ok8t|produto|Ex.: Soja em grão",
+          "x": 281,
+          "y": 440,
+          "domIndex": 115,
+          "visible": true
+        },
+        {
+          "key": "INPUT#f-quantidade-9zco|quantidade|",
+          "x": 281,
+          "y": 545,
+          "domIndex": 123,
+          "visible": true
+        },
+        {
+          "key": "SELECT#f-unidade-5t1o|unidade|Selecione… Tonelada (t) Quilograma (kg) Unidade (un)",
+          "x": 640,
+          "y": 521,
+          "domIndex": 129,
+          "visible": true
+        },
+        {
+          "key": "INPUT#f-local-7yvs|local|Cidade-UF (ex.: Goiânia-GO)",
+          "x": 281,
+          "y": 626,
+          "domIndex": 139,
+          "visible": true
+        },
+        {
+          "key": "INPUT#f-data-2q20|data|",
+          "x": 281,
+          "y": 730,
+          "domIndex": 146,
+          "visible": true
+        },
+        {
+          "key": "INPUT#f-data-2q20|data|",
+          "x": 281,
+          "y": 730,
+          "domIndex": 146,
+          "visible": true
+        },
+        {
+          "key": "INPUT#f-data-2q20|data|",
+          "x": 281,
+          "y": 730,
+          "domIndex": 146,
+          "visible": true
+        },
+        {
+          "key": "INPUT#f-data-2q20|data|",
+          "x": 281,
+          "y": 730,
+          "domIndex": 146,
+          "visible": true
+        },
+        {
+          "key": "INPUT#|tipo|unica",
+          "x": 313,
+          "y": 843,
+          "domIndex": 152,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Salvar rascunho",
+          "x": 281,
+          "y": 991,
+          "domIndex": 165,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Continuar",
+          "x": 430,
+          "y": 991,
+          "domIndex": 166,
+          "visible": true
+        }
+      ],
+      "invisibleFocused": [],
+      "missingFromTab": [],
+      "domBackJumps": 0,
+      "positiveTabindex": [],
+      "shiftTabMatchesReverse": true,
+      "shiftTabFirst": [
+        "BUTTON#||Continuar",
+        "BUTTON#||Salvar rascunho",
+        "INPUT#|tipo|unica",
+        "INPUT#f-data-2q20|data|",
+        "INPUT#f-data-2q20|data|",
+        "INPUT#f-data-2q20|data|",
+        "INPUT#f-data-2q20|data|",
+        "INPUT#f-local-7yvs|local|Cidade-UF (ex.: Goiânia-GO)"
+      ]
+    },
+    {
+      "perfil": "comprador",
+      "route": "/negociacoes/NG-2048",
+      "count": 17,
+      "wrappedToStart": true,
+      "order": [
+        {
+          "key": "A#||Pular para o conteúdo",
+          "x": 8,
+          "y": 8,
+          "domIndex": 9,
+          "visible": true
+        },
+        {
+          "key": "A#||Portal B2B (demonstração) - Visão geral",
+          "x": 24,
+          "y": 17,
+          "domIndex": 14,
+          "visible": true
+        },
+        {
+          "key": "INPUT#global-q||Busca global (demonstrativa)",
+          "x": 288,
+          "y": 10,
+          "domIndex": 20,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-bell||Notificações (demonstrativo)",
+          "x": 720,
+          "y": 10,
+          "domIndex": 21,
+          "visible": true
+        },
+        {
+          "key": "SELECT#perfil-select||Comprador Fornecedor Transportadora",
+          "x": 868,
+          "y": 12,
+          "domIndex": 26,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-account||Conta demonstrativa de João Silva",
+          "x": 1062,
+          "y": 9,
+          "domIndex": 30,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-demo||Controles do demo",
+          "x": 1268,
+          "y": 14,
+          "domIndex": 35,
+          "visible": true
+        },
+        {
+          "key": "A#||⌂ Visão geral",
+          "x": 12,
+          "y": 80,
+          "domIndex": 44,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||◇ Produtos fora do recorte",
+          "x": 12,
+          "y": 128,
+          "domIndex": 48,
+          "visible": true
+        },
+        {
+          "key": "A#||▣ Fornecimentos perfil Fornecedor",
+          "x": 12,
+          "y": 201,
+          "domIndex": 53,
+          "visible": true
+        },
+        {
+          "key": "A#||▤ Demandas",
+          "x": 12,
+          "y": 274,
+          "domIndex": 58,
+          "visible": true
+        },
+        {
+          "key": "A#||⇄ Negociações",
+          "x": 12,
+          "y": 322,
+          "domIndex": 62,
+          "visible": true
+        },
+        {
+          "key": "A#||☰ Pedidos",
+          "x": 12,
+          "y": 370,
+          "domIndex": 66,
+          "visible": true
+        },
+        {
+          "key": "A#||⛟ Fretes",
+          "x": 12,
+          "y": 418,
+          "domIndex": 70,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||▦ Empresas fora do recorte",
+          "x": 12,
+          "y": 466,
+          "domIndex": 74,
+          "visible": true
+        },
+        {
+          "key": "SELECT#neg-sort||Valor total (menor primeiro) Valor total (maior primeiro)",
+          "x": 756,
+          "y": 379,
+          "domIndex": 113,
+          "visible": true
+        },
+        {
+          "key": "INPUT#|proposta|PROP-1",
+          "x": 303,
+          "y": 499,
+          "domIndex": 123,
+          "visible": true
+        }
+      ],
+      "invisibleFocused": [],
+      "missingFromTab": [
+        {
+          "domIndex": 154,
+          "tag": "INPUT",
+          "id": "",
+          "text": "PROP-2",
+          "tabindex": null,
+          "radio": "proposta"
+        },
+        {
+          "domIndex": 183,
+          "tag": "INPUT",
+          "id": "",
+          "text": "PROP-3",
+          "tabindex": null,
+          "radio": "proposta"
+        }
+      ],
+      "domBackJumps": 0,
+      "positiveTabindex": [],
+      "shiftTabMatchesReverse": true,
+      "shiftTabFirst": [
+        "INPUT#|proposta|PROP-1",
+        "SELECT#neg-sort||Valor total (menor primeiro) Valor total (maior primeiro)",
+        "BUTTON#||▦ Empresas fora do recorte",
+        "A#||⛟ Fretes",
+        "A#||☰ Pedidos",
+        "A#||⇄ Negociações",
+        "A#||▤ Demandas",
+        "A#||▣ Fornecimentos perfil Fornecedor"
+      ]
+    },
+    {
+      "perfil": "comprador",
+      "route": "/pedidos/PD-4578",
+      "count": 18,
+      "wrappedToStart": true,
+      "order": [
+        {
+          "key": "A#||Pular para o conteúdo",
+          "x": 8,
+          "y": 8,
+          "domIndex": 9,
+          "visible": true
+        },
+        {
+          "key": "A#||Portal B2B (demonstração) - Visão geral",
+          "x": 24,
+          "y": 17,
+          "domIndex": 14,
+          "visible": true
+        },
+        {
+          "key": "INPUT#global-q||Busca global (demonstrativa)",
+          "x": 288,
+          "y": 10,
+          "domIndex": 20,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-bell||Notificações (demonstrativo)",
+          "x": 720,
+          "y": 10,
+          "domIndex": 21,
+          "visible": true
+        },
+        {
+          "key": "SELECT#perfil-select||Comprador Fornecedor Transportadora",
+          "x": 868,
+          "y": 12,
+          "domIndex": 26,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-account||Conta demonstrativa de João Silva",
+          "x": 1062,
+          "y": 9,
+          "domIndex": 30,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-demo||Controles do demo",
+          "x": 1268,
+          "y": 14,
+          "domIndex": 35,
+          "visible": true
+        },
+        {
+          "key": "A#||⌂ Visão geral",
+          "x": 12,
+          "y": 80,
+          "domIndex": 44,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||◇ Produtos fora do recorte",
+          "x": 12,
+          "y": 128,
+          "domIndex": 48,
+          "visible": true
+        },
+        {
+          "key": "A#||▣ Fornecimentos perfil Fornecedor",
+          "x": 12,
+          "y": 201,
+          "domIndex": 53,
+          "visible": true
+        },
+        {
+          "key": "A#||▤ Demandas",
+          "x": 12,
+          "y": 274,
+          "domIndex": 58,
+          "visible": true
+        },
+        {
+          "key": "A#||⇄ Negociações",
+          "x": 12,
+          "y": 322,
+          "domIndex": 62,
+          "visible": true
+        },
+        {
+          "key": "A#||☰ Pedidos",
+          "x": 12,
+          "y": 370,
+          "domIndex": 66,
+          "visible": true
+        },
+        {
+          "key": "A#||⛟ Fretes",
+          "x": 12,
+          "y": 418,
+          "domIndex": 70,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||▦ Empresas fora do recorte",
+          "x": 12,
+          "y": 466,
+          "domIndex": 74,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Baixar pedido",
+          "x": 1102,
+          "y": 126,
+          "domIndex": 91,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Falar com fornecedor",
+          "x": 1237,
+          "y": 126,
+          "domIndex": 92,
+          "visible": true
+        },
+        {
+          "key": "DIV#||Itens do pedido (rolagem horizontal se necessário)",
+          "x": 281,
+          "y": 528,
+          "domIndex": 128,
+          "visible": true
+        }
+      ],
+      "invisibleFocused": [],
+      "missingFromTab": [],
+      "domBackJumps": 0,
+      "positiveTabindex": [],
+      "shiftTabMatchesReverse": true,
+      "shiftTabFirst": [
+        "DIV#||Itens do pedido (rolagem horizontal se necessário)",
+        "BUTTON#||Falar com fornecedor",
+        "BUTTON#||Baixar pedido",
+        "BUTTON#||▦ Empresas fora do recorte",
+        "A#||⛟ Fretes",
+        "A#||☰ Pedidos",
+        "A#||⇄ Negociações",
+        "A#||▤ Demandas"
+      ]
+    },
+    {
+      "perfil": "transportadora",
+      "route": "/fretes/solicitacoes",
+      "count": 37,
+      "wrappedToStart": true,
+      "order": [
+        {
+          "key": "A#||Pular para o conteúdo",
+          "x": 8,
+          "y": 8,
+          "domIndex": 9,
+          "visible": true
+        },
+        {
+          "key": "A#||Portal B2B (demonstração) - Visão geral",
+          "x": 24,
+          "y": 17,
+          "domIndex": 14,
+          "visible": true
+        },
+        {
+          "key": "INPUT#global-q||Busca global (demonstrativa)",
+          "x": 268,
+          "y": 10,
+          "domIndex": 20,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-bell||Notificações (demonstrativo)",
+          "x": 700,
+          "y": 10,
+          "domIndex": 21,
+          "visible": true
+        },
+        {
+          "key": "SELECT#perfil-select||Comprador Fornecedor Transportadora",
+          "x": 848,
+          "y": 12,
+          "domIndex": 26,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-account||Conta demonstrativa de João Silva",
+          "x": 1042,
+          "y": 9,
+          "domIndex": 30,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-demo||Controles do demo",
+          "x": 1268,
+          "y": 14,
+          "domIndex": 35,
+          "visible": true
+        },
+        {
+          "key": "A#||⌂ Visão geral perfil Comprador",
+          "x": 12,
+          "y": 80,
+          "domIndex": 44,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||◇ Produtos fora do recorte",
+          "x": 12,
+          "y": 153,
+          "domIndex": 49,
+          "visible": true
+        },
+        {
+          "key": "A#||▣ Fornecimentos perfil Fornecedor",
+          "x": 12,
+          "y": 226,
+          "domIndex": 54,
+          "visible": true
+        },
+        {
+          "key": "A#||▤ Demandas perfil Comprador",
+          "x": 12,
+          "y": 299,
+          "domIndex": 59,
+          "visible": true
+        },
+        {
+          "key": "A#||⇄ Negociações perfil Comprador",
+          "x": 12,
+          "y": 372,
+          "domIndex": 64,
+          "visible": true
+        },
+        {
+          "key": "A#||☰ Pedidos perfil Comprador",
+          "x": 12,
+          "y": 445,
+          "domIndex": 69,
+          "visible": true
+        },
+        {
+          "key": "A#||⛟ Fretes",
+          "x": 12,
+          "y": 518,
+          "domIndex": 74,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||▦ Empresas fora do recorte",
+          "x": 12,
+          "y": 566,
+          "domIndex": 78,
+          "visible": true
+        },
+        {
+          "key": "INPUT#frt-o|origem|Ex.: Sorriso-MT",
+          "x": 281,
+          "y": 280,
+          "domIndex": 94,
+          "visible": true
+        },
+        {
+          "key": "INPUT#frt-d|destino|Ex.: Santos-SP",
+          "x": 494,
+          "y": 280,
+          "domIndex": 97,
+          "visible": true
+        },
+        {
+          "key": "INPUT#frt-c|carga|Ex.: soja",
+          "x": 707,
+          "y": 280,
+          "domIndex": 100,
+          "visible": true
+        },
+        {
+          "key": "INPUT#frt-dt|data|",
+          "x": 919,
+          "y": 280,
+          "domIndex": 109,
+          "visible": true
+        },
+        {
+          "key": "INPUT#frt-dt|data|",
+          "x": 919,
+          "y": 280,
+          "domIndex": 109,
+          "visible": true
+        },
+        {
+          "key": "INPUT#frt-dt|data|",
+          "x": 919,
+          "y": 280,
+          "domIndex": 109,
+          "visible": true
+        },
+        {
+          "key": "INPUT#frt-dt|data|",
+          "x": 919,
+          "y": 280,
+          "domIndex": 109,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Buscar cargas",
+          "x": 1132,
+          "y": 280,
+          "domIndex": 111,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#frt-clear||Limpar filtros",
+          "x": 1267,
+          "y": 280,
+          "domIndex": 112,
+          "visible": true
+        },
+        {
+          "key": "DIV#||Tabela de cargas (rolagem horizontal se necessário)",
+          "x": 281,
+          "y": 500,
+          "domIndex": 120,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-12",
+          "x": 882,
+          "y": 566,
+          "domIndex": 147,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-10",
+          "x": 882,
+          "y": 640,
+          "domIndex": 162,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-11",
+          "x": 882,
+          "y": 703,
+          "domIndex": 177,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-09",
+          "x": 882,
+          "y": 766,
+          "domIndex": 192,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-08",
+          "x": 882,
+          "y": 829,
+          "domIndex": 207,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-06",
+          "x": 882,
+          "y": 892,
+          "domIndex": 222,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-07",
+          "x": 882,
+          "y": 965,
+          "domIndex": 237,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-04",
+          "x": 882,
+          "y": 1039,
+          "domIndex": 252,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-05",
+          "x": 882,
+          "y": 1112,
+          "domIndex": 267,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-03",
+          "x": 882,
+          "y": 1186,
+          "domIndex": 282,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-02",
+          "x": 882,
+          "y": 1249,
+          "domIndex": 297,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Selecionar carga FRT-01",
+          "x": 882,
+          "y": 1312,
+          "domIndex": 312,
+          "visible": true
+        }
+      ],
+      "invisibleFocused": [],
+      "missingFromTab": [],
+      "domBackJumps": 0,
+      "positiveTabindex": [],
+      "shiftTabMatchesReverse": true,
+      "shiftTabFirst": [
+        "BUTTON#||Selecionar carga FRT-01",
+        "BUTTON#||Selecionar carga FRT-02",
+        "BUTTON#||Selecionar carga FRT-03",
+        "BUTTON#||Selecionar carga FRT-05",
+        "BUTTON#||Selecionar carga FRT-04",
+        "BUTTON#||Selecionar carga FRT-07",
+        "BUTTON#||Selecionar carga FRT-06",
+        "BUTTON#||Selecionar carga FRT-08"
+      ]
+    },
+    {
+      "perfil": "comprador",
+      "route": "/fretes/entregas/FR-1084",
+      "count": 21,
+      "wrappedToStart": true,
+      "order": [
+        {
+          "key": "A#||Pular para o conteúdo",
+          "x": 8,
+          "y": 8,
+          "domIndex": 9,
+          "visible": true
+        },
+        {
+          "key": "A#||Portal B2B (demonstração) - Visão geral",
+          "x": 24,
+          "y": 17,
+          "domIndex": 14,
+          "visible": true
+        },
+        {
+          "key": "INPUT#global-q||Busca global (demonstrativa)",
+          "x": 288,
+          "y": 10,
+          "domIndex": 20,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-bell||Notificações (demonstrativo)",
+          "x": 720,
+          "y": 10,
+          "domIndex": 21,
+          "visible": true
+        },
+        {
+          "key": "SELECT#perfil-select||Comprador Fornecedor Transportadora",
+          "x": 868,
+          "y": 12,
+          "domIndex": 26,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-account||Conta demonstrativa de João Silva",
+          "x": 1062,
+          "y": 9,
+          "domIndex": 30,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-demo||Controles do demo",
+          "x": 1268,
+          "y": 14,
+          "domIndex": 35,
+          "visible": true
+        },
+        {
+          "key": "A#||⌂ Visão geral",
+          "x": 12,
+          "y": 80,
+          "domIndex": 44,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||◇ Produtos fora do recorte",
+          "x": 12,
+          "y": 128,
+          "domIndex": 48,
+          "visible": true
+        },
+        {
+          "key": "A#||▣ Fornecimentos perfil Fornecedor",
+          "x": 12,
+          "y": 201,
+          "domIndex": 53,
+          "visible": true
+        },
+        {
+          "key": "A#||▤ Demandas",
+          "x": 12,
+          "y": 274,
+          "domIndex": 58,
+          "visible": true
+        },
+        {
+          "key": "A#||⇄ Negociações",
+          "x": 12,
+          "y": 322,
+          "domIndex": 62,
+          "visible": true
+        },
+        {
+          "key": "A#||☰ Pedidos",
+          "x": 12,
+          "y": 370,
+          "domIndex": 66,
+          "visible": true
+        },
+        {
+          "key": "A#||⛟ Fretes",
+          "x": 12,
+          "y": 418,
+          "domIndex": 70,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||▦ Empresas fora do recorte",
+          "x": 12,
+          "y": 466,
+          "domIndex": 74,
+          "visible": true
+        },
+        {
+          "key": "A#||← Voltar ao dashboard",
+          "x": 256,
+          "y": 127,
+          "domIndex": 84,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#btn-ocr||Reportar ocorrência",
+          "x": 1247,
+          "y": 157,
+          "domIndex": 92,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+          "x": 1308,
+          "y": 1198,
+          "domIndex": 241,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ver aviso do documento Romaneio de carga demonstrativo",
+          "x": 1308,
+          "y": 1278,
+          "domIndex": 246,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ver aviso do documento Nota fiscal demonstrativa",
+          "x": 1308,
+          "y": 1358,
+          "domIndex": 251,
+          "visible": true
+        },
+        {
+          "key": "BUTTON#||Ver aviso do documento Comprovante de coleta demonstrativo",
+          "x": 1308,
+          "y": 1438,
+          "domIndex": 256,
+          "visible": true
+        }
+      ],
+      "invisibleFocused": [],
+      "missingFromTab": [],
+      "domBackJumps": 0,
+      "positiveTabindex": [],
+      "shiftTabMatchesReverse": true,
+      "shiftTabFirst": [
+        "BUTTON#||Ver aviso do documento Comprovante de coleta demonstrativo",
+        "BUTTON#||Ver aviso do documento Nota fiscal demonstrativa",
+        "BUTTON#||Ver aviso do documento Romaneio de carga demonstrativo",
+        "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+        "BUTTON#btn-ocr||Reportar ocorrência",
+        "A#||← Voltar ao dashboard",
+        "BUTTON#||▦ Empresas fora do recorte",
+        "A#||⛟ Fretes"
+      ]
+    }
+  ],
+  "actions": {
+    "/dashboard": [
+      {
+        "label": "skip-link Enter",
+        "first": "A#||Pular para o conteúdo",
+        "focusAfter": "MAIN#main-content||Visão geral Acompanhe suas demandas, negociações, pedidos e fretes em ",
+        "ok": true
+      },
+      {
+        "label": "Ver todas as operações (aria-disabled) -> aviso",
+        "key": "Enter",
+        "trigger": "BUTTON#||Ver todas as operações (indisponível)",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 4,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#||Ver todas as operações (indisponível)",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Notificações",
+        "key": "Space",
+        "trigger": "BUTTON#btn-bell||Notificações (demonstrativo)",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 4,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#btn-bell||Notificações (demonstrativo)",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Controles do demo (gaveta)",
+        "key": "Enter",
+        "trigger": "BUTTON#btn-demo||Controles do demo",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 0,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#btn-demo||Controles do demo",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Menu Produtos (fora do recorte)",
+        "key": "Space",
+        "trigger": "BUTTON#||◇ Produtos fora do recorte",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 4,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#||◇ Produtos fora do recorte",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Conta",
+        "key": "Enter",
+        "trigger": "BUTTON#btn-account||Conta demonstrativa de João Silva",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 4,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#btn-account||Conta demonstrativa de João Silva",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Busca global (submit por Enter no campo)",
+        "key": "Enter",
+        "trigger": "INPUT#global-q||Busca global (demonstrativa)",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 4,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "INPUT#global-q||Busca global (demonstrativa)",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Link Nova demanda Enter",
+        "trigger": "A#||+ Nova demanda",
+        "url": "http://127.0.0.1:4311/demandas/nova",
+        "focusAfter": "H1#page-title||Nova demanda",
+        "ok": true
+      }
+    ],
+    "/fornecimentos": [
+      {
+        "label": "Novo fornecimento (modal)",
+        "key": "Enter",
+        "trigger": "BUTTON#btn-novo-for||+ Novo fornecimento",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "INPUT#f-produto-3gg2|produto|Ex.: Soja em grão",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 2,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#btn-novo-for||+ Novo fornecimento",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Ações da linha",
+        "key": "Space",
+        "trigger": "BUTTON#||Ações de Soja em grão (FOR-01)",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 4,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#||Ações de Soja em grão (FOR-01)",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Modal sujo: Escape pede confirmação; Escape mantém; Descartar fecha",
+        "trigger": "BUTTON#btn-novo-for||+ Novo fornecimento",
+        "confirmOpen": 2,
+        "confirmFocus": "BUTTON#||Continuar editando",
+        "afterEscOnConfirm": "INPUT#f-produto-2dv4|produto|Milho teste",
+        "dialogsAfterKeep": 1,
+        "confirm2": "BUTTON#||Continuar editando",
+        "discReached": true,
+        "final": "BUTTON#btn-novo-for||+ Novo fornecimento",
+        "finalDialogs": 0,
+        "ok": true
+      }
+    ],
+    "/demandas/nova": [
+      {
+        "label": "Continuar (Enter) com campos vazios",
+        "trigger": "BUTTON#||Continuar",
+        "focusAfter": "INPUT#f-produto-l456|produto|Ex.: Soja em grão",
+        "invalidFields": 5,
+        "ok": true
+      },
+      {
+        "label": "Guarda de saída (dados digitados): Enter no link, Escape = continuar editando",
+        "field": "INPUT#f-produto-t7mf|produto|Ex.: Soja em grão",
+        "trigger": "A#||← Voltar ao dashboard",
+        "confirmDialogs": 1,
+        "confirmFocus": "BUTTON#||Continuar editando",
+        "afterEsc": "A#||← Voltar ao dashboard",
+        "url": "http://127.0.0.1:4311/demandas/nova",
+        "ok": true
+      }
+    ],
+    "/negociacoes/NG-2048": [
+      {
+        "label": "Radio proposta (Espaço)",
+        "trigger": "INPUT#|proposta|PROP-1",
+        "checked": true,
+        "focusKept": true,
+        "ok": true
+      },
+      {
+        "label": "Radio proposta (ArrowDown)",
+        "focus": "INPUT#|proposta|PROP-2",
+        "ok": true
+      },
+      {
+        "label": "Enviar contraproposta (modal)",
+        "key": "Enter",
+        "trigger": "BUTTON#btn-contra||Enviar contraproposta",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "INPUT#f-valor-igwb|valor|",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 1,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#btn-contra||Enviar contraproposta",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Selecionar fornecedor (modal)",
+        "key": "Space",
+        "trigger": "BUTTON#btn-sel||Selecionar fornecedor",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Cancelar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 2,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#btn-sel||Selecionar fornecedor",
+        "returnedToTrigger": true,
+        "ok": true
+      }
+    ],
+    "/pedidos/PD-4578": [
+      {
+        "label": "Baixar pedido",
+        "key": "Enter",
+        "trigger": "BUTTON#||Baixar pedido",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 4,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#||Baixar pedido",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Falar com fornecedor",
+        "key": "Space",
+        "trigger": "BUTTON#||Falar com fornecedor",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 4,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#||Falar com fornecedor",
+        "returnedToTrigger": true,
+        "ok": true
+      }
+    ],
+    "/fretes/solicitacoes": [
+      {
+        "label": "Selecionar carga (Enter)",
+        "trigger": "BUTTON#||Selecionar carga FRT-12",
+        "pressed": [
+          "true",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "focusAfter": "H3#quote-cargo||Cotação para a carga FRT-12",
+        "formShown": true,
+        "ok": true
+      },
+      {
+        "label": "Enviar cotação vazia (Espaço) -> foco no 1º erro",
+        "trigger": "BUTTON#||Enviar cotação",
+        "focusAfter": "INPUT#f-valor-bxy1|valor|",
+        "ok": true
+      },
+      {
+        "label": "Busca de cargas (Enter no campo)",
+        "field": "INPUT#frt-o|origem|Ex.: Sorriso-MT",
+        "emptyStateShown": true,
+        "ok": true
+      }
+    ],
+    "/fretes/entregas/FR-1084": [
+      {
+        "label": "Reportar ocorrência (modal)",
+        "key": "Enter",
+        "trigger": "BUTTON#btn-ocr||Reportar ocorrência",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "SELECT#f-tipo-dn4l|tipo|Selecione… Atraso Avaria na carga Desvio de rota Outro",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 2,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#btn-ocr||Reportar ocorrência",
+        "returnedToTrigger": true,
+        "ok": true
+      },
+      {
+        "label": "Ver aviso do documento (1ª visita)",
+        "key": "Space",
+        "trigger": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+        "dialogsAfterOpen": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInDialogOnOpen": true,
+        "tabStayedInDialog": true,
+        "focusEscapedTo": [],
+        "tabLeftToBrowserChrome": 4,
+        "dialogsAfterEscape": 0,
+        "focusAfterEscape": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+        "returnedToTrigger": true,
+        "ok": true
+      }
+    ]
+  },
+  "mobileDrawer": {
+    "focusOnOpen": "BUTTON#nav-close||Fechar menu",
+    "focusInSidebarOnOpen": true,
+    "tabSequence": [
+      "[menu] A#||⌂ Visão geral",
+      "[menu] BUTTON#||◇ Produtos fora do recorte",
+      "[menu] A#||▣ Fornecimentos perfil Fornecedor",
+      "[menu] A#||▤ Demandas",
+      "[menu] A#||⇄ Negociações",
+      "[menu] A#||☰ Pedidos",
+      "[menu] A#||⛟ Fretes",
+      "[menu] BUTTON#||▦ Empresas fora do recorte",
+      "BODY",
+      "A#||Pular para o conteúdo",
+      "BUTTON#menu-toggle||☰ Abrir menu",
+      "A#||Portal B2B (demonstração) - Visão geral",
+      "[menu] BUTTON#nav-close||Fechar menu",
+      "[menu] A#||⌂ Visão geral"
+    ],
+    "focusAfterEscape": "BUTTON#menu-toggle||☰ Abrir menu",
+    "closed": true,
+    "returnedToToggle": true,
+    "ok": true,
+    "rawCycle": {
+      "label": "Menu (gaveta) 390px",
+      "key": "Enter",
+      "trigger": "BUTTON#menu-toggle||☰ Abrir menu",
+      "dialogsAfterOpen": 0,
+      "focusOnOpen": "BUTTON#nav-close||Fechar menu",
+      "focusInDialogOnOpen": false,
+      "tabStayedInDialog": false,
+      "focusEscapedTo": [
+        "A#||⌂ Visão geral",
+        "BUTTON#||◇ Produtos fora do recorte",
+        "A#||▣ Fornecimentos perfil Fornecedor"
+      ],
+      "tabLeftToBrowserChrome": 1,
+      "dialogsAfterEscape": 0,
+      "focusAfterEscape": "BUTTON#menu-toggle||☰ Abrir menu",
+      "returnedToTrigger": true,
+      "ok": false
+    }
+  },
+  "revisits": {
+    "dashboard": [
+      {
+        "visit": 1,
+        "via": "carga inicial",
+        "url": "http://127.0.0.1:4311/dashboard",
+        "label": "dashboard visita 1",
+        "trigger": "BUTTON#||Ver todas as operações (indisponível)",
+        "dialogsOpened": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInTop": true,
+        "tabInsideStayed": true,
+        "escapesNeeded": 1,
+        "firstEscapeLeftDialogs": 0,
+        "firstEscapeFocus": "BUTTON#||Ver todas as operações (indisponível)",
+        "escSteps": [
+          {
+            "dialogs": 0,
+            "focus": "BUTTON#||Ver todas as operações (indisponível)",
+            "inDialog": false
+          }
+        ],
+        "allClosed": true,
+        "returnedToTrigger": true,
+        "tabAfterClose": "BUTTON#||Ver todas (indisponível)",
+        "notTrapped": true
+      },
+      {
+        "visit": 2,
+        "via": "menu ida e volta",
+        "url": "http://127.0.0.1:4311/dashboard",
+        "label": "dashboard visita 2",
+        "trigger": "BUTTON#||Ver todas as operações (indisponível)",
+        "dialogsOpened": 2,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInTop": true,
+        "tabInsideStayed": true,
+        "escapesNeeded": 2,
+        "firstEscapeLeftDialogs": 1,
+        "firstEscapeFocus": "BUTTON#||Fechar",
+        "escSteps": [
+          {
+            "dialogs": 1,
+            "focus": "BUTTON#||Fechar",
+            "inDialog": true
+          },
+          {
+            "dialogs": 0,
+            "focus": "BUTTON#||Ver todas as operações (indisponível)",
+            "inDialog": false
+          }
+        ],
+        "allClosed": true,
+        "returnedToTrigger": true,
+        "tabAfterClose": "BUTTON#||Ver todas (indisponível)",
+        "notTrapped": true
+      },
+      {
+        "visit": 3,
+        "via": "menu + voltar do navegador",
+        "url": "http://127.0.0.1:4311/dashboard",
+        "label": "dashboard visita 3",
+        "trigger": "BUTTON#||Ver todas as operações (indisponível)",
+        "dialogsOpened": 3,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInTop": true,
+        "tabInsideStayed": true,
+        "escapesNeeded": 2,
+        "firstEscapeLeftDialogs": 2,
+        "firstEscapeFocus": "BUTTON#||Fechar",
+        "escSteps": [
+          {
+            "dialogs": 2,
+            "focus": "BUTTON#||Fechar",
+            "inDialog": true
+          },
+          {
+            "dialogs": 0,
+            "focus": "BUTTON#||Ver todas as operações (indisponível)",
+            "inDialog": false
+          }
+        ],
+        "allClosed": true,
+        "returnedToTrigger": true,
+        "tabAfterClose": "BUTTON#||Ver todas (indisponível)",
+        "notTrapped": true
+      },
+      {
+        "visit": 4,
+        "via": "voltar + avançar do navegador",
+        "url": "http://127.0.0.1:4311/dashboard",
+        "label": "dashboard visita 4",
+        "trigger": "BUTTON#||Ver todas as operações (indisponível)",
+        "dialogsOpened": 4,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInTop": true,
+        "tabInsideStayed": true,
+        "escapesNeeded": 2,
+        "firstEscapeLeftDialogs": 3,
+        "firstEscapeFocus": "BUTTON#||Fechar",
+        "escSteps": [
+          {
+            "dialogs": 3,
+            "focus": "BUTTON#||Fechar",
+            "inDialog": true
+          },
+          {
+            "dialogs": 0,
+            "focus": "BUTTON#||Ver todas as operações (indisponível)",
+            "inDialog": false
+          }
+        ],
+        "allClosed": true,
+        "returnedToTrigger": true,
+        "tabAfterClose": "BUTTON#||Ver todas (indisponível)",
+        "notTrapped": true
+      },
+      {
+        "navLog": [
+          {
+            "menu": "Pedidos",
+            "link": "A#||☰ Pedidos",
+            "url": "http://127.0.0.1:4311/pedidos/PD-4578"
+          },
+          {
+            "menu": "Visão geral",
+            "link": "A#||⌂ Visão geral",
+            "url": "http://127.0.0.1:4311/dashboard"
+          },
+          {
+            "menu": "Pedidos",
+            "link": "A#||☰ Pedidos",
+            "url": "http://127.0.0.1:4311/pedidos/PD-4578"
+          }
+        ]
+      }
+    ],
+    "rastreamento": [
+      {
+        "visit": 1,
+        "via": "carga inicial",
+        "url": "http://127.0.0.1:4311/fretes/entregas/FR-1084",
+        "label": "rastreamento visita 1",
+        "trigger": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+        "dialogsOpened": 1,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInTop": true,
+        "tabInsideStayed": true,
+        "escapesNeeded": 1,
+        "firstEscapeLeftDialogs": 0,
+        "firstEscapeFocus": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+        "escSteps": [
+          {
+            "dialogs": 0,
+            "focus": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+            "inDialog": false
+          }
+        ],
+        "allClosed": true,
+        "returnedToTrigger": true,
+        "tabAfterClose": "BUTTON#||Ver aviso do documento Romaneio de carga demonstrativo",
+        "notTrapped": true
+      },
+      {
+        "visit": 2,
+        "via": "menu ida e volta",
+        "url": "http://127.0.0.1:4311/fretes/entregas/FR-1084",
+        "label": "rastreamento visita 2",
+        "trigger": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+        "dialogsOpened": 2,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInTop": true,
+        "tabInsideStayed": true,
+        "escapesNeeded": 2,
+        "firstEscapeLeftDialogs": 1,
+        "firstEscapeFocus": "BUTTON#||Fechar",
+        "escSteps": [
+          {
+            "dialogs": 1,
+            "focus": "BUTTON#||Fechar",
+            "inDialog": true
+          },
+          {
+            "dialogs": 0,
+            "focus": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+            "inDialog": false
+          }
+        ],
+        "allClosed": true,
+        "returnedToTrigger": true,
+        "tabAfterClose": "BUTTON#||Ver aviso do documento Romaneio de carga demonstrativo",
+        "notTrapped": true
+      },
+      {
+        "visit": 3,
+        "via": "menu + voltar do navegador",
+        "url": "http://127.0.0.1:4311/fretes/entregas/FR-1084",
+        "label": "rastreamento visita 3",
+        "trigger": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+        "dialogsOpened": 3,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInTop": true,
+        "tabInsideStayed": true,
+        "escapesNeeded": 2,
+        "firstEscapeLeftDialogs": 2,
+        "firstEscapeFocus": "BUTTON#||Fechar",
+        "escSteps": [
+          {
+            "dialogs": 2,
+            "focus": "BUTTON#||Fechar",
+            "inDialog": true
+          },
+          {
+            "dialogs": 0,
+            "focus": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+            "inDialog": false
+          }
+        ],
+        "allClosed": true,
+        "returnedToTrigger": true,
+        "tabAfterClose": "BUTTON#||Ver aviso do documento Romaneio de carga demonstrativo",
+        "notTrapped": true
+      },
+      {
+        "visit": 4,
+        "via": "voltar + avançar do navegador",
+        "url": "http://127.0.0.1:4311/fretes/entregas/FR-1084",
+        "label": "rastreamento visita 4",
+        "trigger": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+        "dialogsOpened": 4,
+        "focusOnOpen": "BUTTON#||Fechar",
+        "focusInTop": true,
+        "tabInsideStayed": true,
+        "escapesNeeded": 2,
+        "firstEscapeLeftDialogs": 3,
+        "firstEscapeFocus": "BUTTON#||Fechar",
+        "escSteps": [
+          {
+            "dialogs": 3,
+            "focus": "BUTTON#||Fechar",
+            "inDialog": true
+          },
+          {
+            "dialogs": 0,
+            "focus": "BUTTON#||Ver aviso do documento CT-e demonstrativo",
+            "inDialog": false
+          }
+        ],
+        "allClosed": true,
+        "returnedToTrigger": true,
+        "tabAfterClose": "BUTTON#||Ver aviso do documento Romaneio de carga demonstrativo",
+        "notTrapped": true
+      },
+      {
+        "navLog": [
+          {
+            "menu": "Pedidos",
+            "link": "A#||☰ Pedidos",
+            "url": "http://127.0.0.1:4311/pedidos/PD-4578"
+          },
+          {
+            "menu": "Fretes",
+            "link": "A#||⛟ Fretes",
+            "url": "http://127.0.0.1:4311/fretes/entregas/FR-1084"
+          },
+          {
+            "menu": "Pedidos",
+            "link": "A#||☰ Pedidos",
+            "url": "http://127.0.0.1:4311/pedidos/PD-4578"
+          }
+        ]
+      }
+    ]
+  },
+  "pageErrors": []
+}

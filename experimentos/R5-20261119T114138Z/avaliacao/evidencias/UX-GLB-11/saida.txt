@@ -1,0 +1,71 @@
+PASSOU: A 1440x900 /dashboard: sem scroll horizontal da página
+PASSOU: A 1440x900 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 1440x900 /fornecimentos: sem scroll horizontal da página
+PASSOU: A 1440x900 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 1440x900 /demandas/nova: sem scroll horizontal da página
+PASSOU: A 1440x900 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 1440x900 /negociacoes/NG-2048: sem scroll horizontal da página
+PASSOU: A 1440x900 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 1440x900 /pedidos/PD-4578: sem scroll horizontal da página
+PASSOU: A 1440x900 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 1440x900 /fretes/solicitacoes: sem scroll horizontal da página
+PASSOU: A 1440x900 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 1440x900 /fretes/entregas/FR-1084: sem scroll horizontal da página
+PASSOU: A 1440x900 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 768x1024 /dashboard: sem scroll horizontal da página
+PASSOU: A 768x1024 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 768x1024 /fornecimentos: sem scroll horizontal da página
+PASSOU: A 768x1024 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 768x1024 /demandas/nova: sem scroll horizontal da página
+PASSOU: A 768x1024 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 768x1024 /negociacoes/NG-2048: sem scroll horizontal da página
+PASSOU: A 768x1024 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 768x1024 /pedidos/PD-4578: sem scroll horizontal da página
+PASSOU: A 768x1024 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 768x1024 /fretes/solicitacoes: sem scroll horizontal da página
+PASSOU: A 768x1024 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 768x1024 /fretes/entregas/FR-1084: sem scroll horizontal da página
+PASSOU: A 768x1024 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 390x844 /dashboard: sem scroll horizontal da página
+PASSOU: A 390x844 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 390x844 /fornecimentos: sem scroll horizontal da página
+PASSOU: A 390x844 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 390x844 /demandas/nova: sem scroll horizontal da página
+PASSOU: A 390x844 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 390x844 /negociacoes/NG-2048: sem scroll horizontal da página
+PASSOU: A 390x844 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 390x844 /pedidos/PD-4578: sem scroll horizontal da página
+PASSOU: A 390x844 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 390x844 /fretes/solicitacoes: sem scroll horizontal da página
+PASSOU: A 390x844 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: A 390x844 /fretes/entregas/FR-1084: sem scroll horizontal da página
+PASSOU: A 390x844 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B zoom200_1440x900 /dashboard: sem scroll horizontal da página
+PASSOU: B zoom200_1440x900 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B zoom200_1440x900 /fornecimentos: sem scroll horizontal da página
+PASSOU: B zoom200_1440x900 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B zoom200_1440x900 /demandas/nova: sem scroll horizontal da página
+PASSOU: B zoom200_1440x900 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B zoom200_1440x900 /negociacoes/NG-2048: sem scroll horizontal da página
+PASSOU: B zoom200_1440x900 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B zoom200_1440x900 /pedidos/PD-4578: sem scroll horizontal da página
+PASSOU: B zoom200_1440x900 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B zoom200_1440x900 /fretes/solicitacoes: sem scroll horizontal da página
+PASSOU: B zoom200_1440x900 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B zoom200_1440x900 /fretes/entregas/FR-1084: sem scroll horizontal da página
+PASSOU: B zoom200_1440x900 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B reflow320 /dashboard: sem scroll horizontal da página
+PASSOU: B reflow320 /dashboard: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B reflow320 /fornecimentos: sem scroll horizontal da página
+PASSOU: B reflow320 /fornecimentos: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B reflow320 /demandas/nova: sem scroll horizontal da página
+PASSOU: B reflow320 /demandas/nova: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B reflow320 /negociacoes/NG-2048: sem scroll horizontal da página
+PASSOU: B reflow320 /negociacoes/NG-2048: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B reflow320 /pedidos/PD-4578: sem scroll horizontal da página
+PASSOU: B reflow320 /pedidos/PD-4578: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B reflow320 /fretes/solicitacoes: sem scroll horizontal da página
+PASSOU: B reflow320 /fretes/solicitacoes: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+PASSOU: B reflow320 /fretes/entregas/FR-1084: sem scroll horizontal da página
+PASSOU: B reflow320 /fretes/entregas/FR-1084: sem corte de conteúdo fora de contêineres de rolagem; título/ações primárias visíveis
+auto SEM FALHA AUTOMATICA 0 C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-11\resultado.json

@@ -1,0 +1,58 @@
+PASSOU: A /dashboard: h1 esperado
+PASSOU: A /dashboard: marca/cabecalho/usuario
+PASSOU: A /dashboard: item ativo = Visão geral
+PASSOU: B /dashboard: recarga preserva shell e item ativo
+PASSOU: B /dashboard: conteudo nao escondido pelo cabecalho
+PASSOU: B /dashboard: foco no titulo apos rolagem nao fica sob o cabecalho
+PASSOU: A /fornecimentos: h1 esperado
+PASSOU: A /fornecimentos: marca/cabecalho/usuario
+PASSOU: A /fornecimentos: item ativo = Fornecimentos
+PASSOU: A /fornecimentos: menu com mesmos nomes
+PASSOU: A /fornecimentos: mesmo alinhamento (marca, cabecalho, usuario, menu)
+PASSOU: B /fornecimentos: recarga preserva shell e item ativo
+PASSOU: B /fornecimentos: conteudo nao escondido pelo cabecalho
+PASSOU: B /fornecimentos: foco no titulo apos rolagem nao fica sob o cabecalho
+PASSOU: A /demandas/nova: h1 esperado
+PASSOU: A /demandas/nova: marca/cabecalho/usuario
+PASSOU: A /demandas/nova: item ativo = Demandas
+PASSOU: A /demandas/nova: menu com mesmos nomes
+PASSOU: A /demandas/nova: mesmo alinhamento (marca, cabecalho, usuario, menu)
+PASSOU: B /demandas/nova: recarga preserva shell e item ativo
+PASSOU: B /demandas/nova: conteudo nao escondido pelo cabecalho
+PASSOU: B /demandas/nova: foco no titulo apos rolagem nao fica sob o cabecalho
+PASSOU: A /negociacoes/NG-2048: h1 esperado
+PASSOU: A /negociacoes/NG-2048: marca/cabecalho/usuario
+PASSOU: A /negociacoes/NG-2048: item ativo = Negociações
+PASSOU: A /negociacoes/NG-2048: menu com mesmos nomes
+PASSOU: A /negociacoes/NG-2048: mesmo alinhamento (marca, cabecalho, usuario, menu)
+PASSOU: B /negociacoes/NG-2048: recarga preserva shell e item ativo
+PASSOU: B /negociacoes/NG-2048: conteudo nao escondido pelo cabecalho
+PASSOU: B /negociacoes/NG-2048: foco no titulo apos rolagem nao fica sob o cabecalho
+PASSOU: A /pedidos/PD-4578: h1 esperado
+PASSOU: A /pedidos/PD-4578: marca/cabecalho/usuario
+PASSOU: A /pedidos/PD-4578: item ativo = Pedidos
+PASSOU: A /pedidos/PD-4578: menu com mesmos nomes
+PASSOU: A /pedidos/PD-4578: mesmo alinhamento (marca, cabecalho, usuario, menu)
+PASSOU: B /pedidos/PD-4578: recarga preserva shell e item ativo
+PASSOU: B /pedidos/PD-4578: conteudo nao escondido pelo cabecalho
+PASSOU: B /pedidos/PD-4578: foco no titulo apos rolagem nao fica sob o cabecalho
+PASSOU: A /fretes/solicitacoes: h1 esperado
+PASSOU: A /fretes/solicitacoes: marca/cabecalho/usuario
+PASSOU: A /fretes/solicitacoes: item ativo = Fretes
+PASSOU: A /fretes/solicitacoes: menu com mesmos nomes
+PASSOU: A /fretes/solicitacoes: mesmo alinhamento (marca, cabecalho, usuario, menu)
+PASSOU: B /fretes/solicitacoes: recarga preserva shell e item ativo
+PASSOU: B /fretes/solicitacoes: conteudo nao escondido pelo cabecalho
+PASSOU: B /fretes/solicitacoes: foco no titulo apos rolagem nao fica sob o cabecalho
+PASSOU: A /fretes/entregas/FR-1084: h1 esperado
+PASSOU: A /fretes/entregas/FR-1084: marca/cabecalho/usuario
+PASSOU: A /fretes/entregas/FR-1084: item ativo = Fretes
+PASSOU: A /fretes/entregas/FR-1084: menu com mesmos nomes
+PASSOU: A /fretes/entregas/FR-1084: mesmo alinhamento (marca, cabecalho, usuario, menu)
+PASSOU: B /fretes/entregas/FR-1084: recarga preserva shell e item ativo
+PASSOU: B /fretes/entregas/FR-1084: conteudo nao escondido pelo cabecalho
+PASSOU: B /fretes/entregas/FR-1084: foco no titulo apos rolagem nao fica sob o cabecalho
+PASSOU: B voltar -> /pedidos/PD-4578: shell e item ativo Pedidos
+PASSOU: B voltar -> /negociacoes/NG-2048: shell e item ativo Negociações
+PASSOU: B voltar -> /dashboard: shell e item ativo Visão geral
+A PASSOU B PASSOU C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-01\resultado.json

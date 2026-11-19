@@ -1,0 +1,97 @@
+Pedido #4578 
+◆
+Em andamento
+
+Pedido histórico do cenário PED-A (abril/2025), independente da negociação NG-2048 e da entrega FR-1084.
+
+Baixar pedido
+Falar com fornecedor
+Linha do tempo
+
+Status atual: Em andamento — corresponde ao último evento realizado do PED-A (“Em transporte”, 12/04/2025 08:40), não ao fluxo ilustrativo do dashboard.
+
+✓
+Criado
+10/04/2025 09:15
+Realizado
+✓
+Confirmado
+10/04/2025 11:30
+Realizado
+✓
+Preparação
+11/04/2025 16:20
+Realizado
+●
+Em transporte
+Desde 12/04/2025 08:40
+Etapa atual (realizado)
+○
+Entregue
+Previsão: 15/04/2025
+Previsto — pendente
+Itens do pedido
+Produtos do pedido #4578
+Produto	Quantidade	Preço unitário	Total
+Soja	24 t	R$ 2.450,00 / t	R$ 58.800,00
+Fertilizante	100 un	R$ 320,00 / un	R$ 32.000,00
+Milho	28 t	R$ 1.285,00 / t	R$ 35.980,00
+Subtotal dos produtos	R$ 126.780,00
+
+Serviço de transporte - incluído no frete — rota Sorriso-MT → Santos-SP: R$ 8.200,00
+
+Serviço incluído no frete: aparece uma única vez no resumo financeiro, fora do subtotal de produtos.
+
+Histórico do pedido
+
+Previsão (não ocorrida): entrega em 15/04/2025 — evento futuro, não é fato.
+
+12/04/2025 08:40
+Em transporte
+Carga em trânsito para o destino.
+●
+Realizado
+11/04/2025 16:20
+Preparação
+Separação dos itens.
+●
+Realizado
+10/04/2025 11:30
+Confirmado
+Fornecedor confirmou o pedido.
+●
+Realizado
+10/04/2025 09:15
+Criado
+Pedido registrado.
+●
+Realizado
+
+Horários em America/Sao_Paulo (-03:00), do mais recente ao mais antigo.
+
+Fornecedor
+
+AgroBrasil
+
+Contato comercial demonstrativo (sem envio real) Fictício
+
+Sem telefone, e-mail ou link de contato real.
+
+Entrega
+Destino
+Santos-SP
+Transportadora
+TransLog demo
+Data prevista de entrega
+15/04/2025 (previsão)
+Rastreio
+DEMO-PED-4578 — rastreio histórico indisponível nesta demonstração; não corresponde à entrega FR-1084.
+Resumo financeiro
+Subtotal dos produtos
+R$ 126.780,00
+Frete (serviço de transporte, contado uma vez)
+R$ 8.200,00
+Total do pedido
+R$ 134.980,00
+
+Cálculo em centavos: cada linha arredonda (half-up) e o frete é somado uma única vez.

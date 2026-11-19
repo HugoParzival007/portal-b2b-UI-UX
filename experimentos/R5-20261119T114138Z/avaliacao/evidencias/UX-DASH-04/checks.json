@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "Colunas produto/serviço, tipo, fornecedor, valor, status, atualização",
+      "ok": true,
+      "detail": [
+        "Produto / Serviço",
+        "Tipo",
+        "Fornecedor",
+        "Valor (R$)",
+        "Status",
+        "Atualizado em",
+        "Ações"
+      ]
+    },
+    {
+      "part": "A",
+      "name": "3 linhas com dados da fixture e sem corte de texto",
+      "ok": true,
+      "detail": {
+        "rows": [
+          [
+            "Soja em grão",
+            "Compra",
+            "AgroBrasil",
+            "R$ 2.450.000,00",
+            "● Em negociação",
+            "14/04/2025",
+            "Abrir"
+          ],
+          [
+            "Fertilizante NPK",
+            "Compra",
+            "CampoFértil",
+            "R$ 320.000,00",
+            "▲ Aguardando cotação",
+            "12/04/2025",
+            "Indisponível"
+          ],
+          [
+            "Milho",
+            "Compra",
+            "CoopAgro",
+            "R$ 1.285.000,00",
+            "● Em negociação",
+            "10/04/2025",
+            "Indisponível"
+          ]
+        ],
+        "clip": [],
+        "vis": {
+          "w": 836.234375,
+          "h": 194.5,
+          "fs": "14px"
+        }
+      }
+    },
+    {
+      "part": "B",
+      "name": "Registros sem detalhe: ação indisponível (aria-disabled) com explicação",
+      "ok": true,
+      "detail": {
+        "unav": [
+          {
+            "txt": "Indisponível",
+            "aria": "true",
+            "label": "Abrir Fertilizante NPK: indisponível"
+          },
+          {
+            "txt": "Indisponível",
+            "aria": "true",
+            "label": "Abrir Milho: indisponível"
+          }
+        ],
+        "notice": "Ação indisponível nesta demonstração Fechar O detalhe da negociação NG-OUT-01 (Fertilizante NPK) está fora do recorte; só NG-2048 tem tela de detalhe. Fechar",
+        "nDialogs": 1
+      }
+    },
+    {
+      "part": "B",
+      "name": "Abrir NG-2048 chega à negociação correspondente",
+      "ok": true,
+      "detail": {
+        "url": "http://127.0.0.1:4302/negociacoes/NG-2048",
+        "h1": "Negociação #NG-2048"
+      }
+    }
+  ],
+  "erros": []
+}

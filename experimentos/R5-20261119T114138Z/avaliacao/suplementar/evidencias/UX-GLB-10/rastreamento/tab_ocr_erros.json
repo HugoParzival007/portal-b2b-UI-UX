@@ -1,0 +1,96 @@
+[
+  {
+    "n": 1,
+    "el": "textarea#f-descricao-0law[name=descricao]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 464,
+      "y": 526,
+      "w": 512,
+      "h": 110
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "rastreamento/tab_ocr_erros/tab_001.png",
+    "pixels": {
+      "pxAnel": 3695,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 2,
+    "el": "button.btn.btn-secondary",
+    "text": "Cancelar",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 464,
+      "y": 696.5,
+      "w": 92.234375,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "rastreamento/tab_ocr_erros/tab_002.png",
+    "pixels": {
+      "pxAnel": 784,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 3,
+    "el": "button.btn.btn-primary",
+    "text": "Enviar ocorrência",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 564.234375,
+      "y": 696.5,
+      "w": 151.015625,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 4.45,
+    "indicador": "outline",
+    "png": "rastreamento/tab_ocr_erros/tab_003.png",
+    "pixels": {
+      "pxAnel": 1138,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 4,
+    "dentroDoEscopo": false
+  }
+]

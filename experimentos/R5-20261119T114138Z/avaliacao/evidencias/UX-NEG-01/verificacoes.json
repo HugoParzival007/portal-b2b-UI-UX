@@ -1,0 +1,48 @@
+{
+  "A": [
+    {
+      "nome": "ID NG-2048 no título",
+      "ok": true,
+      "obtido": "Negociação #NG-2048"
+    },
+    {
+      "nome": "etapas da negociação (publicada 10/04/2025 09:00, propostas, seleção)",
+      "ok": true,
+      "obtido": "✓\nDemanda publicada\n10/04/2025 09:00\n2\nPropostas recebidas\nCompare e negocie\n3\nFornecedor selecionado\nAguardando sua escolha"
+    },
+    {
+      "nome": "prazo absoluto 10/04/2025 12:18 e contador ~2h18 a partir do relógio fixo 10:00",
+      "ok": true,
+      "obtido": {
+        "dl": "Encerra em\n\n02h 17min 59s\n\nPrazo: 10/04/2025 12:18 · relógio do cenário: 10/04/2025 10:00",
+        "restante": 8279
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "contador não fica negativo após prazo (+1 dia)",
+      "ok": true,
+      "obtido": {
+        "dl2": "✕\nNegociação encerrada\n\nPrazo atingido em 10/04/2025 12:18.",
+        "dl3": "✕\nNegociação encerrada\n\nPrazo atingido em 10/04/2025 12:18."
+      }
+    },
+    {
+      "nome": "ações indisponíveis explicam o prazo",
+      "ok": true,
+      "obtido": {
+        "dis": {
+          "c": true,
+          "s": true
+        },
+        "r": "Negociação encerrada em 10/04/2025 12:18: o prazo terminou, por isso seleção e contraproposta estão indisponíveis."
+      }
+    },
+    {
+      "nome": "fake timer (clock.runFor 2h18m05s): encerra sem contador negativo",
+      "ok": true,
+      "obtido": "✕\nNegociação encerrada\n\nPrazo atingido em 10/04/2025 12:18."
+    }
+  ]
+}

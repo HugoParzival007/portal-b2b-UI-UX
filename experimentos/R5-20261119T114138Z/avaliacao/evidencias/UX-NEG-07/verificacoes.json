@@ -1,0 +1,44 @@
+{
+  "A": [
+    {
+      "nome": "diálogo mostra fornecedor, total, prazo e frete",
+      "ok": true,
+      "obtido": "Confirmar seleção de fornecedor\nFechar\nFornecedor\nCoopAgro\nValor total\nR$ 2.560.000,00\nPrazo de entrega\n14 dias\nFrete\nFOB a combinar\n\nDemonstração A seleção é simulada e não cria pedido automaticamente.\n\nCancelar\nConfirmar seleção"
+    },
+    {
+      "nome": "confirmar muda para fornecedor selecionado",
+      "ok": true,
+      "obtido": {
+        "sel": "PROP-2",
+        "steps": "✓\nDemanda publicada\n10/04/2025 09:00\n2\nPropostas recebidas\nCompare e negocie\n3\nFornecedor selecionado\nCoopAgro (demo)",
+        "status": "●\nFornecedor selecionado"
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "cancelar mantém estado",
+      "ok": true,
+      "obtido": {
+        "sel": null,
+        "steps": "✓\nDemanda publicada\n10/04/2025 09:00\n2\nPropostas recebidas\nCompare e negocie\n3\nFornecedor selecionado\nAguardando sua escolha",
+        "checked": true,
+        "dlg": 0
+      }
+    },
+    {
+      "nome": "dupla confirmação gera uma única seleção",
+      "ok": true,
+      "obtido": {
+        "toastsN": 1
+      }
+    },
+    {
+      "nome": "mock não cria pedido automaticamente",
+      "ok": true,
+      "obtido": {
+        "r": "Fornecedor já selecionado (CoopAgro, demonstração). Nenhum pedido foi gerado automaticamente."
+      }
+    }
+  ]
+}

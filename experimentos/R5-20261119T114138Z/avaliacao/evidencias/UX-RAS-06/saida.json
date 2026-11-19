@@ -1,0 +1,7 @@
+{
+  "card": "Motorista e veículo Dados fictícios\nMotorista\nMotorista demonstrativo\nPlaca do veículo\nABC-1D23\nTransportadora\nTransLog demo\n\nSem CPF, CNH ou telefone: contatos não existem nesta demonstração.",
+  "links_no_cartao": 0,
+  "links_externos_pagina": [],
+  "padroes_cpf_tel_cnh": [],
+  "tag_ficticio_visivel": true
+}

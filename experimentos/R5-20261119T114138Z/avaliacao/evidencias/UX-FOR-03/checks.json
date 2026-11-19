@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "soja+Grãos+Ativo deixa só registros que atendem os três (FOR-01 Soja em grão)",
+      "ok": true,
+      "detail": {
+        "r1": [
+          [
+            "Soja em grão",
+            "Grãos",
+            "Sorriso-MT",
+            "2.500 t",
+            "R$ 152,00/t",
+            "Ativo",
+            "14/04/2025",
+            "Ações"
+          ]
+        ],
+        "c1": "Mostrando 1–1 de 1 fornecimentos."
+      }
+    },
+    {
+      "part": "B",
+      "name": "Busca sem resultados mostra estado vazio",
+      "ok": true,
+      "detail": {
+        "empty": "Nenhum fornecimento corresponde aos filtros aplicados. Limpar filtros",
+        "c2": "Nenhum resultado (0 de 8)."
+      }
+    },
+    {
+      "part": "B",
+      "name": "Limpar restaura oito linhas e zera filtros",
+      "ok": true,
+      "detail": {
+        "n": 8,
+        "vals": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "part": "B",
+      "name": "Comparação ignora maiúsculas e acentos (SÓJA, oleo, uberlandia)",
+      "ok": true,
+      "detail": {
+        "SÓJA": [
+          "Soja em grão",
+          "Farelo de soja",
+          "Óleo de soja"
+        ],
+        "oleo": [
+          "Óleo de soja"
+        ],
+        "uberlandia": [
+          "Fertilizante NPK"
+        ]
+      }
+    }
+  ],
+  "erros": []
+}

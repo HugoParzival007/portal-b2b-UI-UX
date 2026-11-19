@@ -1,0 +1,39 @@
+{
+  "h1": "Entrega #FR-1084",
+  "kpis": [
+    {
+      "h": "Status da entrega",
+      "v": "◆\nEm transporte",
+      "note": "Confirmação de entrega pendente"
+    },
+    {
+      "h": "Progresso da rota",
+      "v": "68%",
+      "note": "Distância percorrida informada pela fixture"
+    },
+    {
+      "h": "Eventos concluídos",
+      "v": "4 de 5",
+      "note": "Indicador separado do progresso da rota"
+    },
+    {
+      "h": "Previsão de chegada",
+      "v": "26/09/2025 14:30",
+      "note": "em 2 dias (relógio do cenário)"
+    },
+    {
+      "h": "Transportadora",
+      "v": "TransLog demo",
+      "note": ""
+    },
+    {
+      "h": "Veículo",
+      "v": "ABC-1D23",
+      "note": ""
+    }
+  ],
+  "progress_value": "68",
+  "ultimo_evento": "○\nEntrega prevista / confirmação pendente \n○\nPendente (previsto)\n26/09/2025 14:30",
+  "body_tem_Entregue": false,
+  "errors": []
+}

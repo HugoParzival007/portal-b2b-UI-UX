@@ -1,0 +1,28 @@
+{
+ "afterClear": {
+  "ids": 12,
+  "fields": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "labels": [
+  "Origem",
+  "Destino",
+  "Tipo de carga",
+  "Data de coleta"
+ ],
+ "onDate": "frt-dt",
+ "kbIds": [
+  "FRT-01"
+ ],
+ "onClear": "frt-clear",
+ "tabsAteLimpar": 5,
+ "kbClear": 12,
+ "dtVal": "2025-04-14",
+ "kbDate": [
+  "FRT-01"
+ ]
+}

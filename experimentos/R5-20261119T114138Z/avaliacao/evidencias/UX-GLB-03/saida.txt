@@ -1,0 +1,14 @@
+PASSOU: A fornecimentos: "soja" filtra pelo campo previsto (produto/categoria/origem)
+PASSOU: A fornecimentos: busca global inalterada
+PASSOU: A fornecimentos: não navega
+PASSOU: A fornecimentos: texto inexistente mostra lista sem resultados
+PASSOU: B fornecimentos: Limpar restaura dados
+PASSOU: B fornecimentos: perfil preservado
+PASSOU: B busca global é demonstrativa, sem promessa de busca real
+PASSOU: B busca global não alterou a lista local
+PASSOU: A fretes: "soja" filtra o tipo de carga
+PASSOU: A fretes: busca global inalterada e sem navegação
+PASSOU: A fretes: texto inexistente mostra lista sem resultados
+PASSOU: B fretes: Limpar restaura dados
+PASSOU: B fretes: perfil preservado
+A PASSOU B PASSOU C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-03\resultado.json

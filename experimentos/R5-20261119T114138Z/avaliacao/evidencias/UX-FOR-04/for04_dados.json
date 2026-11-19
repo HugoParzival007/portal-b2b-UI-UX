@@ -1,0 +1,50 @@
+{
+  "d": {
+    "cls": "dialog dialog-drawer ",
+    "modal": true,
+    "title": "Novo fornecimento",
+    "labelledby": "Novo fornecimento",
+    "fechar": "Fechar",
+    "box": [
+      980,
+      0,
+      460,
+      900
+    ],
+    "vw": 1440,
+    "listaPresente": true
+  },
+  "f0": {
+    "tag": "INPUT",
+    "id": "f-produto-3wjy",
+    "name": "produto",
+    "text": ""
+  },
+  "fEsc": {
+    "tag": "BUTTON",
+    "id": "btn-novo-for",
+    "name": null,
+    "text": "+\nNovo fornecimento"
+  },
+  "fClose": {
+    "tag": "BUTTON",
+    "id": "btn-novo-for",
+    "name": null,
+    "text": "+\nNovo fornecimento"
+  },
+  "conf": "Descartar alterações? Fechar Há alterações não salvas. Se descartar, os dados digitados serão perdidos. Continuar editando Descartar",
+  "keep": {
+    "drawer": true,
+    "val": "Teste"
+  },
+  "disc": {
+    "abertos": 0,
+    "foco": {
+      "tag": "BUTTON",
+      "id": "btn-novo-for",
+      "name": null,
+      "text": "+\nNovo fornecimento"
+    },
+    "linhas": 8
+  }
+}

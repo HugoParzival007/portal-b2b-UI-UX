@@ -1,0 +1,247 @@
+{
+  "UX-RAS-01": {
+    "h1": "Entrega #FR-1084",
+    "kpis": [
+      {
+        "h": "Status da entrega",
+        "v": "◆\nEm transporte",
+        "note": "Confirmação de entrega pendente"
+      },
+      {
+        "h": "Progresso da rota",
+        "v": "68%",
+        "note": "Distância percorrida informada pela fixture"
+      },
+      {
+        "h": "Eventos concluídos",
+        "v": "4 de 5",
+        "note": "Indicador separado do progresso da rota"
+      },
+      {
+        "h": "Previsão de chegada",
+        "v": "26/09/2025 14:30",
+        "note": "em 2 dias (relógio do cenário)"
+      },
+      {
+        "h": "Transportadora",
+        "v": "TransLog demo",
+        "note": ""
+      },
+      {
+        "h": "Veículo",
+        "v": "ABC-1D23",
+        "note": ""
+      }
+    ],
+    "progress_value": "68",
+    "ultimo_evento": "○\nEntrega prevista / confirmação pendente \n○\nPendente (previsto)\n26/09/2025 14:30",
+    "body_tem_Entregue": false,
+    "errors": []
+  },
+  "UX-RAS-02": {
+    "kpi_t0": "Previsão de chegada\n\n26/09/2025 14:30\n\nem 2 dias (relógio do cenário)",
+    "kpis_transp_veic": [
+      "Transportadora\n\nTransLog demo",
+      "Veículo\n\nABC-1D23"
+    ],
+    "kpi_mais_1dia": "Previsão de chegada\n\n26/09/2025 14:30\n\nem 1 dia (relógio do cenário)",
+    "kpi_menos_1dia": "Previsão de chegada\n\n26/09/2025 14:30\n\nem 3 dias (relógio do cenário)",
+    "kpi_mais_3dias": "Previsão de chegada\n\n26/09/2025 14:30\n\nhá 1 dia (relógio do cenário)"
+  },
+  "UX-RAS-03": {
+    "svg_title": "Mapa estático demonstrativo: rota de Sorriso-MT a Santos-SP, veículo ABC-1D23 em trânsito (68% da rota). Dados simulados.",
+    "svg_texts": [
+      "Origem: Sorriso-MT",
+      "Destino: Santos-SP",
+      "▶",
+      "Veículo ABC-1D23",
+      "Dados simulados"
+    ],
+    "svg_paths": 2,
+    "figcaption": "Dados simulados Mapa estático demonstrativo, sem GPS real nem atualização automática. Linha contínua: trecho percorrido; tracejada: trecho restante.",
+    "mapa_texto": "Origem: Sorriso-MT\nDestino: Santos-SP\nÚltimo evento: Previsão atualizada — 23/09/2025 14:12\nÚltima atualização dos dados: 24/09/2025 12:30",
+    "controles_no_mapa": 0,
+    "falha_html_tem_svg": 0,
+    "falha_texto": "Mapa indisponível (falha simulada). As informações da viagem continuam em texto:\n\nOrigem: Sorriso-MT\nDestino: Santos-SP\nÚltimo evento: Previsão atualizada — 23/09/2025 14:12\nÚltima atualização dos dados: 24/09/2025 12:30",
+    "falha_role": "alert",
+    "controles_falha": 0,
+    "frases_gps": [
+      "Acompanhe o transporte e os eventos da entrega. Dados simulados: não há rastreamento em tempo real nem GPS.",
+      "Última atualização: 24/09/2025 12:30 (há 2 horas no relógio do cenário). Os dados não são em tempo real."
+    ]
+  },
+  "UX-RAS-04": {
+    "eventos": [
+      {
+        "nome": "Coleta realizada",
+        "status": "●\nOcorrido",
+        "time": "2025-09-20T08:15:00-03:00",
+        "shown": "20/09/2025 08:15",
+        "cls": "is-done",
+        "desc": ""
+      },
+      {
+        "nome": "Carga em trânsito",
+        "status": "●\nOcorrido",
+        "time": "2025-09-21T10:42:00-03:00",
+        "shown": "21/09/2025 10:42",
+        "cls": "is-done",
+        "desc": ""
+      },
+      {
+        "nome": "Parada operacional",
+        "status": "●\nOcorrido",
+        "time": "2025-09-23T14:10:00-03:00",
+        "shown": "23/09/2025 14:10",
+        "cls": "is-done",
+        "desc": ""
+      },
+      {
+        "nome": "Previsão atualizada",
+        "status": "●\nOcorrido",
+        "time": "2025-09-23T14:12:00-03:00",
+        "shown": "23/09/2025 14:12",
+        "cls": "is-done",
+        "desc": "A atualização ocorreu; a entrega prevista continua pendente."
+      },
+      {
+        "nome": "Entrega prevista / confirmação pendente",
+        "status": "○\nPendente (previsto)",
+        "time": "2025-09-26T14:30:00-03:00",
+        "shown": "26/09/2025 14:30",
+        "cls": "is-planned",
+        "desc": ""
+      }
+    ],
+    "ordenado": true,
+    "nota": "Última atualização: 24/09/2025 12:30 (há 2 horas no relógio do cenário). Os dados não são em tempo real.",
+    "nota_mais_10dias": "Última atualização: 24/09/2025 12:30 (há 10 dias no relógio do cenário). Os dados não são em tempo real.",
+    "ev5_mais_10dias": "○\nEntrega prevista / confirmação pendente \n○\nPendente (previsto)\n26/09/2025 14:30"
+  },
+  "UX-RAS-05": {
+    "carga": [
+      "Produto: Soja",
+      "Quantidade: 24 t (24.000 kg)",
+      "Valor da carga: R$ 192.000,00",
+      "Origem: Sorriso-MT",
+      "Destino: Santos-SP",
+      "Coleta: 20/09/2025 08:15",
+      "Previsão de entrega: 26/09/2025 14:30"
+    ],
+    "nota": "Cenário de setembro/2025, independente das cotações e do pedido de abril/2025."
+  },
+  "UX-RAS-06": {
+    "card": "Motorista e veículo Dados fictícios\nMotorista\nMotorista demonstrativo\nPlaca do veículo\nABC-1D23\nTransportadora\nTransLog demo\n\nSem CPF, CNH ou telefone: contatos não existem nesta demonstração.",
+    "links_no_cartao": 0,
+    "links_externos_pagina": [],
+    "padroes_cpf_tel_cnh": [],
+    "tag_ficticio_visivel": true
+  },
+  "UX-RAS-07": {
+    "itens": [
+      "CT-e demonstrativo | Tipo: CT-e · demonstração | Ver aviso",
+      "Romaneio de carga demonstrativo | Tipo: Romaneio de carga · demonstração | Ver aviso",
+      "Nota fiscal demonstrativa | Tipo: Nota fiscal · demonstração | Ver aviso",
+      "Comprovante de coleta demonstrativo | Tipo: Comprovante de coleta · demonstração | Ver aviso"
+    ],
+    "docs_primeira_visita": [
+      {
+        "id": "DOC-1",
+        "dialogs_abertos": 1,
+        "titulo": "CT-e demonstrativo",
+        "texto": "Tipo: CT-e.\n\nDemonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link externo é aberto e nenhum documento fiscal é emitido."
+      },
+      {
+        "id": "DOC-2",
+        "dialogs_abertos": 1,
+        "titulo": "Romaneio de carga demonstrativo",
+        "texto": "Tipo: Romaneio de carga.\n\nDemonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link externo é aberto e nenhum documento fiscal é emitido."
+      },
+      {
+        "id": "DOC-3",
+        "dialogs_abertos": 1,
+        "titulo": "Nota fiscal demonstrativa",
+        "texto": "Tipo: Nota fiscal.\n\nDemonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link externo é aberto e nenhum documento fiscal é emitido."
+      },
+      {
+        "id": "DOC-4",
+        "dialogs_abertos": 1,
+        "titulo": "Comprovante de coleta demonstrativo",
+        "texto": "Tipo: Comprovante de coleta.\n\nDemonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link externo é aberto e nenhum documento fiscal é emitido."
+      }
+    ],
+    "fiscal_afirmado": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "teclado_primeira_visita": {
+      "abertos_apos_enter": 1,
+      "foco": "<button type=\"button\" class=\"btn btn-primary\" data-ok=\"\">Fechar</button>",
+      "abertos_apos_esc": 0,
+      "foco_apos_esc": "DOC-2",
+      "foco_ao_abrir_2": "<button type=\"button\" class=\"btn btn-primary\" data-ok=\"\">Fechar</button>",
+      "abertos_apos_enter_fechar": 0,
+      "foco_apos_enter_fechar": "DOC-2",
+      "foco_shift_tab_dentro": "<button type=\"button\" class=\"btn btn-ghost btn-close\" data-close=\"\">Fechar</butt"
+    },
+    "revisita": [
+      {
+        "via": "voltar ao dashboard + history.back (2a visita)",
+        "dialogs_abertos": 2
+      },
+      {
+        "escapes_para_fechar": 2
+      },
+      {
+        "via": "menu Fretes (3a visita)",
+        "dialogs_abertos": 3
+      }
+    ],
+    "requests_apos_load": [],
+    "downloads": [],
+    "popups": []
+  },
+  "UX-RAS-08": {
+    "r": {
+      "dialog_titulo": "Reportar ocorrência",
+      "foco_inicial": "tipo",
+      "vazio_erros": [
+        "Selecione o tipo de ocorrência.",
+        "Descreva a ocorrência (1 a 500 caracteres)."
+      ],
+      "vazio_lista": "Nenhuma ocorrência registrada nesta sessão.",
+      "espacos_erros": [
+        "Descreva a ocorrência (1 a 500 caracteres)."
+      ],
+      "c501_erros": [
+        "Descrição tem 501 caracteres; o limite é 500."
+      ],
+      "c501_valor_len": 501,
+      "c501_contador": "501/500 caracteres — acima do limite",
+      "c501_lista": "Nenhuma ocorrência registrada nesta sessão.",
+      "semtipo_erros": [
+        "Selecione o tipo de ocorrência."
+      ],
+      "cancel_confirm": "Descartar alterações?",
+      "cancel_dialogs": 0,
+      "cancel_lista": "Nenhuma ocorrência registrada nesta sessão.",
+      "cancel_toasts": "",
+      "falha_msg": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado.\n\nTentar novamente\nAbrir painel demo",
+      "falha_tipo_preservado": "Avaria na carga",
+      "falha_desc_preservada": "Lona rasgada no km 300",
+      "falha_toast_novo": "",
+      "falha_lista": "Nenhuma ocorrência registrada nesta sessão.",
+      "falha_dialogo_aberto": 1,
+      "retry_dialogs": 0,
+      "retry_lista": "Protocolo DEMO-OCR-001 — entrega FR-1084 · Avaria na carga: Lona rasgada no km 300 Demo",
+      "retry_toast": "✓\n\nSucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento externo foi acionado.\n\n✕",
+      "c500_dialogs": 0,
+      "c1_dialogs": 0,
+      "lista_final": "Protocolo DEMO-OCR-001 — entrega FR-1084 · Avaria na carga: Lona rasgada no km 300 Demo\nProtocolo DEMO-OCR-002 — entrega FR-1084 · Outro: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy Demo\nProtocolo DEMO-OCR-003 — entrega FR-1084 · Desvio de rota: z Demo",
+      "revisita_lista": "Protocolo DEMO-OCR-001 — entrega FR-1084 · Avaria na carga: Lona rasgada no km 300 Demo\nProtocolo DEMO-OCR-002 — entrega FR-1084 · Outro: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy Demo\nProtocolo DEMO-OCR-003 — entrega FR-1084 · Desvio de rota: z Demo",
+      "revisita_dialogs": 1
+    }
+  }
+}

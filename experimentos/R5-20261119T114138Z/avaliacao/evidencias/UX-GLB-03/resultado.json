@@ -1,0 +1,73 @@
+{
+  "id": "UX-GLB-03",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T12:28:12.009Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A fornecimentos: \"soja\" filtra pelo campo previsto (produto/categoria/origem)",
+      "pass": true,
+      "detail": "[\"Soja em grão | Grãos | Sorriso-MT\",\"Farelo de soja | Subprodutos | Santos-SP\",\"Óleo de soja | Subprodutos | Rio Grande-RS\"]"
+    },
+    {
+      "name": "A fornecimentos: busca global inalterada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A fornecimentos: não navega",
+      "pass": true,
+      "detail": "http://127.0.0.1:4301/fornecimentos"
+    },
+    {
+      "name": "A fornecimentos: texto inexistente mostra lista sem resultados",
+      "pass": true,
+      "detail": "Nenhum fornecimento corresponde aos filtros aplicados. Limpar filtros"
+    },
+    {
+      "name": "B fornecimentos: Limpar restaura dados",
+      "pass": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "B fornecimentos: perfil preservado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B busca global é demonstrativa, sem promessa de busca real",
+      "pass": true,
+      "detail": "Busca global demonstrativa FecharA busca global é apenas ilustrativa: não há busca remota nesta demonstração e nenhuma tela foi alterada. Use os campos de busca locais das listas de Fornecimentos e Fr"
+    },
+    {
+      "name": "B busca global não alterou a lista local",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A fretes: \"soja\" filtra o tipo de carga",
+      "pass": true,
+      "detail": "[\"FRT-12 | Lucas do Rio Verde-MT → para  Santos-SP | Soja\",\"FRT-10 | Sinop-MT → para  Santos-SP | Soja\",\"FRT-07 | Primavera do Leste-MT → para  Paranaguá-PR | Soja\",\"FRT-04 | Sapezal-MT → para  Santos-SP | Soja\",\"FRT-05 | Luís Eduardo Magalhães-BA → para  Suape-PE | Farelo de soja\",\"FRT-01 | Sorriso-MT → para  Santos-SP | Soja\"]"
+    },
+    {
+      "name": "A fretes: busca global inalterada e sem navegação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A fretes: texto inexistente mostra lista sem resultados",
+      "pass": true,
+      "detail": "Nenhuma carga corresponde aos filtros.Limpar filtros"
+    },
+    {
+      "name": "B fretes: Limpar restaura dados",
+      "pass": true,
+      "detail": "12/12"
+    },
+    {
+      "name": "B fretes: perfil preservado",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

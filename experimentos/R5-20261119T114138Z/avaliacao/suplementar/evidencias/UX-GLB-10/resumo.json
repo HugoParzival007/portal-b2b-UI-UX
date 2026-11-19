@@ -1,0 +1,2843 @@
+{
+  "inicio": "2026-11-19T18:25:40.063Z",
+  "base": "http://127.0.0.1:4312",
+  "navegador": "158.0.8127.37",
+  "viewport": "1440x900",
+  "axeTags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "rotas": {
+    "dashboard": {
+      "url": "/dashboard",
+      "perfil": "comprador",
+      "estados": [
+        {
+          "estado": "base",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x25"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Amostra de 3 negociações recentes (não é o total dos indicadores)",
+              "th": 10,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 3,
+              "linhasTbody": 3
+            },
+            {
+              "caption": "Amostra de cotações de frete",
+              "th": 5,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 0,
+              "linhasTbody": 3
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 9,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 122,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "dialogo_controles_demo",
+          "axeViolacoes": [],
+          "axeIncompletos": [],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Amostra de 3 negociações recentes (não é o total dos indicadores)",
+              "th": 10,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 3,
+              "linhasTbody": 3
+            },
+            {
+              "caption": "Amostra de cotações de frete",
+              "th": 5,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 0,
+              "linhasTbody": 3
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 9,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 146,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "select#ds-select #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        }
+      ],
+      "tab": {
+        "base": {
+          "paradas": 28,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.47
+        },
+        "dialogo": {
+          "paradas": 15,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.7,
+          "focoPresoNoDialogo": false
+        }
+      },
+      "perfilAtivo": "comprador",
+      "h1": "Visão geral"
+    },
+    "fornecimentos": {
+      "url": "/fornecimentos",
+      "perfil": "fornecedor",
+      "estados": [
+        {
+          "estado": "base",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x16"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Fornecimentos (página 1 de 1)",
+              "th": 16,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 8,
+              "linhasTbody": 8
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 8,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 123,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "input#for-q[name=q][type=search] #98a2b3/#ffffff 2.58",
+            "select#for-cat[name=categoria] #98a2b3/#ffffff 2.58",
+            "select#for-st[name=status] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "drawer_novo",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x1"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Fornecimentos (página 1 de 1)",
+              "th": 16,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 8,
+              "linhasTbody": 8
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 9,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 140,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "input#for-q[name=q][type=search] #98a2b3/#ffffff 2.58",
+            "select#for-cat[name=categoria] #98a2b3/#ffffff 2.58",
+            "select#for-st[name=status] #98a2b3/#ffffff 2.58",
+            "input#f-produto-5ud6[name=produto][type=text] #98a2b3/#ffffff 2.58",
+            "select#f-categoria-xzol[name=categoria] #98a2b3/#ffffff 2.58",
+            "input#f-quantidade-8mip[name=quantidade][type=text] #98a2b3/#ffffff 2.58",
+            "select#f-unidade-9cii[name=unidade] #98a2b3/#ffffff 2.58",
+            "input#f-preco-isqu[name=preco][type=text] #98a2b3/#ffffff 2.58",
+            "input#f-origem-fcdo[name=origem][type=text] #98a2b3/#ffffff 2.58",
+            "select#f-status-hylc[name=status] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "drawer_erros",
+          "axeViolacoes": [],
+          "axeIncompletos": [],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [
+            "input#f-produto-5ud6[name=produto][type=text]: OK \"Informe o produto.\"",
+            "input#f-quantidade-8mip[name=quantidade][type=text]: OK \"Informe a quantidade.\"",
+            "input#f-preco-isqu[name=preco][type=text]: OK \"Informe o preço unitário.\"",
+            "input#f-origem-fcdo[name=origem][type=text]: OK \"Informe a origem.\""
+          ],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Fornecimentos (página 1 de 1)",
+              "th": 16,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 8,
+              "linhasTbody": 8
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 9,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 146,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "input#for-q[name=q][type=search] #98a2b3/#ffffff 2.58",
+            "select#for-cat[name=categoria] #98a2b3/#ffffff 2.58",
+            "select#for-st[name=status] #98a2b3/#ffffff 2.58",
+            "select#f-categoria-xzol[name=categoria] #98a2b3/#ffffff 2.58",
+            "select#f-unidade-9cii[name=unidade] #98a2b3/#ffffff 2.58",
+            "select#f-status-hylc[name=status] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "confirmar_descartar",
+          "axeViolacoes": [],
+          "axeIncompletos": [],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [
+            "input#f-produto-5ud6[name=produto][type=text]: OK \"Informe o produto.\"",
+            "input#f-quantidade-8mip[name=quantidade][type=text]: OK \"Informe a quantidade.\"",
+            "input#f-preco-isqu[name=preco][type=text]: OK \"Informe o preço unitário.\"",
+            "input#f-origem-fcdo[name=origem][type=text]: OK \"Informe a origem.\""
+          ],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Fornecimentos (página 1 de 1)",
+              "th": 16,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 8,
+              "linhasTbody": 8
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 9,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 151,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "input#for-q[name=q][type=search] #98a2b3/#ffffff 2.58",
+            "select#for-cat[name=categoria] #98a2b3/#ffffff 2.58",
+            "select#for-st[name=status] #98a2b3/#ffffff 2.58",
+            "select#f-categoria-xzol[name=categoria] #98a2b3/#ffffff 2.58",
+            "select#f-unidade-9cii[name=unidade] #98a2b3/#ffffff 2.58",
+            "select#f-status-hylc[name=status] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        }
+      ],
+      "tab": {
+        "base": {
+          "paradas": 30,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.47
+        },
+        "drawerErros": {
+          "paradas": 9,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.7,
+          "focoPresoNoDialogo": false
+        }
+      },
+      "perfilAtivo": "fornecedor",
+      "h1": "Fornecimentos"
+    },
+    "demandas-nova": {
+      "url": "/demandas/nova",
+      "perfil": "comprador",
+      "estados": [
+        {
+          "estado": "base",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x9"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 0,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.64,
+          "textosAvaliados": 65,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "input#f-produto-agdc[name=produto][type=text] #98a2b3/#ffffff 2.58",
+            "input#f-quantidade-3ar7[name=quantidade][type=text] #98a2b3/#ffffff 2.58",
+            "select#f-unidade-8ro7[name=unidade] #98a2b3/#ffffff 2.58",
+            "input#f-local-jmry[name=local][type=text] #98a2b3/#ffffff 2.58",
+            "input#f-data-ofjg[name=data][type=date] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "erros_etapa1",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x9"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [
+            "input#f-produto-agdc[name=produto][type=text]: OK \"Informe o produto ou serviço.\"",
+            "input#f-quantidade-3ar7[name=quantidade][type=text]: OK \"Informe a quantidade.\"",
+            "select#f-unidade-8ro7[name=unidade]: OK \"Selecione a unidade (t, kg ou un).\"",
+            "input#f-local-jmry[name=local][type=text]: OK \"Informe o local de entrega.\"",
+            "input#f-data-ofjg[name=data][type=date]: OK \"A data não pode ser anterior a 14/04/2025 (relógio do cenário).\""
+          ],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 0,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.64,
+          "textosAvaliados": 72,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "erros_tipo_sem_selecao",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x9"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [
+            "input#f-produto-agdc[name=produto][type=text]: OK \"Informe o produto ou serviço.\"",
+            "input#f-quantidade-3ar7[name=quantidade][type=text]: OK \"Informe a quantidade.\"",
+            "select#f-unidade-8ro7[name=unidade]: OK \"Selecione a unidade (t, kg ou un).\"",
+            "input#f-local-jmry[name=local][type=text]: OK \"Informe o local de entrega.\"",
+            "input#f-data-ofjg[name=data][type=date]: OK \"A data não pode ser anterior a 14/04/2025 (relógio do cenário).\""
+          ],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 0,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 72,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        }
+      ],
+      "tab": {
+        "base": {
+          "paradas": 28,
+          "semIndicador": [
+            "24:input#f-data-ofjg[name=data][type=date]"
+          ],
+          "semPixelNoAnel": [
+            "24:input#f-data-ofjg[name=data][type=date] (0px)"
+          ],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [
+            "24:input#f-data-ofjg[name=data][type=date]"
+          ],
+          "minContrasteOutline": 6.26
+        },
+        "erros": {
+          "paradas": 11,
+          "semIndicador": [
+            "7:input#f-data-ofjg[name=data][type=date]"
+          ],
+          "semPixelNoAnel": [
+            "7:input#f-data-ofjg[name=data][type=date] (0px)"
+          ],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [
+            "7:input#f-data-ofjg[name=data][type=date]"
+          ],
+          "minContrasteOutline": 6.26
+        }
+      },
+      "perfilAtivo": "comprador",
+      "h1": "Nova demanda",
+      "d2_demanda_data": [
+        {
+          "passo": 1,
+          "acao": "sem foco (linha de base)",
+          "activeElement": "body",
+          "ativoEhOCampo": false,
+          "focus": false,
+          "focusWithin": false,
+          "focusVisible": false,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(17, 24, 39) none 3px",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_01.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 0,
+          "pxInterno": 38,
+          "pxDiferentesDaBase": 0,
+          "caixaDiferenca": null,
+          "contornoPresentePixels": false
+        },
+        {
+          "passo": 2,
+          "acao": "Tab para dentro (segmento 1)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_02.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 383,
+          "pxDiferentesDaBase": 5004,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 3,
+          "acao": "Tab (segmento 2?)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_03.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 503,
+          "pxDiferentesDaBase": 5158,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 4,
+          "acao": "Tab (segmento 3?)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_04.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 594,
+          "pxDiferentesDaBase": 5290,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 5,
+          "acao": "Tab (sai do campo?)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": false,
+          "focusWithin": true,
+          "focusVisible": false,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(17, 24, 39) none 3px",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_05.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 0,
+          "pxInterno": 38,
+          "pxDiferentesDaBase": 136,
+          "caixaDiferenca": {
+            "x": 690,
+            "y": 29,
+            "w": 19,
+            "h": 19
+          },
+          "contornoPresentePixels": false
+        },
+        {
+          "passo": 6,
+          "acao": "Shift+Tab (volta ao último segmento)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_06.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 594,
+          "pxDiferentesDaBase": 5290,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 7,
+          "acao": "Shift+Tab (segmento anterior)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_07.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 503,
+          "pxDiferentesDaBase": 5158,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 8,
+          "acao": "Shift+Tab (primeiro segmento)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_08.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 383,
+          "pxDiferentesDaBase": 5004,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 9,
+          "acao": "ArrowRight",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_09.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 503,
+          "pxDiferentesDaBase": 5158,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 10,
+          "acao": "ArrowRight",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_10.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 594,
+          "pxDiferentesDaBase": 5290,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 11,
+          "acao": "ArrowLeft",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_11.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 503,
+          "pxDiferentesDaBase": 5158,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 12,
+          "acao": "ArrowLeft (primeiro segmento)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_12.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 383,
+          "pxDiferentesDaBase": 5004,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 13,
+          "acao": "ArrowUp no segmento dia",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_13.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 363,
+          "pxDiferentesDaBase": 5443,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 14,
+          "acao": "re-entrada por Tab",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_14.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 363,
+          "pxDiferentesDaBase": 5443,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 15,
+          "acao": "digita dia 15 (avança p/ mês)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_15.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 528,
+          "pxDiferentesDaBase": 5595,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 16,
+          "acao": "digita mês 12 (avança p/ ano)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_16.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 598,
+          "pxDiferentesDaBase": 5667,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 17,
+          "acao": "digita ano 2026",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "2026-12-15",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_17.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 597,
+          "pxDiferentesDaBase": 5666,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 18,
+          "acao": "Tab (após preencher)",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": false,
+          "focusWithin": true,
+          "focusVisible": false,
+          "documentHasFocus": true,
+          "valor": "2026-12-15",
+          "outline": "rgb(17, 24, 39) none 3px",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_18.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 0,
+          "pxInterno": 37,
+          "pxDiferentesDaBase": 818,
+          "caixaDiferenca": {
+            "x": 30,
+            "y": 29,
+            "w": 679,
+            "h": 19
+          },
+          "contornoPresentePixels": false
+        },
+        {
+          "passo": 19,
+          "acao": "clique no segmento dia",
+          "activeElement": "input#f-data-epsc[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "2026-12-15",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "demandas-nova/d2/data_19.png",
+          "clip": {
+            "x": 265,
+            "y": 564.25,
+            "width": 738,
+            "height": 76
+          },
+          "pxAnel": 4463,
+          "pxInterno": 375,
+          "pxDiferentesDaBase": 5479,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 716,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        }
+      ]
+    },
+    "negociacao": {
+      "url": "/negociacoes/NG-2048",
+      "perfil": "comprador",
+      "estados": [
+        {
+          "estado": "base",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x16"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 5,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.68,
+          "textosAvaliados": 101,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "select#neg-sort #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "dialogo_contraproposta",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x2"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 6,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.68,
+          "textosAvaliados": 116,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "select#neg-sort #98a2b3/#ffffff 2.58",
+            "input#f-valor-wgbr[name=valor][type=text] #98a2b3/#ffffff 2.58",
+            "input#f-prazo-44ni[name=prazo][type=text] #98a2b3/#ffffff 2.58",
+            "textarea#f-mensagem-ynnc[name=mensagem] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "contraproposta_erros",
+          "axeViolacoes": [],
+          "axeIncompletos": [],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [
+            "input#f-valor-wgbr[name=valor][type=text]: OK \"Informe o valor.\"",
+            "input#f-prazo-44ni[name=prazo][type=text]: OK \"Informe o prazo em dias.\""
+          ],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 6,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.68,
+          "textosAvaliados": 120,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "select#neg-sort #98a2b3/#ffffff 2.58",
+            "textarea#f-mensagem-ynnc[name=mensagem] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "dialogo_selecao",
+          "axeViolacoes": [],
+          "axeIncompletos": [],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 6,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.68,
+          "textosAvaliados": 114,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "select#neg-sort #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        }
+      ],
+      "tab": {
+        "base": {
+          "paradas": 18,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.47
+        },
+        "ctpErros": {
+          "paradas": 5,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.7,
+          "focoPresoNoDialogo": false
+        }
+      },
+      "perfilAtivo": "comprador",
+      "h1": "Negociação #NG-2048",
+      "botoesHabilitados": {
+        "contra": true,
+        "sel": true
+      }
+    },
+    "pedido": {
+      "url": "/pedidos/PD-4578",
+      "perfil": "comprador",
+      "estados": [
+        {
+          "estado": "base",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x18"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Produtos do pedido #4578",
+              "th": 8,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 3,
+              "linhasTbody": 3
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 6,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 107,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "dialogo_controles_demo",
+          "axeViolacoes": [],
+          "axeIncompletos": [],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Produtos do pedido #4578",
+              "th": 8,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 3,
+              "linhasTbody": 3
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 6,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 131,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "select#ds-select #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        }
+      ],
+      "tab": {
+        "base": {
+          "paradas": 19,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.47
+        },
+        "dialogo": {
+          "paradas": 15,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.7,
+          "focoPresoNoDialogo": false
+        }
+      },
+      "perfilAtivo": "comprador",
+      "h1": "Pedido #4578 \n◆\nEm andamento"
+    },
+    "fretes-solicitacoes": {
+      "url": "/fretes/solicitacoes",
+      "perfil": "transportadora",
+      "estados": [
+        {
+          "estado": "base",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x32"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Cargas disponíveis para cotação",
+              "th": 20,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 12,
+              "linhasTbody": 12
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 12,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 142,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "input#frt-o[name=origem][type=text] #98a2b3/#ffffff 2.58",
+            "input#frt-d[name=destino][type=text] #98a2b3/#ffffff 2.58",
+            "input#frt-c[name=carga][type=text] #98a2b3/#ffffff 2.58",
+            "input#frt-dt[name=data][type=date] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "cotacao_aberta",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x32"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Cargas disponíveis para cotação",
+              "th": 20,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 12,
+              "linhasTbody": 12
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 12,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 166,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "input#frt-o[name=origem][type=text] #98a2b3/#ffffff 2.58",
+            "input#frt-d[name=destino][type=text] #98a2b3/#ffffff 2.58",
+            "input#frt-c[name=carga][type=text] #98a2b3/#ffffff 2.58",
+            "input#frt-dt[name=data][type=date] #98a2b3/#ffffff 2.58",
+            "input#f-valor-hjps[name=valor][type=text] #98a2b3/#ffffff 2.58",
+            "input#f-entrega-kzbb[name=entrega][type=date] #98a2b3/#ffffff 2.58",
+            "input#f-validade-iu8d[name=validade][type=date] #98a2b3/#ffffff 2.58",
+            "textarea#f-observacoes-u174[name=observacoes] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "cotacao_erros",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x32"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [
+            "input#f-valor-hjps[name=valor][type=text]: OK \"Informe o valor do frete.\"",
+            "input#f-entrega-kzbb[name=entrega][type=date]: OK \"Informe a data estimada de entrega.\"",
+            "input#f-validade-iu8d[name=validade][type=date]: OK \"Informe a validade da proposta.\""
+          ],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [],
+          "mainUnico": 1,
+          "tabelas": [
+            {
+              "caption": "Cargas disponíveis para cotação",
+              "th": 20,
+              "thSemScope": 0,
+              "theadThScope": [
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col",
+                "col"
+              ],
+              "linhasThRow": 12,
+              "linhasTbody": 12
+            }
+          ],
+          "statusSemTexto": 0,
+          "statusTotal": 12,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 171,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "input#frt-o[name=origem][type=text] #98a2b3/#ffffff 2.58",
+            "input#frt-d[name=destino][type=text] #98a2b3/#ffffff 2.58",
+            "input#frt-c[name=carga][type=text] #98a2b3/#ffffff 2.58",
+            "input#frt-dt[name=data][type=date] #98a2b3/#ffffff 2.58",
+            "textarea#f-observacoes-u174[name=observacoes] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        }
+      ],
+      "tab": {
+        "base": {
+          "paradas": 38,
+          "semIndicador": [
+            "22:input#frt-dt[name=data][type=date]"
+          ],
+          "semPixelNoAnel": [
+            "22:input#frt-dt[name=data][type=date] (0px)"
+          ],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [
+            "22:input#frt-dt[name=data][type=date]"
+          ],
+          "minContrasteOutline": 6.47
+        },
+        "cotacaoErros": {
+          "paradas": 11,
+          "semIndicador": [
+            "4:input#f-entrega-kzbb[name=entrega][type=date]",
+            "8:input#f-validade-iu8d[name=validade][type=date]"
+          ],
+          "semPixelNoAnel": [
+            "4:input#f-entrega-kzbb[name=entrega][type=date] (0px)",
+            "8:input#f-validade-iu8d[name=validade][type=date] (0px)"
+          ],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [
+            "4:input#f-entrega-kzbb[name=entrega][type=date]",
+            "8:input#f-validade-iu8d[name=validade][type=date]"
+          ],
+          "minContrasteOutline": 6.7
+        }
+      },
+      "perfilAtivo": "transportadora",
+      "h1": "Solicitações de frete",
+      "d2_filtro_data": [
+        {
+          "passo": 1,
+          "acao": "sem foco (linha de base)",
+          "activeElement": "body",
+          "ativoEhOCampo": false,
+          "focus": false,
+          "focusWithin": false,
+          "focusVisible": false,
+          "documentHasFocus": false,
+          "valor": "",
+          "outline": "rgb(17, 24, 39) none 3px",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_01.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 0,
+          "pxInterno": 52,
+          "pxDiferentesDaBase": 0,
+          "caixaDiferenca": null,
+          "contornoPresentePixels": false
+        },
+        {
+          "passo": 2,
+          "acao": "Tab para dentro (segmento 1)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_02.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 367,
+          "pxDiferentesDaBase": 1974,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 3,
+          "acao": "Tab (segmento 2?)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_03.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 528,
+          "pxDiferentesDaBase": 2150,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 4,
+          "acao": "Tab (segmento 3?)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_04.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 584,
+          "pxDiferentesDaBase": 2238,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 5,
+          "acao": "Tab (sai do campo?)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": false,
+          "focusWithin": true,
+          "focusVisible": false,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(17, 24, 39) none 3px",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_05.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 0,
+          "pxInterno": 52,
+          "pxDiferentesDaBase": 136,
+          "caixaDiferenca": {
+            "x": 185,
+            "y": 29,
+            "w": 19,
+            "h": 19
+          },
+          "contornoPresentePixels": false
+        },
+        {
+          "passo": 6,
+          "acao": "Shift+Tab (volta ao último segmento)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_06.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 584,
+          "pxDiferentesDaBase": 2238,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 7,
+          "acao": "Shift+Tab (segmento anterior)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_07.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 528,
+          "pxDiferentesDaBase": 2150,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 8,
+          "acao": "Shift+Tab (primeiro segmento)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_08.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 367,
+          "pxDiferentesDaBase": 1974,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 9,
+          "acao": "ArrowRight",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_09.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 528,
+          "pxDiferentesDaBase": 2150,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 10,
+          "acao": "ArrowRight",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_10.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 584,
+          "pxDiferentesDaBase": 2238,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 11,
+          "acao": "ArrowLeft",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_11.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 528,
+          "pxDiferentesDaBase": 2150,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 12,
+          "acao": "ArrowLeft (primeiro segmento)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_12.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 367,
+          "pxDiferentesDaBase": 1974,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 13,
+          "acao": "ArrowUp no segmento dia",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_13.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 356,
+          "pxDiferentesDaBase": 2432,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 14,
+          "acao": "re-entrada por Tab",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_14.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 356,
+          "pxDiferentesDaBase": 2432,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 15,
+          "acao": "digita dia 15 (avança p/ mês)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_15.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 496,
+          "pxDiferentesDaBase": 2529,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 16,
+          "acao": "digita mês 12 (avança p/ ano)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_16.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 575,
+          "pxDiferentesDaBase": 2614,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 17,
+          "acao": "digita ano 2026",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "2026-12-15",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_17.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 598,
+          "pxDiferentesDaBase": 2626,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 18,
+          "acao": "Tab (após preencher)",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": false,
+          "focusWithin": true,
+          "focusVisible": false,
+          "documentHasFocus": true,
+          "valor": "2026-12-15",
+          "outline": "rgb(17, 24, 39) none 3px",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_18.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 0,
+          "pxInterno": 54,
+          "pxDiferentesDaBase": 810,
+          "caixaDiferenca": {
+            "x": 31,
+            "y": 29,
+            "w": 173,
+            "h": 19
+          },
+          "contornoPresentePixels": false
+        },
+        {
+          "passo": 19,
+          "acao": "clique no segmento dia",
+          "activeElement": "input#frt-dt[name=data][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "2026-12-15",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/filtro_19.png",
+          "clip": {
+            "x": 903.484375,
+            "y": 114,
+            "width": 232.84375,
+            "height": 76
+          },
+          "pxAnel": 1442,
+          "pxInterno": 385,
+          "pxDiferentesDaBase": 2458,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 211,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        }
+      ],
+      "d2_cotacao_entrega": [
+        {
+          "passo": 1,
+          "acao": "sem foco (linha de base)",
+          "activeElement": "body",
+          "ativoEhOCampo": false,
+          "focus": false,
+          "focusWithin": false,
+          "focusVisible": false,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(17, 24, 39) none 3px",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_01.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 0,
+          "pxInterno": 38,
+          "pxDiferentesDaBase": 0,
+          "caixaDiferenca": null,
+          "contornoPresentePixels": false
+        },
+        {
+          "passo": 2,
+          "acao": "Tab para dentro (segmento 1)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_02.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 383,
+          "pxDiferentesDaBase": 2748,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 3,
+          "acao": "Tab (segmento 2?)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_03.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 503,
+          "pxDiferentesDaBase": 2902,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 4,
+          "acao": "Tab (segmento 3?)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_04.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 594,
+          "pxDiferentesDaBase": 3034,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 5,
+          "acao": "Tab (sai do campo?)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": false,
+          "focusWithin": true,
+          "focusVisible": false,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(17, 24, 39) none 3px",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_05.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 0,
+          "pxInterno": 38,
+          "pxDiferentesDaBase": 136,
+          "caixaDiferenca": {
+            "x": 314,
+            "y": 28,
+            "w": 19,
+            "h": 19
+          },
+          "contornoPresentePixels": false
+        },
+        {
+          "passo": 6,
+          "acao": "Shift+Tab (volta ao último segmento)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_06.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 594,
+          "pxDiferentesDaBase": 3034,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 7,
+          "acao": "Shift+Tab (segmento anterior)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_07.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 503,
+          "pxDiferentesDaBase": 2902,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 8,
+          "acao": "Shift+Tab (primeiro segmento)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_08.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 383,
+          "pxDiferentesDaBase": 2748,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 9,
+          "acao": "ArrowRight",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_09.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 503,
+          "pxDiferentesDaBase": 2902,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 10,
+          "acao": "ArrowRight",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_10.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 594,
+          "pxDiferentesDaBase": 3034,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 11,
+          "acao": "ArrowLeft",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_11.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 503,
+          "pxDiferentesDaBase": 2902,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 12,
+          "acao": "ArrowLeft (primeiro segmento)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_12.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 383,
+          "pxDiferentesDaBase": 2748,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 13,
+          "acao": "ArrowUp no segmento dia",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_13.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 370,
+          "pxDiferentesDaBase": 3178,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 14,
+          "acao": "re-entrada por Tab",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_14.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 370,
+          "pxDiferentesDaBase": 3178,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 15,
+          "acao": "digita dia 15 (avança p/ mês)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_15.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 528,
+          "pxDiferentesDaBase": 3339,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 16,
+          "acao": "digita mês 12 (avança p/ ano)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_16.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 598,
+          "pxDiferentesDaBase": 3411,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 17,
+          "acao": "digita ano 2026",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "2026-12-15",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_17.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 597,
+          "pxDiferentesDaBase": 3410,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        },
+        {
+          "passo": 18,
+          "acao": "Tab (após preencher)",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": false,
+          "focusWithin": true,
+          "focusVisible": false,
+          "documentHasFocus": true,
+          "valor": "2026-12-15",
+          "outline": "rgb(17, 24, 39) none 3px",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_18.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 0,
+          "pxInterno": 37,
+          "pxDiferentesDaBase": 818,
+          "caixaDiferenca": {
+            "x": 30,
+            "y": 28,
+            "w": 303,
+            "h": 19
+          },
+          "contornoPresentePixels": false
+        },
+        {
+          "passo": 19,
+          "acao": "clique no segmento dia",
+          "activeElement": "input#f-entrega-kzbb[name=entrega][type=date]",
+          "ativoEhOCampo": true,
+          "focus": true,
+          "focusWithin": true,
+          "focusVisible": true,
+          "documentHasFocus": true,
+          "valor": "2026-12-15",
+          "outline": "rgb(29, 78, 216) solid 3px",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "png": "fretes-solicitacoes/d2/entrega_19.png",
+          "clip": {
+            "x": 1045,
+            "y": 689.75,
+            "width": 362,
+            "height": 76
+          },
+          "pxAnel": 2207,
+          "pxInterno": 375,
+          "pxDiferentesDaBase": 3223,
+          "caixaDiferenca": {
+            "x": 11,
+            "y": 11,
+            "w": 340,
+            "h": 54
+          },
+          "contornoPresentePixels": true
+        }
+      ]
+    },
+    "rastreamento": {
+      "url": "/fretes/entregas/FR-1084",
+      "perfil": "comprador",
+      "estados": [
+        {
+          "estado": "base",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x24"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [
+            "1->3 em \"Status da entrega\""
+          ],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 8,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 114,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "dialogo_ocorrencia",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x1"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [
+            "1->3 em \"Status da entrega\""
+          ],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 9,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 125,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58",
+            "select#f-tipo-y9zg[name=tipo] #98a2b3/#ffffff 2.58",
+            "textarea#f-descricao-0law[name=descricao] #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        },
+        {
+          "estado": "ocorrencia_erros",
+          "axeViolacoes": [],
+          "axeIncompletos": [
+            "color-contrast x2"
+          ],
+          "axSemNome": [],
+          "camposSemLabel": [],
+          "camposSoPlaceholder": [],
+          "errosAssociados": [
+            "select#f-tipo-y9zg[name=tipo]: OK \"Selecione o tipo de ocorrência.\"",
+            "textarea#f-descricao-0law[name=descricao]: OK \"Descreva a ocorrência (1 a 500 caracteres).\""
+          ],
+          "errosOrfaos": [],
+          "h1": 1,
+          "saltosCabecalho": [
+            "1->3 em \"Status da entrega\""
+          ],
+          "mainUnico": 1,
+          "tabelas": [],
+          "statusSemTexto": 0,
+          "statusTotal": 9,
+          "textoContrasteFalhas": [],
+          "textoContrasteMin": 4.8,
+          "textosAvaliados": 129,
+          "bordasControles_lt3": [
+            "input#global-q[type=search] #98a2b3/#ffffff 2.58",
+            "select#perfil-select #98a2b3/#ffffff 2.58"
+          ],
+          "bordasControlesMin": 2.58
+        }
+      ],
+      "tab": {
+        "base": {
+          "paradas": 22,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.47
+        },
+        "ocrErros": {
+          "paradas": 4,
+          "semIndicador": [],
+          "semPixelNoAnel": [],
+          "outlineContraste_lt3": [],
+          "naoFocusVisible": [],
+          "minContrasteOutline": 6.7,
+          "focoPresoNoDialogo": false
+        }
+      },
+      "perfilAtivo": "comprador",
+      "h1": "Entrega #FR-1084"
+    }
+  },
+  "reexecucaoParcial": [
+    "demandas-nova",
+    "negociacao",
+    "fretes-solicitacoes"
+  ],
+  "fim": "2026-11-19T18:26:10.994Z"
+}

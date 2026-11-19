@@ -1,0 +1,30 @@
+{
+  "kpis": [
+    {
+      "label": "Demandas ativas",
+      "valor": "12",
+      "var": "▲ +20% em relação ao mês anterior (base: 10)",
+      "periodo": "Período: abril/2025"
+    },
+    {
+      "label": "Negociações abertas",
+      "valor": "8",
+      "var": "▲ +14% em relação ao mês anterior (base: 7)",
+      "periodo": "Período: abril/2025"
+    },
+    {
+      "label": "Pedidos em andamento",
+      "valor": "15",
+      "var": "▲ +7% em relação ao mês anterior (base: 14)",
+      "periodo": "Período: abril/2025"
+    },
+    {
+      "label": "Cotações de frete",
+      "valor": "6",
+      "var": "▲ +50% em relação ao mês anterior (base: 4)",
+      "periodo": "Período: abril/2025"
+    }
+  ],
+  "note": "Demandas ativas 12 ▲ +20% em relação ao mês anterior (base: 10) Período: abril/2025 Negociações abertas 8 ▲ +14% em relação ao mês anterior (base: 7) Período: abril/2025 Pedidos em andamento 15 ▲ +7% em relação ao mês anterior (base: 14) Período: abril/2025 Cotações de frete 6 ▲ +50% em relação ao mês anterior (base: 4) Período: abril/2025 Variação = (atual − anterior) ÷ anterior, arredondada ao inteiro. As tabelas abaixo são amostras e não somam os indicadores.",
+  "negNote": "Amostra de 3 negociações recentes (não é o total dos indicadores) Produto / Serviço Tipo Fornecedor Valor (R$) Status Atualizado em Ações Soja em grão Compra AgroBrasil R$ 2.450.000,00 ● Em negociação 14/04/2025 Abrir Fertilizante NPK Compra CampoFértil R$ 320.000,00 ▲ Aguardando cotação 12/04/2025 Indisponível Milho Compra CoopAgro R$ 1.285.000,00 ● Em negociação 10/04/2025 Indisponível Amostra ilustrativa; não representa o total de negociações dos indicadores."
+}

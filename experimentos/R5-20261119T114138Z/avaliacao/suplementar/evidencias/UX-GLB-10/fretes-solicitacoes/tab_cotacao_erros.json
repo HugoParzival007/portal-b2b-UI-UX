@@ -1,0 +1,306 @@
+[
+  {
+    "n": 1,
+    "el": "input#f-entrega-kzbb[name=entrega][type=date]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 464.25,
+      "w": 330,
+      "h": 44.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_001.png",
+    "pixels": {
+      "pxAnel": 2218,
+      "pxInterno": 378
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 2,
+    "el": "input#f-entrega-kzbb[name=entrega][type=date]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 464.25,
+      "w": 330,
+      "h": 44.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_002.png",
+    "pixels": {
+      "pxAnel": 2218,
+      "pxInterno": 498
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 3,
+    "el": "input#f-entrega-kzbb[name=entrega][type=date]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 464.25,
+      "w": 330,
+      "h": 44.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_003.png",
+    "pixels": {
+      "pxAnel": 2218,
+      "pxInterno": 589
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 4,
+    "el": "input#f-entrega-kzbb[name=entrega][type=date]",
+    "text": "",
+    "focus": false,
+    "focusVisible": false,
+    "outline": "rgb(17, 24, 39) none 3px",
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(17, 24, 39)",
+    "outlineOffset": "0px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 464.25,
+      "w": 330,
+      "h": 44.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": null,
+    "contrasteOutlineVsElemento": null,
+    "indicador": "NENHUM",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_004.png",
+    "pixels": {
+      "pxAnel": 0,
+      "pxInterno": 38
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 5,
+    "el": "input#f-validade-iu8d[name=validade][type=date]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 594.25,
+      "w": 330,
+      "h": 44.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_005.png",
+    "pixels": {
+      "pxAnel": 2218,
+      "pxInterno": 378
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 6,
+    "el": "input#f-validade-iu8d[name=validade][type=date]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 594.25,
+      "w": 330,
+      "h": 44.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_006.png",
+    "pixels": {
+      "pxAnel": 2218,
+      "pxInterno": 498
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 7,
+    "el": "input#f-validade-iu8d[name=validade][type=date]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 594.25,
+      "w": 330,
+      "h": 44.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_007.png",
+    "pixels": {
+      "pxAnel": 2218,
+      "pxInterno": 589
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 8,
+    "el": "input#f-validade-iu8d[name=validade][type=date]",
+    "text": "",
+    "focus": false,
+    "focusVisible": false,
+    "outline": "rgb(17, 24, 39) none 3px",
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(17, 24, 39)",
+    "outlineOffset": "0px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 594.25,
+      "w": 330,
+      "h": 44.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": null,
+    "contrasteOutlineVsElemento": null,
+    "indicador": "NENHUM",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_008.png",
+    "pixels": {
+      "pxAnel": 0,
+      "pxInterno": 38
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 9,
+    "el": "textarea#f-observacoes-u174[name=observacoes]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 743.75,
+      "w": 330,
+      "h": 108
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_009.png",
+    "pixels": {
+      "pxAnel": 2591,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 10,
+    "el": "button.btn.btn-primary",
+    "text": "Enviar cotação",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1061,
+      "y": 856.25,
+      "w": 330,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 4.45,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_cotacao_erros/tab_010.png",
+    "pixels": {
+      "pxAnel": 1225,
+      "pxInterno": 5
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 11,
+    "dentroDoEscopo": null
+  }
+]

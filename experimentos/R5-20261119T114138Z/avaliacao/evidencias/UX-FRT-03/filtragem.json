@@ -1,0 +1,90 @@
+{
+ "combo": {
+  "ids": [
+   "FRT-01"
+  ],
+  "count": "Mostrando 1 carga encontrada.",
+  "empty": null
+ },
+ "data17": {
+  "ids": [
+   "FRT-04",
+   "FRT-05"
+  ],
+  "count": "Mostrando 2 cargas encontradas.",
+  "empty": null
+ },
+ "data16": {
+  "ids": [
+   "FRT-03"
+  ],
+  "count": "Mostrando 1 carga encontrada.",
+  "empty": null
+ },
+ "santosSoja": {
+  "ids": [
+   "FRT-12",
+   "FRT-10",
+   "FRT-04",
+   "FRT-01"
+  ],
+  "count": "Mostrando 4 cargas encontradas.",
+  "empty": null
+ },
+ "incompat": {
+  "ids": [],
+  "count": "Mostrando 0 cargas.",
+  "empty": "Nenhuma carga corresponde aos filtros.\n\nLimpar filtros"
+ },
+ "aposLimpar": {
+  "ids": [
+   "FRT-12",
+   "FRT-10",
+   "FRT-11",
+   "FRT-09",
+   "FRT-08",
+   "FRT-06",
+   "FRT-07",
+   "FRT-04",
+   "FRT-05",
+   "FRT-03",
+   "FRT-02",
+   "FRT-01"
+  ],
+  "count": "Mostrando 12 cargas encontradas.",
+  "fields": [
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "caixa": {
+  "ids": [
+   "FRT-01"
+  ],
+  "count": "Mostrando 1 carga encontrada.",
+  "empty": null
+ },
+ "acento1": {
+  "ids": [
+   "FRT-02"
+  ],
+  "count": "Mostrando 1 carga encontrada.",
+  "empty": null
+ },
+ "acento2": {
+  "ids": [
+   "FRT-08"
+  ],
+  "count": "Mostrando 1 carga encontrada.",
+  "empty": null
+ },
+ "acento3": {
+  "ids": [
+   "FRT-05"
+  ],
+  "count": "Mostrando 1 carga encontrada.",
+  "empty": null
+ }
+}

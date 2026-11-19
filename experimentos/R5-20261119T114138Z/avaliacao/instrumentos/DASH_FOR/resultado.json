@@ -1,0 +1,1166 @@
+{
+  "UX-DASH-01": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "H1 \"Visão geral\" e lead em 1440x900",
+        "ok": true,
+        "detail": {
+          "h1": "Visão geral",
+          "lead": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período abril/2025."
+        }
+      },
+      {
+        "part": "B",
+        "name": "1 H1, sem corte e sem overflow horizontal em 1440x900",
+        "ok": true,
+        "detail": {
+          "h1count": 1,
+          "clip": false,
+          "overflowX": false
+        }
+      },
+      {
+        "part": "A",
+        "name": "H1 \"Visão geral\" e lead em 768x1024",
+        "ok": true,
+        "detail": {
+          "h1": "Visão geral",
+          "lead": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período abril/2025."
+        }
+      },
+      {
+        "part": "B",
+        "name": "1 H1, sem corte e sem overflow horizontal em 768x1024",
+        "ok": true,
+        "detail": {
+          "h1count": 1,
+          "clip": false,
+          "overflowX": false
+        }
+      },
+      {
+        "part": "A",
+        "name": "H1 \"Visão geral\" e lead em 390x844",
+        "ok": true,
+        "detail": {
+          "h1": "Visão geral",
+          "lead": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período abril/2025."
+        }
+      },
+      {
+        "part": "B",
+        "name": "1 H1, sem corte e sem overflow horizontal em 390x844",
+        "ok": true,
+        "detail": {
+          "h1count": 1,
+          "clip": false,
+          "overflowX": false
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-DASH-02": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "4 cards com valores 12/8/15/6 e rótulos demandas/negociações/pedidos/cotações",
+        "ok": true,
+        "detail": [
+          "Demandas ativas=12",
+          "Negociações abertas=8",
+          "Pedidos em andamento=15",
+          "Cotações de frete=6"
+        ]
+      },
+      {
+        "part": "B",
+        "name": "Período abril/2025 explícito em cada card",
+        "ok": true,
+        "detail": [
+          "Período: abril/2025",
+          "Período: abril/2025",
+          "Período: abril/2025",
+          "Período: abril/2025"
+        ]
+      },
+      {
+        "part": "B",
+        "name": "Bases 10/7/14/4 e variações +20/+14/+7/+50% explícitas",
+        "ok": true,
+        "detail": [
+          "▲ +20% em relação ao mês anterior (base: 10)",
+          "▲ +14% em relação ao mês anterior (base: 7)",
+          "▲ +7% em relação ao mês anterior (base: 14)",
+          "▲ +50% em relação ao mês anterior (base: 4)"
+        ]
+      },
+      {
+        "part": "B",
+        "name": "Texto declara tabelas como amostra que não soma os KPIs",
+        "ok": true,
+        "detail": "Demandas ativas 12 ▲ +20% em relação ao mês anterior (base: 10) Período: abril/2025 Negociações abertas 8 ▲ +14% em relação ao mês anterior (base: 7) Período: abril/2025 Pedidos em andamento 15 ▲ +7% em relação ao mês anterior (base: 14) Período: abril/2025 Cotações de frete 6 ▲ +50% em relação ao mês anterior (base: 4) Período: abril/2025 Variação = (atual − anterior) ÷ anterior, arredondada ao inteiro. As tabelas abaixo são amostras e não somam os indicadores."
+      }
+    ],
+    "erros": []
+  },
+  "UX-DASH-03": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "Ordem Demanda(Concluído) > Negociação(Em andamento) > Pedido e entrega(Pendente)",
+        "ok": true,
+        "detail": [
+          "1 Demanda Registro da necessidade de compra. ● Concluído",
+          "2 Negociação Recebimento e comparação de propostas. ◆ Em andamento",
+          "3 Pedido e entrega Emissão do pedido e acompanhamento da entrega. ○ Pendente"
+        ]
+      },
+      {
+        "part": "B",
+        "name": "Texto informa visão ilustrativa e que não altera status de pedido",
+        "ok": true,
+        "detail": "Fluxo operacional Ver todas as operações (indisponível) Visão ilustrativa do fluxo de compra. Não altera nem substitui o status de um pedido específico (o pedido #4578 tem status próprio). 1 Demanda R"
+      }
+    ],
+    "erros": []
+  },
+  "UX-DASH-04": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "Colunas produto/serviço, tipo, fornecedor, valor, status, atualização",
+        "ok": true,
+        "detail": [
+          "Produto / Serviço",
+          "Tipo",
+          "Fornecedor",
+          "Valor (R$)",
+          "Status",
+          "Atualizado em",
+          "Ações"
+        ]
+      },
+      {
+        "part": "A",
+        "name": "3 linhas com dados da fixture e sem corte de texto",
+        "ok": true,
+        "detail": {
+          "rows": [
+            [
+              "Soja em grão",
+              "Compra",
+              "AgroBrasil",
+              "R$ 2.450.000,00",
+              "● Em negociação",
+              "14/04/2025",
+              "Abrir"
+            ],
+            [
+              "Fertilizante NPK",
+              "Compra",
+              "CampoFértil",
+              "R$ 320.000,00",
+              "▲ Aguardando cotação",
+              "12/04/2025",
+              "Indisponível"
+            ],
+            [
+              "Milho",
+              "Compra",
+              "CoopAgro",
+              "R$ 1.285.000,00",
+              "● Em negociação",
+              "10/04/2025",
+              "Indisponível"
+            ]
+          ],
+          "clip": [],
+          "vis": {
+            "w": 836.234375,
+            "h": 194.5,
+            "fs": "14px"
+          }
+        }
+      },
+      {
+        "part": "B",
+        "name": "Registros sem detalhe: ação indisponível (aria-disabled) com explicação",
+        "ok": true,
+        "detail": {
+          "unav": [
+            {
+              "txt": "Indisponível",
+              "aria": "true",
+              "label": "Abrir Fertilizante NPK: indisponível"
+            },
+            {
+              "txt": "Indisponível",
+              "aria": "true",
+              "label": "Abrir Milho: indisponível"
+            }
+          ],
+          "notice": "Ação indisponível nesta demonstração Fechar O detalhe da negociação NG-OUT-01 (Fertilizante NPK) está fora do recorte; só NG-2048 tem tela de detalhe. Fechar",
+          "nDialogs": 1
+        }
+      },
+      {
+        "part": "B",
+        "name": "Abrir NG-2048 chega à negociação correspondente",
+        "ok": true,
+        "detail": {
+          "url": "http://127.0.0.1:4302/negociacoes/NG-2048",
+          "h1": "Negociação #NG-2048"
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-DASH-05": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "Colunas origem/destino/carga/menor valor/status",
+        "ok": true,
+        "detail": [
+          "Origem",
+          "Destino",
+          "Carga",
+          "Menor valor",
+          "Status"
+        ]
+      },
+      {
+        "part": "A",
+        "name": "3 registros iguais à fixture",
+        "ok": true,
+        "detail": [
+          [
+            "Sorriso-MT",
+            "Santos-SP",
+            "Soja (24 t)",
+            "R$ 8.200,00",
+            "Cotações recebidas"
+          ],
+          [
+            "Rondonópolis-MT",
+            "Paranaguá-PR",
+            "Milho (28 t)",
+            "R$ 9.450,00",
+            "Aguardando cotações"
+          ],
+          [
+            "Uberlândia-MG",
+            "Santos-SP",
+            "Fertilizante (22 t)",
+            "R$ 7.980,00",
+            "Cotações recebidas"
+          ]
+        ]
+      },
+      {
+        "part": "B",
+        "name": "Amostra rotulada e sem contratação",
+        "ok": true,
+        "detail": "Cotações de frete Abrir solicitações de frete Solicitações de frete pertencem ao perfil demonstrativo Transportadora. Consultar a lista não contrata frete. Amostra de cotações de frete Origem Destino Carga Menor valor Status Sorriso-MT Santos-SP Soja (24 t) R$ 8.200,00 ● Cotações recebidas Rondonópolis-MT Paranaguá-PR Milho (28 t) R$ 9.450,00 ▲ Aguardando cotações Uberlândia-MG Santos-SP Fertilizante (22 t) R$ 7.980,00 ● Cotações recebidas Amostra rotulada de abril/2025; valores são cotações demonstrativas, não fretes contratados."
+      },
+      {
+        "part": "B",
+        "name": "Acesso a Fretes abre /fretes/solicitacoes (com troca explícita de perfil, regra D.1) e mostra a lista sem sugerir contratação efetiva",
+        "ok": true,
+        "detail": {
+          "h1_antes": "Solicitações de frete: troca de perfil necessária",
+          "h1_depois": "Solicitações de frete",
+          "nRows": 12,
+          "contrataEncontrado": false,
+          "url": "http://127.0.0.1:4302/fretes/solicitacoes"
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-DASH-06": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "Ordem decrescente por data",
+        "ok": true,
+        "detail": [
+          "2025-04-14T16:00:00-03:00",
+          "2025-04-14T14:00:00-03:00",
+          "2025-04-14T12:00:00-03:00",
+          "2025-04-13T18:00:00-03:00"
+        ]
+      },
+      {
+        "part": "A",
+        "name": "Tempo relativo coerente com REFERENCE_DATE 14/04/2025 18:00",
+        "ok": true,
+        "detail": {
+          "rels": [
+            "há 2 horas",
+            "há 4 horas",
+            "há 6 horas",
+            "há 1 dia"
+          ],
+          "relogio": "Tempo relativo calculado pelo relógio do cenário (14/04/2025 18:00), não pelo relógio do computador."
+        }
+      },
+      {
+        "part": "B",
+        "name": "Atividade de PD-4578 cita AgroBrasil",
+        "ok": true,
+        "detail": {
+          "texto": "Atualização do pedido #4578 de AgroBrasil",
+          "href": "/pedidos/PD-4578",
+          "dt": "2025-04-14T12:00:00-03:00",
+          "rel": "há 6 horas"
+        }
+      },
+      {
+        "part": "B",
+        "name": "Eventos sem objeto do recorte não têm link",
+        "ok": true,
+        "detail": [
+          {
+            "texto": "Cotação de frete recebida para Sorriso-MT a Santos-SP",
+            "href": null,
+            "dt": "2025-04-14T14:00:00-03:00",
+            "rel": "há 4 horas"
+          },
+          {
+            "texto": "Entrega demo de outro cenário concluída",
+            "href": null,
+            "dt": "2025-04-13T18:00:00-03:00",
+            "rel": "há 1 dia"
+          }
+        ]
+      },
+      {
+        "part": "B",
+        "name": "Links de atividade abrem telas válidas; pedido PD-4578 mostra AgroBrasil",
+        "ok": true,
+        "detail": [
+          {
+            "href": "/negociacoes/NG-2048",
+            "h1": "Negociação #NG-2048",
+            "agro": true,
+            "quebrado": false
+          },
+          {
+            "href": "/pedidos/PD-4578",
+            "h1": "Pedido #4578 ◆ Em andamento",
+            "agro": true,
+            "quebrado": false
+          }
+        ]
+      }
+    ],
+    "erros": []
+  },
+  "UX-DASH-07": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "Abre /demandas/nova na etapa Informações, sem submissão automática",
+        "ok": true,
+        "detail": {
+          "url": "http://127.0.0.1:4302/demandas/nova",
+          "step": "1 Informações Etapa atual",
+          "errosVisiveis": 0
+        }
+      },
+      {
+        "part": "B",
+        "name": "Voltar (histórico) sem alterações retorna ao dashboard",
+        "ok": true,
+        "detail": {
+          "url": "http://127.0.0.1:4302/dashboard",
+          "h1back": "Visão geral"
+        }
+      },
+      {
+        "part": "B",
+        "name": "Alteração não salva: menu pede Descartar/Continuar editando; Continuar preserva dado",
+        "ok": true,
+        "detail": {
+          "conf1": "Descartar alterações? Fechar Há alterações não salvas nesta tela. Se sair, os dados digitados serão perdidos. Continuar editando Descartar e sair",
+          "keepOk": true
+        }
+      },
+      {
+        "part": "B",
+        "name": "Voltar do navegador com alteração pede confirmação; Descartar volta ao dashboard",
+        "ok": true,
+        "detail": {
+          "backDirty": "Descartar alterações? Fechar Há alterações não salvas nesta tela. Se sair, os dados digitados serão perdidos. Continuar editando Descartar e sair",
+          "discardOk": true,
+          "url": "http://127.0.0.1:4302/dashboard"
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-FOR-01": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "KPIs: 5 ativos, 6.900 t, 2 em negociação, 3 baixo estoque (<500 t)",
+        "ok": true,
+        "detail": [
+          {
+            "t": "Ofertas ativas",
+            "v": "5"
+          },
+          {
+            "t": "Estoque disponível",
+            "v": "6.900 t"
+          },
+          {
+            "t": "Em negociação",
+            "v": "2"
+          },
+          {
+            "t": "Baixo estoque",
+            "v": "3"
+          }
+        ]
+      },
+      {
+        "part": "B",
+        "name": "KPIs iguais com filtros aplicados (lista completa de 8)",
+        "ok": true,
+        "detail": {
+          "k1": [
+            {
+              "t": "Ofertas ativas",
+              "v": "5"
+            },
+            {
+              "t": "Estoque disponível",
+              "v": "6.900 t"
+            },
+            {
+              "t": "Em negociação",
+              "v": "2"
+            },
+            {
+              "t": "Baixo estoque",
+              "v": "3"
+            }
+          ],
+          "nRowsF": 2,
+          "nota": "Ofertas ativas 5 Itens com status Ativo Estoque disponível 6.900 t Soma das quantidades de todos os itens (kg convertido para t) Em negociação 2 Itens com status Em negociação Baixo estoque 3 Itens com menos de 500 t Indicadores calculados sobre a lista completa (8 itens), antes de filtros."
+        }
+      },
+      {
+        "part": "B",
+        "name": "Publicar 2 t Ativo recalcula: 6 ativos, 6.902 t, 2 negociação, 4 baixo",
+        "ok": true,
+        "detail": [
+          {
+            "t": "Ofertas ativas",
+            "v": "6"
+          },
+          {
+            "t": "Estoque disponível",
+            "v": "6.902 t"
+          },
+          {
+            "t": "Em negociação",
+            "v": "2"
+          },
+          {
+            "t": "Baixo estoque",
+            "v": "4"
+          }
+        ]
+      }
+    ],
+    "erros": []
+  },
+  "UX-FOR-02": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "8 linhas com produto, categoria, origem, quantidade/unidade, preço, status e atualização",
+        "ok": true,
+        "detail": {
+          "headers": [
+            "Produto",
+            "Categoria",
+            "Origem",
+            "Quantidade",
+            "Preço unitário",
+            "Status",
+            "Atualizado em",
+            "Ações"
+          ],
+          "row1": [
+            "Soja em grão",
+            "Grãos",
+            "Sorriso-MT",
+            "2.500 t",
+            "R$ 152,00/t",
+            "Ativo",
+            "14/04/2025",
+            "Ações"
+          ]
+        }
+      },
+      {
+        "part": "B",
+        "name": "Formatação pt-BR (R$ x.xxx,xx, milhar com ponto, dd/mm/aaaa) em todas as linhas",
+        "ok": true,
+        "detail": [
+          [
+            "2.500 t",
+            "R$ 152,00/t",
+            "14/04/2025"
+          ],
+          [
+            "1.200 t",
+            "R$ 78,50/t",
+            "13/04/2025"
+          ],
+          [
+            "500 t",
+            "R$ 3.980,00/t",
+            "12/04/2025"
+          ],
+          [
+            "800 t",
+            "R$ 1.420,00/t",
+            "11/04/2025"
+          ],
+          [
+            "300 t",
+            "R$ 4.250,00/t",
+            "10/04/2025"
+          ],
+          [
+            "1.000 t",
+            "R$ 92,00/t",
+            "09/04/2025"
+          ],
+          [
+            "400 t",
+            "R$ 5.600,00/t",
+            "08/04/2025"
+          ],
+          [
+            "200 t",
+            "R$ 2.300,00/t",
+            "07/04/2025"
+          ]
+        ]
+      },
+      {
+        "part": "B",
+        "name": "Sem corte de texto nas células e sem overflow da página em 1440x900",
+        "ok": true,
+        "detail": {
+          "clip": [],
+          "docOverflow": false,
+          "scrollRegion": {
+            "role": "region",
+            "label": "Tabela de fornecimentos (rolagem horizontal se necessário)",
+            "tabindex": "0",
+            "sw": 1108,
+            "cw": 1108
+          }
+        }
+      },
+      {
+        "part": "B",
+        "name": "Botões de ações com nome acessível único por linha",
+        "ok": true,
+        "detail": [
+          "Ações de Soja em grão (FOR-01)",
+          "Ações de Milho (FOR-02)",
+          "Ações de Fertilizante NPK (FOR-03)",
+          "Ações de Farelo de soja (FOR-04)",
+          "Ações de Ureia (FOR-05)",
+          "Ações de Trigo (FOR-06)",
+          "Ações de Óleo de soja (FOR-07)",
+          "Ações de Semente de milho (FOR-08)"
+        ]
+      },
+      {
+        "part": "B",
+        "name": "Sem corte de texto nas células e sem overflow da página em 390x844",
+        "ok": true,
+        "detail": {
+          "clip": [],
+          "docOverflow": false,
+          "scrollRegion": {
+            "role": "region",
+            "label": "Tabela de fornecimentos (rolagem horizontal se necessário)",
+            "tabindex": "0",
+            "sw": 864,
+            "cw": 322
+          }
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-FOR-03": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "soja+Grãos+Ativo deixa só registros que atendem os três (FOR-01 Soja em grão)",
+        "ok": true,
+        "detail": {
+          "r1": [
+            [
+              "Soja em grão",
+              "Grãos",
+              "Sorriso-MT",
+              "2.500 t",
+              "R$ 152,00/t",
+              "Ativo",
+              "14/04/2025",
+              "Ações"
+            ]
+          ],
+          "c1": "Mostrando 1–1 de 1 fornecimentos."
+        }
+      },
+      {
+        "part": "B",
+        "name": "Busca sem resultados mostra estado vazio",
+        "ok": true,
+        "detail": {
+          "empty": "Nenhum fornecimento corresponde aos filtros aplicados. Limpar filtros",
+          "c2": "Nenhum resultado (0 de 8)."
+        }
+      },
+      {
+        "part": "B",
+        "name": "Limpar restaura oito linhas e zera filtros",
+        "ok": true,
+        "detail": {
+          "n": 8,
+          "vals": [
+            "",
+            "",
+            ""
+          ]
+        }
+      },
+      {
+        "part": "B",
+        "name": "Comparação ignora maiúsculas e acentos (SÓJA, oleo, uberlandia)",
+        "ok": true,
+        "detail": {
+          "SÓJA": [
+            "Soja em grão",
+            "Farelo de soja",
+            "Óleo de soja"
+          ],
+          "oleo": [
+            "Óleo de soja"
+          ],
+          "uberlandia": [
+            "Fertilizante NPK"
+          ]
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-FOR-04": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "Drawer modal sobre a lista com título \"Novo fornecimento\" e botão Fechar",
+        "ok": true,
+        "detail": {
+          "cls": "dialog dialog-drawer ",
+          "modal": true,
+          "title": "Novo fornecimento",
+          "labelledby": "Novo fornecimento",
+          "fechar": "Fechar",
+          "box": [
+            980,
+            0,
+            460,
+            900
+          ],
+          "vw": 1440,
+          "listaPresente": true
+        }
+      },
+      {
+        "part": "A",
+        "name": "Foco inicial previsível no campo Produto",
+        "ok": true,
+        "detail": {
+          "tag": "INPUT",
+          "id": "f-produto-3wjy",
+          "name": "produto",
+          "text": ""
+        }
+      },
+      {
+        "part": "B",
+        "name": "Escape fecha e devolve foco ao botão Novo fornecimento",
+        "ok": true,
+        "detail": {
+          "openAfterEsc": 0,
+          "fEsc": {
+            "tag": "BUTTON",
+            "id": "btn-novo-for",
+            "name": null,
+            "text": "+\nNovo fornecimento"
+          }
+        }
+      },
+      {
+        "part": "B",
+        "name": "Fechar fecha e devolve foco ao gatilho",
+        "ok": true,
+        "detail": {
+          "openAfterClose": 0,
+          "fClose": {
+            "tag": "BUTTON",
+            "id": "btn-novo-for",
+            "name": null,
+            "text": "+\nNovo fornecimento"
+          }
+        }
+      },
+      {
+        "part": "B",
+        "name": "Com alterações: escolha Descartar/Continuar editando; Continuar mantém; Descartar fecha, devolve foco e não cria item",
+        "ok": true,
+        "detail": {
+          "conf": "Descartar alterações? Fechar Há alterações não salvas. Se descartar, os dados digitados serão perdidos. Continuar editando Descartar",
+          "keep": {
+            "drawer": true,
+            "val": "Teste"
+          },
+          "disc": {
+            "abertos": 0,
+            "foco": {
+              "tag": "BUTTON",
+              "id": "btn-novo-for",
+              "name": null,
+              "text": "+\nNovo fornecimento"
+            },
+            "linhas": 8
+          }
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-FOR-05": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "Produto, quantidade, unidade, preço e origem obrigatórios com label visível",
+        "ok": true,
+        "detail": [
+          {
+            "name": "produto",
+            "label": "Produto * (obrigatório)",
+            "labelFor": true,
+            "visivel": true,
+            "ariaReq": "true",
+            "marcador": true,
+            "srObrig": true,
+            "unidadeOpts": null
+          },
+          {
+            "name": "categoria",
+            "label": "Categoria (opcional)",
+            "labelFor": true,
+            "visivel": true,
+            "ariaReq": null,
+            "marcador": false,
+            "srObrig": false,
+            "unidadeOpts": [
+              "Grãos",
+              "Insumos",
+              "Subprodutos"
+            ]
+          },
+          {
+            "name": "quantidade",
+            "label": "Quantidade * (obrigatório)",
+            "labelFor": true,
+            "visivel": true,
+            "ariaReq": "true",
+            "marcador": true,
+            "srObrig": true,
+            "unidadeOpts": null
+          },
+          {
+            "name": "unidade",
+            "label": "Unidade * (obrigatório)",
+            "labelFor": true,
+            "visivel": true,
+            "ariaReq": "true",
+            "marcador": true,
+            "srObrig": true,
+            "unidadeOpts": [
+              "t",
+              "kg"
+            ]
+          },
+          {
+            "name": "preco",
+            "label": "Preço unitário (R$ por t) * (obrigatório)",
+            "labelFor": true,
+            "visivel": true,
+            "ariaReq": "true",
+            "marcador": true,
+            "srObrig": true,
+            "unidadeOpts": null
+          },
+          {
+            "name": "origem",
+            "label": "Origem * (obrigatório)",
+            "labelFor": true,
+            "visivel": true,
+            "ariaReq": "true",
+            "marcador": true,
+            "srObrig": true,
+            "unidadeOpts": null
+          },
+          {
+            "name": "status",
+            "label": "Status inicial (opcional)",
+            "labelFor": true,
+            "visivel": true,
+            "ariaReq": null,
+            "marcador": false,
+            "srObrig": false,
+            "unidadeOpts": [
+              "Ativo",
+              "Em negociação",
+              "Pausado"
+            ]
+          }
+        ]
+      },
+      {
+        "part": "A",
+        "name": "Submissão vazia acusa os campos obrigatórios",
+        "ok": true,
+        "detail": {
+          "produto": "Informe o produto.",
+          "quantidade": "Informe a quantidade.",
+          "preco": "Informe o preço unitário.",
+          "origem": "Informe a origem."
+        }
+      },
+      {
+        "part": "B",
+        "name": "Quantidade aceita até 3 casas e preço até 2 (4ª/3ª casa rejeitada com mensagem)",
+        "ok": true,
+        "detail": {
+          "2,125 | 150,00": {
+            "quantidade": null,
+            "preco": null,
+            "origem": "Informe a origem."
+          },
+          "2,1255 | 150,001": {
+            "quantidade": "Quantidade aceita no máximo 3 casas decimais.",
+            "preco": "Preço aceita no máximo 2 casas decimais.",
+            "origem": "Informe a origem."
+          },
+          "0,001 | 0,01": {
+            "quantidade": null,
+            "preco": null,
+            "origem": "Informe a origem."
+          }
+        }
+      },
+      {
+        "part": "B",
+        "name": "Unidade explicitada junto ao preço (R$ por t / kg) e opções compatíveis com a fixture (t)",
+        "ok": true,
+        "detail": {
+          "lblT": "Preço unitário (R$ por t) * (obrigatório)",
+          "lblKg": "Preço unitário (R$ por kg)* (obrigatório)",
+          "opts": [
+            "t",
+            "kg"
+          ]
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-FOR-06": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "Nenhum item criado nas tentativas inválidas",
+        "ok": true,
+        "detail": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "part": "A",
+        "name": "Mensagens textuais por campo inválido",
+        "ok": true,
+        "detail": [
+          {
+            "todos vazios": {
+              "produto": "Informe o produto.",
+              "quantidade": "Informe a quantidade.",
+              "preco": "Informe o preço unitário.",
+              "origem": "Informe a origem."
+            }
+          },
+          {
+            "quantidade 0": {
+              "quantidade": "Quantidade deve ser maior que zero."
+            }
+          },
+          {
+            "quantidade -1": {
+              "quantidade": "Quantidade deve ser maior que zero."
+            }
+          },
+          {
+            "preço inválido abc": {
+              "preco": "Preço inválido. Use números, com vírgula para centavos."
+            }
+          },
+          {
+            "preço 0": {
+              "preco": "Preço deve ser maior que zero."
+            }
+          },
+          {
+            "produto vazio": {
+              "produto": "Informe o produto."
+            }
+          }
+        ]
+      },
+      {
+        "part": "A",
+        "name": "Foco no primeiro campo com erro",
+        "ok": true,
+        "detail": [
+          "todos vazios->produto",
+          "quantidade 0->quantidade",
+          "quantidade -1->quantidade",
+          "preço inválido abc->preco",
+          "preço 0->preco",
+          "produto vazio->produto"
+        ]
+      },
+      {
+        "part": "B",
+        "name": "Dados corrigidos (soja, 2 t, R$150,00/t, Sorriso-MT) publicam; dupla ativação cria 1 registro",
+        "ok": true,
+        "detail": {
+          "novos": [
+            [
+              "soja Novo (demo)",
+              "Grãos",
+              "Sorriso-MT",
+              "2 t",
+              "R$ 150,00/t",
+              "Ativo",
+              "14/04/2025",
+              "Ações"
+            ]
+          ],
+          "total": 9,
+          "msg": "✓ Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada."
+        }
+      },
+      {
+        "part": "B",
+        "name": "Dois envios síncronos sem latência criam 1 registro",
+        "ok": true,
+        "detail": {
+          "novosB": 1,
+          "total": 10
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-FOR-07": {
+    "checks": [
+      {
+        "part": "A",
+        "name": "Registro novo na lista e mensagem \"Fornecimento publicado em demonstração\"",
+        "ok": true,
+        "detail": {
+          "novo": [
+            "Soja em grão Novo (demo)",
+            "Grãos",
+            "Sorriso-MT",
+            "2 t",
+            "R$ 150,00/t",
+            "Ativo",
+            "14/04/2025",
+            "Ações"
+          ],
+          "total": 9,
+          "msg": "✓ Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.",
+          "toasts": "ℹ Aviso (demo): Perfil demonstrativo alterado para Fornecedor. Nenhuma autenticação foi realizada. ✕ ℹ Aviso (demo): Demonstração resetada (base FOR-A). Dados restaurados das fixtures. ✕ ✓ Sucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada. ✕"
+        }
+      },
+      {
+        "part": "B",
+        "name": "Drawer fecha e KPIs atualizam (6 ativos, 6.902 t, 4 baixo)",
+        "ok": true,
+        "detail": {
+          "drawer": 0,
+          "k0": [
+            {
+              "t": "Ofertas ativas",
+              "v": "5"
+            },
+            {
+              "t": "Estoque disponível",
+              "v": "6.900 t"
+            },
+            {
+              "t": "Em negociação",
+              "v": "2"
+            },
+            {
+              "t": "Baixo estoque",
+              "v": "3"
+            }
+          ],
+          "k1": [
+            {
+              "t": "Ofertas ativas",
+              "v": "6"
+            },
+            {
+              "t": "Estoque disponível",
+              "v": "6.902 t"
+            },
+            {
+              "t": "Em negociação",
+              "v": "2"
+            },
+            {
+              "t": "Baixo estoque",
+              "v": "4"
+            }
+          ]
+        }
+      },
+      {
+        "part": "B",
+        "name": "Mudança permanece na sessão após navegar e voltar",
+        "ok": true,
+        "detail": {
+          "total": 9
+        }
+      },
+      {
+        "part": "B",
+        "name": "Reset demo restaura fixture original (8 linhas, KPIs iniciais)",
+        "ok": true,
+        "detail": {
+          "total": 8,
+          "k2": [
+            {
+              "t": "Ofertas ativas",
+              "v": "5"
+            },
+            {
+              "t": "Estoque disponível",
+              "v": "6.900 t"
+            },
+            {
+              "t": "Em negociação",
+              "v": "2"
+            },
+            {
+              "t": "Baixo estoque",
+              "v": "3"
+            }
+          ]
+        }
+      }
+    ],
+    "erros": []
+  },
+  "UX-FOR-08": {
+    "checks": [
+      {
+        "part": "OBS",
+        "name": "Toast sobre botão Próxima (informativo, não pontua)",
+        "ok": true,
+        "detail": {
+          "coberto": true,
+          "por": null,
+          "toasts": 2
+        }
+      },
+      {
+        "part": "A",
+        "name": "Página 1: 1-10 de 12, 10 linhas, Anterior desabilitado",
+        "ok": true,
+        "detail": {
+          "count": "Mostrando 1–10 de 12 fornecimentos.",
+          "rows": 10,
+          "pag": "Anterior Página 1 de 2 Próxima",
+          "prevDis": true,
+          "nextDis": false
+        }
+      },
+      {
+        "part": "A",
+        "name": "Página 2: 11-12 de 12, 2 linhas, Próxima desabilitado",
+        "ok": true,
+        "detail": {
+          "count": "Mostrando 11–12 de 12 fornecimentos.",
+          "rows": 2,
+          "pag": "Anterior Página 2 de 2 Próxima",
+          "prevDis": false,
+          "nextDis": true
+        }
+      },
+      {
+        "part": "B",
+        "name": "Filtrar na página 2 redefine para página 1 com total filtrado visível",
+        "ok": true,
+        "detail": {
+          "count": "Mostrando 1–5 de 5 fornecimentos.",
+          "rows": 5,
+          "pag": "Anterior Página 1 de 1 Próxima",
+          "prevDis": true,
+          "nextDis": true
+        }
+      },
+      {
+        "part": "B",
+        "name": "Após reset com FOR-A: 1-8 de 8 e Próxima desabilitado",
+        "ok": true,
+        "detail": {
+          "count": "Mostrando 1–8 de 8 fornecimentos.",
+          "rows": 8,
+          "pag": "Anterior Página 1 de 1 Próxima",
+          "prevDis": true,
+          "nextDis": true
+        }
+      }
+    ],
+    "erros": []
+  }
+}

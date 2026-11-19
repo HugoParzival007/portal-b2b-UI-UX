@@ -17,3 +17,12 @@ playwright-report/
 Thumbs.db
 .idea/
 .vscode/
+
+# R5: evidências da avaliação entram no Git (prova das notas); traces Playwright (.zip, 54 MB) e a cópia de execução
+# ficam fora e estão no pacote de auditoria, com hash em avaliacao/MANIFESTO_AVALIACAO.json.
+!experimentos/R5-20261119T114138Z/avaliacao/evidencias/
+!experimentos/R5-20261119T114138Z/avaliacao/suplementar/evidencias/
+experimentos/R5-20261119T114138Z/**/*.zip
+experimentos/R5-20261119T114138Z/avaliacao/suplementar/execucao_produto/
+!experimentos/R5-20261119T114138Z/geracao_inicial/execucao/gerador/evidencias/
+!experimentos/R5-20261119T114138Z/avaliacao/**/*.log

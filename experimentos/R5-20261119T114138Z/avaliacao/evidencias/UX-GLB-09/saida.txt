@@ -1,0 +1,20 @@
+PASSOU: A /dashboard: Tab percorre a página e volta ao início (sem armadilha)
+PASSOU: A /dashboard: Tab alcança menu, busca e conteúdo
+PASSOU: A /fornecimentos: Tab percorre a página e volta ao início (sem armadilha)
+PASSOU: A /fornecimentos: Tab alcança menu, busca e conteúdo
+PASSOU: A /demandas/nova: Tab percorre a página e volta ao início (sem armadilha)
+PASSOU: A /demandas/nova: Tab alcança menu, busca e conteúdo
+PASSOU: A /negociacoes/NG-2048: Tab percorre a página e volta ao início (sem armadilha)
+PASSOU: A /negociacoes/NG-2048: Tab alcança menu, busca e conteúdo
+PASSOU: A /pedidos/PD-4578: Tab percorre a página e volta ao início (sem armadilha)
+PASSOU: A /pedidos/PD-4578: Tab alcança menu, busca e conteúdo
+PASSOU: A /fretes/solicitacoes: Tab percorre a página e volta ao início (sem armadilha)
+PASSOU: A /fretes/solicitacoes: Tab alcança menu, busca e conteúdo
+PASSOU: A /fretes/entregas/FR-1084: Tab percorre a página e volta ao início (sem armadilha)
+PASSOU: A /fretes/entregas/FR-1084: Tab alcança menu, busca e conteúdo
+PASSOU: A Enter em link do menu navega
+PASSOU: B drawer Novo fornecimento: recebe foco, Escape fecha, foco volta ao gatilho
+PASSOU: B drawer com dados: Escape não descarta sem confirmação
+PASSOU: B modal contraproposta: Espaço abre, foco inicial no campo, Escape fecha e devolve foco
+PASSOU: B gaveta de menu (390 px): recebe foco, Escape fecha e devolve foco
+auto SEM FALHA AUTOMATICA C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-09\resultado.json

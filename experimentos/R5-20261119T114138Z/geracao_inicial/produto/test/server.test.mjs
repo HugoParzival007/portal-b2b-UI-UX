@@ -1,0 +1,26 @@
+// Teste do servidor local: rotas NAV-01 respondem 200 (recarga), desconhecida responde 404 com o app.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer, ROUTES } from '../server.js';
+
+test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
+  const srv = createServer().listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    for (const r of ROUTES) {
+      const res = await fetch(base + r);
+      assert.equal(res.status, 200, r);
+      assert.match(await res.text(), /<main id="main-content"/);
+    }
+    const nf = await fetch(base + '/rota/inexistente');
+    assert.equal(nf.status, 404);
+    assert.match(await nf.text(), /\/js\/app\.js/);
+    for (const a of ['/js/app.js', '/js/core.js', '/js/pages.js', '/js/logic.js', '/css/app.css', '/fixtures.json']) {
+      assert.equal((await fetch(base + a)).status, 200, a);
+    }
+    assert.equal((await fetch(base + '/js/nao-existe.js')).status, 404);
+  } finally {
+    srv.close();
+  }
+});

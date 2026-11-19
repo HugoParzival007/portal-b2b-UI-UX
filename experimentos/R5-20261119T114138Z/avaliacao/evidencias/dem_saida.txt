@@ -1,0 +1,70 @@
+UX-DEM-01 A OK  stepper contém Informações, Recorrência, Revisão em ordem
+UX-DEM-01 A OK  etapa 1 tem os 5 dados básicos + tipo e não tem frequência/fim
+UX-DEM-01 A OK  recorrente: etapa 2 (Recorrência) contém só frequência e fim
+UX-DEM-01 B OK  etapa 2 vazia não avança para Revisão
+UX-DEM-01 B OK  stepper não oferece atalho clicável para etapas futuras
+UX-DEM-01 B OK  voltar da etapa 2 preserva etapa 1
+UX-DEM-01 B OK  reavançar preserva frequência/fim
+UX-DEM-01 B OK  única: vai direto à Revisão
+UX-DEM-01 B OK  única: etapa 2 marcada Não aplicável
+UX-DEM-01 B OK  única: voltar da Revisão vai à etapa 1 com dados
+UX-DEM-01 B OK  etapa 1 inválida não avança à Revisão
+UX-DEM-02 A OK  os cinco campos vazios geram erro
+UX-DEM-02 B OK  dados vazios não avançam
+UX-DEM-02 B OK  erro acessível: aria-invalid, aria-describedby, resumo role=alert, foco no 1º inválido
+UX-DEM-02 A OK  quantidade 0 rejeitada
+UX-DEM-02 A OK  quantidade -5 rejeitada
+UX-DEM-02 A OK  data 13/04/2025 (< relógio 14/04/2025) rejeitada
+UX-DEM-02 B OK  inválidos não geram demanda
+UX-DEM-02 A OK  data igual ao relógio (14/04/2025) aceita
+UX-DEM-02 B OK  unidade kg preservada na revisão
+UX-DEM-02 B OK  unidade kg preservada ao voltar
+UX-DEM-02 B OK  unidade t preservada na revisão
+UX-DEM-02 B OK  unidade un preservada na revisão
+UX-DEM-02 B OK  payload publicado mantém unidade kg
+UX-DEM-03 A OK  inicial: exatamente uma opção marcada
+UX-DEM-03 A OK  mouse em recorrente: só recorrente marcada
+UX-DEM-03 A OK  estado selecionado perceptível (estilo do cartão difere)
+UX-DEM-03 B OK  resumo reflete recorrente imediatamente
+UX-DEM-03 A OK  teclado (seta) muda para única, só uma marcada
+UX-DEM-03 B OK  resumo reflete única imediatamente (frequência Não aplicável)
+UX-DEM-03 A OK  teclado (seta) volta a recorrente
+UX-DEM-03 A OK  foco do radio por teclado tem indicação (outline/box-shadow)
+UX-DEM-03 B OK  após mudar para única, recorrência vazia não bloqueia (vai à Revisão)
+UX-DEM-04 A OK  etapa 1: quantidade rotulada por ocorrência
+UX-DEM-04 A OK  frequência oferece semanal/quinzenal/mensal
+UX-DEM-04 A OK  etapa 2 informa quantidade por ocorrência
+UX-DEM-04 A OK  frequência e data final obrigatórias (vazias bloqueiam)
+UX-DEM-04 A OK  só frequência (sem data final) ainda bloqueia
+UX-DEM-04 A OK  só data final (sem frequência) ainda bloqueia
+UX-DEM-04 A OK  frequência quinzenal aceita e exibida na revisão com quantidade por ocorrência
+UX-DEM-04 A OK  frequência mensal aceita e exibida na revisão com quantidade por ocorrência
+UX-DEM-04 A OK  frequência semanal aceita e exibida na revisão com quantidade por ocorrência
+UX-DEM-04 B OK  única após recorrente: revisão não bloqueada
+UX-DEM-04 B OK  payload demonstrativo sem recorrência
+UX-DEM-05 A OK  fim 19/04 bloqueia com mensagem exata
+UX-DEM-05 B OK  fim 20/04/2025 aceito
+UX-DEM-05 B OK  fim 21/04/2025 aceito
+UX-DEM-05 B OK  fuso Asia/Tokyo: limite 14/04/2025 aceito, 13/04 rejeitado, datas exibidas sem deslocamento
+UX-DEM-05 B OK  fuso America/Los_Angeles: limite 14/04/2025 aceito, 13/04 rejeitado, datas exibidas sem deslocamento
+UX-DEM-05 B OK  fuso Pacific/Kiritimati: limite 14/04/2025 aceito, 13/04 rejeitado, datas exibidas sem deslocamento
+UX-DEM-06 A OK  resumo inicial usa Não informado nos 5 campos
+UX-DEM-06 A OK  produto aparece no resumo ao digitar
+UX-DEM-06 A OK  resumo mostra os 5 valores atuais e o tipo
+UX-DEM-06 A OK  campo esvaziado volta a Não informado
+UX-DEM-06 B OK  revisão atualizada sem dados antigos
+UX-DEM-06 B OK  datas em dd/mm/aaaa e quantidade com separador pt-BR
+UX-DEM-07 B OK  aviso antes de salvar explica limitação (recarregar/resetar apaga, sem servidor)
+UX-DEM-07 B OK  confirmação de rascunho não afirma servidor
+UX-DEM-07 A OK  reaberto após sair (dashboard) sem perda
+UX-DEM-07 A OK  mensagem de rascunho restaurado
+UX-DEM-07 B OK  recarregar limpa rascunho
+UX-DEM-07 B OK  resetar demo limpa rascunho
+UX-DEM-08 A OK  revisão exibe dados (única)
+UX-DEM-08 A OK  botão Publicar demanda
+UX-DEM-08 B OK  falha injetada: erro exibido, conteúdo preservado, sem ID
+UX-DEM-08 B OK  retry conclui após correção
+UX-DEM-08 A OK  única publicada: 1 demanda com ID e confirmação
+UX-DEM-08 B OK  confirmação declara ausência de matching real
+UX-DEM-08 A OK  recorrente: revisão com dados e publicação única mesmo com cliques repetidos
+UX-DEM-08 B OK  nenhuma requisição externa (sem matching real)

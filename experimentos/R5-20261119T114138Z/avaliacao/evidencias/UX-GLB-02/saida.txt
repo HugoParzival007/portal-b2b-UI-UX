@@ -1,0 +1,36 @@
+PASSOU: A Botão Nova demanda (dashboard): abre /demandas/nova com "Nova demanda"
+PASSOU: A Voltar ao dashboard (demanda): abre /dashboard com "Visão geral"
+PASSOU: A Menu Demandas: abre /demandas/nova com "Nova demanda"
+PASSOU: A retorno (voltar) -> /dashboard
+PASSOU: A Tabela do dashboard: Abrir NG-2048: abre /negociacoes/NG-2048 com "Negociação #NG-2048"
+PASSOU: A retorno (voltar) -> /dashboard
+PASSOU: A Menu Negociações: abre /negociacoes/NG-2048 com "Negociação #NG-2048"
+PASSOU: A Menu Visão geral: abre /dashboard com "Visão geral"
+PASSOU: A Atividade compatível: pedido #4578: abre /pedidos/PD-4578 com "Pedido #4578"
+PASSOU: A retorno (voltar) -> /dashboard
+PASSOU: A Menu Pedidos: abre /pedidos/PD-4578 com "Pedido #4578"
+PASSOU: A Menu Fretes (comprador): abre /fretes/entregas/FR-1084 com "Entrega #FR-1084"
+PASSOU: A Voltar ao dashboard (rastreamento): abre /dashboard com "Visão geral"
+PASSOU: A Menu Fornecimentos em perfil Comprador explica e oferece troca explícita
+PASSOU: A Botão trocar para Fornecedor: abre /fornecimentos com "Fornecimentos"
+PASSOU: A perfil passou a Fornecedor
+PASSOU: A seletor -> Transportadora abre /fretes/solicitacoes
+PASSOU: A Menu Fretes (transportadora): abre /fretes/solicitacoes com "Solicitações de frete"
+PASSOU: A retorno (voltar) -> /dashboard
+PASSOU: B Produtos: indisponível com explicação e sem link quebrado
+PASSOU: B Empresas: indisponível com explicação e sem link quebrado
+OBS dialogs abertos por 1 clique: 8
+PASSOU: B ação fora do recorte "Ver todas as operações (indisponível)" explica indisponibilidade
+OBS dialogs abertos por 1 clique: 8
+PASSOU: B ação fora do recorte "Ver todas (indisponível)" explica indisponibilidade
+OBS dialogs abertos por 1 clique: 8
+PASSOU: B ação fora do recorte "Indisponível" explica indisponibilidade
+OBS dialogs abertos por 1 clique: 8
+PASSOU: B ação fora do recorte "Indisponível" explica indisponibilidade
+OBS dialogs abertos por 1 clique: 8
+PASSOU: B ação fora do recorte "Ver todas (indisponível)" explica indisponibilidade
+PASSOU: B #btn-bell demonstrativo com aviso
+PASSOU: B #btn-account demonstrativo com aviso
+PASSOU: B URL desconhecida mostra mensagem
+PASSOU: B retorno ao dashboard a partir da página de erro
+A PASSOU B PASSOU C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-02\resultado.json

@@ -1,0 +1,48 @@
+{
+ "dlgText": "Trocar de carga?\nFechar\n\nA cotação em edição para FRT-01 não foi enviada. Descartar os dados e trocar para FRT-02?\n\nContinuar editando\nDescartar e trocar",
+ "btns": [
+  "Continuar editando",
+  "Descartar e trocar"
+ ],
+ "afterKeep": {
+  "h3": "Cotação para a carga FRT-01",
+  "pressed": [
+   "FRT-01"
+  ],
+  "vals": {
+   "valor": "7777,77",
+   "entrega": "2025-04-17",
+   "validade": "2025-04-16",
+   "observacoes": "rascunho FRT-01"
+  },
+  "dataCarga": "FRT-01"
+ },
+ "afterDiscard": {
+  "h3": "Cotação para a carga FRT-02",
+  "pressed": [
+   "FRT-02"
+  ],
+  "vals": {
+   "valor": "",
+   "entrega": "",
+   "validade": "",
+   "observacoes": ""
+  },
+  "dataCarga": "FRT-02"
+ },
+ "q8": [
+  {
+   "id": "DEMO-COT-001",
+   "cargaId": "FRT-02",
+   "valor_centavos": 600000,
+   "entrega": "2025-04-18",
+   "validade": "2025-04-16",
+   "observacoes": ""
+  }
+ ],
+ "afterEsc": {
+  "h3": "Cotação para a carga FRT-03",
+  "valor": "1"
+ },
+ "pageErrors": []
+}

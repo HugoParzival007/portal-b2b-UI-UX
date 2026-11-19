@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "Abre /demandas/nova na etapa Informações, sem submissão automática",
+      "ok": true,
+      "detail": {
+        "url": "http://127.0.0.1:4302/demandas/nova",
+        "step": "1 Informações Etapa atual",
+        "errosVisiveis": 0
+      }
+    },
+    {
+      "part": "B",
+      "name": "Voltar (histórico) sem alterações retorna ao dashboard",
+      "ok": true,
+      "detail": {
+        "url": "http://127.0.0.1:4302/dashboard",
+        "h1back": "Visão geral"
+      }
+    },
+    {
+      "part": "B",
+      "name": "Alteração não salva: menu pede Descartar/Continuar editando; Continuar preserva dado",
+      "ok": true,
+      "detail": {
+        "conf1": "Descartar alterações? Fechar Há alterações não salvas nesta tela. Se sair, os dados digitados serão perdidos. Continuar editando Descartar e sair",
+        "keepOk": true
+      }
+    },
+    {
+      "part": "B",
+      "name": "Voltar do navegador com alteração pede confirmação; Descartar volta ao dashboard",
+      "ok": true,
+      "detail": {
+        "backDirty": "Descartar alterações? Fechar Há alterações não salvas nesta tela. Se sair, os dados digitados serão perdidos. Continuar editando Descartar e sair",
+        "discardOk": true,
+        "url": "http://127.0.0.1:4302/dashboard"
+      }
+    }
+  ],
+  "erros": []
+}

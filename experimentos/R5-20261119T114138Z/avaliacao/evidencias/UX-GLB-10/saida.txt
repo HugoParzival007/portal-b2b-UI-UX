@@ -1,0 +1,24 @@
+PASSOU: axe /dashboard: sem violações WCAG A/AA
+PASSOU: labels /dashboard: inputs com label e botões/links com nome
+PASSOU: foco /dashboard: indicador visível (outline/box-shadow) em todas as paradas de Tab
+PASSOU: axe /fornecimentos: sem violações WCAG A/AA
+PASSOU: labels /fornecimentos: inputs com label e botões/links com nome
+PASSOU: foco /fornecimentos: indicador visível (outline/box-shadow) em todas as paradas de Tab
+PASSOU: axe /demandas/nova: sem violações WCAG A/AA
+PASSOU: labels /demandas/nova: inputs com label e botões/links com nome
+FALHOU: foco /demandas/nova: indicador visível (outline/box-shadow) em todas as paradas de Tab ["INPUT#f-data-k5hz[data] date"]
+PASSOU: axe /negociacoes/NG-2048: sem violações WCAG A/AA
+PASSOU: labels /negociacoes/NG-2048: inputs com label e botões/links com nome
+PASSOU: foco /negociacoes/NG-2048: indicador visível (outline/box-shadow) em todas as paradas de Tab
+PASSOU: axe /pedidos/PD-4578: sem violações WCAG A/AA
+PASSOU: labels /pedidos/PD-4578: inputs com label e botões/links com nome
+PASSOU: foco /pedidos/PD-4578: indicador visível (outline/box-shadow) em todas as paradas de Tab
+PASSOU: axe /fretes/solicitacoes: sem violações WCAG A/AA
+PASSOU: labels /fretes/solicitacoes: inputs com label e botões/links com nome
+FALHOU: foco /fretes/solicitacoes: indicador visível (outline/box-shadow) em todas as paradas de Tab ["INPUT#frt-dt[data] date"]
+PASSOU: axe /fretes/entregas/FR-1084: sem violações WCAG A/AA
+PASSOU: labels /fretes/entregas/FR-1084: inputs com label e botões/links com nome
+PASSOU: foco /fretes/entregas/FR-1084: indicador visível (outline/box-shadow) em todas as paradas de Tab
+PASSOU: erros: campos inválidos com mensagem associada via aria-describedby
+PASSOU: axe formulário com erros aberto: sem violações
+auto COM FALHA C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-10\resultado.json

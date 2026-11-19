@@ -1,0 +1,22 @@
+PASSOU: A /dashboard: loading identificável durante espera
+PASSOU: A /dashboard: conteúdo exibido ao terminar
+PASSOU: A /fornecimentos: loading identificável durante espera
+PASSOU: A /fornecimentos: conteúdo exibido ao terminar
+PASSOU: A /demandas/nova: loading identificável durante espera
+PASSOU: A /demandas/nova: conteúdo exibido ao terminar
+PASSOU: A /negociacoes/NG-2048: loading identificável durante espera
+PASSOU: A /negociacoes/NG-2048: conteúdo exibido ao terminar
+PASSOU: A /pedidos/PD-4578: loading identificável durante espera
+PASSOU: A /pedidos/PD-4578: conteúdo exibido ao terminar
+PASSOU: A /fretes/solicitacoes: loading identificável durante espera
+PASSOU: A /fretes/solicitacoes: conteúdo exibido ao terminar
+PASSOU: A /fretes/entregas/FR-1084: loading identificável durante espera
+PASSOU: A /fretes/entregas/FR-1084: conteúdo exibido ao terminar
+PASSOU: B oferta: envio durante loading não cria segunda operação
+PASSOU: B demanda: envio durante loading não cria segunda operação
+PASSOU: B contraproposta: envio durante loading não cria segunda operação
+PASSOU: B cotacao: envio durante loading não cria segunda operação
+PASSOU: B ocorrencia: envio durante loading não cria segunda operação
+PASSOU: B fornecimentos: valor digitado durante loading mantido e aplicado
+PASSOU: B fretes: recarga da lista com loading não apaga cotação digitada nem filtro
+A PASSOU B PASSOU C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-05\resultado.json

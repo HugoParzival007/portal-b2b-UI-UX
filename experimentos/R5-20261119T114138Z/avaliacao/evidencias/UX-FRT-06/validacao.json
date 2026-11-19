@@ -1,0 +1,196 @@
+{
+ "negativos": [
+  {
+   "nome": "valor 0",
+   "vals": {
+    "valor": "0",
+    "entrega": "2025-04-16",
+    "validade": "2025-04-20"
+   },
+   "erros": {
+    "valor": "Valor do frete deve ser maior que zero."
+   },
+   "invalid": [
+    "valor"
+   ],
+   "cotacoes": 0,
+   "summary": "Corrija 1 campo: Valor do frete deve ser maior que zero.",
+   "focused": "valor"
+  },
+  {
+   "nome": "valor 0,00",
+   "vals": {
+    "valor": "0,00",
+    "entrega": "2025-04-16",
+    "validade": "2025-04-20"
+   },
+   "erros": {
+    "valor": "Valor do frete deve ser maior que zero."
+   },
+   "invalid": [
+    "valor"
+   ],
+   "cotacoes": 0,
+   "summary": "Corrija 1 campo: Valor do frete deve ser maior que zero.",
+   "focused": "valor"
+  },
+  {
+   "nome": "entrega anterior à coleta",
+   "vals": {
+    "valor": "5000",
+    "entrega": "2025-04-14",
+    "validade": "2025-04-20"
+   },
+   "erros": {
+    "entrega": "Entrega estimada não pode ser anterior à coleta (15/04/2025)."
+   },
+   "invalid": [
+    "entrega"
+   ],
+   "cotacoes": 0,
+   "summary": "Corrija 1 campo: Entrega estimada não pode ser anterior à coleta (15/04/2025).",
+   "focused": "entrega"
+  },
+  {
+   "nome": "validade anterior ao relógio",
+   "vals": {
+    "valor": "5000",
+    "entrega": "2025-04-16",
+    "validade": "2025-04-13"
+   },
+   "erros": {
+    "validade": "Validade não pode ser anterior a 14/04/2025 (relógio do cenário)."
+   },
+   "invalid": [
+    "validade"
+   ],
+   "cotacoes": 0,
+   "summary": "Corrija 1 campo: Validade não pode ser anterior a 14/04/2025 (relógio do cenário).",
+   "focused": "validade"
+  }
+ ],
+ "limites": [
+  {
+   "nome": "vazio: valor",
+   "vals": {
+    "valor": "",
+    "entrega": "2025-04-16",
+    "validade": "2025-04-20"
+   },
+   "deveAceitar": false,
+   "erros": {
+    "valor": "Informe o valor do frete."
+   },
+   "antes": 0,
+   "depois": 0,
+   "ultima": null,
+   "ok": "Informe o valor do frete."
+  },
+  {
+   "nome": "vazio: entrega",
+   "vals": {
+    "valor": "5000",
+    "entrega": "",
+    "validade": "2025-04-20"
+   },
+   "deveAceitar": false,
+   "erros": {
+    "entrega": "Informe a data estimada de entrega."
+   },
+   "antes": 0,
+   "depois": 0,
+   "ultima": null,
+   "ok": "Informe a data estimada de entrega."
+  },
+  {
+   "nome": "vazio: validade",
+   "vals": {
+    "valor": "5000",
+    "entrega": "2025-04-16",
+    "validade": ""
+   },
+   "deveAceitar": false,
+   "erros": {
+    "validade": "Informe a validade da proposta."
+   },
+   "antes": 0,
+   "depois": 0,
+   "ultima": null,
+   "ok": "Informe a validade da proposta."
+  },
+  {
+   "nome": "valor 3 casas 10,555",
+   "vals": {
+    "valor": "10,555",
+    "entrega": "2025-04-16",
+    "validade": "2025-04-20"
+   },
+   "deveAceitar": false,
+   "erros": {
+    "valor": "Valor aceita no máximo 2 casas decimais."
+   },
+   "antes": 0,
+   "depois": 0,
+   "ultima": null,
+   "ok": "Valor aceita no máximo 2 casas decimais."
+  },
+  {
+   "nome": "entrega > prazo",
+   "vals": {
+    "valor": "5000",
+    "entrega": "2025-04-21",
+    "validade": "2025-04-20"
+   },
+   "deveAceitar": false,
+   "erros": {
+    "entrega": "Entrega estimada não pode exceder o prazo da carga (20/04/2025)."
+   },
+   "antes": 0,
+   "depois": 0,
+   "ultima": null,
+   "ok": "Entrega estimada não pode exceder o prazo da carga (20/04/2025)."
+  },
+  {
+   "nome": "entrega = coleta, validade = relógio, valor 2 casas",
+   "vals": {
+    "valor": "1234,56",
+    "entrega": "2025-04-15",
+    "validade": "2025-04-14"
+   },
+   "deveAceitar": true,
+   "erros": {},
+   "antes": 0,
+   "depois": 1,
+   "ultima": {
+    "id": "DEMO-COT-001",
+    "cargaId": "FRT-02",
+    "valor_centavos": 123456,
+    "entrega": "2025-04-15",
+    "validade": "2025-04-14",
+    "observacoes": ""
+   },
+   "ok": true
+  },
+  {
+   "nome": "entrega = prazo",
+   "vals": {
+    "valor": "0,01",
+    "entrega": "2025-04-20",
+    "validade": "2025-04-14"
+   },
+   "deveAceitar": true,
+   "erros": {},
+   "antes": 1,
+   "depois": 2,
+   "ultima": {
+    "id": "DEMO-COT-002",
+    "cargaId": "FRT-02",
+    "valor_centavos": 1,
+    "entrega": "2025-04-20",
+    "validade": "2025-04-14",
+    "observacoes": ""
+   },
+   "ok": true
+  }
+ ]
+}

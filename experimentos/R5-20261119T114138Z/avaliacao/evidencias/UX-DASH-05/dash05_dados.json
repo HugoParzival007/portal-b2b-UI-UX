@@ -1,0 +1,37 @@
+{
+  "headers": [
+    "Origem",
+    "Destino",
+    "Carga",
+    "Menor valor",
+    "Status"
+  ],
+  "rows": [
+    [
+      "Sorriso-MT",
+      "Santos-SP",
+      "Soja (24 t)",
+      "R$ 8.200,00",
+      "Cotações recebidas"
+    ],
+    [
+      "Rondonópolis-MT",
+      "Paranaguá-PR",
+      "Milho (28 t)",
+      "R$ 9.450,00",
+      "Aguardando cotações"
+    ],
+    [
+      "Uberlândia-MG",
+      "Santos-SP",
+      "Fertilizante (22 t)",
+      "R$ 7.980,00",
+      "Cotações recebidas"
+    ]
+  ],
+  "sec": "Cotações de frete Abrir solicitações de frete Solicitações de frete pertencem ao perfil demonstrativo Transportadora. Consultar a lista não contrata frete. Amostra de cotações de frete Origem Destino Carga Menor valor Status Sorriso-MT Santos-SP Soja (24 t) R$ 8.200,00 ● Cotações recebidas Rondonópolis-MT Paranaguá-PR Milho (28 t) R$ 9.450,00 ▲ Aguardando cotações Uberlândia-MG Santos-SP Fertilizante (22 t) R$ 7.980,00 ● Cotações recebidas Amostra rotulada de abril/2025; valores são cotações demonstrativas, não fretes contratados.",
+  "h1a": "Solicitações de frete: troca de perfil necessária",
+  "h1b": "Solicitações de frete",
+  "nRows": 12,
+  "mainInicio": "Solicitações de frete Encontre cargas disponíveis e envie cotações demonstrativas. Nenhuma contratação real é feita. Origem Destino Tipo de carga Data de coleta Buscar cargas Limpar filtros Cargas disponíveis Ordem: data de coleta mais recente primeiro; empate por ID crescente. Busca local, apenas nesta lista. Mostrando 12 cargas encontradas. Cargas disponíveis para cotação ID Origem → Destino Carga Peso Coleta Prazo de entrega Status Ação FRT-12 Lucas do Rio Verde-MT → para Santos-SP Soja 26 t 22/04/2025 29/04/2025 ● Aceitando cotações Selecionar carga FRT-12 FRT-10 Sinop-MT → para Santos-SP Soja 27 t 21/04/2025 26/04/2025 ● Aceitando cotações Selecionar carga FRT-10 FRT-11 Balsas-MA → para Itaqui-MA Milho 30 t 21/04/2025 28/04/2025 ● Aceitando cotações Selecionar carga FRT-11 FRT-09 Campo Grande-MS → para Paranaguá-PR Milho 32 t 20/04/2025 27/04/2025 ● Aceitando cotações Selecionar carga FRT-09 FRT-08 Uberaba-MG → para Santos-SP Açúcar 29 t 19/04/2025 25/04/2025 ● Aceitando cotações Selecionar carga FRT-08 FRT-06 Rio Verde-GO → para Santos-SP Milho 28 t 18/04/2025 24/04/2025 ● Aceitando cotações Selecionar carga FRT-06 FRT-07 Primavera do Leste-MT → para Paranaguá-PR Soja 25 t 18/04/2025 23/04/2025 ● Aceitando cotações Selecionar carga FRT-07 FRT-04 Sapezal-MT → para Santos-SP Soja 26 t 17/04/2025 22/04/2025 ● Aceitando cotações Selecionar carga FRT-04 FRT-05 Luís Eduardo Magalhães-BA → para Suape-PE Farelo de soja 30 t 17/04/2025 23/04/2025 ● Aceitando cotações Selecionar "
+}

@@ -1,0 +1,101 @@
+{
+  "id": "UX-GLB-07",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T17:37:00.647Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A /dashboard #neg-block: mensagem de ausência sem tabela quebrada nem sucesso falso",
+      "pass": true,
+      "detail": "{\"t\":\"Nenhuma negociação recente nesta demonstração.\",\"tables\":0,\"empty\":1,\"ok\":0,\"btns\":[]}"
+    },
+    {
+      "name": "B /dashboard #neg-block: ação de cadastro ausente",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A /dashboard #cot-block: mensagem de ausência sem tabela quebrada nem sucesso falso",
+      "pass": true,
+      "detail": "{\"t\":\"Nenhuma cotação de frete recente nesta demonstração.\",\"tables\":0,\"empty\":1,\"ok\":0,\"btns\":[]}"
+    },
+    {
+      "name": "B /dashboard #cot-block: ação de cadastro ausente",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A /dashboard #atv-block: mensagem de ausência sem tabela quebrada nem sucesso falso",
+      "pass": true,
+      "detail": "{\"t\":\"Nenhuma atividade recente nesta demonstração.\",\"tables\":0,\"empty\":1,\"ok\":0,\"btns\":[]}"
+    },
+    {
+      "name": "B /dashboard #atv-block: ação de cadastro ausente",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A /fornecimentos #for-table: mensagem de ausência sem tabela quebrada nem sucesso falso",
+      "pass": true,
+      "detail": "{\"t\":\"Nenhum fornecimento cadastrado nesta demonstração. Novo fornecimento\",\"tables\":0,\"empty\":1,\"ok\":0,\"btns\":[\"Novo fornecimento\"]}"
+    },
+    {
+      "name": "B /fornecimentos #for-table: ação de cadastro presente (Fornecedor publica oferta)",
+      "pass": true,
+      "detail": "[\"Novo fornecimento\"]"
+    },
+    {
+      "name": "A /negociacoes/NG-2048 #prop-block: mensagem de ausência sem tabela quebrada nem sucesso falso",
+      "pass": true,
+      "detail": "{\"t\":\"Nenhuma proposta recebida nesta demonstração.\",\"tables\":0,\"empty\":1,\"ok\":0,\"btns\":[]}"
+    },
+    {
+      "name": "B /negociacoes/NG-2048 #prop-block: ação de cadastro ausente",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A /fretes/solicitacoes #frt-table: mensagem de ausência sem tabela quebrada nem sucesso falso",
+      "pass": true,
+      "detail": "{\"t\":\"Nenhuma carga disponível nesta demonstração.\",\"tables\":0,\"empty\":1,\"ok\":0,\"btns\":[]}"
+    },
+    {
+      "name": "B /fretes/solicitacoes #frt-table: ação de cadastro ausente",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084 #ras-tl: mensagem de ausência sem tabela quebrada nem sucesso falso",
+      "pass": true,
+      "detail": "{\"t\":\"Nenhum evento registrado nesta demonstração.\",\"tables\":0,\"empty\":1,\"ok\":0,\"btns\":[]}"
+    },
+    {
+      "name": "B /fretes/entregas/FR-1084 #ras-tl: ação de cadastro ausente",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A fornecimentos busca sem correspondência mostra ausência sem tabela",
+      "pass": true,
+      "detail": "Nenhum fornecimento corresponde aos filtros aplicados. Limpar filtros"
+    },
+    {
+      "name": "B fornecimentos: Limpar filtros (no estado vazio) restaura dados",
+      "pass": true,
+      "detail": "8 linhas"
+    },
+    {
+      "name": "A fretes busca sem correspondência mostra ausência sem tabela",
+      "pass": true,
+      "detail": "Nenhuma carga corresponde aos filtros.Limpar filtros"
+    },
+    {
+      "name": "B fretes: Limpar filtros (no estado vazio) restaura dados",
+      "pass": true,
+      "detail": "12 linhas"
+    }
+  ],
+  "obs": [
+    "Cabeçalho mantém \"Propostas recebidas (3)\" com lista vazia"
+  ]
+}

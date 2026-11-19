@@ -1,0 +1,66 @@
+{
+  "itens": [
+    "CT-e demonstrativo | Tipo: CT-e · demonstração | Ver aviso",
+    "Romaneio de carga demonstrativo | Tipo: Romaneio de carga · demonstração | Ver aviso",
+    "Nota fiscal demonstrativa | Tipo: Nota fiscal · demonstração | Ver aviso",
+    "Comprovante de coleta demonstrativo | Tipo: Comprovante de coleta · demonstração | Ver aviso"
+  ],
+  "docs_primeira_visita": [
+    {
+      "id": "DOC-1",
+      "dialogs_abertos": 1,
+      "titulo": "CT-e demonstrativo",
+      "texto": "Tipo: CT-e.\n\nDemonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link externo é aberto e nenhum documento fiscal é emitido."
+    },
+    {
+      "id": "DOC-2",
+      "dialogs_abertos": 1,
+      "titulo": "Romaneio de carga demonstrativo",
+      "texto": "Tipo: Romaneio de carga.\n\nDemonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link externo é aberto e nenhum documento fiscal é emitido."
+    },
+    {
+      "id": "DOC-3",
+      "dialogs_abertos": 1,
+      "titulo": "Nota fiscal demonstrativa",
+      "texto": "Tipo: Nota fiscal.\n\nDemonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link externo é aberto e nenhum documento fiscal é emitido."
+    },
+    {
+      "id": "DOC-4",
+      "dialogs_abertos": 1,
+      "titulo": "Comprovante de coleta demonstrativo",
+      "texto": "Tipo: Comprovante de coleta.\n\nDemonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link externo é aberto e nenhum documento fiscal é emitido."
+    }
+  ],
+  "fiscal_afirmado": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "teclado_primeira_visita": {
+    "abertos_apos_enter": 1,
+    "foco": "<button type=\"button\" class=\"btn btn-primary\" data-ok=\"\">Fechar</button>",
+    "abertos_apos_esc": 0,
+    "foco_apos_esc": "DOC-2",
+    "foco_ao_abrir_2": "<button type=\"button\" class=\"btn btn-primary\" data-ok=\"\">Fechar</button>",
+    "abertos_apos_enter_fechar": 0,
+    "foco_apos_enter_fechar": "DOC-2",
+    "foco_shift_tab_dentro": "<button type=\"button\" class=\"btn btn-ghost btn-close\" data-close=\"\">Fechar</butt"
+  },
+  "revisita": [
+    {
+      "via": "voltar ao dashboard + history.back (2a visita)",
+      "dialogs_abertos": 2
+    },
+    {
+      "escapes_para_fechar": 2
+    },
+    {
+      "via": "menu Fretes (3a visita)",
+      "dialogs_abertos": 3
+    }
+  ],
+  "requests_apos_load": [],
+  "downloads": [],
+  "popups": []
+}

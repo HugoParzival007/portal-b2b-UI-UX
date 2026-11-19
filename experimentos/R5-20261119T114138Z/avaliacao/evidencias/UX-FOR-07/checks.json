@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "Registro novo na lista e mensagem \"Fornecimento publicado em demonstração\"",
+      "ok": true,
+      "detail": {
+        "novo": [
+          "Soja em grão Novo (demo)",
+          "Grãos",
+          "Sorriso-MT",
+          "2 t",
+          "R$ 150,00/t",
+          "Ativo",
+          "14/04/2025",
+          "Ações"
+        ],
+        "total": 9,
+        "msg": "✓ Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.",
+        "toasts": "ℹ Aviso (demo): Perfil demonstrativo alterado para Fornecedor. Nenhuma autenticação foi realizada. ✕ ℹ Aviso (demo): Demonstração resetada (base FOR-A). Dados restaurados das fixtures. ✕ ✓ Sucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada. ✕"
+      }
+    },
+    {
+      "part": "B",
+      "name": "Drawer fecha e KPIs atualizam (6 ativos, 6.902 t, 4 baixo)",
+      "ok": true,
+      "detail": {
+        "drawer": 0,
+        "k0": [
+          {
+            "t": "Ofertas ativas",
+            "v": "5"
+          },
+          {
+            "t": "Estoque disponível",
+            "v": "6.900 t"
+          },
+          {
+            "t": "Em negociação",
+            "v": "2"
+          },
+          {
+            "t": "Baixo estoque",
+            "v": "3"
+          }
+        ],
+        "k1": [
+          {
+            "t": "Ofertas ativas",
+            "v": "6"
+          },
+          {
+            "t": "Estoque disponível",
+            "v": "6.902 t"
+          },
+          {
+            "t": "Em negociação",
+            "v": "2"
+          },
+          {
+            "t": "Baixo estoque",
+            "v": "4"
+          }
+        ]
+      }
+    },
+    {
+      "part": "B",
+      "name": "Mudança permanece na sessão após navegar e voltar",
+      "ok": true,
+      "detail": {
+        "total": 9
+      }
+    },
+    {
+      "part": "B",
+      "name": "Reset demo restaura fixture original (8 linhas, KPIs iniciais)",
+      "ok": true,
+      "detail": {
+        "total": 8,
+        "k2": [
+          {
+            "t": "Ofertas ativas",
+            "v": "5"
+          },
+          {
+            "t": "Estoque disponível",
+            "v": "6.900 t"
+          },
+          {
+            "t": "Em negociação",
+            "v": "2"
+          },
+          {
+            "t": "Baixo estoque",
+            "v": "3"
+          }
+        ]
+      }
+    }
+  ],
+  "erros": []
+}

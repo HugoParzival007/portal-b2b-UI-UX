@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "Colunas origem/destino/carga/menor valor/status",
+      "ok": true,
+      "detail": [
+        "Origem",
+        "Destino",
+        "Carga",
+        "Menor valor",
+        "Status"
+      ]
+    },
+    {
+      "part": "A",
+      "name": "3 registros iguais à fixture",
+      "ok": true,
+      "detail": [
+        [
+          "Sorriso-MT",
+          "Santos-SP",
+          "Soja (24 t)",
+          "R$ 8.200,00",
+          "Cotações recebidas"
+        ],
+        [
+          "Rondonópolis-MT",
+          "Paranaguá-PR",
+          "Milho (28 t)",
+          "R$ 9.450,00",
+          "Aguardando cotações"
+        ],
+        [
+          "Uberlândia-MG",
+          "Santos-SP",
+          "Fertilizante (22 t)",
+          "R$ 7.980,00",
+          "Cotações recebidas"
+        ]
+      ]
+    },
+    {
+      "part": "B",
+      "name": "Amostra rotulada e sem contratação",
+      "ok": true,
+      "detail": "Cotações de frete Abrir solicitações de frete Solicitações de frete pertencem ao perfil demonstrativo Transportadora. Consultar a lista não contrata frete. Amostra de cotações de frete Origem Destino Carga Menor valor Status Sorriso-MT Santos-SP Soja (24 t) R$ 8.200,00 ● Cotações recebidas Rondonópolis-MT Paranaguá-PR Milho (28 t) R$ 9.450,00 ▲ Aguardando cotações Uberlândia-MG Santos-SP Fertilizante (22 t) R$ 7.980,00 ● Cotações recebidas Amostra rotulada de abril/2025; valores são cotações demonstrativas, não fretes contratados."
+    },
+    {
+      "part": "B",
+      "name": "Acesso a Fretes abre /fretes/solicitacoes (com troca explícita de perfil, regra D.1) e mostra a lista sem sugerir contratação efetiva",
+      "ok": true,
+      "detail": {
+        "h1_antes": "Solicitações de frete: troca de perfil necessária",
+        "h1_depois": "Solicitações de frete",
+        "nRows": 12,
+        "contrataEncontrado": false,
+        "url": "http://127.0.0.1:4302/fretes/solicitacoes"
+      }
+    }
+  ],
+  "erros": []
+}

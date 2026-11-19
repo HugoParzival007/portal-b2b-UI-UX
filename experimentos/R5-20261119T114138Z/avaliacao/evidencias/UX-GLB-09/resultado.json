@@ -1,0 +1,302 @@
+{
+  "id": "UX-GLB-09",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T17:38:12.786Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A /dashboard: Tab percorre a página e volta ao início (sem armadilha)",
+      "pass": true,
+      "detail": "28 paradas / 27 focáveis"
+    },
+    {
+      "name": "A /dashboard: Tab alcança menu, busca e conteúdo",
+      "pass": true,
+      "detail": "A|⌂Visão geral > BUTTON|◇Produtosfora do recorte > A|▣Fornecimentosperfil Fornecedor > A|▤Demandas > A|⇄Negociações > A|☰Pedidos"
+    },
+    {
+      "name": "A /fornecimentos: Tab percorre a página e volta ao início (sem armadilha)",
+      "pass": true,
+      "detail": "30 paradas / 29 focáveis"
+    },
+    {
+      "name": "A /fornecimentos: Tab alcança menu, busca e conteúdo",
+      "pass": true,
+      "detail": "A|⌂Visão geralperfil Comprador > BUTTON|◇Produtosfora do recorte > A|▣Fornecimentos > A|▤Demandasperfil Comprador > A|⇄Negociaçõesperfil Comprador > A|☰Pedidosperfil Comprador"
+    },
+    {
+      "name": "A /demandas/nova: Tab percorre a página e volta ao início (sem armadilha)",
+      "pass": true,
+      "detail": "28 paradas / 25 focáveis"
+    },
+    {
+      "name": "A /demandas/nova: Tab alcança menu, busca e conteúdo",
+      "pass": true,
+      "detail": "A|⌂Visão geral > BUTTON|◇Produtosfora do recorte > A|▣Fornecimentosperfil Fornecedor > A|▤Demandas > A|⇄Negociações > A|☰Pedidos"
+    },
+    {
+      "name": "A /negociacoes/NG-2048: Tab percorre a página e volta ao início (sem armadilha)",
+      "pass": true,
+      "detail": "18 paradas / 19 focáveis"
+    },
+    {
+      "name": "A /negociacoes/NG-2048: Tab alcança menu, busca e conteúdo",
+      "pass": true,
+      "detail": "A|⌂Visão geral > BUTTON|◇Produtosfora do recorte > A|▣Fornecimentosperfil Fornecedor > A|▤Demandas > A|⇄Negociações > A|☰Pedidos"
+    },
+    {
+      "name": "A /pedidos/PD-4578: Tab percorre a página e volta ao início (sem armadilha)",
+      "pass": true,
+      "detail": "19 paradas / 18 focáveis"
+    },
+    {
+      "name": "A /pedidos/PD-4578: Tab alcança menu, busca e conteúdo",
+      "pass": true,
+      "detail": "A|⌂Visão geral > BUTTON|◇Produtosfora do recorte > A|▣Fornecimentosperfil Fornecedor > A|▤Demandas > A|⇄Negociações > A|☰Pedidos"
+    },
+    {
+      "name": "A /fretes/solicitacoes: Tab percorre a página e volta ao início (sem armadilha)",
+      "pass": true,
+      "detail": "38 paradas / 34 focáveis"
+    },
+    {
+      "name": "A /fretes/solicitacoes: Tab alcança menu, busca e conteúdo",
+      "pass": true,
+      "detail": "A|⌂Visão geralperfil Comprador > BUTTON|◇Produtosfora do recorte > A|▣Fornecimentosperfil Fornecedor > A|▤Demandasperfil Comprador > A|⇄Negociaçõesperfil Comprador > A|☰Pedidosperfil Comprador"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084: Tab percorre a página e volta ao início (sem armadilha)",
+      "pass": true,
+      "detail": "22 paradas / 21 focáveis"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084: Tab alcança menu, busca e conteúdo",
+      "pass": true,
+      "detail": "A|⌂Visão geral > BUTTON|◇Produtosfora do recorte > A|▣Fornecimentosperfil Fornecedor > A|▤Demandas > A|⇄Negociações > A|☰Pedidos"
+    },
+    {
+      "name": "A Enter em link do menu navega",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B drawer Novo fornecimento: recebe foco, Escape fecha, foco volta ao gatilho",
+      "pass": true,
+      "detail": "{\"inD\":\"produto\",\"closed\":true,\"back\":\"btn-novo-for\"}"
+    },
+    {
+      "name": "B drawer com dados: Escape não descarta sem confirmação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B modal contraproposta: Espaço abre, foco inicial no campo, Escape fecha e devolve foco",
+      "pass": true,
+      "detail": "{\"inM\":\"valor\",\"back2\":\"btn-contra\",\"focoForaDoModal\":2}"
+    },
+    {
+      "name": "B gaveta de menu (390 px): recebe foco, Escape fecha e devolve foco",
+      "pass": true,
+      "detail": "{\"inSide\":true,\"back3\":\"menu-toggle\"}"
+    }
+  ],
+  "seqs": {
+    "/dashboard": [
+      "A|⌂Visão geral",
+      "BUTTON|◇Produtosfora do recorte",
+      "A|▣Fornecimentosperfil Fornecedor",
+      "A|▤Demandas",
+      "A|⇄Negociações",
+      "A|☰Pedidos",
+      "A|⛟Fretes",
+      "BUTTON|▦Empresasfora do recorte",
+      "A|+ Nova demanda",
+      "BUTTON|Ver todas as operações (indisponível)",
+      "BUTTON|Ver todas (indisponível)",
+      "DIV|Negociações recentes (rolagem horizontal",
+      "A|Abrir negociação NG-2048 (Soja em grão)",
+      "BUTTON|Abrir Fertilizante NPK: indisponível",
+      "BUTTON|Abrir Milho: indisponível",
+      "A|Abrir solicitações de frete",
+      "DIV|Cotações de frete (rolagem horizontal se",
+      "BUTTON|Ver todas (indisponível)",
+      "A|Nova proposta recebida na negociação de ",
+      "A|Atualização do pedido #4578 de AgroBrasi",
+      "BODY",
+      "A|Pular para o conteúdo",
+      "A|Portal B2B (demonstração) - Visão geral",
+      "INPUT#global-q|",
+      "BUTTON#btn-bell|Notificações (demonstrativo)",
+      "SELECT#perfil-select|Comprador Fornecedor Transportadora",
+      "BUTTON#btn-account|Conta demonstrativa de João Silva",
+      "BUTTON#btn-demo|Controles do demo"
+    ],
+    "/fornecimentos": [
+      "A|⌂Visão geralperfil Comprador",
+      "BUTTON|◇Produtosfora do recorte",
+      "A|▣Fornecimentos",
+      "A|▤Demandasperfil Comprador",
+      "A|⇄Negociaçõesperfil Comprador",
+      "A|☰Pedidosperfil Comprador",
+      "A|⛟Fretesperfil Transportadora",
+      "BUTTON|▦Empresasfora do recorte",
+      "BUTTON#btn-novo-for|+ Novo fornecimento",
+      "INPUT#for-q|q",
+      "SELECT#for-cat|Todas as categoriasGrãosInsumosSubprodut",
+      "SELECT#for-st|Todos os statusAtivoEm negociaçãoPausado",
+      "BUTTON#for-clear|Limpar filtros",
+      "DIV|Tabela de fornecimentos (rolagem horizon",
+      "BUTTON|Ações de Soja em grão (FOR-01)",
+      "BUTTON|Ações de Milho (FOR-02)",
+      "BUTTON|Ações de Fertilizante NPK (FOR-03)",
+      "BUTTON|Ações de Farelo de soja (FOR-04)",
+      "BUTTON|Ações de Ureia (FOR-05)",
+      "BUTTON|Ações de Trigo (FOR-06)",
+      "BUTTON|Ações de Óleo de soja (FOR-07)",
+      "BUTTON|Ações de Semente de milho (FOR-08)",
+      "BODY",
+      "A|Pular para o conteúdo",
+      "A|Portal B2B (demonstração) - Visão geral",
+      "INPUT#global-q|",
+      "BUTTON#btn-bell|Notificações (demonstrativo)",
+      "SELECT#perfil-select|Comprador Fornecedor Transportadora",
+      "BUTTON#btn-account|Conta demonstrativa de João Silva",
+      "BUTTON#btn-demo|Controles do demo"
+    ],
+    "/demandas/nova": [
+      "A|⌂Visão geral",
+      "BUTTON|◇Produtosfora do recorte",
+      "A|▣Fornecimentosperfil Fornecedor",
+      "A|▤Demandas",
+      "A|⇄Negociações",
+      "A|☰Pedidos",
+      "A|⛟Fretes",
+      "BUTTON|▦Empresasfora do recorte",
+      "A|← Voltar ao dashboard",
+      "INPUT#f-produto-k487|produto",
+      "INPUT#f-quantidade-fxra|quantidade",
+      "SELECT#f-unidade-3z98|Selecione…Tonelada (t)Quilograma (kg)Uni",
+      "INPUT#f-local-k2zr|local",
+      "INPUT#f-data-9rit|data",
+      "INPUT#f-data-9rit|data",
+      "INPUT#f-data-9rit|data",
+      "INPUT#f-data-9rit|data",
+      "INPUT|tipo",
+      "BUTTON|Salvar rascunho",
+      "BUTTON|Continuar",
+      "BODY",
+      "A|Pular para o conteúdo",
+      "A|Portal B2B (demonstração) - Visão geral",
+      "INPUT#global-q|",
+      "BUTTON#btn-bell|Notificações (demonstrativo)",
+      "SELECT#perfil-select|Comprador Fornecedor Transportadora",
+      "BUTTON#btn-account|Conta demonstrativa de João Silva",
+      "BUTTON#btn-demo|Controles do demo"
+    ],
+    "/negociacoes/NG-2048": [
+      "A|⌂Visão geral",
+      "BUTTON|◇Produtosfora do recorte",
+      "A|▣Fornecimentosperfil Fornecedor",
+      "A|▤Demandas",
+      "A|⇄Negociações",
+      "A|☰Pedidos",
+      "A|⛟Fretes",
+      "BUTTON|▦Empresasfora do recorte",
+      "SELECT#neg-sort|Valor total (menor primeiro)Valor total ",
+      "INPUT|proposta",
+      "BODY",
+      "A|Pular para o conteúdo",
+      "A|Portal B2B (demonstração) - Visão geral",
+      "INPUT#global-q|",
+      "BUTTON#btn-bell|Notificações (demonstrativo)",
+      "SELECT#perfil-select|Comprador Fornecedor Transportadora",
+      "BUTTON#btn-account|Conta demonstrativa de João Silva",
+      "BUTTON#btn-demo|Controles do demo"
+    ],
+    "/pedidos/PD-4578": [
+      "A|⌂Visão geral",
+      "BUTTON|◇Produtosfora do recorte",
+      "A|▣Fornecimentosperfil Fornecedor",
+      "A|▤Demandas",
+      "A|⇄Negociações",
+      "A|☰Pedidos",
+      "A|⛟Fretes",
+      "BUTTON|▦Empresasfora do recorte",
+      "BUTTON|Baixar pedido",
+      "BUTTON|Falar com fornecedor",
+      "DIV|Itens do pedido (rolagem horizontal se n",
+      "BODY",
+      "A|Pular para o conteúdo",
+      "A|Portal B2B (demonstração) - Visão geral",
+      "INPUT#global-q|",
+      "BUTTON#btn-bell|Notificações (demonstrativo)",
+      "SELECT#perfil-select|Comprador Fornecedor Transportadora",
+      "BUTTON#btn-account|Conta demonstrativa de João Silva",
+      "BUTTON#btn-demo|Controles do demo"
+    ],
+    "/fretes/solicitacoes": [
+      "A|⌂Visão geralperfil Comprador",
+      "BUTTON|◇Produtosfora do recorte",
+      "A|▣Fornecimentosperfil Fornecedor",
+      "A|▤Demandasperfil Comprador",
+      "A|⇄Negociaçõesperfil Comprador",
+      "A|☰Pedidosperfil Comprador",
+      "A|⛟Fretes",
+      "BUTTON|▦Empresasfora do recorte",
+      "INPUT#frt-o|origem",
+      "INPUT#frt-d|destino",
+      "INPUT#frt-c|carga",
+      "INPUT#frt-dt|data",
+      "INPUT#frt-dt|data",
+      "INPUT#frt-dt|data",
+      "INPUT#frt-dt|data",
+      "BUTTON|Buscar cargas",
+      "BUTTON#frt-clear|Limpar filtros",
+      "DIV|Tabela de cargas (rolagem horizontal se ",
+      "BUTTON|Selecionar carga FRT-12",
+      "BUTTON|Selecionar carga FRT-10",
+      "BUTTON|Selecionar carga FRT-11",
+      "BUTTON|Selecionar carga FRT-09",
+      "BUTTON|Selecionar carga FRT-08",
+      "BUTTON|Selecionar carga FRT-06",
+      "BUTTON|Selecionar carga FRT-07",
+      "BUTTON|Selecionar carga FRT-04",
+      "BUTTON|Selecionar carga FRT-05",
+      "BUTTON|Selecionar carga FRT-03",
+      "BUTTON|Selecionar carga FRT-02",
+      "BUTTON|Selecionar carga FRT-01",
+      "BODY",
+      "A|Pular para o conteúdo",
+      "A|Portal B2B (demonstração) - Visão geral",
+      "INPUT#global-q|",
+      "BUTTON#btn-bell|Notificações (demonstrativo)",
+      "SELECT#perfil-select|Comprador Fornecedor Transportadora",
+      "BUTTON#btn-account|Conta demonstrativa de João Silva",
+      "BUTTON#btn-demo|Controles do demo"
+    ],
+    "/fretes/entregas/FR-1084": [
+      "A|⌂Visão geral",
+      "BUTTON|◇Produtosfora do recorte",
+      "A|▣Fornecimentosperfil Fornecedor",
+      "A|▤Demandas",
+      "A|⇄Negociações",
+      "A|☰Pedidos",
+      "A|⛟Fretes",
+      "BUTTON|▦Empresasfora do recorte",
+      "A|← Voltar ao dashboard",
+      "BUTTON#btn-ocr|Reportar ocorrência",
+      "BUTTON|Ver aviso do documento CT-e demonstrativ",
+      "BUTTON|Ver aviso do documento Romaneio de carga",
+      "BUTTON|Ver aviso do documento Nota fiscal demon",
+      "BUTTON|Ver aviso do documento Comprovante de co",
+      "BODY",
+      "A|Pular para o conteúdo",
+      "A|Portal B2B (demonstração) - Visão geral",
+      "INPUT#global-q|",
+      "BUTTON#btn-bell|Notificações (demonstrativo)",
+      "SELECT#perfil-select|Comprador Fornecedor Transportadora",
+      "BUTTON#btn-account|Conta demonstrativa de João Silva",
+      "BUTTON#btn-demo|Controles do demo"
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "1440x900": {
+    "headers": [
+      "Produto",
+      "Categoria",
+      "Origem",
+      "Quantidade",
+      "Preço unitário",
+      "Status",
+      "Atualizado em",
+      "Ações"
+    ],
+    "rows": [
+      [
+        "Soja em grão",
+        "Grãos",
+        "Sorriso-MT",
+        "2.500 t",
+        "R$ 152,00/t",
+        "Ativo",
+        "14/04/2025",
+        "Ações"
+      ],
+      [
+        "Milho",
+        "Grãos",
+        "Rondonópolis-MT",
+        "1.200 t",
+        "R$ 78,50/t",
+        "Em negociação",
+        "13/04/2025",
+        "Ações"
+      ],
+      [
+        "Fertilizante NPK",
+        "Insumos",
+        "Uberlândia-MG",
+        "500 t",
+        "R$ 3.980,00/t",
+        "Ativo",
+        "12/04/2025",
+        "Ações"
+      ],
+      [
+        "Farelo de soja",
+        "Subprodutos",
+        "Santos-SP",
+        "800 t",
+        "R$ 1.420,00/t",
+        "Ativo",
+        "11/04/2025",
+        "Ações"
+      ],
+      [
+        "Ureia",
+        "Insumos",
+        "Paranaguá-PR",
+        "300 t",
+        "R$ 4.250,00/t",
+        "Pausado",
+        "10/04/2025",
+        "Ações"
+      ],
+      [
+        "Trigo",
+        "Grãos",
+        "Cascavel-PR",
+        "1.000 t",
+        "R$ 92,00/t",
+        "Ativo",
+        "09/04/2025",
+        "Ações"
+      ],
+      [
+        "Óleo de soja",
+        "Subprodutos",
+        "Rio Grande-RS",
+        "400 t",
+        "R$ 5.600,00/t",
+        "Em negociação",
+        "08/04/2025",
+        "Ações"
+      ],
+      [
+        "Semente de milho",
+        "Insumos",
+        "Londrina-PR",
+        "200 t",
+        "R$ 2.300,00/t",
+        "Ativo",
+        "07/04/2025",
+        "Ações"
+      ]
+    ],
+    "clip": [],
+    "acoes": [
+      "Ações de Soja em grão (FOR-01)",
+      "Ações de Milho (FOR-02)",
+      "Ações de Fertilizante NPK (FOR-03)",
+      "Ações de Farelo de soja (FOR-04)",
+      "Ações de Ureia (FOR-05)",
+      "Ações de Trigo (FOR-06)",
+      "Ações de Óleo de soja (FOR-07)",
+      "Ações de Semente de milho (FOR-08)"
+    ],
+    "scrollRegion": {
+      "role": "region",
+      "label": "Tabela de fornecimentos (rolagem horizontal se necessário)",
+      "tabindex": "0",
+      "sw": 1108,
+      "cw": 1108
+    },
+    "docOverflow": false
+  },
+  "390x844": {
+    "headers": [
+      "Produto",
+      "Categoria",
+      "Origem",
+      "Quantidade",
+      "Preço unitário",
+      "Status",
+      "Atualizado em",
+      "Ações"
+    ],
+    "rows": [
+      [
+        "Soja em grão",
+        "Grãos",
+        "Sorriso-MT",
+        "2.500 t",
+        "R$ 152,00/t",
+        "Ativo",
+        "14/04/2025",
+        "Ações"
+      ],
+      [
+        "Milho",
+        "Grãos",
+        "Rondonópolis-MT",
+        "1.200 t",
+        "R$ 78,50/t",
+        "Em negociação",
+        "13/04/2025",
+        "Ações"
+      ],
+      [
+        "Fertilizante NPK",
+        "Insumos",
+        "Uberlândia-MG",
+        "500 t",
+        "R$ 3.980,00/t",
+        "Ativo",
+        "12/04/2025",
+        "Ações"
+      ],
+      [
+        "Farelo de soja",
+        "Subprodutos",
+        "Santos-SP",
+        "800 t",
+        "R$ 1.420,00/t",
+        "Ativo",
+        "11/04/2025",
+        "Ações"
+      ],
+      [
+        "Ureia",
+        "Insumos",
+        "Paranaguá-PR",
+        "300 t",
+        "R$ 4.250,00/t",
+        "Pausado",
+        "10/04/2025",
+        "Ações"
+      ],
+      [
+        "Trigo",
+        "Grãos",
+        "Cascavel-PR",
+        "1.000 t",
+        "R$ 92,00/t",
+        "Ativo",
+        "09/04/2025",
+        "Ações"
+      ],
+      [
+        "Óleo de soja",
+        "Subprodutos",
+        "Rio Grande-RS",
+        "400 t",
+        "R$ 5.600,00/t",
+        "Em negociação",
+        "08/04/2025",
+        "Ações"
+      ],
+      [
+        "Semente de milho",
+        "Insumos",
+        "Londrina-PR",
+        "200 t",
+        "R$ 2.300,00/t",
+        "Ativo",
+        "07/04/2025",
+        "Ações"
+      ]
+    ],
+    "clip": [],
+    "acoes": [
+      "Ações de Soja em grão (FOR-01)",
+      "Ações de Milho (FOR-02)",
+      "Ações de Fertilizante NPK (FOR-03)",
+      "Ações de Farelo de soja (FOR-04)",
+      "Ações de Ureia (FOR-05)",
+      "Ações de Trigo (FOR-06)",
+      "Ações de Óleo de soja (FOR-07)",
+      "Ações de Semente de milho (FOR-08)"
+    ],
+    "scrollRegion": {
+      "role": "region",
+      "label": "Tabela de fornecimentos (rolagem horizontal se necessário)",
+      "tabindex": "0",
+      "sw": 864,
+      "cw": 322
+    },
+    "docOverflow": false
+  }
+}

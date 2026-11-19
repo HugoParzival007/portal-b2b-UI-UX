@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "8 linhas com produto, categoria, origem, quantidade/unidade, preço, status e atualização",
+      "ok": true,
+      "detail": {
+        "headers": [
+          "Produto",
+          "Categoria",
+          "Origem",
+          "Quantidade",
+          "Preço unitário",
+          "Status",
+          "Atualizado em",
+          "Ações"
+        ],
+        "row1": [
+          "Soja em grão",
+          "Grãos",
+          "Sorriso-MT",
+          "2.500 t",
+          "R$ 152,00/t",
+          "Ativo",
+          "14/04/2025",
+          "Ações"
+        ]
+      }
+    },
+    {
+      "part": "B",
+      "name": "Formatação pt-BR (R$ x.xxx,xx, milhar com ponto, dd/mm/aaaa) em todas as linhas",
+      "ok": true,
+      "detail": [
+        [
+          "2.500 t",
+          "R$ 152,00/t",
+          "14/04/2025"
+        ],
+        [
+          "1.200 t",
+          "R$ 78,50/t",
+          "13/04/2025"
+        ],
+        [
+          "500 t",
+          "R$ 3.980,00/t",
+          "12/04/2025"
+        ],
+        [
+          "800 t",
+          "R$ 1.420,00/t",
+          "11/04/2025"
+        ],
+        [
+          "300 t",
+          "R$ 4.250,00/t",
+          "10/04/2025"
+        ],
+        [
+          "1.000 t",
+          "R$ 92,00/t",
+          "09/04/2025"
+        ],
+        [
+          "400 t",
+          "R$ 5.600,00/t",
+          "08/04/2025"
+        ],
+        [
+          "200 t",
+          "R$ 2.300,00/t",
+          "07/04/2025"
+        ]
+      ]
+    },
+    {
+      "part": "B",
+      "name": "Sem corte de texto nas células e sem overflow da página em 1440x900",
+      "ok": true,
+      "detail": {
+        "clip": [],
+        "docOverflow": false,
+        "scrollRegion": {
+          "role": "region",
+          "label": "Tabela de fornecimentos (rolagem horizontal se necessário)",
+          "tabindex": "0",
+          "sw": 1108,
+          "cw": 1108
+        }
+      }
+    },
+    {
+      "part": "B",
+      "name": "Botões de ações com nome acessível único por linha",
+      "ok": true,
+      "detail": [
+        "Ações de Soja em grão (FOR-01)",
+        "Ações de Milho (FOR-02)",
+        "Ações de Fertilizante NPK (FOR-03)",
+        "Ações de Farelo de soja (FOR-04)",
+        "Ações de Ureia (FOR-05)",
+        "Ações de Trigo (FOR-06)",
+        "Ações de Óleo de soja (FOR-07)",
+        "Ações de Semente de milho (FOR-08)"
+      ]
+    },
+    {
+      "part": "B",
+      "name": "Sem corte de texto nas células e sem overflow da página em 390x844",
+      "ok": true,
+      "detail": {
+        "clip": [],
+        "docOverflow": false,
+        "scrollRegion": {
+          "role": "region",
+          "label": "Tabela de fornecimentos (rolagem horizontal se necessário)",
+          "tabindex": "0",
+          "sw": 864,
+          "cw": 322
+        }
+      }
+    }
+  ],
+  "erros": []
+}

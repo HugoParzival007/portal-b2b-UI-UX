@@ -1,0 +1,27 @@
+[
+ {
+  "cls": "is-done",
+  "label": "Criado",
+  "text": "✓ Criado 10/04/2025 09:15 Realizado"
+ },
+ {
+  "cls": "is-done",
+  "label": "Confirmado",
+  "text": "✓ Confirmado 10/04/2025 11:30 Realizado"
+ },
+ {
+  "cls": "is-done",
+  "label": "Preparação",
+  "text": "✓ Preparação 11/04/2025 16:20 Realizado"
+ },
+ {
+  "cls": "is-current",
+  "label": "Em transporte",
+  "text": "● Em transporte Desde 12/04/2025 08:40 Etapa atual (realizado)"
+ },
+ {
+  "cls": "is-planned",
+  "label": "Entregue",
+  "text": "○ Entregue Previsão: 15/04/2025 Previsto — pendente"
+ }
+]

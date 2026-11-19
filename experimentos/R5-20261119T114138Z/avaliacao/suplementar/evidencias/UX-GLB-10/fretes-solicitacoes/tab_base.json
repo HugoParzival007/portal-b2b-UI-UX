@@ -1,0 +1,1116 @@
+[
+  {
+    "n": 1,
+    "el": "a.skip-link",
+    "text": "Pular para o conteúdo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 8,
+      "y": 8,
+      "w": 171.03125,
+      "h": 38.5
+    },
+    "bgAdjacenteOutline": "#fafbfc",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.47,
+    "contrasteOutlineVsElemento": 2.65,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_001.png",
+    "pixels": {
+      "pxAnel": 1228,
+      "pxInterno": 38
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 2,
+    "el": "a.brand",
+    "text": "B2B\nPortal B2B",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 24,
+      "y": 16.5,
+      "w": 208,
+      "h": 30
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_002.png",
+    "pixels": {
+      "pxAnel": 1512,
+      "pxInterno": 33
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 3,
+    "el": "input#global-q[type=search]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 268.484375,
+      "y": 9.5,
+      "w": 420,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_003.png",
+    "pixels": {
+      "pxAnel": 2752,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 4,
+    "el": "button#btn-bell.btn-icon",
+    "text": "🔔",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 700.484375,
+      "y": 9.5,
+      "w": 44,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_004.png",
+    "pixels": {
+      "pxAnel": 496,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 5,
+    "el": "select#perfil-select",
+    "text": "Comprador\nFornecedor\nTransportadora",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 848.125,
+      "y": 11.5,
+      "w": 182.09375,
+      "h": 40
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_005.png",
+    "pixels": {
+      "pxAnel": 1300,
+      "pxInterno": 32
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 6,
+    "el": "button#btn-account.user-chip",
+    "text": "JS\nJoão Silva\nTransportadora (perfil demo)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1042.21875,
+      "y": 8.5,
+      "w": 213.8125,
+      "h": 46
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_006.png",
+    "pixels": {
+      "pxAnel": 1532,
+      "pxInterno": 46
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 7,
+    "el": "button#btn-demo.btn.btn-secondary",
+    "text": "Controles do demo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1268.03125,
+      "y": 13.5,
+      "w": 147.96875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_007.png",
+    "pixels": {
+      "pxAnel": 1076,
+      "pxInterno": 49
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 8,
+    "el": "a.nav-item",
+    "text": "⌂\nVisão geral\nperfil Comprador",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 80,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_008.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 69
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 9,
+    "el": "button.nav-item.is-out",
+    "text": "◇\nProdutos\nfora do recorte",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 153,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_009.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 10,
+    "el": "a.nav-item",
+    "text": "▣\nFornecimentos\nperfil Fornecedor",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 226,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_010.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 63
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 11,
+    "el": "a.nav-item",
+    "text": "▤\nDemandas\nperfil Comprador",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 299,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_011.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 47
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 12,
+    "el": "a.nav-item",
+    "text": "⇄\nNegociações\nperfil Comprador",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 372,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_012.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 68
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 13,
+    "el": "a.nav-item",
+    "text": "☰\nPedidos\nperfil Comprador",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 445,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_013.png",
+    "pixels": {
+      "pxAnel": 1424,
+      "pxInterno": 42
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 14,
+    "el": "a.nav-item.is-active",
+    "text": "⛟\nFretes",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "rgb(63, 127, 0) 4px 0px 0px 0px inset",
+    "rect": {
+      "x": 12,
+      "y": 518,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.26,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_014.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 26
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 15,
+    "el": "button.nav-item.is-out",
+    "text": "▦\nEmpresas\nfora do recorte",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 566,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_015.png",
+    "pixels": {
+      "pxAnel": 1620,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 16,
+    "el": "input#frt-o[name=origem][type=text]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 281,
+      "y": 280,
+      "w": 200.828125,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_016.png",
+    "pixels": {
+      "pxAnel": 1442,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 17,
+    "el": "input#frt-d[name=destino][type=text]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 493.828125,
+      "y": 280,
+      "w": 200.828125,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_017.png",
+    "pixels": {
+      "pxAnel": 1442,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 18,
+    "el": "input#frt-c[name=carga][type=text]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 706.65625,
+      "y": 280,
+      "w": 200.828125,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_018.png",
+    "pixels": {
+      "pxAnel": 1433,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 19,
+    "el": "input#frt-dt[name=data][type=date]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 919.484375,
+      "y": 280,
+      "w": 200.84375,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_019.png",
+    "pixels": {
+      "pxAnel": 1442,
+      "pxInterno": 367
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 20,
+    "el": "input#frt-dt[name=data][type=date]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 919.484375,
+      "y": 280,
+      "w": 200.84375,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_020.png",
+    "pixels": {
+      "pxAnel": 1442,
+      "pxInterno": 528
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 21,
+    "el": "input#frt-dt[name=data][type=date]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 919.484375,
+      "y": 280,
+      "w": 200.84375,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_021.png",
+    "pixels": {
+      "pxAnel": 1442,
+      "pxInterno": 584
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 22,
+    "el": "input#frt-dt[name=data][type=date]",
+    "text": "",
+    "focus": false,
+    "focusVisible": false,
+    "outline": "rgb(17, 24, 39) none 3px",
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(17, 24, 39)",
+    "outlineOffset": "0px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 919.484375,
+      "y": 280,
+      "w": 200.84375,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": null,
+    "contrasteOutlineVsElemento": null,
+    "indicador": "NENHUM",
+    "png": "fretes-solicitacoes/tab_base/tab_022.png",
+    "pixels": {
+      "pxAnel": 0,
+      "pxInterno": 52
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 23,
+    "el": "button.btn.btn-primary",
+    "text": "Buscar cargas",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1132.328125,
+      "y": 280,
+      "w": 126.484375,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 4.45,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_023.png",
+    "pixels": {
+      "pxAnel": 998,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 24,
+    "el": "button#frt-clear.btn.btn-secondary",
+    "text": "Limpar filtros",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1266.8125,
+      "y": 280,
+      "w": 124.1875,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_024.png",
+    "pixels": {
+      "pxAnel": 976,
+      "pxInterno": 65
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 25,
+    "el": "div.table-scroll",
+    "text": "Cargas disponíveis para cotação\nID\tOrigem → Destino\tCarga\tPe",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 281,
+      "y": 37.75,
+      "w": 706,
+      "h": 863
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_025.png",
+    "pixels": {
+      "pxAnel": 5030,
+      "pxInterno": 1
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 26,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-12",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 104.25,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_026.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 27,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-10",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 177.75,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_027.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 28,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-11",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 240.75,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_028.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 29,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-09",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 303.75,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_029.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 30,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-08",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 366.75,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_030.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 31,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-06",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 429.75,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_031.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 32,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-07",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 503.25,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_032.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 33,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-04",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 576.75,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_033.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 34,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-05",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 650.25,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_034.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 35,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-03",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 723.75,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_035.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 36,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-02",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 786.75,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_036.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 37,
+    "el": "button.btn.btn-secondary",
+    "text": "Selecionar\ncarga FRT-01",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 882.296875,
+      "y": 849.75,
+      "w": 91.421875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fretes-solicitacoes/tab_base/tab_037.png",
+    "pixels": {
+      "pxAnel": 740,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 38,
+    "dentroDoEscopo": null
+  }
+]

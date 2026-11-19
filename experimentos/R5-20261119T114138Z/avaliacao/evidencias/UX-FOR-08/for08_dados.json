@@ -1,0 +1,30 @@
+{
+  "p1": {
+    "count": "Mostrando 1–10 de 12 fornecimentos.",
+    "rows": 10,
+    "pag": "Anterior Página 1 de 2 Próxima",
+    "prevDis": true,
+    "nextDis": false
+  },
+  "p2": {
+    "count": "Mostrando 11–12 de 12 fornecimentos.",
+    "rows": 2,
+    "pag": "Anterior Página 2 de 2 Próxima",
+    "prevDis": false,
+    "nextDis": true
+  },
+  "pf": {
+    "count": "Mostrando 1–5 de 5 fornecimentos.",
+    "rows": 5,
+    "pag": "Anterior Página 1 de 1 Próxima",
+    "prevDis": true,
+    "nextDis": true
+  },
+  "pa": {
+    "count": "Mostrando 1–8 de 8 fornecimentos.",
+    "rows": 8,
+    "pag": "Anterior Página 1 de 1 Próxima",
+    "prevDis": true,
+    "nextDis": true
+  }
+}

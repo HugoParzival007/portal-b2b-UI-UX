@@ -1,0 +1,246 @@
+[
+  {
+    "n": 1,
+    "el": "select#f-categoria-xzol[name=categoria]",
+    "text": "Grãos\nInsumos\nSubprodutos",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1004,
+      "y": 367,
+      "w": 412,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_drawer_erros/tab_001.png",
+    "pixels": {
+      "pxAnel": 2699,
+      "pxInterno": 34
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 2,
+    "el": "input#f-quantidade-8mip[name=quantidade][type=text]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1004,
+      "y": 491,
+      "w": 200,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_drawer_erros/tab_002.png",
+    "pixels": {
+      "pxAnel": 1427,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 3,
+    "el": "select#f-unidade-9cii[name=unidade]",
+    "text": "Tonelada (t)\nQuilograma (kg)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1216,
+      "y": 448,
+      "w": 200,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_drawer_erros/tab_003.png",
+    "pixels": {
+      "pxAnel": 1427,
+      "pxInterno": 67
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 4,
+    "el": "input#f-preco-isqu[name=preco][type=text]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1004,
+      "y": 620.5,
+      "w": 412,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_drawer_erros/tab_004.png",
+    "pixels": {
+      "pxAnel": 2699,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 5,
+    "el": "input#f-origem-fcdo[name=origem][type=text]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1004,
+      "y": 726.5,
+      "w": 412,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_drawer_erros/tab_005.png",
+    "pixels": {
+      "pxAnel": 2699,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 6,
+    "el": "select#f-status-hylc[name=status]",
+    "text": "Ativo\nEm negociação\nPausado",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1004,
+      "y": 832.5,
+      "w": 412,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_drawer_erros/tab_006.png",
+    "pixels": {
+      "pxAnel": 1471,
+      "pxInterno": 36
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 7,
+    "el": "button.btn.btn-secondary",
+    "text": "Cancelar",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1004,
+      "y": 844,
+      "w": 92.234375,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_drawer_erros/tab_007.png",
+    "pixels": {
+      "pxAnel": 784,
+      "pxInterno": 39
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 8,
+    "el": "button.btn.btn-primary",
+    "text": "Publicar fornecimento",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1104.234375,
+      "y": 844,
+      "w": 184.625,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 4.45,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_drawer_erros/tab_008.png",
+    "pixels": {
+      "pxAnel": 1346,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 9,
+    "dentroDoEscopo": false
+  }
+]

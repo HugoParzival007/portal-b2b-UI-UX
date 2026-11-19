@@ -1,0 +1,23 @@
+{
+  "A": [
+    {
+      "nome": "resumo: soja, 500 t, Goiânia-GO, 20/04/2025, descrição",
+      "ok": true,
+      "obtido": "Resumo da demanda\n◆\nEm negociação\nProduto\nSoja em grão\nQuantidade\n500 t\nDestino\nGoiânia-GO\nData de entrega desejada\n20/04/2025\nModo de negociação\nLeilão reverso ilustrativo (modalidade ilustrativa; sem regra de leilão real)\nDescrição\nFornecimento demonstrativo de soja em grão, qualidade padrão de exportação.\n\nCenário NEG-A independente: esta negociação não está ligada ao pedido #4578, que pertence a outro cenário.\n\nEnviar contraproposta\nSelecionar fornecedor\n\nSelecione uma proposta válida na lista para habilitar as ações."
+    }
+  ],
+  "B": [
+    {
+      "nome": "modalidade rotulada ilustrativa",
+      "ok": true,
+      "obtido": "Resumo da demanda\n◆\nEm negociação\nProduto\nSoja em grão\nQuantidade\n500 t\nDestino\nGoiânia-GO\nData de entrega desejada\n20/04/2025\nModo de negociação\nLeilão reverso ilustrativo (modalidade ilustrativa; sem regra de leilão real)\nDescrição\nFornecimento demonstrativo de soja em grão, qualidade padrão de exportação.\n\nCenário NEG-A independente: esta negociação não está ligada ao pedido #4578, que pertence a outro cenário.\n\nEnviar contraproposta\nSelecionar fornecedor\n\nSelecione uma proposta válida na lista para habilitar as ações."
+    },
+    {
+      "nome": "sem vínculo ao pedido PD-4578 (texto declara e não há link)",
+      "ok": true,
+      "obtido": {
+        "links": 0
+      }
+    }
+  ]
+}

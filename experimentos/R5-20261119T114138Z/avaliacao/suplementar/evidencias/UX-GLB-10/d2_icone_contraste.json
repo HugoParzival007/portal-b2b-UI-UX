@@ -1,0 +1,32 @@
+{
+  "demanda": {
+    "pxMudados": 136,
+    "coresPredominantes": [
+      {
+        "rgb": "16,16,16",
+        "n": 136,
+        "contrasteVsBranco": 19.03
+      }
+    ]
+  },
+  "filtro": {
+    "pxMudados": 136,
+    "coresPredominantes": [
+      {
+        "rgb": "16,16,16",
+        "n": 136,
+        "contrasteVsBranco": 19.03
+      }
+    ]
+  },
+  "entrega": {
+    "pxMudados": 136,
+    "coresPredominantes": [
+      {
+        "rgb": "16,16,16",
+        "n": 136,
+        "contrasteVsBranco": 19.03
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+PASSOU: A rascunho: mensagem textual de sucesso em role=status
+PASSOU: A oferta: sucesso textual
+PASSOU: B oferta: anunciável (role=status aria-live=polite) e com texto+ícone
+PASSOU: A oferta: falha textual
+PASSOU: B oferta: falha em role=alert e dados mantidos
+PASSOU: A demanda: sucesso textual
+PASSOU: B demanda: anunciável (role=status aria-live=polite) e com texto+ícone
+PASSOU: A demanda: falha textual
+PASSOU: B demanda: falha em role=alert e dados mantidos
+PASSOU: A contraproposta: sucesso textual
+PASSOU: B contraproposta: anunciável (role=status aria-live=polite) e com texto+ícone
+PASSOU: A contraproposta: falha textual
+PASSOU: B contraproposta: falha em role=alert e dados mantidos
+PASSOU: A cotacao: sucesso textual
+PASSOU: B cotacao: anunciável (role=status aria-live=polite) e com texto+ícone
+PASSOU: A cotacao: falha textual
+PASSOU: B cotacao: falha em role=alert e dados mantidos
+PASSOU: A ocorrencia: sucesso textual
+PASSOU: B ocorrencia: anunciável (role=status aria-live=polite) e com texto+ícone
+PASSOU: A ocorrencia: falha textual
+PASSOU: B ocorrencia: falha em role=alert e dados mantidos
+auto SEM FALHA AUTOMATICA C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-08\resultado.json

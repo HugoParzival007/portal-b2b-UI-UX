@@ -1,0 +1,70 @@
+{
+  "k0": [
+    {
+      "t": "Ofertas ativas",
+      "v": "5"
+    },
+    {
+      "t": "Estoque disponível",
+      "v": "6.900 t"
+    },
+    {
+      "t": "Em negociação",
+      "v": "2"
+    },
+    {
+      "t": "Baixo estoque",
+      "v": "3"
+    }
+  ],
+  "k1": [
+    {
+      "t": "Ofertas ativas",
+      "v": "6"
+    },
+    {
+      "t": "Estoque disponível",
+      "v": "6.902 t"
+    },
+    {
+      "t": "Em negociação",
+      "v": "2"
+    },
+    {
+      "t": "Baixo estoque",
+      "v": "4"
+    }
+  ],
+  "k2": [
+    {
+      "t": "Ofertas ativas",
+      "v": "5"
+    },
+    {
+      "t": "Estoque disponível",
+      "v": "6.900 t"
+    },
+    {
+      "t": "Em negociação",
+      "v": "2"
+    },
+    {
+      "t": "Baixo estoque",
+      "v": "3"
+    }
+  ],
+  "novo": [
+    "Soja em grão Novo (demo)",
+    "Grãos",
+    "Sorriso-MT",
+    "2 t",
+    "R$ 150,00/t",
+    "Ativo",
+    "14/04/2025",
+    "Ações"
+  ],
+  "msg": "✓ Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.",
+  "drawer": 0,
+  "totVolta": 9,
+  "totReset": 8
+}

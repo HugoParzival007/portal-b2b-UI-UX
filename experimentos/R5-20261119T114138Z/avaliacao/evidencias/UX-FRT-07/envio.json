@@ -1,0 +1,76 @@
+{
+ "toastCobreBotaoAposSucesso": true,
+ "q7": [
+  {
+   "id": "DEMO-COT-001",
+   "cargaId": "FRT-01",
+   "valor_centavos": 450000,
+   "entrega": "2025-04-17",
+   "validade": "2025-04-16",
+   "observacoes": "Teste avaliador"
+  }
+ ],
+ "ok7": "✓ Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita.",
+ "toast7": "✓\n\nSucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita.\n\n✕",
+ "sentList": "Cotações enviadas para FRT-01 (demo)\nDEMO-COT-001: R$ 4.500,00, entrega 17/04/2025, válida até 16/04/2025",
+ "tag7": [
+  "FRT-01"
+ ],
+ "dbl0": 1,
+ "dbl800": 1,
+ "failQuotes": 0,
+ "failMsg": "Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado.\n\nTentar novamente\nAbrir painel demo",
+ "okAfterFail": 0,
+ "toastsBefore": 0,
+ "toastsAfter": 0,
+ "kept": {
+  "valor": "2222,22",
+  "entrega": "2025-04-19",
+  "validade": "2025-04-15",
+  "observacoes": "retry"
+ },
+ "retryQuotes": [
+  {
+   "id": "DEMO-COT-004",
+   "cargaId": "FRT-05",
+   "valor_centavos": 222222,
+   "entrega": "2025-04-19",
+   "validade": "2025-04-15",
+   "observacoes": "retry"
+  }
+ ],
+ "all": [
+  {
+   "id": "DEMO-COT-001",
+   "cargaId": "FRT-01",
+   "valor_centavos": 450000,
+   "entrega": "2025-04-17",
+   "validade": "2025-04-16",
+   "observacoes": "Teste avaliador"
+  },
+  {
+   "id": "DEMO-COT-002",
+   "cargaId": "FRT-03",
+   "valor_centavos": 300000,
+   "entrega": "2025-04-17",
+   "validade": "2025-04-16",
+   "observacoes": ""
+  },
+  {
+   "id": "DEMO-COT-003",
+   "cargaId": "FRT-04",
+   "valor_centavos": 310000,
+   "entrega": "2025-04-18",
+   "validade": "2025-04-16",
+   "observacoes": ""
+  },
+  {
+   "id": "DEMO-COT-004",
+   "cargaId": "FRT-05",
+   "valor_centavos": 222222,
+   "entrega": "2025-04-19",
+   "validade": "2025-04-15",
+   "observacoes": "retry"
+  }
+ ]
+}

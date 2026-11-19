@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "H1 \"Visão geral\" e lead em 1440x900",
+      "ok": true,
+      "detail": {
+        "h1": "Visão geral",
+        "lead": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período abril/2025."
+      }
+    },
+    {
+      "part": "B",
+      "name": "1 H1, sem corte e sem overflow horizontal em 1440x900",
+      "ok": true,
+      "detail": {
+        "h1count": 1,
+        "clip": false,
+        "overflowX": false
+      }
+    },
+    {
+      "part": "A",
+      "name": "H1 \"Visão geral\" e lead em 768x1024",
+      "ok": true,
+      "detail": {
+        "h1": "Visão geral",
+        "lead": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período abril/2025."
+      }
+    },
+    {
+      "part": "B",
+      "name": "1 H1, sem corte e sem overflow horizontal em 768x1024",
+      "ok": true,
+      "detail": {
+        "h1count": 1,
+        "clip": false,
+        "overflowX": false
+      }
+    },
+    {
+      "part": "A",
+      "name": "H1 \"Visão geral\" e lead em 390x844",
+      "ok": true,
+      "detail": {
+        "h1": "Visão geral",
+        "lead": "Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período abril/2025."
+      }
+    },
+    {
+      "part": "B",
+      "name": "1 H1, sem corte e sem overflow horizontal em 390x844",
+      "ok": true,
+      "detail": {
+        "h1count": 1,
+        "clip": false,
+        "overflowX": false
+      }
+    }
+  ],
+  "erros": []
+}

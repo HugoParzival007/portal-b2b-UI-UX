@@ -1,0 +1,113 @@
+{
+  "id": "UX-GLB-08",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T17:37:25.661Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A rascunho: mensagem textual de sucesso em role=status",
+      "pass": true,
+      "detail": "{\"role\":\"status\",\"t\":\"✓ Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga).\"}"
+    },
+    {
+      "name": "A oferta: sucesso textual",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.✕"
+    },
+    {
+      "name": "B oferta: anunciável (role=status aria-live=polite) e com texto+ícone",
+      "pass": true,
+      "detail": "{\"role\":\"status\",\"live\":\"polite\",\"text\":\"✓Sucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.✕\",\"icon\":\"✓\"}"
+    },
+    {
+      "name": "A oferta: falha textual",
+      "pass": true,
+      "detail": "Erro: A publicação do fornecimento não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B oferta: falha em role=alert e dados mantidos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A demanda: sucesso textual",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Demanda DEMO-DEM-001 publicada em demonstração. Nenhum fornecedor real foi acionado.✕"
+    },
+    {
+      "name": "B demanda: anunciável (role=status aria-live=polite) e com texto+ícone",
+      "pass": true,
+      "detail": "{\"role\":\"status\",\"live\":\"polite\",\"text\":\"✓Sucesso (demo): Demanda DEMO-DEM-001 publicada em demonstração. Nenhum fornecedor real foi acionado.✕\",\"icon\":\"✓\"}"
+    },
+    {
+      "name": "A demanda: falha textual",
+      "pass": true,
+      "detail": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B demanda: falha em role=alert e dados mantidos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A contraproposta: sucesso textual",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Contraproposta DEMO-CTP-001 registrada em demonstração para AgroBrasil. Nada foi enviado ao fornecedor.✕"
+    },
+    {
+      "name": "B contraproposta: anunciável (role=status aria-live=polite) e com texto+ícone",
+      "pass": true,
+      "detail": "{\"role\":\"status\",\"live\":\"polite\",\"text\":\"✓Sucesso (demo): Contraproposta DEMO-CTP-001 registrada em demonstração para AgroBrasil. Nada foi enviado ao fornecedor.✕\",\"icon\":\"✓\"}"
+    },
+    {
+      "name": "A contraproposta: falha textual",
+      "pass": true,
+      "detail": "Erro: O envio da contraproposta não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B contraproposta: falha em role=alert e dados mantidos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A cotacao: sucesso textual",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-12. Nenhuma contratação real foi feita.✕"
+    },
+    {
+      "name": "B cotacao: anunciável (role=status aria-live=polite) e com texto+ícone",
+      "pass": true,
+      "detail": "{\"role\":\"status\",\"live\":\"polite\",\"text\":\"✓Sucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-12. Nenhuma contratação real foi feita.✕\",\"icon\":\"✓\"}"
+    },
+    {
+      "name": "A cotacao: falha textual",
+      "pass": true,
+      "detail": "Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B cotacao: falha em role=alert e dados mantidos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A ocorrencia: sucesso textual",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento externo foi acionado.✕"
+    },
+    {
+      "name": "B ocorrencia: anunciável (role=status aria-live=polite) e com texto+ícone",
+      "pass": true,
+      "detail": "{\"role\":\"status\",\"live\":\"polite\",\"text\":\"✓Sucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento externo foi acionado.✕\",\"icon\":\"✓\"}"
+    },
+    {
+      "name": "A ocorrencia: falha textual",
+      "pass": true,
+      "detail": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B ocorrencia: falha em role=alert e dados mantidos",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

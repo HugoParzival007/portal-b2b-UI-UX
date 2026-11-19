@@ -1,0 +1,816 @@
+[
+  {
+    "n": 1,
+    "el": "a.skip-link",
+    "text": "Pular para o conteúdo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 8,
+      "y": 8,
+      "w": 171.03125,
+      "h": 38.5
+    },
+    "bgAdjacenteOutline": "#fafbfc",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.47,
+    "contrasteOutlineVsElemento": 2.65,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_001.png",
+    "pixels": {
+      "pxAnel": 1228,
+      "pxInterno": 38
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 2,
+    "el": "a.brand",
+    "text": "B2B\nPortal B2B",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 24,
+      "y": 16.5,
+      "w": 208,
+      "h": 30
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_002.png",
+    "pixels": {
+      "pxAnel": 1512,
+      "pxInterno": 33
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 3,
+    "el": "input#global-q[type=search]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 288.296875,
+      "y": 9.5,
+      "w": 420,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_003.png",
+    "pixels": {
+      "pxAnel": 2752,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 4,
+    "el": "button#btn-bell.btn-icon",
+    "text": "🔔",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 720.296875,
+      "y": 9.5,
+      "w": 44,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_004.png",
+    "pixels": {
+      "pxAnel": 496,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 5,
+    "el": "select#perfil-select",
+    "text": "Comprador\nFornecedor\nTransportadora",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 867.9375,
+      "y": 11.5,
+      "w": 182.09375,
+      "h": 40
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_005.png",
+    "pixels": {
+      "pxAnel": 1300,
+      "pxInterno": 57
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 6,
+    "el": "button#btn-account.user-chip",
+    "text": "JS\nJoão Silva\nComprador (perfil demo)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1062.03125,
+      "y": 8.5,
+      "w": 194,
+      "h": 46
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_006.png",
+    "pixels": {
+      "pxAnel": 1408,
+      "pxInterno": 42
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 7,
+    "el": "button#btn-demo.btn.btn-secondary",
+    "text": "Controles do demo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1268.03125,
+      "y": 13.5,
+      "w": 147.96875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_007.png",
+    "pixels": {
+      "pxAnel": 1076,
+      "pxInterno": 49
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 8,
+    "el": "a.nav-item.is-active",
+    "text": "⌂\nVisão geral",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "rgb(63, 127, 0) 4px 0px 0px 0px inset",
+    "rect": {
+      "x": 12,
+      "y": 80,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.26,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_008.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 36
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 9,
+    "el": "button.nav-item.is-out",
+    "text": "◇\nProdutos\nfora do recorte",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 128,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_009.png",
+    "pixels": {
+      "pxAnel": 1620,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 10,
+    "el": "a.nav-item",
+    "text": "▣\nFornecimentos\nperfil Fornecedor",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 201,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_010.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 63
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 11,
+    "el": "a.nav-item",
+    "text": "▤\nDemandas",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 274,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_011.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 47
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 12,
+    "el": "a.nav-item",
+    "text": "⇄\nNegociações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 322,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_012.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 68
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 13,
+    "el": "a.nav-item",
+    "text": "☰\nPedidos",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 370,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_013.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 42
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 14,
+    "el": "a.nav-item",
+    "text": "⛟\nFretes",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 418,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_014.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 30
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 15,
+    "el": "button.nav-item.is-out",
+    "text": "▦\nEmpresas\nfora do recorte",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 466,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_015.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 16,
+    "el": "a.btn.btn-primary",
+    "text": "+\nNova demanda",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1262.046875,
+      "y": 126,
+      "w": 153.953125,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#fafbfc",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.47,
+    "contrasteOutlineVsElemento": 4.45,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_016.png",
+    "pixels": {
+      "pxAnel": 1160,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 17,
+    "el": "button.btn-link.is-unavailable",
+    "text": "Ver todas as operações (indisponível)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1141.796875,
+      "y": 469.5,
+      "w": 249.203125,
+      "h": 34.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_017.png",
+    "pixels": {
+      "pxAnel": 1782,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 18,
+    "el": "button.btn-link.is-unavailable",
+    "text": "Ver todas (indisponível)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 714.328125,
+      "y": 741,
+      "w": 158.75,
+      "h": 34.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_018.png",
+    "pixels": {
+      "pxAnel": 1248,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 19,
+    "el": "div.table-scroll",
+    "text": "Amostra de 3 negociações recentes (não é o total dos indicad",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 281,
+      "y": 704.5,
+      "w": 592.078125,
+      "h": 196.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_019.png",
+    "pixels": {
+      "pxAnel": 2923,
+      "pxInterno": 5
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 20,
+    "el": "a",
+    "text": "Abrir",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 781.84375,
+      "y": 759.75,
+      "w": 30.390625,
+      "h": 19
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_020.png",
+    "pixels": {
+      "pxAnel": 378,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 21,
+    "el": "button.btn-link.is-unavailable",
+    "text": "Indisponível",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 781.84375,
+      "y": 802,
+      "w": 78.390625,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_021.png",
+    "pixels": {
+      "pxAnel": 750,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 22,
+    "el": "button.btn-link.is-unavailable",
+    "text": "Indisponível",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 781.84375,
+      "y": 856,
+      "w": 78.390625,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_022.png",
+    "pixels": {
+      "pxAnel": 750,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 23,
+    "el": "a.btn-link",
+    "text": "Abrir solicitações de frete",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1219.125,
+      "y": 662,
+      "w": 171.875,
+      "h": 34.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_023.png",
+    "pixels": {
+      "pxAnel": 1326,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 24,
+    "el": "div.table-scroll",
+    "text": "Amostra de cotações de frete\nOrigem\tDestino\tCarga\tMenor valo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 947.078125,
+      "y": 686.5,
+      "w": 443.921875,
+      "h": 214.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_024.png",
+    "pixels": {
+      "pxAnel": 2590,
+      "pxInterno": 2
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 25,
+    "el": "button.btn-link.is-unavailable",
+    "text": "Ver todas (indisponível)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1232.25,
+      "y": 579,
+      "w": 158.75,
+      "h": 34.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_025.png",
+    "pixels": {
+      "pxAnel": 1248,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 26,
+    "el": "a",
+    "text": "Nova proposta recebida na negociação de soja",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 947.078125,
+      "y": 629.5,
+      "w": 310.453125,
+      "h": 22.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_026.png",
+    "pixels": {
+      "pxAnel": 2082,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 27,
+    "el": "a",
+    "text": "Atualização do pedido #4578 de AgroBrasil",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 947.078125,
+      "y": 708.5,
+      "w": 286.296875,
+      "h": 22.5
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "dashboard/tab_base/tab_027.png",
+    "pixels": {
+      "pxAnel": 1932,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 28,
+    "dentroDoEscopo": null
+  }
+]

@@ -1,0 +1,31 @@
+[
+ {
+  "label": "Baixar pedido",
+  "dText": "Baixar pedido\nFechar\n\nDemonstração “Baixar pedido” é um recurso produtivo fora do recorte. Nenhum arquivo é baixado e nenhuma mensagem é enviada; nenhum contato externo é acionado.\n\nFechar",
+  "modal": true,
+  "ariaLabelledby": "dlg-y49xmf-t",
+  "hasClose": 2,
+  "closedEsc": true,
+  "focusEsc": "Baixar pedido",
+  "focusedInDlg": "Fechar",
+  "closedEnter": true,
+  "focusEnter": "Baixar pedido"
+ },
+ {
+  "label": "Falar com fornecedor",
+  "dText": "Falar com fornecedor\nFechar\n\nDemonstração “Falar com fornecedor” é um recurso produtivo fora do recorte. Nenhum arquivo é baixado e nenhuma mensagem é enviada; nenhum contato externo é acionado.\n\nFechar",
+  "modal": true,
+  "ariaLabelledby": "dlg-0xzhi3-t",
+  "hasClose": 2,
+  "closedEsc": true,
+  "focusEsc": "Falar com fornecedor",
+  "focusedInDlg": "Fechar",
+  "closedEnter": true,
+  "focusEnter": "Falar com fornecedor"
+ },
+ {
+  "externalRequests": [],
+  "downloads": [],
+  "pageErrors": []
+ }
+]

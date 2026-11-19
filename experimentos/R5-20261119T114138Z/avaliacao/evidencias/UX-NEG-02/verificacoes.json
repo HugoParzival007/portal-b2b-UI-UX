@@ -1,0 +1,89 @@
+{
+  "A": [
+    {
+      "nome": "três propostas",
+      "ok": true,
+      "obtido": 3
+    },
+    {
+      "nome": "AgroBrasil: reputação, total, unitário, prazo, origem, frete da fixture",
+      "ok": true,
+      "obtido": "Selecionar proposta de\nAgroBrasil\nPROP-1\n●\nProposta válida até 10/04/2025 12:18\n\n✔ Fornecedor verificado (dado fictício) · Reputação demo 4,8 ★ (124 avaliações fictícias)\n\nValor total\nR$ 2.450.000,00\nDestaque ilustrativo — não é recomendação automática\n500 t × R$ 4.900,00\nPreço unitário\nR$ 4.900,00 / t\nPrazo de entrega\n12 dias\nOrigem\nSorriso-MT\nFrete\nCIF (frete incluso no valor)"
+    },
+    {
+      "nome": "AgroBrasil: valores iguais à fixture",
+      "ok": true,
+      "obtido": {
+        "total": 2450000,
+        "unit": 4900
+      }
+    },
+    {
+      "nome": "CoopAgro: reputação, total, unitário, prazo, origem, frete da fixture",
+      "ok": true,
+      "obtido": "Selecionar proposta de\nCoopAgro\nPROP-2\n●\nProposta válida até 10/04/2025 12:18\n\nReputação demo 4,6 ★ (98 avaliações fictícias)\n\nValor total\nR$ 2.560.000,00\n500 t × R$ 5.120,00\nPreço unitário\nR$ 5.120,00 / t\nPrazo de entrega\n14 dias\nOrigem\nRondonópolis-MT\nFrete\nFOB (frete a combinar, não incluído)"
+    },
+    {
+      "nome": "CoopAgro: valores iguais à fixture",
+      "ok": true,
+      "obtido": {
+        "total": 2560000,
+        "unit": 5120
+      }
+    },
+    {
+      "nome": "CampoFértil: reputação, total, unitário, prazo, origem, frete da fixture",
+      "ok": true,
+      "obtido": "Selecionar proposta de\nCampoFértil\nPROP-3\n●\nProposta válida até 10/04/2025 12:18\n\nReputação demo 4,4 ★ (76 avaliações fictícias)\n\nValor total\nR$ 2.710.000,00\n500 t × R$ 5.420,00\nPreço unitário\nR$ 5.420,00 / t\nPrazo de entrega\n10 dias\nOrigem\nUberlândia-MG\nFrete\nCIF (frete incluso no valor)"
+    },
+    {
+      "nome": "CampoFértil: valores iguais à fixture",
+      "ok": true,
+      "obtido": {
+        "total": 2710000,
+        "unit": 5420
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "AgroBrasil: total = 500 t × preço/t",
+      "ok": true,
+      "obtido": {
+        "total": 2450000,
+        "unit": 4900
+      }
+    },
+    {
+      "nome": "AgroBrasil: avaliações/verificação rotuladas fictícias",
+      "ok": true,
+      "obtido": "Selecionar proposta de\nAgroBrasil\nPROP-1\n●\nProposta válida até 10/04/2025 12:18\n\n✔ Fornecedor verificado (dado fictício) · Reputação demo 4,8 ★ (124 avaliações fictícias)\n\nValor total\nR$ 2.450.000,00\nDestaque ilustrativo — não é recomendação automática\n500 t × R$ 4.900,00\nPreço unitário\nR$ 4.900,00 / t\nPrazo de entrega\n12 dias\nOrigem\nSorriso-MT\nFrete\nCIF (frete incluso no valor)"
+    },
+    {
+      "nome": "CoopAgro: total = 500 t × preço/t",
+      "ok": true,
+      "obtido": {
+        "total": 2560000,
+        "unit": 5120
+      }
+    },
+    {
+      "nome": "CoopAgro: avaliações/verificação rotuladas fictícias",
+      "ok": true,
+      "obtido": "Selecionar proposta de\nCoopAgro\nPROP-2\n●\nProposta válida até 10/04/2025 12:18\n\nReputação demo 4,6 ★ (98 avaliações fictícias)\n\nValor total\nR$ 2.560.000,00\n500 t × R$ 5.120,00\nPreço unitário\nR$ 5.120,00 / t\nPrazo de entrega\n14 dias\nOrigem\nRondonópolis-MT\nFrete\nFOB (frete a combinar, não incluído)"
+    },
+    {
+      "nome": "CampoFértil: total = 500 t × preço/t",
+      "ok": true,
+      "obtido": {
+        "total": 2710000,
+        "unit": 5420
+      }
+    },
+    {
+      "nome": "CampoFértil: avaliações/verificação rotuladas fictícias",
+      "ok": true,
+      "obtido": "Selecionar proposta de\nCampoFértil\nPROP-3\n●\nProposta válida até 10/04/2025 12:18\n\nReputação demo 4,4 ★ (76 avaliações fictícias)\n\nValor total\nR$ 2.710.000,00\n500 t × R$ 5.420,00\nPreço unitário\nR$ 5.420,00 / t\nPrazo de entrega\n10 dias\nOrigem\nUberlândia-MG\nFrete\nCIF (frete incluso no valor)"
+    }
+  ]
+}

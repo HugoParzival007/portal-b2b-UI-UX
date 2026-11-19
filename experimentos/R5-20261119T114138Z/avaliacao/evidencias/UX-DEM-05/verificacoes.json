@@ -1,0 +1,54 @@
+{
+  "A": [
+    {
+      "nome": "fim 19/04 bloqueia com mensagem exata",
+      "ok": true,
+      "obtido": "Data final não pode anteceder a primeira entrega."
+    }
+  ],
+  "B": [
+    {
+      "nome": "fim 20/04/2025 aceito",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSoja em grão\nQuantidade por ocorrência\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nPrimeira entrega\n20/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nSemanal\nData final\n20/04/2025"
+    },
+    {
+      "nome": "fim 21/04/2025 aceito",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSoja em grão\nQuantidade por ocorrência\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nPrimeira entrega\n20/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nSemanal\nData final\n21/04/2025"
+    },
+    {
+      "nome": "fuso Asia/Tokyo: limite 14/04/2025 aceito, 13/04 rejeitado, datas exibidas sem deslocamento",
+      "ok": true,
+      "obtido": {
+        "hint": "Não pode ser anterior a 14/04/2025 (relógio do cenário).",
+        "passou14": true,
+        "okRev": true,
+        "bloqueia13": true,
+        "rs": "Produto ou serviço\nSoja em grão\nQuantidade por ocorrência\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nPrimeira entrega\n14/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nSemanal\nData final\n14/04/2025"
+      }
+    },
+    {
+      "nome": "fuso America/Los_Angeles: limite 14/04/2025 aceito, 13/04 rejeitado, datas exibidas sem deslocamento",
+      "ok": true,
+      "obtido": {
+        "hint": "Não pode ser anterior a 14/04/2025 (relógio do cenário).",
+        "passou14": true,
+        "okRev": true,
+        "bloqueia13": true,
+        "rs": "Produto ou serviço\nSoja em grão\nQuantidade por ocorrência\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nPrimeira entrega\n14/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nSemanal\nData final\n14/04/2025"
+      }
+    },
+    {
+      "nome": "fuso Pacific/Kiritimati: limite 14/04/2025 aceito, 13/04 rejeitado, datas exibidas sem deslocamento",
+      "ok": true,
+      "obtido": {
+        "hint": "Não pode ser anterior a 14/04/2025 (relógio do cenário).",
+        "passou14": true,
+        "okRev": true,
+        "bloqueia13": true,
+        "rs": "Produto ou serviço\nSoja em grão\nQuantidade por ocorrência\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nPrimeira entrega\n14/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nSemanal\nData final\n14/04/2025"
+      }
+    }
+  ]
+}

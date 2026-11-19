@@ -1,0 +1,87 @@
+{
+  "A": [
+    {
+      "nome": "stepper contém Informações, Recorrência, Revisão em ordem",
+      "ok": true,
+      "obtido": "1\nInformações\nEtapa atual\n2\nRecorrência\nNão aplicável (demanda única)\n3\nRevisão\nPendente"
+    },
+    {
+      "nome": "etapa 1 tem os 5 dados básicos + tipo e não tem frequência/fim",
+      "ok": true,
+      "obtido": [
+        "produto",
+        "quantidade",
+        "unidade",
+        "local",
+        "data",
+        "tipo"
+      ]
+    },
+    {
+      "nome": "recorrente: etapa 2 (Recorrência) contém só frequência e fim",
+      "ok": true,
+      "obtido": {
+        "h2": "Recorrência",
+        "names2": [
+          "fim",
+          "frequencia"
+        ]
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "etapa 2 vazia não avança para Revisão",
+      "ok": true,
+      "obtido": "Recorrência"
+    },
+    {
+      "nome": "stepper não oferece atalho clicável para etapas futuras",
+      "ok": true,
+      "obtido": 0
+    },
+    {
+      "nome": "voltar da etapa 2 preserva etapa 1",
+      "ok": true,
+      "obtido": {
+        "p": "Soja em grão",
+        "q": "500",
+        "u": "t",
+        "l": "Goiânia-GO",
+        "d": "2025-04-20"
+      }
+    },
+    {
+      "nome": "reavançar preserva frequência/fim",
+      "ok": true,
+      "obtido": {
+        "f": "mensal",
+        "fim": "2025-05-20"
+      }
+    },
+    {
+      "nome": "única: vai direto à Revisão",
+      "ok": true,
+      "obtido": "Revisão"
+    },
+    {
+      "nome": "única: etapa 2 marcada Não aplicável",
+      "ok": true,
+      "obtido": "1\nInformações\nConcluída\n2\nRecorrência\nNão aplicável (demanda única)\n3\nRevisão\nEtapa atual"
+    },
+    {
+      "nome": "única: voltar da Revisão vai à etapa 1 com dados",
+      "ok": true,
+      "obtido": {
+        "h": "Informações da demanda",
+        "p": "Soja em grão",
+        "d": "2025-04-20"
+      }
+    },
+    {
+      "nome": "etapa 1 inválida não avança à Revisão",
+      "ok": true,
+      "obtido": "Informações da demanda"
+    }
+  ]
+}

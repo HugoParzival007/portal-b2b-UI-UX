@@ -1,0 +1,44 @@
+{
+  "A": [
+    {
+      "nome": "reaberto após sair (dashboard) sem perda",
+      "ok": true,
+      "obtido": {
+        "saiu": "/dashboard",
+        "vals": {
+          "p": "Café",
+          "q": "12,5",
+          "u": "kg",
+          "t": true
+        }
+      }
+    },
+    {
+      "nome": "mensagem de rascunho restaurado",
+      "ok": true,
+      "obtido": "Rascunho desta sessão restaurado (salvo na memória da aba).\n\nDescartar rascunho"
+    }
+  ],
+  "B": [
+    {
+      "nome": "aviso antes de salvar explica limitação (recarregar/resetar apaga, sem servidor)",
+      "ok": true,
+      "obtido": "ℹ Salvar rascunho guarda os dados só na memória desta aba: recarregar a página ou resetar o demo apaga o rascunho. Nada é salvo em servidor."
+    },
+    {
+      "nome": "confirmação de rascunho não afirma servidor",
+      "ok": true,
+      "obtido": "✓ Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga)."
+    },
+    {
+      "nome": "recarregar limpa rascunho",
+      "ok": true,
+      "obtido": ""
+    },
+    {
+      "nome": "resetar demo limpa rascunho",
+      "ok": true,
+      "obtido": ""
+    }
+  ]
+}

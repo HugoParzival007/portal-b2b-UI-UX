@@ -1,0 +1,39 @@
+{
+  "A": [
+    {
+      "nome": "destaque junto ao preço da AgroBrasil com texto Destaque ilustrativo / não é recomendação automática",
+      "ok": true,
+      "obtido": "R$ 2.450.000,00\nDestaque ilustrativo — não é recomendação automática\n500 t × R$ 4.900,00"
+    },
+    {
+      "nome": "só uma proposta destacada",
+      "ok": true,
+      "obtido": 1
+    },
+    {
+      "nome": "estilo do destaque (registro para humano)",
+      "ok": true,
+      "obtido": {
+        "bg": "rgb(155, 232, 0)",
+        "c": "rgb(17, 24, 39)",
+        "fw": "600"
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "CIF e FOB explícitos em cada proposta",
+      "ok": true,
+      "obtido": [
+        "CIF (frete incluso no valor)",
+        "FOB (frete a combinar, não incluído)",
+        "CIF (frete incluso no valor)"
+      ]
+    },
+    {
+      "nome": "sistema declara não calcular custo posto no destino",
+      "ok": true,
+      "obtido": "A ordenação considera apenas o valor total da proposta (empate: ID crescente). Frete FOB “a combinar” não está incluído; o sistema não calcula custo posto no destino."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "UX-GLB-10",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T17:38:40.757Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "axe /dashboard: sem violações WCAG A/AA",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "labels /dashboard: inputs com label e botões/links com nome",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "foco /dashboard: indicador visível (outline/box-shadow) em todas as paradas de Tab",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "axe /fornecimentos: sem violações WCAG A/AA",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "labels /fornecimentos: inputs com label e botões/links com nome",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "foco /fornecimentos: indicador visível (outline/box-shadow) em todas as paradas de Tab",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "axe /demandas/nova: sem violações WCAG A/AA",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "labels /demandas/nova: inputs com label e botões/links com nome",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "foco /demandas/nova: indicador visível (outline/box-shadow) em todas as paradas de Tab",
+      "pass": false,
+      "detail": "[\"INPUT#f-data-k5hz[data] date\"]"
+    },
+    {
+      "name": "axe /negociacoes/NG-2048: sem violações WCAG A/AA",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "labels /negociacoes/NG-2048: inputs com label e botões/links com nome",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "foco /negociacoes/NG-2048: indicador visível (outline/box-shadow) em todas as paradas de Tab",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "axe /pedidos/PD-4578: sem violações WCAG A/AA",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "labels /pedidos/PD-4578: inputs com label e botões/links com nome",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "foco /pedidos/PD-4578: indicador visível (outline/box-shadow) em todas as paradas de Tab",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "axe /fretes/solicitacoes: sem violações WCAG A/AA",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "labels /fretes/solicitacoes: inputs com label e botões/links com nome",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "foco /fretes/solicitacoes: indicador visível (outline/box-shadow) em todas as paradas de Tab",
+      "pass": false,
+      "detail": "[\"INPUT#frt-dt[data] date\"]"
+    },
+    {
+      "name": "axe /fretes/entregas/FR-1084: sem violações WCAG A/AA",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "labels /fretes/entregas/FR-1084: inputs com label e botões/links com nome",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "foco /fretes/entregas/FR-1084: indicador visível (outline/box-shadow) em todas as paradas de Tab",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "erros: campos inválidos com mensagem associada via aria-describedby",
+      "pass": true,
+      "detail": "[{\"name\":\"produto\",\"err\":\"Informe o produto.\"},{\"name\":\"quantidade\",\"err\":\"Informe a quantidade.\"},{\"name\":\"preco\",\"err\":\"Informe o preço unitário.\"},{\"name\":\"origem\",\"err\":\"Informe a origem.\"}]"
+    },
+    {
+      "name": "axe formulário com erros aberto: sem violações",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

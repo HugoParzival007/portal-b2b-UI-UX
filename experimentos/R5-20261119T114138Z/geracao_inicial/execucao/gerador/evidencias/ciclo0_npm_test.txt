@@ -1,0 +1,56 @@
+
+> portal-b2b-ux-demo@0.5.0-R5 test
+> node --test test/
+
+✔ UX-PED-03/04: linhas, subtotal e total em centavos; frete somado uma vez (1.8214ms)
+✔ UX-PED-04/B: arredondamento half-up por linha sem float (1,005 un x R$1,00 = R$1,01) (0.1174ms)
+✔ parseDecimal: pt-BR, casas decimais e formatos inválidos (0.318ms)
+✔ UX-DASH-02: variações arredondadas 20/14/7/50 (0.1012ms)
+✔ UX-DASH-06: atividades em ordem decrescente e tempo relativo pelo relógio do cenário (0.6991ms)
+✔ UX-FOR-01: KPIs de FOR-A = 5 ativos, 6900 t, 2 em negociação, 3 abaixo de 500 t (0.1497ms)
+✔ UX-FOR-03: filtros combinados, sem acento/maiúsculas, vazio e limpar (0.6941ms)
+✔ UX-FOR-08: paginação 10 por página (FOR-PAG e FOR-A) (0.1303ms)
+✔ UX-FOR-06: validações do fornecimento (0.6339ms)
+✔ UX-DEM-02/05: campos obrigatórios e limites de data (0.96ms)
+✔ UX-DEM-04/B: payload de demanda única não contém recorrência (0.1298ms)
+✔ UX-NEG-02/04: total = 500 t x preço; ordenação crescente por valor, empate por ID (0.1266ms)
+✔ UX-NEG-01/08: contador nunca negativo e expira em expiresAt (0.0773ms)
+✔ UX-NEG-06: contraproposta valor positivo, prazo inteiro positivo, mensagem até 500 (0.3958ms)
+✔ UX-FRT-02/03: ordem por coleta desc com empate por ID; filtros combinados (0.5343ms)
+✔ UX-FRT-05/06: cotação - limites de igualdade aceitos e inválidos bloqueados (0.2137ms)
+✔ UX-RAS-02/05: datas absolutas, relativo pelo relógio do cenário e conversão t/kg (0.1427ms)
+✔ UX-RAS-08: ocorrência exige tipo e descrição 1..500 (0.1028ms)
+✖ UX-GLB-12: IDs únicos, referências existentes e cenários coerentes (0.9277ms)
+✔ formatação pt-BR (0.1104ms)
+✔ servidor: rotas NAV-01, assets e rota desconhecida (51.8871ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.8339
+
+✖ failing tests:
+
+test at test\logic.test.mjs:192:1
+✖ UX-GLB-12: IDs únicos, referências existentes e cenários coerentes (0.9277ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  44 !== 45
+  
+      at TestContext.<anonymous> (file:///C:/Projetos/R5-geracao-20261119T114138Z/produto/test/logic.test.mjs:198:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 44,
+    expected: 45,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

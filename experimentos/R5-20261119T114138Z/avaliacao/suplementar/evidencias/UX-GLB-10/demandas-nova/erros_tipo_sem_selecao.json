@@ -1,0 +1,1641 @@
+{
+  "estado": "erros_tipo_sem_selecao",
+  "axe": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": ".nav-item[href$=\"dashboard\"][data-link=\"\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "button[data-out=\"Produtos\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href$=\"fornecimentos\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".is-active > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href=\"/negociacoes/NG-2048\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href=\"/pedidos/PD-4578\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href=\"/fretes/entregas/FR-1084\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "button[data-out=\"Empresas\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".btn-secondary.btn[href$=\"dashboard\"] > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          }
+        ]
+      }
+    ],
+    "passes": 30,
+    "testEngine": "4.12.1"
+  },
+  "ax": {
+    "total": 35,
+    "semNome": [],
+    "itens": [
+      {
+        "role": "link",
+        "name": "Pular para o conteúdo",
+        "describedBy": ""
+      },
+      {
+        "role": "banner",
+        "name": "",
+        "describedBy": ""
+      },
+      {
+        "role": "complementary",
+        "name": "Menu principal",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Portal B2B (demonstração) - Visão geral",
+        "describedBy": ""
+      },
+      {
+        "role": "navigation",
+        "name": "Navegação principal",
+        "describedBy": ""
+      },
+      {
+        "role": "main",
+        "name": "",
+        "describedBy": ""
+      },
+      {
+        "role": "search",
+        "name": "Busca global (demonstrativa)",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Notificações (demonstrativo)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "combobox",
+        "name": "Perfil demo (sem login)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Conta demonstrativa de João Silva",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Controles do demo",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Voltar ao dashboard",
+        "describedBy": ""
+      },
+      {
+        "role": "complementary",
+        "name": "Resumo da demanda",
+        "describedBy": ""
+      },
+      {
+        "role": "searchbox",
+        "name": "Busca global demonstrativa (sem busca real)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "form",
+        "name": "Informações da demanda",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Visão geral",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Produtos fora do recorte",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Fornecimentos perfil Fornecedor",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Demandas",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Negociações",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Pedidos",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Fretes",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Empresas fora do recorte",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "textbox",
+        "name": "Produto ou serviço (obrigatório)",
+        "invalid": "true",
+        "required": true,
+        "describedBy": "⚠ Informe o produto ou serviço."
+      },
+      {
+        "role": "textbox",
+        "name": "Quantidade (obrigatório)",
+        "invalid": "true",
+        "required": true,
+        "describedBy": "⚠ Informe a quantidade. Maior que zero; até 3 casas decimais."
+      },
+      {
+        "role": "combobox",
+        "name": "Unidade (obrigatório)",
+        "invalid": "true",
+        "describedBy": "⚠ Selecione a unidade (t, kg ou un)."
+      },
+      {
+        "role": "textbox",
+        "name": "Local de entrega (obrigatório)",
+        "invalid": "true",
+        "required": true,
+        "describedBy": "⚠ Informe o local de entrega."
+      },
+      {
+        "role": "button",
+        "name": "Salvar rascunho",
+        "invalid": "false",
+        "describedBy": "Salvar rascunho guarda os dados só na memória desta aba: recarregar a página ou resetar o demo apaga o rascunho. Nada é salvo em servidor."
+      },
+      {
+        "role": "button",
+        "name": "Continuar",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Mostrar seletor de datas Mostrar seletor de datas",
+        "describedBy": "⚠ A data não pode ser anterior a 14/04/2025 (relógio do cenário). Não pode ser anterior a 14/04/2025 (relógio do cenário)."
+      },
+      {
+        "role": "radio",
+        "name": "Demanda única Uma única entrega, em data específica.",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "radio",
+        "name": "Demanda recorrente Entregas periódicas; frequência e data final na etapa 2.",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "spinbutton",
+        "name": "Dia Dia",
+        "required": false,
+        "describedBy": "⚠ A data não pode ser anterior a 14/04/2025 (relógio do cenário). Não pode ser anterior a 14/04/2025 (relógio do cenário)."
+      },
+      {
+        "role": "spinbutton",
+        "name": "Mês Mês",
+        "required": false,
+        "describedBy": "⚠ A data não pode ser anterior a 14/04/2025 (relógio do cenário). Não pode ser anterior a 14/04/2025 (relógio do cenário)."
+      },
+      {
+        "role": "spinbutton",
+        "name": "Ano Ano",
+        "required": false,
+        "describedBy": "⚠ A data não pode ser anterior a 14/04/2025 (relógio do cenário). Não pode ser anterior a 14/04/2025 (relógio do cenário)."
+      }
+    ]
+  },
+  "labels": [
+    {
+      "el": "input#global-q[type=search]",
+      "visivel": true,
+      "labels": [
+        "Busca global demonstrativa (sem busca real)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "select#perfil-select",
+      "visivel": true,
+      "labels": [
+        "Perfil demo (sem login)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#f-produto-agdc[name=produto][type=text]",
+      "visivel": true,
+      "labels": [
+        "Produto ou serviço *\n(obrigatório)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#f-quantidade-3ar7[name=quantidade][type=text]",
+      "visivel": true,
+      "labels": [
+        "Quantidade *\n(obrigatório)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "select#f-unidade-8ro7[name=unidade]",
+      "visivel": true,
+      "labels": [
+        "Unidade *\n(obrigatório)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#f-local-jmry[name=local][type=text]",
+      "visivel": true,
+      "labels": [
+        "Local de entrega *\n(obrigatório)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#f-data-ofjg[name=data][type=date]",
+      "visivel": true,
+      "labels": [
+        "Data necessária *\n(obrigatório)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input[name=tipo][type=radio]",
+      "visivel": true,
+      "labels": [
+        "Demanda única\nUma única entrega, em data específica."
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input[name=tipo][type=radio]",
+      "visivel": true,
+      "labels": [
+        "Demanda recorrente\nEntregas periódicas; frequência e data final na etapa 2."
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    }
+  ],
+  "errosAssociados": [
+    {
+      "el": "input#f-produto-agdc[name=produto][type=text]",
+      "describedby": [
+        "f-produto-agdc-err"
+      ],
+      "refs": [
+        {
+          "id": "f-produto-agdc-err",
+          "existe": true,
+          "hidden": false,
+          "texto": "Informe o produto ou serviço.",
+          "classe": "field-error"
+        }
+      ],
+      "erroAssociado": true,
+      "textoErro": "Informe o produto ou serviço."
+    },
+    {
+      "el": "input#f-quantidade-3ar7[name=quantidade][type=text]",
+      "describedby": [
+        "f-quantidade-3ar7-err",
+        "f-quantidade-3ar7-hint"
+      ],
+      "refs": [
+        {
+          "id": "f-quantidade-3ar7-err",
+          "existe": true,
+          "hidden": false,
+          "texto": "Informe a quantidade.",
+          "classe": "field-error"
+        },
+        {
+          "id": "f-quantidade-3ar7-hint",
+          "existe": true,
+          "hidden": false,
+          "texto": "Maior que zero; até 3 casas decimais.",
+          "classe": "hint"
+        }
+      ],
+      "erroAssociado": true,
+      "textoErro": "Informe a quantidade."
+    },
+    {
+      "el": "select#f-unidade-8ro7[name=unidade]",
+      "describedby": [
+        "f-unidade-8ro7-err"
+      ],
+      "refs": [
+        {
+          "id": "f-unidade-8ro7-err",
+          "existe": true,
+          "hidden": false,
+          "texto": "Selecione a unidade (t, kg ou un).",
+          "classe": "field-error"
+        }
+      ],
+      "erroAssociado": true,
+      "textoErro": "Selecione a unidade (t, kg ou un)."
+    },
+    {
+      "el": "input#f-local-jmry[name=local][type=text]",
+      "describedby": [
+        "f-local-jmry-err"
+      ],
+      "refs": [
+        {
+          "id": "f-local-jmry-err",
+          "existe": true,
+          "hidden": false,
+          "texto": "Informe o local de entrega.",
+          "classe": "field-error"
+        }
+      ],
+      "erroAssociado": true,
+      "textoErro": "Informe o local de entrega."
+    },
+    {
+      "el": "input#f-data-ofjg[name=data][type=date]",
+      "describedby": [
+        "f-data-ofjg-err",
+        "f-data-ofjg-hint"
+      ],
+      "refs": [
+        {
+          "id": "f-data-ofjg-err",
+          "existe": true,
+          "hidden": false,
+          "texto": "A data não pode ser anterior a 14/04/2025 (relógio do cenário).",
+          "classe": "field-error"
+        },
+        {
+          "id": "f-data-ofjg-hint",
+          "existe": true,
+          "hidden": false,
+          "texto": "Não pode ser anterior a 14/04/2025 (relógio do cenário).",
+          "classe": "hint"
+        }
+      ],
+      "erroAssociado": true,
+      "textoErro": "A data não pode ser anterior a 14/04/2025 (relógio do cenário)."
+    }
+  ],
+  "errosOrfaos": [
+    {
+      "erro": "Informe o produto ou serviço.",
+      "id": "f-produto-agdc-err",
+      "referenciadoPorCampo": true,
+      "dataErrorFor": "produto"
+    },
+    {
+      "erro": "Informe a quantidade.",
+      "id": "f-quantidade-3ar7-err",
+      "referenciadoPorCampo": true,
+      "dataErrorFor": "quantidade"
+    },
+    {
+      "erro": "Selecione a unidade (t, kg ou un).",
+      "id": "f-unidade-8ro7-err",
+      "referenciadoPorCampo": true,
+      "dataErrorFor": "unidade"
+    },
+    {
+      "erro": "Informe o local de entrega.",
+      "id": "f-local-jmry-err",
+      "referenciadoPorCampo": true,
+      "dataErrorFor": "local"
+    },
+    {
+      "erro": "A data não pode ser anterior a 14/04/2025 (relógio do cenário).",
+      "id": "f-data-ofjg-err",
+      "referenciadoPorCampo": true,
+      "dataErrorFor": "data"
+    }
+  ],
+  "estrutura": {
+    "h1": 1,
+    "cabecalhos": [
+      {
+        "nivel": 1,
+        "texto": "Nova demanda"
+      },
+      {
+        "nivel": 2,
+        "texto": "Informações da demanda"
+      },
+      {
+        "nivel": 2,
+        "texto": "Resumo da demanda"
+      }
+    ],
+    "saltos": [],
+    "landmarks": [
+      {
+        "tag": "header",
+        "role": null,
+        "nome": null
+      },
+      {
+        "tag": "form",
+        "role": "search",
+        "nome": "Busca global (demonstrativa)"
+      },
+      {
+        "tag": "aside",
+        "role": null,
+        "nome": "Menu principal"
+      },
+      {
+        "tag": "nav",
+        "role": null,
+        "nome": "Navegação principal"
+      },
+      {
+        "tag": "main",
+        "role": null,
+        "nome": null
+      },
+      {
+        "tag": "aside",
+        "role": null,
+        "nome": "Resumo da demanda"
+      }
+    ],
+    "mainUnico": 1,
+    "lang": "pt-BR",
+    "title": "Nova demanda · Portal B2B (demo)",
+    "tabelas": [],
+    "status": [],
+    "statusSemTexto": 0
+  },
+  "contrasteTexto": [
+    {
+      "el": "a.skip-link",
+      "text": "Pular para o conteúdo",
+      "fg": "#ffffff",
+      "bg": "#111827",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.brand-name",
+      "text": "Portal B2B",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 20,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Perfil demo",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.muted",
+      "text": "(sem login)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.user-name",
+      "text": "João Silva",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span#user-role.user-role",
+      "text": "Comprador (perfil demo)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 12,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button#btn-demo.btn.btn-secondary",
+      "text": "Controles do demo",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Visão geral",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Produtos",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "fora do recorte",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Fornecimentos",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "perfil Fornecedor",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Demandas",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Negociações",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Pedidos",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Fretes",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Empresas",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "fora do recorte",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "strong",
+      "text": "DEMONSTRAÇÃO",
+      "fg": "#111827",
+      "bg": "#fff8e1",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.7,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.demo-banner",
+      "text": "— dados fictícios guardados só na memória desta ab",
+      "fg": "#111827",
+      "bg": "#fff8e1",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.7,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h1#page-title",
+      "text": "Nova demanda",
+      "fg": "#111827",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 32,
+      "bold": true,
+      "large": true,
+      "ratio": 17.12,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.lead",
+      "text": "Informe sua necessidade de compra. Os dados ficam ",
+      "fg": "#667085",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 16,
+      "bold": false,
+      "large": false,
+      "ratio": 4.8,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "a.btn.btn-secondary",
+      "text": "Voltar ao dashboard",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Informações",
+      "fg": "#111827",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.12,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "small",
+      "text": "Etapa atual",
+      "fg": "#111827",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 17.12,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Recorrência",
+      "fg": "#667085",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.8,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "small",
+      "text": "Não aplicável (demanda única)",
+      "fg": "#667085",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.8,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Revisão",
+      "fg": "#667085",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.8,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "small",
+      "text": "Pendente",
+      "fg": "#667085",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.8,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h2#dem-step-t",
+      "text": "Informações da demanda",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 19,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.muted",
+      "text": "Etapa 1 de 3. Descreva o que você precisa comprar.",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "strong",
+      "text": "Corrija 5 campos:",
+      "fg": "#7a1a12",
+      "bg": "#fdecea",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 9.26,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p",
+      "text": "Informe o produto ou serviço. Informe a quantidade",
+      "fg": "#7a1a12",
+      "bg": "#fdecea",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 9.26,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Produto ou serviço",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-produto-agdc-err.field-error",
+      "text": "Informe o produto ou serviço.",
+      "fg": "#b42318",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 6.57,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Quantidade",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-quantidade-3ar7-hint.hint",
+      "text": "Maior que zero; até 3 casas decimais.",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-quantidade-3ar7-err.field-error",
+      "text": "Informe a quantidade.",
+      "fg": "#b42318",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 6.57,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Unidade",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-unidade-8ro7-err.field-error",
+      "text": "Selecione a unidade (t, kg ou un).",
+      "fg": "#b42318",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 6.57,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Local de entrega",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-local-jmry-err.field-error",
+      "text": "Informe o local de entrega.",
+      "fg": "#b42318",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 6.57,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Data necessária",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-data-ofjg-hint.hint",
+      "text": "Não pode ser anterior a 14/04/2025 (relógio do cen",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-data-ofjg-err.field-error",
+      "text": "A data não pode ser anterior a 14/04/2025 (relógio",
+      "fg": "#b42318",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 6.57,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "legend",
+      "text": "Tipo de demanda",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "strong",
+      "text": "Demanda única",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "small",
+      "text": "Uma única entrega, em data específica.",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "strong",
+      "text": "Demanda recorrente",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "small",
+      "text": "Entregas periódicas; frequência e data final na et",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#draft-note.hint",
+      "text": "Salvar rascunho guarda os dados só na memória dest",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Salvar rascunho",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-primary",
+      "text": "Continuar",
+      "fg": "#111827",
+      "bg": "#8ad400",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 9.71,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h2#dem-sum-t",
+      "text": "Resumo da demanda",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 19,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.muted.small",
+      "text": "Atualizado conforme você preenche.",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Produto ou serviço",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "em.ni",
+      "text": "Não informado",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Quantidade",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "em.ni",
+      "text": "Não informado",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Unidade",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "em.ni",
+      "text": "Não informado",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Local de entrega",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "em.ni",
+      "text": "Não informado",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Data necessária",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "01/01/2000",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Tipo de demanda",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "Demanda única",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Frequência",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "Não aplicável",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Data final",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "Não aplicável",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.note",
+      "text": "Demonstração: publicar não dispara busca nem match",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    }
+  ],
+  "bordasControles": [
+    {
+      "el": "input#global-q[type=search]",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    },
+    {
+      "el": "select#perfil-select",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    },
+    {
+      "el": "input#f-produto-agdc[name=produto][type=text]",
+      "borderColor": "#b42318",
+      "borderWidth": 2,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 6.57,
+      "ok": true
+    },
+    {
+      "el": "input#f-quantidade-3ar7[name=quantidade][type=text]",
+      "borderColor": "#b42318",
+      "borderWidth": 2,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 6.57,
+      "ok": true
+    },
+    {
+      "el": "select#f-unidade-8ro7[name=unidade]",
+      "borderColor": "#b42318",
+      "borderWidth": 2,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 6.57,
+      "ok": true
+    },
+    {
+      "el": "input#f-local-jmry[name=local][type=text]",
+      "borderColor": "#b42318",
+      "borderWidth": 2,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 6.57,
+      "ok": true
+    },
+    {
+      "el": "input#f-data-ofjg[name=data][type=date]",
+      "borderColor": "#b42318",
+      "borderWidth": 2,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 6.57,
+      "ok": true
+    },
+    {
+      "el": "input[name=tipo][type=radio]",
+      "borderColor": "#111827",
+      "borderWidth": 0,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": null,
+      "ok": null
+    },
+    {
+      "el": "input[name=tipo][type=radio]",
+      "borderColor": "#111827",
+      "borderWidth": 0,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": null,
+      "ok": null
+    }
+  ],
+  "ariaSnapshot": "- link \"Pular para o conteúdo\":\n  - /url: \"#main-content\"\n- banner:\n  - link \"Portal B2B (demonstração) - Visão geral\":\n    - /url: /dashboard\n    - text: Portal B2B\n  - search \"Busca global (demonstrativa)\":\n    - text: Busca global demonstrativa (sem busca real)\n    - searchbox \"Busca global demonstrativa (sem busca real)\"\n  - button \"Notificações (demonstrativo)\"\n  - text: Perfil demo (sem login)\n  - combobox \"Perfil demo (sem login)\":\n    - option \"Comprador\" [selected]\n    - option \"Fornecedor\"\n    - option \"Transportadora\"\n  - button \"Conta demonstrativa de João Silva\": João Silva Comprador (perfil demo)\n  - button \"Controles do demo\"\n- complementary \"Menu principal\":\n  - navigation \"Navegação principal\":\n    - list:\n      - listitem:\n        - link \"Visão geral\":\n          - /url: /dashboard\n      - listitem:\n        - button \"Produtos fora do recorte\"\n      - listitem:\n        - link \"Fornecimentos perfil Fornecedor\":\n          - /url: /fornecimentos\n      - listitem:\n        - link \"Demandas\":\n          - /url: /demandas/nova\n      - listitem:\n        - link \"Negociações\":\n          - /url: /negociacoes/NG-2048\n      - listitem:\n        - link \"Pedidos\":\n          - /url: /pedidos/PD-4578\n      - listitem:\n        - link \"Fretes\":\n          - /url: /fretes/entregas/FR-1084\n      - listitem:\n        - button \"Empresas fora do recorte\"\n- note:\n  - strong: DEMONSTRAÇÃO\n  - text: — dados fictícios guardados só na memória desta aba. Nenhuma transação, autenticação, envio, download ou GPS real. Recarregar ou resetar restaura os dados.\n- main:\n  - heading \"Nova demanda\" [level=1]\n  - paragraph: Informe sua necessidade de compra. Os dados ficam apenas nesta aba (demonstração).\n  - link \"Voltar ao dashboard\":\n    - /url: /dashboard\n  - list \"Etapas da nova demanda\":\n    - listitem: Informações Etapa atual\n    - listitem: Recorrência Não aplicável (demanda única)\n    - listitem: Revisão Pendente\n  - form \"Informações da demanda\":\n    - heading \"Informações da demanda\" [level=2]\n    - paragraph: Etapa 1 de 3. Descreva o que você precisa comprar.\n    - alert:\n      - paragraph:\n        - strong: \"Corrija 5 campos:\"\n        - text: Informe o produto ou serviço. Informe a quantidade. Selecione a unidade (t, kg ou un). Informe o local de entrega. A data não pode ser anterior a 14/04/2025 (relógio do cenário).\n    - text: Produto ou serviço (obrigatório)\n    - textbox \"Produto ou serviço (obrigatório)\" [invalid]:\n      - /placeholder: \"Ex.: Soja em grão\"\n    - paragraph: ⚠ Informe o produto ou serviço.\n    - text: Quantidade (obrigatório)\n    - paragraph: Maior que zero; até 3 casas decimais.\n    - textbox \"Quantidade (obrigatório)\" [invalid]\n    - paragraph: ⚠ Informe a quantidade.\n    - text: Unidade (obrigatório)\n    - combobox \"Unidade (obrigatório)\" [invalid]:\n      - option \"Selecione…\" [selected]\n      - option \"Tonelada (t)\"\n      - option \"Quilograma (kg)\"\n      - option \"Unidade (un)\"\n    - paragraph: ⚠ Selecione a unidade (t, kg ou un).\n    - text: Local de entrega (obrigatório)\n    - textbox \"Local de entrega (obrigatório)\" [invalid]:\n      - /placeholder: \"Cidade-UF (ex.: Goiânia-GO)\"\n    - paragraph: ⚠ Informe o local de entrega.\n    - text: Data necessária (obrigatório)\n    - paragraph: Não pode ser anterior a 14/04/2025 (relógio do cenário).\n    - textbox \"Data necessária (obrigatório)\" [invalid]: 2000-01-01\n    - paragraph: ⚠ A data não pode ser anterior a 14/04/2025 (relógio do cenário).\n    - group \"Tipo de demanda\":\n      - text: Tipo de demanda\n      - radio \"Demanda única Uma única entrega, em data específica.\"\n      - strong: Demanda única\n      - text: Uma única entrega, em data específica.\n      - radio \"Demanda recorrente Entregas periódicas; frequência e data final na etapa 2.\"\n      - strong: Demanda recorrente\n      - text: Entregas periódicas; frequência e data final na etapa 2.\n    - paragraph: \"Salvar rascunho guarda os dados só na memória desta aba: recarregar a página ou resetar o demo apaga o rascunho. Nada é salvo em servidor.\"\n    - button \"Salvar rascunho\"\n    - button \"Continuar\"\n  - complementary \"Resumo da demanda\":\n    - heading \"Resumo da demanda\" [level=2]\n    - paragraph: Atualizado conforme você preenche.\n    - term: Produto ou serviço\n    - definition:\n      - emphasis: Não informado\n    - term: Quantidade\n    - definition:\n      - emphasis: Não informado\n    - term: Unidade\n    - definition:\n      - emphasis: Não informado\n    - term: Local de entrega\n    - definition:\n      - emphasis: Não informado\n    - term: Data necessária\n    - definition: 01/01/2000\n    - term: Tipo de demanda\n    - definition: Demanda única\n    - term: Frequência\n    - definition: Não aplicável\n    - term: Data final\n    - definition: Não aplicável\n    - paragraph: \"Demonstração: publicar não dispara busca nem matching real de fornecedores.\"\n- status\n- alert"
+}

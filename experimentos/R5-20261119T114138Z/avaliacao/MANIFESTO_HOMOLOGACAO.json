@@ -1,0 +1,13 @@
+{
+ "data": "2026-11-19",
+ "metodo_hash": "SHA-256 dos bytes exatos",
+ "motivo": "arquivos criados ou atualizados na homologação humana; MANIFESTO_AVALIACAO.json (pré-homologação) não foi alterado",
+ "arquivos": {
+  "avaliacao/AVALIACAO_66_R5_C_HOMOLOGADA.csv": "a3c22af5b9b54b78f63ed801fc29935ba7ec8bb2718c53d5e0ec66d43f8345c5",
+  "avaliacao/RESULTADO_C.md": "cab218e9af2ccf5ba21ca2c57bb3d02d35435d19dcae1f17dee1eb6c1e1f218a",
+  "avaliacao/LEIA_ME.md": "8344fb31dce7a4ce0ab876904a2c5fbb96b13aabdd3bcbdc5a3f3bb5eefc0488",
+  "MATRIZ_RASTREABILIDADE_66_R5.csv": "882747122b50cbf6992edd62d60872a274b08d3f70422d3964d0952ba66d78a8",
+  "RATIFICACAO_E_CONFIGURACAO.md": "bc2795c86ea2bcf3e73d321dc192be5811c25b14feaed5ac9bfdc1414b77316d",
+  "RELATORIO_TECNICO_R5.md": "09fb4e2ec4e5ed1b0c69eaf2548637b050e470b128eb98ec1611f5d86f2267bd"
+ }
+}

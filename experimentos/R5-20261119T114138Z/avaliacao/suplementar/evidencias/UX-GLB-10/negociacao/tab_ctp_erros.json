@@ -1,0 +1,126 @@
+[
+  {
+    "n": 1,
+    "el": "input#f-prazo-44ni[name=prazo][type=text]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 464,
+      "y": 500.25,
+      "w": 512,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_ctp_erros/tab_001.png",
+    "pixels": {
+      "pxAnel": 3299,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 2,
+    "el": "textarea#f-mensagem-ynnc[name=mensagem]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 464,
+      "y": 629.75,
+      "w": 512,
+      "h": 108
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_ctp_erros/tab_002.png",
+    "pixels": {
+      "pxAnel": 3683,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 3,
+    "el": "button.btn.btn-secondary",
+    "text": "Cancelar",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 464,
+      "y": 773.25,
+      "w": 92.234375,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_ctp_erros/tab_003.png",
+    "pixels": {
+      "pxAnel": 784,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 4,
+    "el": "button.btn.btn-primary",
+    "text": "Enviar contraproposta",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 564.234375,
+      "y": 773.25,
+      "w": 184.25,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 4.45,
+    "indicador": "outline",
+    "png": "negociacao/tab_ctp_erros/tab_004.png",
+    "pixels": {
+      "pxAnel": 1336,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": true
+  },
+  {
+    "n": 5,
+    "dentroDoEscopo": false
+  }
+]

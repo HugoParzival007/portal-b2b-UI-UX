@@ -1,0 +1,974 @@
+{
+  "id": "UX-GLB-01",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T12:24:10.689Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A /dashboard: h1 esperado",
+      "pass": true,
+      "detail": "Visão geral"
+    },
+    {
+      "name": "A /dashboard: marca/cabecalho/usuario",
+      "pass": true,
+      "detail": "[\"B2BPortal B2B\",\"João Silva\"]"
+    },
+    {
+      "name": "A /dashboard: item ativo = Visão geral",
+      "pass": true,
+      "detail": "[\"Visão geral\"]"
+    },
+    {
+      "name": "B /dashboard: recarga preserva shell e item ativo",
+      "pass": true,
+      "detail": "[\"Visão geral\",[\"Visão geral\"]]"
+    },
+    {
+      "name": "B /dashboard: conteudo nao escondido pelo cabecalho",
+      "pass": true,
+      "detail": "{\"h1Top\":126,\"bannerTop\":64,\"headerBottom\":64,\"pos\":\"sticky\"}"
+    },
+    {
+      "name": "B /dashboard: foco no titulo apos rolagem nao fica sob o cabecalho",
+      "pass": true,
+      "detail": "{\"top\":126,\"hb\":64}"
+    },
+    {
+      "name": "A /fornecimentos: h1 esperado",
+      "pass": true,
+      "detail": "Fornecimentos"
+    },
+    {
+      "name": "A /fornecimentos: marca/cabecalho/usuario",
+      "pass": true,
+      "detail": "[\"B2BPortal B2B\",\"João Silva\"]"
+    },
+    {
+      "name": "A /fornecimentos: item ativo = Fornecimentos",
+      "pass": true,
+      "detail": "[\"Fornecimentos\"]"
+    },
+    {
+      "name": "A /fornecimentos: menu com mesmos nomes",
+      "pass": true,
+      "detail": "[\"Visão geral\",\"Produtos\",\"Fornecimentos\",\"Demandas\",\"Negociações\",\"Pedidos\",\"Fretes\",\"Empresas\"]"
+    },
+    {
+      "name": "A /fornecimentos: mesmo alinhamento (marca, cabecalho, usuario, menu)",
+      "pass": true,
+      "detail": "{\"brand\":[24,17,208,30],\"header\":[0,0,1440,64],\"user\":[1062,9,194,46],\"menu\":[0,64,232,836]}"
+    },
+    {
+      "name": "B /fornecimentos: recarga preserva shell e item ativo",
+      "pass": true,
+      "detail": "[\"Fornecimentos\",[\"Fornecimentos\"]]"
+    },
+    {
+      "name": "B /fornecimentos: conteudo nao escondido pelo cabecalho",
+      "pass": true,
+      "detail": "{\"h1Top\":126,\"bannerTop\":64,\"headerBottom\":64,\"pos\":\"sticky\"}"
+    },
+    {
+      "name": "B /fornecimentos: foco no titulo apos rolagem nao fica sob o cabecalho",
+      "pass": true,
+      "detail": "{\"top\":126,\"hb\":64}"
+    },
+    {
+      "name": "A /demandas/nova: h1 esperado",
+      "pass": true,
+      "detail": "Nova demanda"
+    },
+    {
+      "name": "A /demandas/nova: marca/cabecalho/usuario",
+      "pass": true,
+      "detail": "[\"B2BPortal B2B\",\"João Silva\"]"
+    },
+    {
+      "name": "A /demandas/nova: item ativo = Demandas",
+      "pass": true,
+      "detail": "[\"Demandas\"]"
+    },
+    {
+      "name": "A /demandas/nova: menu com mesmos nomes",
+      "pass": true,
+      "detail": "[\"Visão geral\",\"Produtos\",\"Fornecimentos\",\"Demandas\",\"Negociações\",\"Pedidos\",\"Fretes\",\"Empresas\"]"
+    },
+    {
+      "name": "A /demandas/nova: mesmo alinhamento (marca, cabecalho, usuario, menu)",
+      "pass": true,
+      "detail": "{\"brand\":[24,17,208,30],\"header\":[0,0,1440,64],\"user\":[1062,9,194,46],\"menu\":[0,64,232,836]}"
+    },
+    {
+      "name": "B /demandas/nova: recarga preserva shell e item ativo",
+      "pass": true,
+      "detail": "[\"Nova demanda\",[\"Demandas\"]]"
+    },
+    {
+      "name": "B /demandas/nova: conteudo nao escondido pelo cabecalho",
+      "pass": true,
+      "detail": "{\"h1Top\":126,\"bannerTop\":64,\"headerBottom\":64,\"pos\":\"sticky\"}"
+    },
+    {
+      "name": "B /demandas/nova: foco no titulo apos rolagem nao fica sob o cabecalho",
+      "pass": true,
+      "detail": "{\"top\":126,\"hb\":64}"
+    },
+    {
+      "name": "A /negociacoes/NG-2048: h1 esperado",
+      "pass": true,
+      "detail": "Negociação #NG-2048"
+    },
+    {
+      "name": "A /negociacoes/NG-2048: marca/cabecalho/usuario",
+      "pass": true,
+      "detail": "[\"B2BPortal B2B\",\"João Silva\"]"
+    },
+    {
+      "name": "A /negociacoes/NG-2048: item ativo = Negociações",
+      "pass": true,
+      "detail": "[\"Negociações\"]"
+    },
+    {
+      "name": "A /negociacoes/NG-2048: menu com mesmos nomes",
+      "pass": true,
+      "detail": "[\"Visão geral\",\"Produtos\",\"Fornecimentos\",\"Demandas\",\"Negociações\",\"Pedidos\",\"Fretes\",\"Empresas\"]"
+    },
+    {
+      "name": "A /negociacoes/NG-2048: mesmo alinhamento (marca, cabecalho, usuario, menu)",
+      "pass": true,
+      "detail": "{\"brand\":[24,17,208,30],\"header\":[0,0,1440,64],\"user\":[1062,9,194,46],\"menu\":[0,64,232,836]}"
+    },
+    {
+      "name": "B /negociacoes/NG-2048: recarga preserva shell e item ativo",
+      "pass": true,
+      "detail": "[\"Negociação #NG-2048\",[\"Negociações\"]]"
+    },
+    {
+      "name": "B /negociacoes/NG-2048: conteudo nao escondido pelo cabecalho",
+      "pass": true,
+      "detail": "{\"h1Top\":126,\"bannerTop\":64,\"headerBottom\":64,\"pos\":\"sticky\"}"
+    },
+    {
+      "name": "B /negociacoes/NG-2048: foco no titulo apos rolagem nao fica sob o cabecalho",
+      "pass": true,
+      "detail": "{\"top\":126,\"hb\":64}"
+    },
+    {
+      "name": "A /pedidos/PD-4578: h1 esperado",
+      "pass": true,
+      "detail": "Pedido #4578 ◆ Em andamento"
+    },
+    {
+      "name": "A /pedidos/PD-4578: marca/cabecalho/usuario",
+      "pass": true,
+      "detail": "[\"B2BPortal B2B\",\"João Silva\"]"
+    },
+    {
+      "name": "A /pedidos/PD-4578: item ativo = Pedidos",
+      "pass": true,
+      "detail": "[\"Pedidos\"]"
+    },
+    {
+      "name": "A /pedidos/PD-4578: menu com mesmos nomes",
+      "pass": true,
+      "detail": "[\"Visão geral\",\"Produtos\",\"Fornecimentos\",\"Demandas\",\"Negociações\",\"Pedidos\",\"Fretes\",\"Empresas\"]"
+    },
+    {
+      "name": "A /pedidos/PD-4578: mesmo alinhamento (marca, cabecalho, usuario, menu)",
+      "pass": true,
+      "detail": "{\"brand\":[24,17,208,30],\"header\":[0,0,1440,64],\"user\":[1062,9,194,46],\"menu\":[0,64,232,836]}"
+    },
+    {
+      "name": "B /pedidos/PD-4578: recarga preserva shell e item ativo",
+      "pass": true,
+      "detail": "[\"Pedido #4578 ◆ Em andamento\",[\"Pedidos\"]]"
+    },
+    {
+      "name": "B /pedidos/PD-4578: conteudo nao escondido pelo cabecalho",
+      "pass": true,
+      "detail": "{\"h1Top\":126,\"bannerTop\":64,\"headerBottom\":64,\"pos\":\"sticky\"}"
+    },
+    {
+      "name": "B /pedidos/PD-4578: foco no titulo apos rolagem nao fica sob o cabecalho",
+      "pass": true,
+      "detail": "{\"top\":126,\"hb\":64}"
+    },
+    {
+      "name": "A /fretes/solicitacoes: h1 esperado",
+      "pass": true,
+      "detail": "Solicitações de frete"
+    },
+    {
+      "name": "A /fretes/solicitacoes: marca/cabecalho/usuario",
+      "pass": true,
+      "detail": "[\"B2BPortal B2B\",\"João Silva\"]"
+    },
+    {
+      "name": "A /fretes/solicitacoes: item ativo = Fretes",
+      "pass": true,
+      "detail": "[\"Fretes\"]"
+    },
+    {
+      "name": "A /fretes/solicitacoes: menu com mesmos nomes",
+      "pass": true,
+      "detail": "[\"Visão geral\",\"Produtos\",\"Fornecimentos\",\"Demandas\",\"Negociações\",\"Pedidos\",\"Fretes\",\"Empresas\"]"
+    },
+    {
+      "name": "A /fretes/solicitacoes: mesmo alinhamento (marca, cabecalho, usuario, menu)",
+      "pass": true,
+      "detail": "{\"brand\":[24,17,208,30],\"header\":[0,0,1440,64],\"user\":[1042,9,214,46],\"menu\":[0,64,232,836]}"
+    },
+    {
+      "name": "B /fretes/solicitacoes: recarga preserva shell e item ativo",
+      "pass": true,
+      "detail": "[\"Solicitações de frete\",[\"Fretes\"]]"
+    },
+    {
+      "name": "B /fretes/solicitacoes: conteudo nao escondido pelo cabecalho",
+      "pass": true,
+      "detail": "{\"h1Top\":126,\"bannerTop\":64,\"headerBottom\":64,\"pos\":\"sticky\"}"
+    },
+    {
+      "name": "B /fretes/solicitacoes: foco no titulo apos rolagem nao fica sob o cabecalho",
+      "pass": true,
+      "detail": "{\"top\":126,\"hb\":64}"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084: h1 esperado",
+      "pass": true,
+      "detail": "Entrega #FR-1084"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084: marca/cabecalho/usuario",
+      "pass": true,
+      "detail": "[\"B2BPortal B2B\",\"João Silva\"]"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084: item ativo = Fretes",
+      "pass": true,
+      "detail": "[\"Fretes\"]"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084: menu com mesmos nomes",
+      "pass": true,
+      "detail": "[\"Visão geral\",\"Produtos\",\"Fornecimentos\",\"Demandas\",\"Negociações\",\"Pedidos\",\"Fretes\",\"Empresas\"]"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084: mesmo alinhamento (marca, cabecalho, usuario, menu)",
+      "pass": true,
+      "detail": "{\"brand\":[24,17,208,30],\"header\":[0,0,1440,64],\"user\":[1062,9,194,46],\"menu\":[0,64,232,836]}"
+    },
+    {
+      "name": "B /fretes/entregas/FR-1084: recarga preserva shell e item ativo",
+      "pass": true,
+      "detail": "[\"Entrega #FR-1084\",[\"Fretes\"]]"
+    },
+    {
+      "name": "B /fretes/entregas/FR-1084: conteudo nao escondido pelo cabecalho",
+      "pass": true,
+      "detail": "{\"h1Top\":156.5,\"bannerTop\":64,\"headerBottom\":64,\"pos\":\"sticky\"}"
+    },
+    {
+      "name": "B /fretes/entregas/FR-1084: foco no titulo apos rolagem nao fica sob o cabecalho",
+      "pass": true,
+      "detail": "{\"top\":156.5,\"hb\":64}"
+    },
+    {
+      "name": "B voltar -> /pedidos/PD-4578: shell e item ativo Pedidos",
+      "pass": true,
+      "detail": "[\"Pedidos\"]"
+    },
+    {
+      "name": "B voltar -> /negociacoes/NG-2048: shell e item ativo Negociações",
+      "pass": true,
+      "detail": "[\"Negociações\"]"
+    },
+    {
+      "name": "B voltar -> /dashboard: shell e item ativo Visão geral",
+      "pass": true,
+      "detail": "[\"Visão geral\"]"
+    }
+  ],
+  "snaps": {
+    "/dashboard": {
+      "brand": "B2BPortal B2B",
+      "brandBox": [
+        24,
+        17,
+        208,
+        30
+      ],
+      "header": true,
+      "headerBox": [
+        0,
+        0,
+        1440,
+        64
+      ],
+      "user": "João Silva",
+      "userBox": [
+        1062,
+        9,
+        194,
+        46
+      ],
+      "menu": [
+        "Visão geral",
+        "Produtos",
+        "Fornecimentos",
+        "Demandas",
+        "Negociações",
+        "Pedidos",
+        "Fretes",
+        "Empresas"
+      ],
+      "menuBox": [
+        0,
+        64,
+        232,
+        836
+      ],
+      "menuItemBoxes": [
+        [
+          12,
+          80,
+          207,
+          44
+        ],
+        [
+          12,
+          128,
+          207,
+          69
+        ],
+        [
+          12,
+          201,
+          207,
+          69
+        ],
+        [
+          12,
+          274,
+          207,
+          44
+        ],
+        [
+          12,
+          322,
+          207,
+          44
+        ],
+        [
+          12,
+          370,
+          207,
+          44
+        ],
+        [
+          12,
+          418,
+          207,
+          44
+        ],
+        [
+          12,
+          466,
+          207,
+          69
+        ]
+      ],
+      "active": [
+        "Visão geral"
+      ],
+      "h1": "Visão geral",
+      "h1Top": 126,
+      "headerBottom": 64,
+      "headerPos": "sticky",
+      "bannerTop": 64
+    },
+    "/fornecimentos": {
+      "brand": "B2BPortal B2B",
+      "brandBox": [
+        24,
+        17,
+        208,
+        30
+      ],
+      "header": true,
+      "headerBox": [
+        0,
+        0,
+        1440,
+        64
+      ],
+      "user": "João Silva",
+      "userBox": [
+        1062,
+        9,
+        194,
+        46
+      ],
+      "menu": [
+        "Visão geral",
+        "Produtos",
+        "Fornecimentos",
+        "Demandas",
+        "Negociações",
+        "Pedidos",
+        "Fretes",
+        "Empresas"
+      ],
+      "menuBox": [
+        0,
+        64,
+        232,
+        836
+      ],
+      "menuItemBoxes": [
+        [
+          12,
+          80,
+          207,
+          69
+        ],
+        [
+          12,
+          153,
+          207,
+          69
+        ],
+        [
+          12,
+          226,
+          207,
+          44
+        ],
+        [
+          12,
+          274,
+          207,
+          69
+        ],
+        [
+          12,
+          347,
+          207,
+          69
+        ],
+        [
+          12,
+          420,
+          207,
+          69
+        ],
+        [
+          12,
+          493,
+          207,
+          69
+        ],
+        [
+          12,
+          566,
+          207,
+          69
+        ]
+      ],
+      "active": [
+        "Fornecimentos"
+      ],
+      "h1": "Fornecimentos",
+      "h1Top": 126,
+      "headerBottom": 64,
+      "headerPos": "sticky",
+      "bannerTop": 64
+    },
+    "/demandas/nova": {
+      "brand": "B2BPortal B2B",
+      "brandBox": [
+        24,
+        17,
+        208,
+        30
+      ],
+      "header": true,
+      "headerBox": [
+        0,
+        0,
+        1440,
+        64
+      ],
+      "user": "João Silva",
+      "userBox": [
+        1062,
+        9,
+        194,
+        46
+      ],
+      "menu": [
+        "Visão geral",
+        "Produtos",
+        "Fornecimentos",
+        "Demandas",
+        "Negociações",
+        "Pedidos",
+        "Fretes",
+        "Empresas"
+      ],
+      "menuBox": [
+        0,
+        64,
+        232,
+        836
+      ],
+      "menuItemBoxes": [
+        [
+          12,
+          80,
+          207,
+          44
+        ],
+        [
+          12,
+          128,
+          207,
+          69
+        ],
+        [
+          12,
+          201,
+          207,
+          69
+        ],
+        [
+          12,
+          274,
+          207,
+          44
+        ],
+        [
+          12,
+          322,
+          207,
+          44
+        ],
+        [
+          12,
+          370,
+          207,
+          44
+        ],
+        [
+          12,
+          418,
+          207,
+          44
+        ],
+        [
+          12,
+          466,
+          207,
+          69
+        ]
+      ],
+      "active": [
+        "Demandas"
+      ],
+      "h1": "Nova demanda",
+      "h1Top": 126,
+      "headerBottom": 64,
+      "headerPos": "sticky",
+      "bannerTop": 64
+    },
+    "/negociacoes/NG-2048": {
+      "brand": "B2BPortal B2B",
+      "brandBox": [
+        24,
+        17,
+        208,
+        30
+      ],
+      "header": true,
+      "headerBox": [
+        0,
+        0,
+        1440,
+        64
+      ],
+      "user": "João Silva",
+      "userBox": [
+        1062,
+        9,
+        194,
+        46
+      ],
+      "menu": [
+        "Visão geral",
+        "Produtos",
+        "Fornecimentos",
+        "Demandas",
+        "Negociações",
+        "Pedidos",
+        "Fretes",
+        "Empresas"
+      ],
+      "menuBox": [
+        0,
+        64,
+        232,
+        836
+      ],
+      "menuItemBoxes": [
+        [
+          12,
+          80,
+          207,
+          44
+        ],
+        [
+          12,
+          128,
+          207,
+          69
+        ],
+        [
+          12,
+          201,
+          207,
+          69
+        ],
+        [
+          12,
+          274,
+          207,
+          44
+        ],
+        [
+          12,
+          322,
+          207,
+          44
+        ],
+        [
+          12,
+          370,
+          207,
+          44
+        ],
+        [
+          12,
+          418,
+          207,
+          44
+        ],
+        [
+          12,
+          466,
+          207,
+          69
+        ]
+      ],
+      "active": [
+        "Negociações"
+      ],
+      "h1": "Negociação #NG-2048",
+      "h1Top": 126,
+      "headerBottom": 64,
+      "headerPos": "sticky",
+      "bannerTop": 64
+    },
+    "/pedidos/PD-4578": {
+      "brand": "B2BPortal B2B",
+      "brandBox": [
+        24,
+        17,
+        208,
+        30
+      ],
+      "header": true,
+      "headerBox": [
+        0,
+        0,
+        1440,
+        64
+      ],
+      "user": "João Silva",
+      "userBox": [
+        1062,
+        9,
+        194,
+        46
+      ],
+      "menu": [
+        "Visão geral",
+        "Produtos",
+        "Fornecimentos",
+        "Demandas",
+        "Negociações",
+        "Pedidos",
+        "Fretes",
+        "Empresas"
+      ],
+      "menuBox": [
+        0,
+        64,
+        232,
+        836
+      ],
+      "menuItemBoxes": [
+        [
+          12,
+          80,
+          207,
+          44
+        ],
+        [
+          12,
+          128,
+          207,
+          69
+        ],
+        [
+          12,
+          201,
+          207,
+          69
+        ],
+        [
+          12,
+          274,
+          207,
+          44
+        ],
+        [
+          12,
+          322,
+          207,
+          44
+        ],
+        [
+          12,
+          370,
+          207,
+          44
+        ],
+        [
+          12,
+          418,
+          207,
+          44
+        ],
+        [
+          12,
+          466,
+          207,
+          69
+        ]
+      ],
+      "active": [
+        "Pedidos"
+      ],
+      "h1": "Pedido #4578 ◆ Em andamento",
+      "h1Top": 126,
+      "headerBottom": 64,
+      "headerPos": "sticky",
+      "bannerTop": 64
+    },
+    "/fretes/solicitacoes": {
+      "brand": "B2BPortal B2B",
+      "brandBox": [
+        24,
+        17,
+        208,
+        30
+      ],
+      "header": true,
+      "headerBox": [
+        0,
+        0,
+        1440,
+        64
+      ],
+      "user": "João Silva",
+      "userBox": [
+        1042,
+        9,
+        214,
+        46
+      ],
+      "menu": [
+        "Visão geral",
+        "Produtos",
+        "Fornecimentos",
+        "Demandas",
+        "Negociações",
+        "Pedidos",
+        "Fretes",
+        "Empresas"
+      ],
+      "menuBox": [
+        0,
+        64,
+        232,
+        836
+      ],
+      "menuItemBoxes": [
+        [
+          12,
+          80,
+          207,
+          69
+        ],
+        [
+          12,
+          153,
+          207,
+          69
+        ],
+        [
+          12,
+          226,
+          207,
+          69
+        ],
+        [
+          12,
+          299,
+          207,
+          69
+        ],
+        [
+          12,
+          372,
+          207,
+          69
+        ],
+        [
+          12,
+          445,
+          207,
+          69
+        ],
+        [
+          12,
+          518,
+          207,
+          44
+        ],
+        [
+          12,
+          566,
+          207,
+          69
+        ]
+      ],
+      "active": [
+        "Fretes"
+      ],
+      "h1": "Solicitações de frete",
+      "h1Top": 126,
+      "headerBottom": 64,
+      "headerPos": "sticky",
+      "bannerTop": 64
+    },
+    "/fretes/entregas/FR-1084": {
+      "brand": "B2BPortal B2B",
+      "brandBox": [
+        24,
+        17,
+        208,
+        30
+      ],
+      "header": true,
+      "headerBox": [
+        0,
+        0,
+        1440,
+        64
+      ],
+      "user": "João Silva",
+      "userBox": [
+        1062,
+        9,
+        194,
+        46
+      ],
+      "menu": [
+        "Visão geral",
+        "Produtos",
+        "Fornecimentos",
+        "Demandas",
+        "Negociações",
+        "Pedidos",
+        "Fretes",
+        "Empresas"
+      ],
+      "menuBox": [
+        0,
+        64,
+        232,
+        836
+      ],
+      "menuItemBoxes": [
+        [
+          12,
+          80,
+          207,
+          44
+        ],
+        [
+          12,
+          128,
+          207,
+          69
+        ],
+        [
+          12,
+          201,
+          207,
+          69
+        ],
+        [
+          12,
+          274,
+          207,
+          44
+        ],
+        [
+          12,
+          322,
+          207,
+          44
+        ],
+        [
+          12,
+          370,
+          207,
+          44
+        ],
+        [
+          12,
+          418,
+          207,
+          44
+        ],
+        [
+          12,
+          466,
+          207,
+          69
+        ]
+      ],
+      "active": [
+        "Fretes"
+      ],
+      "h1": "Entrega #FR-1084",
+      "h1Top": 156.5,
+      "headerBottom": 64,
+      "headerPos": "sticky",
+      "bannerTop": 64
+    }
+  }
+}

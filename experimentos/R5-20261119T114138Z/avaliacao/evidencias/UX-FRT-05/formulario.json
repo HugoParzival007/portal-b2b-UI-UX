@@ -1,0 +1,75 @@
+{
+ "fieldsInfo": [
+  {
+   "name": "valor",
+   "type": "text",
+   "label": "Valor do frete (R$) * (obrigatório)",
+   "ariaRequired": "true",
+   "maxlength": null
+  },
+  {
+   "name": "entrega",
+   "type": "date",
+   "label": "Data estimada de entrega * (obrigatório)",
+   "ariaRequired": "true",
+   "maxlength": null
+  },
+  {
+   "name": "validade",
+   "type": "date",
+   "label": "Validade da proposta (último dia) * (obrigatório)",
+   "ariaRequired": "true",
+   "maxlength": null
+  },
+  {
+   "name": "observacoes",
+   "type": "textarea",
+   "label": "Observações (opcional)",
+   "ariaRequired": null,
+   "maxlength": null
+  }
+ ],
+ "emptyErrs": {
+  "valor": "Informe o valor do frete.",
+  "entrega": "Informe a data estimada de entrega.",
+  "validade": "Informe a validade da proposta."
+ },
+ "qn0": 0,
+ "counter0": "0/500 caracteres",
+ "len501": 501,
+ "counter501": "501/500 caracteres — acima do limite",
+ "errs501": {
+  "observacoes": "Observações têm 501 caracteres; o limite é 500."
+ },
+ "len501after": 501,
+ "qn501": 0,
+ "counter500": "500/500 caracteres",
+ "q500": [
+  {
+   "id": "DEMO-COT-001",
+   "cargaId": "FRT-01",
+   "valor_centavos": 500000,
+   "entrega": "2025-04-16",
+   "validade": "2025-04-20",
+   "observacoes": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+  }
+ ],
+ "qEmptyObs": [
+  {
+   "id": "DEMO-COT-001",
+   "cargaId": "FRT-01",
+   "valor_centavos": 500000,
+   "entrega": "2025-04-16",
+   "validade": "2025-04-20",
+   "observacoes": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  {
+   "id": "DEMO-COT-002",
+   "cargaId": "FRT-03",
+   "valor_centavos": 300000,
+   "entrega": "2025-04-17",
+   "validade": "2025-04-15",
+   "observacoes": ""
+  }
+ ]
+}

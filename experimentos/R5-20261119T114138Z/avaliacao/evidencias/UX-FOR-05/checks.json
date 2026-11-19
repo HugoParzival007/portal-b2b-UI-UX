@@ -1,0 +1,139 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "Produto, quantidade, unidade, preço e origem obrigatórios com label visível",
+      "ok": true,
+      "detail": [
+        {
+          "name": "produto",
+          "label": "Produto * (obrigatório)",
+          "labelFor": true,
+          "visivel": true,
+          "ariaReq": "true",
+          "marcador": true,
+          "srObrig": true,
+          "unidadeOpts": null
+        },
+        {
+          "name": "categoria",
+          "label": "Categoria (opcional)",
+          "labelFor": true,
+          "visivel": true,
+          "ariaReq": null,
+          "marcador": false,
+          "srObrig": false,
+          "unidadeOpts": [
+            "Grãos",
+            "Insumos",
+            "Subprodutos"
+          ]
+        },
+        {
+          "name": "quantidade",
+          "label": "Quantidade * (obrigatório)",
+          "labelFor": true,
+          "visivel": true,
+          "ariaReq": "true",
+          "marcador": true,
+          "srObrig": true,
+          "unidadeOpts": null
+        },
+        {
+          "name": "unidade",
+          "label": "Unidade * (obrigatório)",
+          "labelFor": true,
+          "visivel": true,
+          "ariaReq": "true",
+          "marcador": true,
+          "srObrig": true,
+          "unidadeOpts": [
+            "t",
+            "kg"
+          ]
+        },
+        {
+          "name": "preco",
+          "label": "Preço unitário (R$ por t) * (obrigatório)",
+          "labelFor": true,
+          "visivel": true,
+          "ariaReq": "true",
+          "marcador": true,
+          "srObrig": true,
+          "unidadeOpts": null
+        },
+        {
+          "name": "origem",
+          "label": "Origem * (obrigatório)",
+          "labelFor": true,
+          "visivel": true,
+          "ariaReq": "true",
+          "marcador": true,
+          "srObrig": true,
+          "unidadeOpts": null
+        },
+        {
+          "name": "status",
+          "label": "Status inicial (opcional)",
+          "labelFor": true,
+          "visivel": true,
+          "ariaReq": null,
+          "marcador": false,
+          "srObrig": false,
+          "unidadeOpts": [
+            "Ativo",
+            "Em negociação",
+            "Pausado"
+          ]
+        }
+      ]
+    },
+    {
+      "part": "A",
+      "name": "Submissão vazia acusa os campos obrigatórios",
+      "ok": true,
+      "detail": {
+        "produto": "Informe o produto.",
+        "quantidade": "Informe a quantidade.",
+        "preco": "Informe o preço unitário.",
+        "origem": "Informe a origem."
+      }
+    },
+    {
+      "part": "B",
+      "name": "Quantidade aceita até 3 casas e preço até 2 (4ª/3ª casa rejeitada com mensagem)",
+      "ok": true,
+      "detail": {
+        "2,125 | 150,00": {
+          "quantidade": null,
+          "preco": null,
+          "origem": "Informe a origem."
+        },
+        "2,1255 | 150,001": {
+          "quantidade": "Quantidade aceita no máximo 3 casas decimais.",
+          "preco": "Preço aceita no máximo 2 casas decimais.",
+          "origem": "Informe a origem."
+        },
+        "0,001 | 0,01": {
+          "quantidade": null,
+          "preco": null,
+          "origem": "Informe a origem."
+        }
+      }
+    },
+    {
+      "part": "B",
+      "name": "Unidade explicitada junto ao preço (R$ por t / kg) e opções compatíveis com a fixture (t)",
+      "ok": true,
+      "detail": {
+        "lblT": "Preço unitário (R$ por t) * (obrigatório)",
+        "lblKg": "Preço unitário (R$ por kg)* (obrigatório)",
+        "opts": [
+          "t",
+          "kg"
+        ]
+      }
+    }
+  ],
+  "erros": []
+}

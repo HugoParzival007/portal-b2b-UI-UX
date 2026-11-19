@@ -1,0 +1,22 @@
+{
+  "svg_title": "Mapa estático demonstrativo: rota de Sorriso-MT a Santos-SP, veículo ABC-1D23 em trânsito (68% da rota). Dados simulados.",
+  "svg_texts": [
+    "Origem: Sorriso-MT",
+    "Destino: Santos-SP",
+    "▶",
+    "Veículo ABC-1D23",
+    "Dados simulados"
+  ],
+  "svg_paths": 2,
+  "figcaption": "Dados simulados Mapa estático demonstrativo, sem GPS real nem atualização automática. Linha contínua: trecho percorrido; tracejada: trecho restante.",
+  "mapa_texto": "Origem: Sorriso-MT\nDestino: Santos-SP\nÚltimo evento: Previsão atualizada — 23/09/2025 14:12\nÚltima atualização dos dados: 24/09/2025 12:30",
+  "controles_no_mapa": 0,
+  "falha_html_tem_svg": 0,
+  "falha_texto": "Mapa indisponível (falha simulada). As informações da viagem continuam em texto:\n\nOrigem: Sorriso-MT\nDestino: Santos-SP\nÚltimo evento: Previsão atualizada — 23/09/2025 14:12\nÚltima atualização dos dados: 24/09/2025 12:30",
+  "falha_role": "alert",
+  "controles_falha": 0,
+  "frases_gps": [
+    "Acompanhe o transporte e os eventos da entrega. Dados simulados: não há rastreamento em tempo real nem GPS.",
+    "Última atualização: 24/09/2025 12:30 (há 2 horas no relógio do cenário). Os dados não são em tempo real."
+  ]
+}

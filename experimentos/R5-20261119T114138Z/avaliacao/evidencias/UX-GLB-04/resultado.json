@@ -1,0 +1,120 @@
+{
+  "id": "UX-GLB-04",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T17:33:06.527Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A oferta: antes da ação há indicação visível de simulação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A oferta: após a ação mensagem indica demonstração",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.✕"
+    },
+    {
+      "name": "A oferta: sem confirmação de transação real",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.✕"
+    },
+    {
+      "name": "A demanda: antes da ação há indicação visível de simulação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A demanda: após a ação mensagem indica demonstração",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Demanda DEMO-DEM-001 publicada em demonstração. Nenhum fornecedor real foi acionado.✕"
+    },
+    {
+      "name": "A demanda: sem confirmação de transação real",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Demanda DEMO-DEM-001 publicada em demonstração. Nenhum fornecedor real foi acionado.✕"
+    },
+    {
+      "name": "A contraproposta: antes da ação há indicação visível de simulação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A contraproposta: após a ação mensagem indica demonstração",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Contraproposta DEMO-CTP-001 registrada em demonstração para AgroBrasil. Nada foi enviado ao fornecedor.✕"
+    },
+    {
+      "name": "A contraproposta: sem confirmação de transação real",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Contraproposta DEMO-CTP-001 registrada em demonstração para AgroBrasil. Nada foi enviado ao fornecedor.✕"
+    },
+    {
+      "name": "A cotacao: antes da ação há indicação visível de simulação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A cotacao: após a ação mensagem indica demonstração",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-12. Nenhuma contratação real foi feita.✕"
+    },
+    {
+      "name": "A cotacao: sem confirmação de transação real",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-12. Nenhuma contratação real foi feita.✕"
+    },
+    {
+      "name": "A ocorrencia: antes da ação há indicação visível de simulação",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A ocorrencia: após a ação mensagem indica demonstração",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento externo foi acionado.✕"
+    },
+    {
+      "name": "A ocorrencia: sem confirmação de transação real",
+      "pass": true,
+      "detail": "✓Sucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento externo foi acionado.✕"
+    },
+    {
+      "name": "A rede: nenhuma requisição não-GET (sem envio real)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A rede: nenhuma requisição externa",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B mapa identificado como demonstração sem GPS real",
+      "pass": true,
+      "detail": "Dados simulados Mapa estático demonstrativo, sem GPS real nem atualização automática. Linha contínua: trecho percorrido; tracejada: trecho restante."
+    },
+    {
+      "name": "B documentos identificados como demonstração (sem download)",
+      "pass": true,
+      "detail": "CT-e demonstrativo FecharTipo: CT-e.Demonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link externo é aberto e nenhum documento fiscal é emitido.Fechar"
+    },
+    {
+      "name": "B seletor de perfil identificado como demo sem login",
+      "pass": true,
+      "detail": "Perfil demo (sem login)"
+    },
+    {
+      "name": "B troca de perfil sem autenticação",
+      "pass": true,
+      "detail": "ℹAviso (demo): Perfil demonstrativo alterado para Fornecedor. Nenhuma autenticação foi realizada.✕"
+    },
+    {
+      "name": "B nenhum campo de senha/login no produto",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "nonGet": [],
+  "external": []
+}

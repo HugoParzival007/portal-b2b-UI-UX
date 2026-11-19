@@ -1,0 +1,36 @@
+{
+  "rodada": "R5-20261119T114138Z",
+  "metodo_hash": "SHA-256 dos bytes em entrada/; .md/.csv/.json normalizados CRLF->LF na cópia; .png byte a byte",
+  "origem": {
+    "02_MODELO_PADRAO_REQUISITOS_LLM_v1.2.md": "entrega-academica/01_ENTREGAS_EDI/02_MODELO_PADRAO_REQUISITOS_LLM_v1.2.md",
+    "05_REQUISITOS_PREENCHIDOS_PORTAL_B2B_UX_v1.2.md": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/05_REQUISITOS_PREENCHIDOS_PORTAL_B2B_UX_v1.2.md",
+    "06_DECISOES_E_CONTRATOS_UX.md": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/06_DECISOES_E_CONTRATOS_UX.md",
+    "07_FIXTURES_DEMO.json": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/07_FIXTURES_DEMO.json",
+    "01_INVENTARIO_CRITERIOS.csv": "entrega-academica/EDI_Portal_B2B_UX_Entrega/03_EXPERIMENTO/01_INVENTARIO_CRITERIOS.csv",
+    "05_CASOS_E_RUBRICAS.md": "entrega-academica/EDI_Portal_B2B_UX_Entrega/03_EXPERIMENTO/05_CASOS_E_RUBRICAS.md",
+    "portal_b2b_01_dashboard.png": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/portal_b2b_01_dashboard.png",
+    "portal_b2b_02_fornecimentos.png": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/portal_b2b_02_fornecimentos.png",
+    "portal_b2b_03_demanda.png": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/portal_b2b_03_demanda.png",
+    "portal_b2b_04_negociacao.png": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/portal_b2b_04_negociacao.png",
+    "portal_b2b_05_pedido.png": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/portal_b2b_05_pedido.png",
+    "portal_b2b_06_fretes.png": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/portal_b2b_06_fretes.png",
+    "portal_b2b_07_rastreamento.png": "entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/portal_b2b_07_rastreamento.png",
+    "PROMPT_GERACAO_R5.md": "entrega-academica/EDI_Portal_B2B_UX_Entrega/04_AGENTES_E_SCRIPTS/PROMPT_GERACAO_R5.md"
+  },
+  "arquivos": {
+    "entrada/01_INVENTARIO_CRITERIOS.csv": "2d8a51d3ee613257757db6861ce76c1c915bbbb0178b8855885a3717b30c5ab2",
+    "entrada/02_MODELO_PADRAO_REQUISITOS_LLM_v1.2.md": "fd2c66503de3aaacde61966d539e3a86366cccfdf7292a363e2d7e76dde1aefe",
+    "entrada/05_CASOS_E_RUBRICAS.md": "2757e11d17fd7f3a07dae32bc6c3717262c35dcb3bbb219d79c6949d55dd2a8e",
+    "entrada/05_REQUISITOS_PREENCHIDOS_PORTAL_B2B_UX_v1.2.md": "1b5903d534e94c42589e2a30234583eece114828b89fb666e1ffe6fd3782d553",
+    "entrada/06_DECISOES_E_CONTRATOS_UX.md": "5b27efd3286492e9e78970195d3932df7931bcc10d136b53b0cd51dfa6b64401",
+    "entrada/07_FIXTURES_DEMO.json": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962",
+    "entrada/portal_b2b_01_dashboard.png": "fc72c48ebeeaf7909ef84f8617eccd5054fac6536c36fe028c5be53d1ba97cb0",
+    "entrada/portal_b2b_02_fornecimentos.png": "879114142bfd34f9b0893daef10eb145ff5e85c45d2096e206dabd5b9875dbde",
+    "entrada/portal_b2b_03_demanda.png": "71ef020aff4c6a904e46c3f249cad363e24f69ca17052dcd16235fbdf159baa8",
+    "entrada/portal_b2b_04_negociacao.png": "6f87ad4c2b4c8f521e4ec52d18f261cd494de0a30b48ed0f9b7dbf7a6558e5aa",
+    "entrada/portal_b2b_05_pedido.png": "3278da1c8621255c0377dd733225e98225cb1e044f84ceea5c8e0de497e8b859",
+    "entrada/portal_b2b_06_fretes.png": "655d57649a1a5b0af673b73215e8ae0a028b6852af9d6bbbbcd3d11ab9da7c5f",
+    "entrada/portal_b2b_07_rastreamento.png": "158015818e13aa3b6df693f9102d6543884dbce1eeba8753f2ad163ed774b9c6",
+    "entrada/PROMPT_GERACAO_R5.md": "f3a9809498dbb21f6a22fca1250850aa60672c59be01c2f52f00aae126c77c4c"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "A": [
+    {
+      "nome": "os cinco campos vazios geram erro",
+      "ok": true,
+      "obtido": {
+        "produto": "Informe o produto ou serviço.",
+        "quantidade": "Informe a quantidade.",
+        "unidade": "Selecione a unidade (t, kg ou un).",
+        "local": "Informe o local de entrega.",
+        "data": "Informe a data necessária."
+      }
+    },
+    {
+      "nome": "quantidade 0 rejeitada",
+      "ok": true,
+      "obtido": "Quantidade deve ser positiva."
+    },
+    {
+      "nome": "quantidade -5 rejeitada",
+      "ok": true,
+      "obtido": "Quantidade deve ser positiva."
+    },
+    {
+      "nome": "data 13/04/2025 (< relógio 14/04/2025) rejeitada",
+      "ok": true,
+      "obtido": "A data não pode ser anterior a 14/04/2025 (relógio do cenário)."
+    },
+    {
+      "nome": "data igual ao relógio (14/04/2025) aceita",
+      "ok": true,
+      "obtido": "Revisão"
+    }
+  ],
+  "B": [
+    {
+      "nome": "dados vazios não avançam",
+      "ok": true,
+      "obtido": "Informações da demanda"
+    },
+    {
+      "nome": "erro acessível: aria-invalid, aria-describedby, resumo role=alert, foco no 1º inválido",
+      "ok": true,
+      "obtido": {
+        "produto": {
+          "invalid": "true",
+          "descrito": true,
+          "label": true,
+          "req": "true"
+        },
+        "quantidade": {
+          "invalid": "true",
+          "descrito": true,
+          "label": true,
+          "req": "true"
+        },
+        "unidade": {
+          "invalid": "true",
+          "descrito": true,
+          "label": true,
+          "req": "true"
+        },
+        "local": {
+          "invalid": "true",
+          "descrito": true,
+          "label": true,
+          "req": "true"
+        },
+        "data": {
+          "invalid": "true",
+          "descrito": true,
+          "label": true,
+          "req": "true"
+        },
+        "resumo": {
+          "role": "alert",
+          "visivel": true,
+          "texto": "Corrija 5 campos: Informe o produto ou serviço. Informe a quantidade. Selecione a unidade (t, kg ou un). Informe o local de entrega. Informe a data necessária."
+        },
+        "foco": "produto"
+      }
+    },
+    {
+      "nome": "inválidos não geram demanda",
+      "ok": true,
+      "obtido": 0
+    },
+    {
+      "nome": "unidade kg preservada na revisão",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSoja em grão\nQuantidade\n500 kg\nUnidade\nQuilograma (kg)\nLocal de entrega\nGoiânia-GO\nData necessária\n14/04/2025\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável"
+    },
+    {
+      "nome": "unidade kg preservada ao voltar",
+      "ok": true,
+      "obtido": "kg"
+    },
+    {
+      "nome": "unidade t preservada na revisão",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSoja em grão\nQuantidade\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nData necessária\n14/04/2025\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável"
+    },
+    {
+      "nome": "unidade un preservada na revisão",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSoja em grão\nQuantidade\n500 un\nUnidade\nUnidade (un)\nLocal de entrega\nGoiânia-GO\nData necessária\n14/04/2025\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável"
+    },
+    {
+      "nome": "payload publicado mantém unidade kg",
+      "ok": true,
+      "obtido": {
+        "id": "DEMO-DEM-001",
+        "produto": "Soja em grão",
+        "quantidade_milesimos": 500000,
+        "unidade": "kg",
+        "local": "Goiânia-GO",
+        "data": "2025-04-14",
+        "tipo": "unica"
+      }
+    }
+  ]
+}

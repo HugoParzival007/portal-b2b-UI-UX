@@ -1,0 +1,10 @@
+{
+  "kpi_t0": "Previsão de chegada\n\n26/09/2025 14:30\n\nem 2 dias (relógio do cenário)",
+  "kpis_transp_veic": [
+    "Transportadora\n\nTransLog demo",
+    "Veículo\n\nABC-1D23"
+  ],
+  "kpi_mais_1dia": "Previsão de chegada\n\n26/09/2025 14:30\n\nem 1 dia (relógio do cenário)",
+  "kpi_menos_1dia": "Previsão de chegada\n\n26/09/2025 14:30\n\nem 3 dias (relógio do cenário)",
+  "kpi_mais_3dias": "Previsão de chegada\n\n26/09/2025 14:30\n\nhá 1 dia (relógio do cenário)"
+}

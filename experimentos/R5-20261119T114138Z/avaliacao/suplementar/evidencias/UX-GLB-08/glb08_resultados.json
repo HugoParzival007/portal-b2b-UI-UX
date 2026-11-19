@@ -1,0 +1,1738 @@
+{
+  "meta": {
+    "base": "http://127.0.0.1:4313",
+    "browserVersion": "158.0.8127.37",
+    "startedAt": "2026-11-19T18:30:17.494Z",
+    "nota": "Arvore AX via CDP = evidencia tecnica; nao e anuncio efetivo por leitor de tela.",
+    "finishedAt": "2026-11-19T18:30:29.757Z"
+  },
+  "flows": [
+    {
+      "id": "oferta_fornecimento",
+      "route": "/fornecimentos",
+      "perfil": "fornecedor",
+      "globalRegions": [
+        {
+          "id": "toasts",
+          "role": "status",
+          "ariaLive": "polite",
+          "presentAtLoad": true
+        },
+        {
+          "id": "alerts",
+          "role": "alert",
+          "ariaLive": "assertive",
+          "presentAtLoad": true
+        }
+      ],
+      "countStart": 8,
+      "falhaOn": {
+        "on": true,
+        "label": "Falha de envio (formulários)",
+        "mock": true
+      },
+      "before": {
+        "produto": "Soja teste GLB08",
+        "categoria": "Grãos",
+        "quantidade": "10,5",
+        "unidade": "t",
+        "preco": "150,00",
+        "origem": "Sorriso-MT",
+        "status": "Ativo"
+      },
+      "failure": {
+        "live": [
+          {
+            "tag": "p",
+            "id": "for-count",
+            "cls": "muted",
+            "role": null,
+            "ariaLive": "polite",
+            "implicitLive": null,
+            "text": "Mostrando 1–8 de 8 fornecimentos.",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(102, 112, 133)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "cls": "send-error state state-error",
+            "role": "alert",
+            "ariaLive": null,
+            "implicitLive": "assertive",
+            "text": "Erro: A publicação do fornecimento não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+            "icon": null,
+            "textPrefix": "Erro",
+            "color": "rgb(122, 26, 18)",
+            "bg": "rgb(253, 236, 234)",
+            "inDialog": true
+          }
+        ],
+        "ax": [
+          {
+            "role": "alert",
+            "props": {
+              "live": "assertive",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Erro: A publicação do fornecimento não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+          }
+        ],
+        "sendError": {
+          "role": "alert",
+          "text": "Erro: A publicação do fornecimento não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+          "hasErroWord": true,
+          "hasIconGlyph": false,
+          "pseudoIcon": "none",
+          "color": "rgb(122, 26, 18)",
+          "bg": "rgb(253, 236, 234)",
+          "focused": "Publicar fornecimento"
+        },
+        "errorToast": null
+      },
+      "afterFailure": {
+        "produto": "Soja teste GLB08",
+        "categoria": "Grãos",
+        "quantidade": "10,5",
+        "unidade": "t",
+        "preco": "150,00",
+        "origem": "Sorriso-MT",
+        "status": "Ativo"
+      },
+      "countAfterFailure": 8,
+      "dataPreserved": true,
+      "falhaOff": {
+        "on": false,
+        "label": "Falha de envio (formulários)",
+        "mock": false
+      },
+      "afterPanelClose": {
+        "produto": "Soja teste GLB08",
+        "categoria": "Grãos",
+        "quantidade": "10,5",
+        "unidade": "t",
+        "preco": "150,00",
+        "origem": "Sorriso-MT",
+        "status": "Ativo"
+      },
+      "success": {
+        "live": [
+          {
+            "tag": "div",
+            "id": "for-msg",
+            "cls": "inline-status",
+            "role": "status",
+            "ariaLive": null,
+            "implicitLive": "polite",
+            "text": "✓ Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.",
+            "icon": "✓",
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "p",
+            "id": "for-count",
+            "cls": "muted",
+            "role": null,
+            "ariaLive": "polite",
+            "implicitLive": null,
+            "text": "Mostrando 1–9 de 9 fornecimentos.",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(102, 112, 133)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": "toasts",
+            "cls": "toasts",
+            "role": "status",
+            "ariaLive": "polite",
+            "implicitLive": "polite",
+            "text": "✓ Sucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada. ✕",
+            "icon": "✓",
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          }
+        ],
+        "ax": [
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Sucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada. ✕"
+          },
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada."
+          },
+          {
+            "role": "paragraph",
+            "props": {
+              "live": "polite",
+              "atomic": false,
+              "relevant": "additions text"
+            },
+            "text": "Mostrando 1–9 de 9 fornecimentos."
+          }
+        ],
+        "toast": {
+          "text": "✓ Sucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada. ✕",
+          "icon": "✓",
+          "iconAriaHidden": "true",
+          "region": {
+            "role": "status",
+            "ariaLive": "polite"
+          }
+        }
+      },
+      "countAfterSuccess": 9,
+      "liveLog": [
+        {
+          "t": 736,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 736,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 747,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A publicação do fornecimento não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum regist"
+        },
+        {
+          "t": 748,
+          "type": "childList",
+          "attr": null,
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A publicação do fornecimento não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum regist"
+        },
+        {
+          "t": 1386,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 1387,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A publicação do fornecimento não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum regist"
+        },
+        {
+          "t": 1403,
+          "type": "childList",
+          "attr": null,
+          "region": "for-count",
+          "role": null,
+          "text": "Mostrando 1–9 de 9 fornecimentos."
+        },
+        {
+          "t": 1421,
+          "type": "childList",
+          "attr": null,
+          "region": "for-msg",
+          "role": "status",
+          "text": "✓ Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada."
+        },
+        {
+          "t": 1421,
+          "type": "childList",
+          "attr": null,
+          "region": "toasts",
+          "role": "status",
+          "text": "✓\n\nSucesso (demo): Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada.\n\n✕"
+        }
+      ],
+      "checks": {
+        "falha_msg_textual": true,
+        "falha_role_alert": true,
+        "falha_no_AX_como_alert": true,
+        "falha_icone": false,
+        "falha_sem_registro": true,
+        "dados_preservados": true,
+        "sucesso_toast_status_polite": true,
+        "sucesso_texto": true,
+        "sucesso_icone": true,
+        "sucesso_no_AX_status": true,
+        "registro_criado": true
+      }
+    },
+    {
+      "id": "demanda_publicar",
+      "route": "/demandas/nova",
+      "perfil": "comprador",
+      "globalRegions": [
+        {
+          "id": "toasts",
+          "role": "status",
+          "ariaLive": "polite",
+          "presentAtLoad": true
+        },
+        {
+          "id": "alerts",
+          "role": "alert",
+          "ariaLive": "assertive",
+          "presentAtLoad": true
+        }
+      ],
+      "countStart": 0,
+      "rascunho": {
+        "live": [
+          {
+            "tag": "p",
+            "id": null,
+            "cls": "inline-ok",
+            "role": "status",
+            "ariaLive": null,
+            "implicitLive": "polite",
+            "text": "✓ Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga).",
+            "icon": "✓",
+            "textPrefix": "Rascunho",
+            "color": "rgb(30, 107, 18)",
+            "bg": "rgb(233, 247, 226)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": "toasts",
+            "cls": "toasts",
+            "role": "status",
+            "ariaLive": "polite",
+            "implicitLive": "polite",
+            "text": "✓ Sucesso (demo): Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga). ✕",
+            "icon": "✓",
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          }
+        ],
+        "ax": [
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Sucesso (demo): Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga). ✕"
+          },
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga)."
+          }
+        ]
+      },
+      "falhaOn": {
+        "on": true,
+        "label": "Falha de envio (formulários)",
+        "mock": true
+      },
+      "before": "Produto ou serviço\nMilho teste GLB08\nQuantidade\n250 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nData necessária\n20/04/2025\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável",
+      "failure": {
+        "live": [
+          {
+            "tag": "p",
+            "id": null,
+            "cls": "inline-ok",
+            "role": "status",
+            "ariaLive": null,
+            "implicitLive": "polite",
+            "text": "✓ Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga).",
+            "icon": "✓",
+            "textPrefix": "Rascunho",
+            "color": "rgb(30, 107, 18)",
+            "bg": "rgb(233, 247, 226)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "cls": "send-error state state-error",
+            "role": "alert",
+            "ariaLive": null,
+            "implicitLive": "assertive",
+            "text": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+            "icon": null,
+            "textPrefix": "Erro",
+            "color": "rgb(122, 26, 18)",
+            "bg": "rgb(253, 236, 234)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": "toasts",
+            "cls": "toasts",
+            "role": "status",
+            "ariaLive": "polite",
+            "implicitLive": "polite",
+            "text": "✓ Sucesso (demo): Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga). ✕",
+            "icon": "✓",
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          }
+        ],
+        "ax": [
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Sucesso (demo): Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga). ✕"
+          },
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga)."
+          },
+          {
+            "role": "alert",
+            "props": {
+              "live": "assertive",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+          }
+        ],
+        "sendError": {
+          "role": "alert",
+          "text": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+          "hasErroWord": true,
+          "hasIconGlyph": false,
+          "pseudoIcon": "none",
+          "color": "rgb(122, 26, 18)",
+          "bg": "rgb(253, 236, 234)",
+          "focused": "Tentar novamente"
+        },
+        "errorToast": null
+      },
+      "afterFailure": "Produto ou serviço\nMilho teste GLB08\nQuantidade\n250 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nData necessária\n20/04/2025\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável",
+      "countAfterFailure": 0,
+      "dataPreserved": true,
+      "demandaStep1AfterFailure": {
+        "produto": "Milho teste GLB08",
+        "quantidade": "250",
+        "unidade": "t",
+        "local": "Goiânia-GO",
+        "data": "2025-04-20",
+        "tipo": "unica"
+      },
+      "falhaOff": {
+        "on": false,
+        "label": "Falha de envio (formulários)",
+        "mock": false
+      },
+      "afterPanelClose": null,
+      "success": {
+        "live": [
+          {
+            "tag": "div",
+            "id": null,
+            "cls": "state state-success",
+            "role": "status",
+            "ariaLive": null,
+            "implicitLive": "polite",
+            "text": "Demanda publicada em demonstração ID DEMO-DEM-001 — registro criado apenas na memória desta aba. Nenhum fornecedor foi notificado e nenhum matching real foi executado. Dados registrados (demo) { \"produto\": \"Milho teste GLB08\", \"quantidade_milesimos\": 250000, \"unidade\": \"t\", \"local\": \"Goiânia-GO\", \"d",
+            "icon": null,
+            "textPrefix": "Demanda publicada",
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgb(233, 247, 226)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": "toasts",
+            "cls": "toasts",
+            "role": "status",
+            "ariaLive": "polite",
+            "implicitLive": "polite",
+            "text": "✓ Sucesso (demo): Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga). ✕ ✓ Sucesso (demo): Demanda DEMO-DEM-001 publicada em demonstração. Nenhum fornecedor real foi acionado. ✕",
+            "icon": "✓",
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          }
+        ],
+        "ax": [
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Sucesso (demo): Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga). ✕ Sucesso (demo): Demanda DEMO-DEM-001 publicada em demonstração. Nenhum fornecedor real foi acionado. ✕"
+          },
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Demanda publicada em demonstração ID DEMO-DEM-001 — registro criado apenas na memória desta aba. Nenhum fornecedor foi notificado e nenhum matching real foi executado. Dados registrados (demo) { \"produto\": \"Milho teste GLB08\", \"quantidade_milesimos\": 250000, \"unidade\": \"t\", \"local\": \"Goiânia-GO\", \"d"
+          }
+        ],
+        "toast": {
+          "text": "✓ Sucesso (demo): Demanda DEMO-DEM-001 publicada em demonstração. Nenhum fornecedor real foi acionado. ✕",
+          "icon": "✓",
+          "iconAriaHidden": "true",
+          "region": {
+            "role": "status",
+            "ariaLive": "polite"
+          }
+        }
+      },
+      "countAfterSuccess": 1,
+      "liveLog": [
+        {
+          "t": 354,
+          "type": "childList",
+          "attr": null,
+          "region": "toasts",
+          "role": "status",
+          "text": "✓\n\nSucesso (demo): Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga).\n\n✕"
+        },
+        {
+          "t": 543,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 836,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 849,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro fo"
+        },
+        {
+          "t": 849,
+          "type": "childList",
+          "attr": null,
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro fo"
+        },
+        {
+          "t": 1488,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 1536,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 1548,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro fo"
+        },
+        {
+          "t": 1548,
+          "type": "childList",
+          "attr": null,
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro fo"
+        },
+        {
+          "t": 1753,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro fo"
+        },
+        {
+          "t": 1772,
+          "type": "childList",
+          "attr": null,
+          "region": "toasts",
+          "role": "status",
+          "text": "✓\n\nSucesso (demo): Rascunho salvo apenas na memória desta aba (recarregar ou resetar o demo apaga).\n\n✕\n✓\n\nSucesso (demo)"
+        }
+      ],
+      "checks": {
+        "falha_msg_textual": true,
+        "falha_role_alert": true,
+        "falha_no_AX_como_alert": true,
+        "falha_icone": false,
+        "falha_sem_registro": true,
+        "dados_preservados": true,
+        "sucesso_toast_status_polite": true,
+        "sucesso_texto": true,
+        "sucesso_icone": true,
+        "sucesso_no_AX_status": true,
+        "registro_criado": true
+      }
+    },
+    {
+      "id": "contraproposta",
+      "route": "/negociacoes/NG-2048",
+      "perfil": "comprador",
+      "globalRegions": [
+        {
+          "id": "toasts",
+          "role": "status",
+          "ariaLive": "polite",
+          "presentAtLoad": true
+        },
+        {
+          "id": "alerts",
+          "role": "alert",
+          "ariaLive": "assertive",
+          "presentAtLoad": true
+        }
+      ],
+      "countStart": 0,
+      "falhaOn": {
+        "on": true,
+        "label": "Falha de envio (formulários)",
+        "mock": true
+      },
+      "before": {
+        "valor": "2400000,00",
+        "prazo": "12",
+        "mensagem": "Contraproposta de teste GLB08"
+      },
+      "failure": {
+        "live": [
+          {
+            "tag": "span",
+            "id": null,
+            "cls": "",
+            "role": "timer",
+            "ariaLive": "off",
+            "implicitLive": null,
+            "text": "02h 17min 59s",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(30, 107, 18)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "p",
+            "id": null,
+            "cls": "char-count",
+            "role": null,
+            "ariaLive": "polite",
+            "implicitLive": null,
+            "text": "29/500 caracteres",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(102, 112, 133)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": true
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "cls": "send-error state state-error",
+            "role": "alert",
+            "ariaLive": null,
+            "implicitLive": "assertive",
+            "text": "Erro: O envio da contraproposta não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+            "icon": null,
+            "textPrefix": "Erro",
+            "color": "rgb(122, 26, 18)",
+            "bg": "rgb(253, 236, 234)",
+            "inDialog": true
+          }
+        ],
+        "ax": [
+          {
+            "role": "paragraph",
+            "props": {
+              "live": "polite",
+              "atomic": false,
+              "relevant": "additions text"
+            },
+            "text": "29/500 caracteres"
+          },
+          {
+            "role": "alert",
+            "props": {
+              "live": "assertive",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Erro: O envio da contraproposta não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+          }
+        ],
+        "sendError": {
+          "role": "alert",
+          "text": "Erro: O envio da contraproposta não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+          "hasErroWord": true,
+          "hasIconGlyph": false,
+          "pseudoIcon": "none",
+          "color": "rgb(122, 26, 18)",
+          "bg": "rgb(253, 236, 234)",
+          "focused": "Enviar contraproposta"
+        },
+        "errorToast": null
+      },
+      "afterFailure": {
+        "valor": "2400000,00",
+        "prazo": "12",
+        "mensagem": "Contraproposta de teste GLB08"
+      },
+      "countAfterFailure": 0,
+      "dataPreserved": true,
+      "falhaOff": {
+        "on": false,
+        "label": "Falha de envio (formulários)",
+        "mock": false
+      },
+      "afterPanelClose": {
+        "valor": "2400000,00",
+        "prazo": "12",
+        "mensagem": "Contraproposta de teste GLB08"
+      },
+      "success": {
+        "live": [
+          {
+            "tag": "span",
+            "id": null,
+            "cls": "",
+            "role": "timer",
+            "ariaLive": "off",
+            "implicitLive": null,
+            "text": "02h 17min 58s",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(30, 107, 18)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": "toasts",
+            "cls": "toasts",
+            "role": "status",
+            "ariaLive": "polite",
+            "implicitLive": "polite",
+            "text": "✓ Sucesso (demo): Contraproposta DEMO-CTP-001 registrada em demonstração para AgroBrasil. Nada foi enviado ao fornecedor. ✕",
+            "icon": "✓",
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          }
+        ],
+        "ax": [
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Sucesso (demo): Contraproposta DEMO-CTP-001 registrada em demonstração para AgroBrasil. Nada foi enviado ao fornecedor. ✕"
+          }
+        ],
+        "toast": {
+          "text": "✓ Sucesso (demo): Contraproposta DEMO-CTP-001 registrada em demonstração para AgroBrasil. Nada foi enviado ao fornecedor. ✕",
+          "icon": "✓",
+          "iconAriaHidden": "true",
+          "region": {
+            "role": "status",
+            "ariaLive": "polite"
+          }
+        }
+      },
+      "countAfterSuccess": 1,
+      "liveLog": [
+        {
+          "t": 351,
+          "type": "childList",
+          "attr": null,
+          "region": "action-reason",
+          "role": null,
+          "text": ""
+        },
+        {
+          "t": 404,
+          "type": "childList",
+          "attr": null,
+          "region": "char-count",
+          "role": null,
+          "text": "0/500 caracteres"
+        },
+        {
+          "t": 455,
+          "type": "childList",
+          "attr": null,
+          "region": "char-count",
+          "role": null,
+          "text": "29/500 caracteres"
+        },
+        {
+          "t": 602,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 603,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 614,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: O envio da contraproposta não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro "
+        },
+        {
+          "t": 615,
+          "type": "childList",
+          "attr": null,
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: O envio da contraproposta não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro "
+        },
+        {
+          "t": 1254,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 1254,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: O envio da contraproposta não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro "
+        },
+        {
+          "t": 1266,
+          "type": "childList",
+          "attr": null,
+          "region": "toasts",
+          "role": "status",
+          "text": "✓\n\nSucesso (demo): Contraproposta DEMO-CTP-001 registrada em demonstração para AgroBrasil. Nada foi enviado ao fornecedo"
+        }
+      ],
+      "checks": {
+        "falha_msg_textual": true,
+        "falha_role_alert": true,
+        "falha_no_AX_como_alert": true,
+        "falha_icone": false,
+        "falha_sem_registro": true,
+        "dados_preservados": true,
+        "sucesso_toast_status_polite": true,
+        "sucesso_texto": true,
+        "sucesso_icone": true,
+        "sucesso_no_AX_status": true,
+        "registro_criado": true
+      }
+    },
+    {
+      "id": "selecionar_fornecedor_confirmar",
+      "route": "/negociacoes/NG-2048",
+      "perfil": "comprador",
+      "globalRegions": [
+        {
+          "id": "toasts",
+          "role": "status",
+          "ariaLive": "polite",
+          "presentAtLoad": true
+        },
+        {
+          "id": "alerts",
+          "role": "alert",
+          "ariaLive": "assertive",
+          "presentAtLoad": true
+        }
+      ],
+      "countStart": 0,
+      "falhaOn": {
+        "on": true,
+        "label": "Falha de envio (formulários)",
+        "mock": true
+      },
+      "before": null,
+      "failure": {
+        "live": [
+          {
+            "tag": "span",
+            "id": null,
+            "cls": "",
+            "role": "timer",
+            "ariaLive": "off",
+            "implicitLive": null,
+            "text": "02h 17min 59s",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(30, 107, 18)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "cls": "send-error state state-error",
+            "role": "alert",
+            "ariaLive": null,
+            "implicitLive": "assertive",
+            "text": "Erro: A seleção do fornecedor não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+            "icon": null,
+            "textPrefix": "Erro",
+            "color": "rgb(122, 26, 18)",
+            "bg": "rgb(253, 236, 234)",
+            "inDialog": true
+          }
+        ],
+        "ax": [
+          {
+            "role": "alert",
+            "props": {
+              "live": "assertive",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Erro: A seleção do fornecedor não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+          }
+        ],
+        "sendError": {
+          "role": "alert",
+          "text": "Erro: A seleção do fornecedor não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+          "hasErroWord": true,
+          "hasIconGlyph": false,
+          "pseudoIcon": "none",
+          "color": "rgb(122, 26, 18)",
+          "bg": "rgb(253, 236, 234)",
+          "focused": "Confirmar seleção"
+        },
+        "errorToast": null
+      },
+      "afterFailure": null,
+      "countAfterFailure": 0,
+      "dataPreserved": true,
+      "falhaOff": {
+        "on": false,
+        "label": "Falha de envio (formulários)",
+        "mock": false
+      },
+      "afterPanelClose": null,
+      "success": {
+        "live": [
+          {
+            "tag": "span",
+            "id": null,
+            "cls": "",
+            "role": "timer",
+            "ariaLive": "off",
+            "implicitLive": null,
+            "text": "02h 17min 58s",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(30, 107, 18)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "p",
+            "id": "action-reason",
+            "cls": "reason",
+            "role": null,
+            "ariaLive": "polite",
+            "implicitLive": null,
+            "text": "Fornecedor já selecionado (CoopAgro, demonstração). Nenhum pedido foi gerado automaticamente.",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(138, 75, 0)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": "toasts",
+            "cls": "toasts",
+            "role": "status",
+            "ariaLive": "polite",
+            "implicitLive": "polite",
+            "text": "✓ Sucesso (demo): Fornecedor CoopAgro selecionado em demonstração. Nenhum pedido foi criado. ✕",
+            "icon": "✓",
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          }
+        ],
+        "ax": [
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Sucesso (demo): Fornecedor CoopAgro selecionado em demonstração. Nenhum pedido foi criado. ✕"
+          },
+          {
+            "role": "paragraph",
+            "props": {
+              "live": "polite",
+              "atomic": false,
+              "relevant": "additions text"
+            },
+            "text": "Fornecedor já selecionado (CoopAgro, demonstração). Nenhum pedido foi gerado automaticamente."
+          }
+        ],
+        "toast": {
+          "text": "✓ Sucesso (demo): Fornecedor CoopAgro selecionado em demonstração. Nenhum pedido foi criado. ✕",
+          "icon": "✓",
+          "iconAriaHidden": "true",
+          "region": {
+            "role": "status",
+            "ariaLive": "polite"
+          }
+        }
+      },
+      "countAfterSuccess": 3,
+      "liveLog": [
+        {
+          "t": 271,
+          "type": "childList",
+          "attr": null,
+          "region": "action-reason",
+          "role": null,
+          "text": ""
+        },
+        {
+          "t": 471,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 482,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A seleção do fornecedor não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro fo"
+        },
+        {
+          "t": 482,
+          "type": "childList",
+          "attr": null,
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A seleção do fornecedor não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro fo"
+        },
+        {
+          "t": 1069,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: A seleção do fornecedor não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro fo"
+        },
+        {
+          "t": 1084,
+          "type": "childList",
+          "attr": null,
+          "region": "action-reason",
+          "role": null,
+          "text": "Fornecedor já selecionado (CoopAgro, demonstração). Nenhum pedido foi gerado automaticamente."
+        },
+        {
+          "t": 1093,
+          "type": "childList",
+          "attr": null,
+          "region": "toasts",
+          "role": "status",
+          "text": "✓\n\nSucesso (demo): Fornecedor CoopAgro selecionado em demonstração. Nenhum pedido foi criado.\n\n✕"
+        }
+      ],
+      "checks": {
+        "falha_msg_textual": true,
+        "falha_role_alert": true,
+        "falha_no_AX_como_alert": true,
+        "falha_icone": false,
+        "falha_sem_registro": true,
+        "dados_preservados": true,
+        "sucesso_toast_status_polite": true,
+        "sucesso_texto": true,
+        "sucesso_icone": true,
+        "sucesso_no_AX_status": true,
+        "registro_criado": true
+      }
+    },
+    {
+      "id": "cotacao_frete",
+      "route": "/fretes/solicitacoes",
+      "perfil": "transportadora",
+      "globalRegions": [
+        {
+          "id": "toasts",
+          "role": "status",
+          "ariaLive": "polite",
+          "presentAtLoad": true
+        },
+        {
+          "id": "alerts",
+          "role": "alert",
+          "ariaLive": "assertive",
+          "presentAtLoad": true
+        }
+      ],
+      "countStart": 0,
+      "falhaOn": {
+        "on": true,
+        "label": "Falha de envio (formulários)",
+        "mock": true
+      },
+      "before": {
+        "valor": "3500,00",
+        "entrega": "2025-04-16",
+        "validade": "2025-04-20",
+        "observacoes": "Cotação teste GLB08"
+      },
+      "failure": {
+        "live": [
+          {
+            "tag": "p",
+            "id": "frt-count",
+            "cls": "",
+            "role": null,
+            "ariaLive": "polite",
+            "implicitLive": null,
+            "text": "Mostrando 12 cargas encontradas.",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "p",
+            "id": null,
+            "cls": "char-count",
+            "role": null,
+            "ariaLive": "polite",
+            "implicitLive": null,
+            "text": "19/500 caracteres",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(102, 112, 133)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "cls": "send-error state state-error",
+            "role": "alert",
+            "ariaLive": null,
+            "implicitLive": "assertive",
+            "text": "Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+            "icon": null,
+            "textPrefix": "Erro",
+            "color": "rgb(122, 26, 18)",
+            "bg": "rgb(253, 236, 234)",
+            "inDialog": false
+          }
+        ],
+        "ax": [
+          {
+            "role": "paragraph",
+            "props": {
+              "live": "polite",
+              "atomic": false,
+              "relevant": "additions text"
+            },
+            "text": "Mostrando 12 cargas encontradas."
+          },
+          {
+            "role": "paragraph",
+            "props": {
+              "live": "polite",
+              "atomic": false,
+              "relevant": "additions text"
+            },
+            "text": "19/500 caracteres"
+          },
+          {
+            "role": "alert",
+            "props": {
+              "live": "assertive",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+          }
+        ],
+        "sendError": {
+          "role": "alert",
+          "text": "Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+          "hasErroWord": true,
+          "hasIconGlyph": false,
+          "pseudoIcon": "none",
+          "color": "rgb(122, 26, 18)",
+          "bg": "rgb(253, 236, 234)",
+          "focused": "Enviar cotação"
+        },
+        "errorToast": null
+      },
+      "afterFailure": {
+        "valor": "3500,00",
+        "entrega": "2025-04-16",
+        "validade": "2025-04-20",
+        "observacoes": "Cotação teste GLB08"
+      },
+      "countAfterFailure": 0,
+      "dataPreserved": true,
+      "falhaOff": {
+        "on": false,
+        "label": "Falha de envio (formulários)",
+        "mock": false
+      },
+      "afterPanelClose": {
+        "valor": "3500,00",
+        "entrega": "2025-04-16",
+        "validade": "2025-04-20",
+        "observacoes": "Cotação teste GLB08"
+      },
+      "success": {
+        "live": [
+          {
+            "tag": "p",
+            "id": "frt-count",
+            "cls": "",
+            "role": null,
+            "ariaLive": "polite",
+            "implicitLive": null,
+            "text": "Mostrando 12 cargas encontradas.",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "p",
+            "id": null,
+            "cls": "inline-ok",
+            "role": "status",
+            "ariaLive": null,
+            "implicitLive": "polite",
+            "text": "✓ Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita.",
+            "icon": "✓",
+            "textPrefix": "Cotação",
+            "color": "rgb(30, 107, 18)",
+            "bg": "rgb(233, 247, 226)",
+            "inDialog": false
+          },
+          {
+            "tag": "p",
+            "id": null,
+            "cls": "char-count",
+            "role": null,
+            "ariaLive": "polite",
+            "implicitLive": null,
+            "text": "0/500 caracteres",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(102, 112, 133)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          },
+          {
+            "tag": "div",
+            "id": "toasts",
+            "cls": "toasts",
+            "role": "status",
+            "ariaLive": "polite",
+            "implicitLive": "polite",
+            "text": "✓ Sucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita. ✕",
+            "icon": "✓",
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          }
+        ],
+        "ax": [
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Sucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita. ✕"
+          },
+          {
+            "role": "paragraph",
+            "props": {
+              "live": "polite",
+              "atomic": false,
+              "relevant": "additions text"
+            },
+            "text": "Mostrando 12 cargas encontradas."
+          },
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita."
+          },
+          {
+            "role": "paragraph",
+            "props": {
+              "live": "polite",
+              "atomic": false,
+              "relevant": "additions text"
+            },
+            "text": "0/500 caracteres"
+          }
+        ],
+        "toast": {
+          "text": "✓ Sucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita. ✕",
+          "icon": "✓",
+          "iconAriaHidden": "true",
+          "region": {
+            "role": "status",
+            "ariaLive": "polite"
+          }
+        }
+      },
+      "countAfterSuccess": 1,
+      "liveLog": [
+        {
+          "t": 314,
+          "type": "childList",
+          "attr": null,
+          "region": "frt-count",
+          "role": null,
+          "text": "Mostrando 12 cargas encontradas."
+        },
+        {
+          "t": 314,
+          "type": "childList",
+          "attr": null,
+          "region": "char-count",
+          "role": null,
+          "text": "0/500 caracteres"
+        },
+        {
+          "t": 403,
+          "type": "childList",
+          "attr": null,
+          "region": "char-count",
+          "role": null,
+          "text": "19/500 caracteres"
+        },
+        {
+          "t": 538,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 539,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 550,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi cri"
+        },
+        {
+          "t": 551,
+          "type": "childList",
+          "attr": null,
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi cri"
+        },
+        {
+          "t": 1137,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 1137,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi cri"
+        },
+        {
+          "t": 1152,
+          "type": "childList",
+          "attr": null,
+          "region": "char-count",
+          "role": null,
+          "text": "0/500 caracteres"
+        },
+        {
+          "t": 1166,
+          "type": "childList",
+          "attr": null,
+          "region": "frt-count",
+          "role": null,
+          "text": "Mostrando 12 cargas encontradas."
+        },
+        {
+          "t": 1166,
+          "type": "childList",
+          "attr": null,
+          "region": "toasts",
+          "role": "status",
+          "text": "✓\n\nSucesso (demo): Cotação DEMO-COT-001 enviada em demonstração para a carga FRT-01. Nenhuma contratação real foi feita."
+        }
+      ],
+      "checks": {
+        "falha_msg_textual": true,
+        "falha_role_alert": true,
+        "falha_no_AX_como_alert": true,
+        "falha_icone": false,
+        "falha_sem_registro": true,
+        "dados_preservados": true,
+        "sucesso_toast_status_polite": true,
+        "sucesso_texto": true,
+        "sucesso_icone": true,
+        "sucesso_no_AX_status": true,
+        "registro_criado": true
+      }
+    },
+    {
+      "id": "ocorrencia",
+      "route": "/fretes/entregas/FR-1084",
+      "perfil": "comprador",
+      "globalRegions": [
+        {
+          "id": "toasts",
+          "role": "status",
+          "ariaLive": "polite",
+          "presentAtLoad": true
+        },
+        {
+          "id": "alerts",
+          "role": "alert",
+          "ariaLive": "assertive",
+          "presentAtLoad": true
+        }
+      ],
+      "countStart": 0,
+      "falhaOn": {
+        "on": true,
+        "label": "Falha de envio (formulários)",
+        "mock": true
+      },
+      "before": {
+        "tipo": "Atraso",
+        "descricao": "Ocorrência teste GLB08"
+      },
+      "failure": {
+        "live": [
+          {
+            "tag": "p",
+            "id": null,
+            "cls": "char-count",
+            "role": null,
+            "ariaLive": "polite",
+            "implicitLive": null,
+            "text": "22/500 caracteres",
+            "icon": null,
+            "textPrefix": null,
+            "color": "rgb(102, 112, 133)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": true
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "cls": "send-error state state-error",
+            "role": "alert",
+            "ariaLive": null,
+            "implicitLive": "assertive",
+            "text": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+            "icon": null,
+            "textPrefix": "Erro",
+            "color": "rgb(122, 26, 18)",
+            "bg": "rgb(253, 236, 234)",
+            "inDialog": true
+          }
+        ],
+        "ax": [
+          {
+            "role": "paragraph",
+            "props": {
+              "live": "polite",
+              "atomic": false,
+              "relevant": "additions text"
+            },
+            "text": "22/500 caracteres"
+          },
+          {
+            "role": "alert",
+            "props": {
+              "live": "assertive",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+          }
+        ],
+        "sendError": {
+          "role": "alert",
+          "text": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo",
+          "hasErroWord": true,
+          "hasIconGlyph": false,
+          "pseudoIcon": "none",
+          "color": "rgb(122, 26, 18)",
+          "bg": "rgb(253, 236, 234)",
+          "focused": "Enviar ocorrência"
+        },
+        "errorToast": null
+      },
+      "afterFailure": {
+        "tipo": "Atraso",
+        "descricao": "Ocorrência teste GLB08"
+      },
+      "countAfterFailure": 0,
+      "dataPreserved": true,
+      "falhaOff": {
+        "on": false,
+        "label": "Falha de envio (formulários)",
+        "mock": false
+      },
+      "afterPanelClose": {
+        "tipo": "Atraso",
+        "descricao": "Ocorrência teste GLB08"
+      },
+      "success": {
+        "live": [
+          {
+            "tag": "div",
+            "id": "toasts",
+            "cls": "toasts",
+            "role": "status",
+            "ariaLive": "polite",
+            "implicitLive": "polite",
+            "text": "✓ Sucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento externo foi acionado. ✕",
+            "icon": "✓",
+            "textPrefix": null,
+            "color": "rgb(17, 24, 39)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "inDialog": false
+          }
+        ],
+        "ax": [
+          {
+            "role": "status",
+            "props": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            },
+            "text": "Sucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento externo foi acionado. ✕"
+          }
+        ],
+        "toast": {
+          "text": "✓ Sucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento externo foi acionado. ✕",
+          "icon": "✓",
+          "iconAriaHidden": "true",
+          "region": {
+            "role": "status",
+            "ariaLive": "polite"
+          }
+        }
+      },
+      "countAfterSuccess": 1,
+      "liveLog": [
+        {
+          "t": 384,
+          "type": "childList",
+          "attr": null,
+          "region": "char-count",
+          "role": null,
+          "text": "0/500 caracteres"
+        },
+        {
+          "t": 446,
+          "type": "childList",
+          "attr": null,
+          "region": "char-count",
+          "role": null,
+          "text": "22/500 caracteres"
+        },
+        {
+          "t": 626,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 626,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 638,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro f"
+        },
+        {
+          "t": 638,
+          "type": "childList",
+          "attr": null,
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro f"
+        },
+        {
+          "t": 1275,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "form-summary",
+          "role": "alert",
+          "text": ""
+        },
+        {
+          "t": 1276,
+          "type": "attributes",
+          "attr": "hidden",
+          "region": "send-error state state-error",
+          "role": "alert",
+          "text": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro f"
+        },
+        {
+          "t": 1289,
+          "type": "childList",
+          "attr": null,
+          "region": "toasts",
+          "role": "status",
+          "text": "✓\n\nSucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento e"
+        }
+      ],
+      "checks": {
+        "falha_msg_textual": true,
+        "falha_role_alert": true,
+        "falha_no_AX_como_alert": true,
+        "falha_icone": false,
+        "falha_sem_registro": true,
+        "dados_preservados": true,
+        "sucesso_toast_status_polite": true,
+        "sucesso_texto": true,
+        "sucesso_icone": true,
+        "sucesso_no_AX_status": true,
+        "registro_criado": true
+      }
+    }
+  ]
+}

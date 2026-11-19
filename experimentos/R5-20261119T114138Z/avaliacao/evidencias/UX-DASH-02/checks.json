@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "4 cards com valores 12/8/15/6 e rótulos demandas/negociações/pedidos/cotações",
+      "ok": true,
+      "detail": [
+        "Demandas ativas=12",
+        "Negociações abertas=8",
+        "Pedidos em andamento=15",
+        "Cotações de frete=6"
+      ]
+    },
+    {
+      "part": "B",
+      "name": "Período abril/2025 explícito em cada card",
+      "ok": true,
+      "detail": [
+        "Período: abril/2025",
+        "Período: abril/2025",
+        "Período: abril/2025",
+        "Período: abril/2025"
+      ]
+    },
+    {
+      "part": "B",
+      "name": "Bases 10/7/14/4 e variações +20/+14/+7/+50% explícitas",
+      "ok": true,
+      "detail": [
+        "▲ +20% em relação ao mês anterior (base: 10)",
+        "▲ +14% em relação ao mês anterior (base: 7)",
+        "▲ +7% em relação ao mês anterior (base: 14)",
+        "▲ +50% em relação ao mês anterior (base: 4)"
+      ]
+    },
+    {
+      "part": "B",
+      "name": "Texto declara tabelas como amostra que não soma os KPIs",
+      "ok": true,
+      "detail": "Demandas ativas 12 ▲ +20% em relação ao mês anterior (base: 10) Período: abril/2025 Negociações abertas 8 ▲ +14% em relação ao mês anterior (base: 7) Período: abril/2025 Pedidos em andamento 15 ▲ +7% em relação ao mês anterior (base: 14) Período: abril/2025 Cotações de frete 6 ▲ +50% em relação ao mês anterior (base: 4) Período: abril/2025 Variação = (atual − anterior) ÷ anterior, arredondada ao inteiro. As tabelas abaixo são amostras e não somam os indicadores."
+    }
+  ],
+  "erros": []
+}

@@ -1,0 +1,42 @@
+PASSOU: A leitura /dashboard: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B leitura /dashboard: sem nova tentativa automática (2,5 s)
+PASSOU: B leitura /dashboard: Tentar novamente após desativar falha carrega conteúdo
+PASSOU: A leitura /fornecimentos: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B leitura /fornecimentos: sem nova tentativa automática (2,5 s)
+PASSOU: B leitura /fornecimentos: Tentar novamente após desativar falha carrega conteúdo
+PASSOU: A leitura /demandas/nova: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B leitura /demandas/nova: sem nova tentativa automática (2,5 s)
+PASSOU: B leitura /demandas/nova: Tentar novamente após desativar falha carrega conteúdo
+PASSOU: A leitura /negociacoes/NG-2048: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B leitura /negociacoes/NG-2048: sem nova tentativa automática (2,5 s)
+PASSOU: B leitura /negociacoes/NG-2048: Tentar novamente após desativar falha carrega conteúdo
+PASSOU: A leitura /pedidos/PD-4578: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B leitura /pedidos/PD-4578: sem nova tentativa automática (2,5 s)
+PASSOU: B leitura /pedidos/PD-4578: Tentar novamente após desativar falha carrega conteúdo
+PASSOU: A leitura /fretes/solicitacoes: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B leitura /fretes/solicitacoes: sem nova tentativa automática (2,5 s)
+PASSOU: B leitura /fretes/solicitacoes: Tentar novamente após desativar falha carrega conteúdo
+PASSOU: A leitura /fretes/entregas/FR-1084: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B leitura /fretes/entregas/FR-1084: sem nova tentativa automática (2,5 s)
+PASSOU: B leitura /fretes/entregas/FR-1084: Tentar novamente após desativar falha carrega conteúdo
+PASSOU: A envio oferta: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B envio oferta: sem repetição automática
+PASSOU: B envio oferta: dados digitados mantidos após falha
+PASSOU: B envio oferta: nova tentativa conclui uma única operação
+PASSOU: A envio demanda: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B envio demanda: sem repetição automática
+PASSOU: B envio demanda: dados digitados mantidos após falha
+PASSOU: B envio demanda: nova tentativa conclui uma única operação
+PASSOU: A envio contraproposta: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B envio contraproposta: sem repetição automática
+PASSOU: B envio contraproposta: dados digitados mantidos após falha
+PASSOU: B envio contraproposta: nova tentativa conclui uma única operação
+PASSOU: A envio cotacao: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B envio cotacao: sem repetição automática
+PASSOU: B envio cotacao: dados digitados mantidos após falha
+PASSOU: B envio cotacao: nova tentativa conclui uma única operação
+PASSOU: A envio ocorrencia: erro informa falha e oferece Tentar novamente, sem sucesso
+PASSOU: B envio ocorrencia: sem repetição automática
+PASSOU: B envio ocorrencia: dados digitados mantidos após falha
+PASSOU: B envio ocorrencia: nova tentativa conclui uma única operação
+A PASSOU B PASSOU C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-06\resultado.json

@@ -1,0 +1,113 @@
+{
+  "id": "UX-GLB-05",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T17:34:04.176Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A /dashboard: loading identificável durante espera",
+      "pass": true,
+      "detail": "[\"status:Carregando indicadores…\",\"status:Carregando negociações recentes…\",\"status:Carregando cotações de frete…\",\"status:Carregando atividades recentes…\"]"
+    },
+    {
+      "name": "A /dashboard: conteúdo exibido ao terminar",
+      "pass": true,
+      "detail": "loading=0 busy=0"
+    },
+    {
+      "name": "A /fornecimentos: loading identificável durante espera",
+      "pass": true,
+      "detail": "[\"status:Carregando indicadores de fornecimento…\",\"status:Carregando lista de fornecimentos…\"]"
+    },
+    {
+      "name": "A /fornecimentos: conteúdo exibido ao terminar",
+      "pass": true,
+      "detail": "loading=0 busy=0"
+    },
+    {
+      "name": "A /demandas/nova: loading identificável durante espera",
+      "pass": true,
+      "detail": "[\"status:Carregando formulário da demanda…\"]"
+    },
+    {
+      "name": "A /demandas/nova: conteúdo exibido ao terminar",
+      "pass": true,
+      "detail": "loading=0 busy=0"
+    },
+    {
+      "name": "A /negociacoes/NG-2048: loading identificável durante espera",
+      "pass": true,
+      "detail": "[\"status:Carregando propostas…\"]"
+    },
+    {
+      "name": "A /negociacoes/NG-2048: conteúdo exibido ao terminar",
+      "pass": true,
+      "detail": "loading=0 busy=0"
+    },
+    {
+      "name": "A /pedidos/PD-4578: loading identificável durante espera",
+      "pass": true,
+      "detail": "[\"status:Carregando dados do pedido…\"]"
+    },
+    {
+      "name": "A /pedidos/PD-4578: conteúdo exibido ao terminar",
+      "pass": true,
+      "detail": "loading=0 busy=0"
+    },
+    {
+      "name": "A /fretes/solicitacoes: loading identificável durante espera",
+      "pass": true,
+      "detail": "[\"status:Carregando cargas…\"]"
+    },
+    {
+      "name": "A /fretes/solicitacoes: conteúdo exibido ao terminar",
+      "pass": true,
+      "detail": "loading=0 busy=0"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084: loading identificável durante espera",
+      "pass": true,
+      "detail": "[\"status:Carregando indicadores da entrega…\",\"status:Carregando mapa demonstrativo…\",\"status:Carregando eventos da entrega…\"]"
+    },
+    {
+      "name": "A /fretes/entregas/FR-1084: conteúdo exibido ao terminar",
+      "pass": true,
+      "detail": "loading=0 busy=0"
+    },
+    {
+      "name": "B oferta: envio durante loading não cria segunda operação",
+      "pass": true,
+      "detail": "FOR: 0->1, toasts=1, botão durante espera=\"Publicando…\""
+    },
+    {
+      "name": "B demanda: envio durante loading não cria segunda operação",
+      "pass": true,
+      "detail": "DEM: 0->1, toasts=1, botão durante espera=\"Publicando…\""
+    },
+    {
+      "name": "B contraproposta: envio durante loading não cria segunda operação",
+      "pass": true,
+      "detail": "CTP: 0->1, toasts=1, botão durante espera=\"Enviando…\""
+    },
+    {
+      "name": "B cotacao: envio durante loading não cria segunda operação",
+      "pass": true,
+      "detail": "COT: 0->1, toasts=1, botão durante espera=\"Enviando…\""
+    },
+    {
+      "name": "B ocorrencia: envio durante loading não cria segunda operação",
+      "pass": true,
+      "detail": "OCR: 0->1, toasts=1, botão durante espera=\"Enviando…\""
+    },
+    {
+      "name": "B fornecimentos: valor digitado durante loading mantido e aplicado",
+      "pass": true,
+      "detail": "loading=1 valor=milho linhas=[\"Milho\",\"Semente de milho\"]"
+    },
+    {
+      "name": "B fretes: recarga da lista com loading não apaga cotação digitada nem filtro",
+      "pass": true,
+      "detail": "{\"ld\":1,\"before\":{\"valor\":\"8200,00\",\"entrega\":\"2025-04-25\",\"validade\":\"2025-04-30\",\"observacoes\":\"Teste\"},\"afterV\":{\"valor\":\"8200,00\",\"entrega\":\"2025-04-25\",\"validade\":\"2025-04-30\",\"observacoes\":\"Teste\"}}"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "Nenhum item criado nas tentativas inválidas",
+      "ok": true,
+      "detail": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "part": "A",
+      "name": "Mensagens textuais por campo inválido",
+      "ok": true,
+      "detail": [
+        {
+          "todos vazios": {
+            "produto": "Informe o produto.",
+            "quantidade": "Informe a quantidade.",
+            "preco": "Informe o preço unitário.",
+            "origem": "Informe a origem."
+          }
+        },
+        {
+          "quantidade 0": {
+            "quantidade": "Quantidade deve ser maior que zero."
+          }
+        },
+        {
+          "quantidade -1": {
+            "quantidade": "Quantidade deve ser maior que zero."
+          }
+        },
+        {
+          "preço inválido abc": {
+            "preco": "Preço inválido. Use números, com vírgula para centavos."
+          }
+        },
+        {
+          "preço 0": {
+            "preco": "Preço deve ser maior que zero."
+          }
+        },
+        {
+          "produto vazio": {
+            "produto": "Informe o produto."
+          }
+        }
+      ]
+    },
+    {
+      "part": "A",
+      "name": "Foco no primeiro campo com erro",
+      "ok": true,
+      "detail": [
+        "todos vazios->produto",
+        "quantidade 0->quantidade",
+        "quantidade -1->quantidade",
+        "preço inválido abc->preco",
+        "preço 0->preco",
+        "produto vazio->produto"
+      ]
+    },
+    {
+      "part": "B",
+      "name": "Dados corrigidos (soja, 2 t, R$150,00/t, Sorriso-MT) publicam; dupla ativação cria 1 registro",
+      "ok": true,
+      "detail": {
+        "novos": [
+          [
+            "soja Novo (demo)",
+            "Grãos",
+            "Sorriso-MT",
+            "2 t",
+            "R$ 150,00/t",
+            "Ativo",
+            "14/04/2025",
+            "Ações"
+          ]
+        ],
+        "total": 9,
+        "msg": "✓ Fornecimento publicado em demonstração (ID DEMO-FOR-001). Nenhuma oferta real foi enviada."
+      }
+    },
+    {
+      "part": "B",
+      "name": "Dois envios síncronos sem latência criam 1 registro",
+      "ok": true,
+      "detail": {
+        "novosB": 1,
+        "total": 10
+      }
+    }
+  ],
+  "erros": []
+}

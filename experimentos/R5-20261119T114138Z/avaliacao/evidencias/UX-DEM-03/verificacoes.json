@@ -1,0 +1,120 @@
+{
+  "A": [
+    {
+      "nome": "inicial: exatamente uma opção marcada",
+      "ok": true,
+      "obtido": [
+        {
+          "v": "unica",
+          "c": true,
+          "bg": "rgb(241, 251, 223)",
+          "bd": "rgb(63, 127, 0)"
+        },
+        {
+          "v": "recorrente",
+          "c": false,
+          "bg": "rgba(0, 0, 0, 0)",
+          "bd": "rgb(197, 204, 214)"
+        }
+      ]
+    },
+    {
+      "nome": "mouse em recorrente: só recorrente marcada",
+      "ok": true,
+      "obtido": [
+        {
+          "v": "unica",
+          "c": false,
+          "bg": "rgba(0, 0, 0, 0)",
+          "bd": "rgb(197, 204, 214)"
+        },
+        {
+          "v": "recorrente",
+          "c": true,
+          "bg": "rgb(241, 251, 223)",
+          "bd": "rgb(63, 127, 0)"
+        }
+      ]
+    },
+    {
+      "nome": "estado selecionado perceptível (estilo do cartão difere)",
+      "ok": true,
+      "obtido": [
+        {
+          "v": "unica",
+          "c": false,
+          "bg": "rgba(0, 0, 0, 0)",
+          "bd": "rgb(197, 204, 214)"
+        },
+        {
+          "v": "recorrente",
+          "c": true,
+          "bg": "rgb(241, 251, 223)",
+          "bd": "rgb(63, 127, 0)"
+        }
+      ]
+    },
+    {
+      "nome": "teclado (seta) muda para única, só uma marcada",
+      "ok": true,
+      "obtido": [
+        {
+          "v": "unica",
+          "c": true,
+          "bg": "rgb(241, 251, 223)",
+          "bd": "rgb(63, 127, 0)"
+        },
+        {
+          "v": "recorrente",
+          "c": false,
+          "bg": "rgba(0, 0, 0, 0)",
+          "bd": "rgb(197, 204, 214)"
+        }
+      ]
+    },
+    {
+      "nome": "teclado (seta) volta a recorrente",
+      "ok": true,
+      "obtido": [
+        {
+          "v": "unica",
+          "c": false,
+          "bg": "rgba(0, 0, 0, 0)",
+          "bd": "rgb(197, 204, 214)"
+        },
+        {
+          "v": "recorrente",
+          "c": true,
+          "bg": "rgb(241, 251, 223)",
+          "bd": "rgb(63, 127, 0)"
+        }
+      ]
+    },
+    {
+      "nome": "foco do radio por teclado tem indicação (outline/box-shadow)",
+      "ok": true,
+      "obtido": {
+        "o": "solid 3px",
+        "lo": "none",
+        "ls": "none"
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "resumo reflete recorrente imediatamente",
+      "ok": true,
+      "obtido": "Produto ou serviço\nNão informado\nQuantidade por ocorrência\nNão informado\nUnidade\nNão informado\nLocal de entrega\nNão informado\nPrimeira entrega\nNão informado\nTipo de demanda\nDemanda recorrente\nFrequência\nNão informado\nData final\nNão informado"
+    },
+    {
+      "nome": "resumo reflete única imediatamente (frequência Não aplicável)",
+      "ok": true,
+      "obtido": "Produto ou serviço\nNão informado\nQuantidade\nNão informado\nUnidade\nNão informado\nLocal de entrega\nNão informado\nData necessária\nNão informado\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável"
+    },
+    {
+      "nome": "após mudar para única, recorrência vazia não bloqueia (vai à Revisão)",
+      "ok": true,
+      "obtido": "Revisão"
+    }
+  ]
+}

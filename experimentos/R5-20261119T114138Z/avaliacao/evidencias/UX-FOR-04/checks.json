@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "Drawer modal sobre a lista com título \"Novo fornecimento\" e botão Fechar",
+      "ok": true,
+      "detail": {
+        "cls": "dialog dialog-drawer ",
+        "modal": true,
+        "title": "Novo fornecimento",
+        "labelledby": "Novo fornecimento",
+        "fechar": "Fechar",
+        "box": [
+          980,
+          0,
+          460,
+          900
+        ],
+        "vw": 1440,
+        "listaPresente": true
+      }
+    },
+    {
+      "part": "A",
+      "name": "Foco inicial previsível no campo Produto",
+      "ok": true,
+      "detail": {
+        "tag": "INPUT",
+        "id": "f-produto-3wjy",
+        "name": "produto",
+        "text": ""
+      }
+    },
+    {
+      "part": "B",
+      "name": "Escape fecha e devolve foco ao botão Novo fornecimento",
+      "ok": true,
+      "detail": {
+        "openAfterEsc": 0,
+        "fEsc": {
+          "tag": "BUTTON",
+          "id": "btn-novo-for",
+          "name": null,
+          "text": "+\nNovo fornecimento"
+        }
+      }
+    },
+    {
+      "part": "B",
+      "name": "Fechar fecha e devolve foco ao gatilho",
+      "ok": true,
+      "detail": {
+        "openAfterClose": 0,
+        "fClose": {
+          "tag": "BUTTON",
+          "id": "btn-novo-for",
+          "name": null,
+          "text": "+\nNovo fornecimento"
+        }
+      }
+    },
+    {
+      "part": "B",
+      "name": "Com alterações: escolha Descartar/Continuar editando; Continuar mantém; Descartar fecha, devolve foco e não cria item",
+      "ok": true,
+      "detail": {
+        "conf": "Descartar alterações? Fechar Há alterações não salvas. Se descartar, os dados digitados serão perdidos. Continuar editando Descartar",
+        "keep": {
+          "drawer": true,
+          "val": "Teste"
+        },
+        "disc": {
+          "abertos": 0,
+          "foco": {
+            "tag": "BUTTON",
+            "id": "btn-novo-for",
+            "name": null,
+            "text": "+\nNovo fornecimento"
+          },
+          "linhas": 8
+        }
+      }
+    }
+  ],
+  "erros": []
+}

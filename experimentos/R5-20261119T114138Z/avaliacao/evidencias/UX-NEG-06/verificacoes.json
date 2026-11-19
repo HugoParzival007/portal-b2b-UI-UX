@@ -1,0 +1,100 @@
+{
+  "A": [
+    {
+      "nome": "modal mostra destinatário e campos valor, prazo, mensagem (até 500)",
+      "ok": true,
+      "obtido": {
+        "body": "Enviar contraproposta\nFechar\n\nDestinatário: AgroBrasil (proposta PROP-1, valor atual R$ 2.450.000,00, 12 dias).\n\nDemonstração A contraproposta fica registrada só nesta aba; nada é enviado ao fornecedor.\n\nValor total proposto (R$) *\n(obrigatório)\n\nMaior que zero; até 2 casas decimais.\n\nPrazo de entrega (dias) *\n(obrigatório)\n\nNúmero inteiro maior que zero.\n\nMensagem (opcional)\n\nAté 500 caracteres.\n\n0/500 caracteres\n\nCancelar\nEnviar contraproposta",
+        "campos": [
+          "valor",
+          "prazo",
+          "mensagem"
+        ]
+      }
+    },
+    {
+      "nome": "valor positivo, prazo inteiro positivo e mensagem ≤500 validados",
+      "ok": true,
+      "obtido": {
+        "i1": {
+          "aberto": true,
+          "ctp": 0,
+          "erros": "Corrija 1 campo: Valor deve ser positivo."
+        },
+        "i2": {
+          "aberto": true,
+          "ctp": 0,
+          "erros": "Corrija 1 campo: Valor deve ser positivo."
+        },
+        "i3": {
+          "aberto": true,
+          "ctp": 0,
+          "erros": "Corrija 1 campo: Prazo deve ser um número inteiro de dias, maior que zero."
+        },
+        "i4": {
+          "aberto": true,
+          "ctp": 0,
+          "erros": "Corrija 1 campo: Prazo deve ser um número inteiro de dias, maior que zero."
+        },
+        "i5": {
+          "aberto": true,
+          "ctp": 0,
+          "erros": "Corrija 1 campo: Mensagem tem 501 caracteres; o limite é 500."
+        }
+      }
+    },
+    {
+      "nome": "confirmar (mensagem com 500 caracteres) registra ação demo",
+      "ok": true,
+      "obtido": {
+        "lista": "DEMO-CTP-001 para AgroBrasil: R$ 2.400.000,50, 11 dias — “xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx” Demo",
+        "toasts": "✓\n\nSucesso (demo): Contraproposta DEMO-CTP-001 registrada em demonstração para AgroBrasil. Nada foi enviado ao fornecedor.\n\n✕"
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "sem seleção: contraproposta bloqueada com motivo",
+      "ok": true,
+      "obtido": {
+        "d": true,
+        "r": "Selecione uma proposta válida na lista para habilitar as ações."
+      }
+    },
+    {
+      "nome": "valor inválido bloqueia envio",
+      "ok": true,
+      "obtido": {
+        "i1": {
+          "aberto": true,
+          "ctp": 0,
+          "erros": "Corrija 1 campo: Valor deve ser positivo."
+        },
+        "i2": {
+          "aberto": true,
+          "ctp": 0,
+          "erros": "Corrija 1 campo: Valor deve ser positivo."
+        }
+      }
+    },
+    {
+      "nome": "cancelar não registra contraproposta",
+      "ok": true,
+      "obtido": {
+        "ctp": 0,
+        "lista": "Nenhuma contraproposta registrada nesta sessão.",
+        "dialogs": 0
+      }
+    },
+    {
+      "nome": "negociação vencida: envio bloqueado com motivo (modal aberto)",
+      "ok": true,
+      "obtido": "Envio bloqueado: Negociação encerrada em 10/04/2025 12:18: o prazo terminou, por isso seleção e contraproposta estão indisponíveis."
+    },
+    {
+      "nome": "negociação vencida: botão Enviar contraproposta desabilitado",
+      "ok": true,
+      "obtido": "Negociação encerrada em 10/04/2025 12:18: o prazo terminou, por isso seleção e contraproposta estão indisponíveis."
+    }
+  ]
+}

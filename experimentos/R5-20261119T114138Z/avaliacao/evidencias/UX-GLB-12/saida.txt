@@ -1,0 +1,19 @@
+PASSOU: A fixture servida é idêntica à aprovada
+PASSOU: A IDs únicos dentro de cada cenário
+PASSOU: A referências (rotas) existem em NAV-01
+PASSOU: A NEG-A: total = quantidade × preço em cada proposta
+PASSOU: A DASH NG-2048 concorda com NEG-A (produto, fornecedor, valor)
+PASSOU: A PED-A: subtotal e total concordam (frete uma vez)
+PASSOU: A atividade do pedido: PD-4578 / AgroBrasil concorda com PED-A
+PASSOU: A RAS-A: eventos concluídos e total concordam
+PASSOU: A FRT-A: coleta <= prazo em todas as cargas
+PASSOU: A UI dashboard mostra NG-2048 com valor da fixture
+PASSOU: A UI negociação: totais das propostas = fixture; quantidade e destino
+PASSOU: A UI pedido: subtotal, frete, total, fornecedor e destino = fixture
+PASSOU: A UI rastreamento: quantidade, valor, origem, destino = fixture
+PASSOU: B dashboard: tempo relativo pelo relógio do cenário (ACT-01 16:00 vs ref 18:00 = 2 h)
+PASSOU: B negociação: contagem até 12:18 a partir de 10:00 do cenário
+PASSOU: B rastreamento: última atualização relativa ao relógio do cenário (2 h)
+PASSOU: B relógio do sistema em 2028 não altera tempos relativos do cenário
+PASSOU: B cenários independentes não ligados como mesma operação
+A PASSOU B PASSOU C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-12\resultado.json

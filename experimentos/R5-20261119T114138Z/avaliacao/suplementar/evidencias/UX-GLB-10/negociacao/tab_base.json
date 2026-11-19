@@ -1,0 +1,516 @@
+[
+  {
+    "n": 1,
+    "el": "a.skip-link",
+    "text": "Pular para o conteúdo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 8,
+      "y": 8,
+      "w": 171.03125,
+      "h": 38.5
+    },
+    "bgAdjacenteOutline": "#fafbfc",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.47,
+    "contrasteOutlineVsElemento": 2.65,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_001.png",
+    "pixels": {
+      "pxAnel": 1228,
+      "pxInterno": 38
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 2,
+    "el": "a.brand",
+    "text": "B2B\nPortal B2B",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 24,
+      "y": 16.5,
+      "w": 208,
+      "h": 30
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_002.png",
+    "pixels": {
+      "pxAnel": 1512,
+      "pxInterno": 33
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 3,
+    "el": "input#global-q[type=search]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 288.296875,
+      "y": 9.5,
+      "w": 420,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_003.png",
+    "pixels": {
+      "pxAnel": 2752,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 4,
+    "el": "button#btn-bell.btn-icon",
+    "text": "🔔",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 720.296875,
+      "y": 9.5,
+      "w": 44,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_004.png",
+    "pixels": {
+      "pxAnel": 496,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 5,
+    "el": "select#perfil-select",
+    "text": "Comprador\nFornecedor\nTransportadora",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 867.9375,
+      "y": 11.5,
+      "w": 182.09375,
+      "h": 40
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_005.png",
+    "pixels": {
+      "pxAnel": 1300,
+      "pxInterno": 57
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 6,
+    "el": "button#btn-account.user-chip",
+    "text": "JS\nJoão Silva\nComprador (perfil demo)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1062.03125,
+      "y": 8.5,
+      "w": 194,
+      "h": 46
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_006.png",
+    "pixels": {
+      "pxAnel": 1408,
+      "pxInterno": 42
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 7,
+    "el": "button#btn-demo.btn.btn-secondary",
+    "text": "Controles do demo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1268.03125,
+      "y": 13.5,
+      "w": 147.96875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_007.png",
+    "pixels": {
+      "pxAnel": 1076,
+      "pxInterno": 49
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 8,
+    "el": "a.nav-item",
+    "text": "⌂\nVisão geral",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 80,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_008.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 69
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 9,
+    "el": "button.nav-item.is-out",
+    "text": "◇\nProdutos\nfora do recorte",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 128,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_009.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 10,
+    "el": "a.nav-item",
+    "text": "▣\nFornecimentos\nperfil Fornecedor",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 201,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_010.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 63
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 11,
+    "el": "a.nav-item",
+    "text": "▤\nDemandas",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 274,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_011.png",
+    "pixels": {
+      "pxAnel": 1274,
+      "pxInterno": 47
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 12,
+    "el": "a.nav-item.is-active",
+    "text": "⇄\nNegociações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "rgb(63, 127, 0) 4px 0px 0px 0px inset",
+    "rect": {
+      "x": 12,
+      "y": 322,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.26,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_012.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 36
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 13,
+    "el": "a.nav-item",
+    "text": "☰\nPedidos",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 370,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_013.png",
+    "pixels": {
+      "pxAnel": 1470,
+      "pxInterno": 42
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 14,
+    "el": "a.nav-item",
+    "text": "⛟\nFretes",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 418,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_014.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 30
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 15,
+    "el": "button.nav-item.is-out",
+    "text": "▦\nEmpresas\nfora do recorte",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 466,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_015.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 16,
+    "el": "select#neg-sort",
+    "text": "Valor total (menor primeiro)\nValor total (maior primeiro)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 756,
+      "y": 379,
+      "w": 231,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_016.png",
+    "pixels": {
+      "pxAnel": 1614,
+      "pxInterno": 116
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 17,
+    "el": "input[name=proposta][type=radio]",
+    "text": "PROP-1",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 303,
+      "y": 499,
+      "w": 22,
+      "h": 22
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "negociacao/tab_base/tab_017.png",
+    "pixels": {
+      "pxAnel": 192,
+      "pxInterno": 40
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 18,
+    "dentroDoEscopo": null
+  }
+]

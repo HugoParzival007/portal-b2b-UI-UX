@@ -1,0 +1,56 @@
+{
+  "A": [
+    {
+      "nome": "revisão exibe dados (única)",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSoja em grão\nQuantidade\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nData necessária\n20/04/2025\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável"
+    },
+    {
+      "nome": "botão Publicar demanda",
+      "ok": true,
+      "obtido": "Publicar demanda"
+    },
+    {
+      "nome": "única publicada: 1 demanda com ID e confirmação",
+      "ok": true,
+      "obtido": {
+        "ok": "Demanda publicada em demonstração\n\nID DEMO-DEM-001 — registro criado apenas na memória desta aba.\n\nNenhum fornecedor foi notificado e nenhum matching real foi executado.\n\nDados registrados (demo)\n{\n  \"produto\": \"Soja em grão\",\n  \"quantidade_milesimos\": 500000,\n  \"unidade\": \"t\",\n  \"local\": \"Goiânia-GO\",\n  \"data\": \"2025-04-20\",\n  \"tipo\": \"unica\"\n}\nRegistrar outra demanda\nVoltar ao dashboard",
+        "n": 1
+      }
+    },
+    {
+      "nome": "recorrente: revisão com dados e publicação única mesmo com cliques repetidos",
+      "ok": true,
+      "obtido": {
+        "rv2": "Produto ou serviço\nSoja em grão\nQuantidade por ocorrência\n500 t\nUnidade\nTonelada (t)\nLocal de entrega\nGoiânia-GO\nPrimeira entrega\n20/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nSemanal\nData final\n20/05/2025",
+        "ok2": "Demanda publicada em demonstração\n\nID DEMO-DEM-002 — registro criado apenas na memória desta aba.\n\nNenhum fornecedor foi notificado e nenhum matching real foi executado.\n\nDados registrados (demo)\n{\n  \"produto\": \"Soja em grão\",\n  \"quantidade_milesimos\": 500000,\n  \"unidade\": \"t\",\n  \"local\": \"Goiânia-GO\",\n  \"data\": \"2025-04-20\",\n  \"tipo\": \"recorrente\",\n  \"recorrencia\": {\n    \"frequencia\": \"semanal\",\n    \"fim\": \"2025-05-20\",\n    \"quantidade_por_ocorrencia\": true\n  }\n}\nRegistrar outra demanda\nVoltar ao dashboard",
+        "n2": 2
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "falha injetada: erro exibido, conteúdo preservado, sem ID",
+      "ok": true,
+      "obtido": {
+        "errTxt": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado.\n\nTentar novamente\nAbrir painel demo",
+        "n": 0
+      }
+    },
+    {
+      "nome": "retry conclui após correção",
+      "ok": true,
+      "obtido": "Demanda publicada em demonstração\n\nID DEMO-DEM-001 — registro criado apenas na memória desta aba.\n\nNenhum fornecedor foi notificado e nenhum matching real foi executado.\n\nDados registrados (demo)\n{\n  \"produto\": \"Soja em grão\",\n  \"quantidade_milesimos\": 500000,\n  \"unidade\": \"t\",\n  \"local\": \"Goiânia-GO\",\n  \"data\": \"2025-04-20\",\n  \"tipo\": \"unica\"\n}\nRegistrar outra demanda\nVoltar ao dashboard"
+    },
+    {
+      "nome": "confirmação declara ausência de matching real",
+      "ok": true,
+      "obtido": "Demanda publicada em demonstração\n\nID DEMO-DEM-001 — registro criado apenas na memória desta aba.\n\nNenhum fornecedor foi notificado e nenhum matching real foi executado.\n\nDados registrados (demo)\n{\n  \"produto\": \"Soja em grão\",\n  \"quantidade_milesimos\": 500000,\n  \"unidade\": \"t\",\n  \"local\": \"Goiânia-GO\",\n  \"data\": \"2025-04-20\",\n  \"tipo\": \"unica\"\n}\nRegistrar outra demanda\nVoltar ao dashboard"
+    },
+    {
+      "nome": "nenhuma requisição externa (sem matching real)",
+      "ok": true,
+      "obtido": []
+    }
+  ]
+}

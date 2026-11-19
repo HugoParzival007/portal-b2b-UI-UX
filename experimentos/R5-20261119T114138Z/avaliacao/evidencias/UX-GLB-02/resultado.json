@@ -1,0 +1,158 @@
+{
+  "id": "UX-GLB-02",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T12:27:22.491Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A Botão Nova demanda (dashboard): abre /demandas/nova com \"Nova demanda\"",
+      "pass": true,
+      "detail": "Nova demanda"
+    },
+    {
+      "name": "A Voltar ao dashboard (demanda): abre /dashboard com \"Visão geral\"",
+      "pass": true,
+      "detail": "Visão geral"
+    },
+    {
+      "name": "A Menu Demandas: abre /demandas/nova com \"Nova demanda\"",
+      "pass": true,
+      "detail": "Nova demanda"
+    },
+    {
+      "name": "A retorno (voltar) -> /dashboard",
+      "pass": true,
+      "detail": "Visão geral"
+    },
+    {
+      "name": "A Tabela do dashboard: Abrir NG-2048: abre /negociacoes/NG-2048 com \"Negociação #NG-2048\"",
+      "pass": true,
+      "detail": "Negociação #NG-2048"
+    },
+    {
+      "name": "A retorno (voltar) -> /dashboard",
+      "pass": true,
+      "detail": "Visão geral"
+    },
+    {
+      "name": "A Menu Negociações: abre /negociacoes/NG-2048 com \"Negociação #NG-2048\"",
+      "pass": true,
+      "detail": "Negociação #NG-2048"
+    },
+    {
+      "name": "A Menu Visão geral: abre /dashboard com \"Visão geral\"",
+      "pass": true,
+      "detail": "Visão geral"
+    },
+    {
+      "name": "A Atividade compatível: pedido #4578: abre /pedidos/PD-4578 com \"Pedido #4578\"",
+      "pass": true,
+      "detail": "Pedido #4578 ◆ Em andamento"
+    },
+    {
+      "name": "A retorno (voltar) -> /dashboard",
+      "pass": true,
+      "detail": "Visão geral"
+    },
+    {
+      "name": "A Menu Pedidos: abre /pedidos/PD-4578 com \"Pedido #4578\"",
+      "pass": true,
+      "detail": "Pedido #4578 ◆ Em andamento"
+    },
+    {
+      "name": "A Menu Fretes (comprador): abre /fretes/entregas/FR-1084 com \"Entrega #FR-1084\"",
+      "pass": true,
+      "detail": "Entrega #FR-1084"
+    },
+    {
+      "name": "A Voltar ao dashboard (rastreamento): abre /dashboard com \"Visão geral\"",
+      "pass": true,
+      "detail": "Visão geral"
+    },
+    {
+      "name": "A Menu Fornecimentos em perfil Comprador explica e oferece troca explícita",
+      "pass": true,
+      "detail": "Fornecimentos: troca de perfil necessária"
+    },
+    {
+      "name": "A Botão trocar para Fornecedor: abre /fornecimentos com \"Fornecimentos\"",
+      "pass": true,
+      "detail": "Fornecimentos"
+    },
+    {
+      "name": "A perfil passou a Fornecedor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A seletor -> Transportadora abre /fretes/solicitacoes",
+      "pass": true,
+      "detail": "Solicitações de frete"
+    },
+    {
+      "name": "A Menu Fretes (transportadora): abre /fretes/solicitacoes com \"Solicitações de frete\"",
+      "pass": true,
+      "detail": "Solicitações de frete"
+    },
+    {
+      "name": "A retorno (voltar) -> /dashboard",
+      "pass": true,
+      "detail": "Visão geral: troca de perfil necessária"
+    },
+    {
+      "name": "B Produtos: indisponível com explicação e sem link quebrado",
+      "pass": true,
+      "detail": "BUTTON Produtos: fora do recorte FecharDemonstração “Produtos” não faz parte das sete telas desta demonstração. Nenhuma ação real é executada.Fechar"
+    },
+    {
+      "name": "B Empresas: indisponível com explicação e sem link quebrado",
+      "pass": true,
+      "detail": "BUTTON Empresas: fora do recorte FecharDemonstração “Empresas” não faz parte das sete telas desta demonstração. Nenhuma ação real é executada.Fechar"
+    },
+    {
+      "name": "B ação fora do recorte \"Ver todas as operações (indisponível)\" explica indisponibilidade",
+      "pass": true,
+      "detail": "Ação indisponível nesta demonstração FecharNão existe lista de operações no recorte das sete telas.Fechar (dialogs abertos: 8)"
+    },
+    {
+      "name": "B ação fora do recorte \"Ver todas (indisponível)\" explica indisponibilidade",
+      "pass": true,
+      "detail": "Ação indisponível nesta demonstração FecharNão há lista completa de negociações no recorte; apenas NG-2048 tem detalhe.Fechar (dialogs abertos: 8)"
+    },
+    {
+      "name": "B ação fora do recorte \"Indisponível\" explica indisponibilidade",
+      "pass": true,
+      "detail": "Ação indisponível nesta demonstração FecharO detalhe da negociação NG-OUT-01 (Fertilizante NPK) está fora do recorte; só NG-2048 tem tela de detalhe.Fechar (dialogs abertos: 8)"
+    },
+    {
+      "name": "B ação fora do recorte \"Indisponível\" explica indisponibilidade",
+      "pass": true,
+      "detail": "Ação indisponível nesta demonstração FecharO detalhe da negociação NG-OUT-02 (Milho) está fora do recorte; só NG-2048 tem tela de detalhe.Fechar (dialogs abertos: 8)"
+    },
+    {
+      "name": "B ação fora do recorte \"Ver todas (indisponível)\" explica indisponibilidade",
+      "pass": true,
+      "detail": "Ação indisponível nesta demonstração FecharNão há histórico completo de atividades no recorte.Fechar (dialogs abertos: 8)"
+    },
+    {
+      "name": "B #btn-bell demonstrativo com aviso",
+      "pass": true,
+      "detail": "Notificações (demonstração) FecharNão há central de notificações real nesta demonstração.Fechar"
+    },
+    {
+      "name": "B #btn-account demonstrativo com aviso",
+      "pass": true,
+      "detail": "Conta (demonstração) FecharUsuário fictício “João Silva”. Não há login, senha nem conta real: o perfil é escolhido no seletor “Perfil demo”."
+    },
+    {
+      "name": "B URL desconhecida mostra mensagem",
+      "pass": true,
+      "detail": "HTTP 404 | Página não encontrada O endereço /rota-inexistente-xyz não existe nesta demonstração. As telas disponíveis estão no menu lateral.Voltar ao dashboard"
+    },
+    {
+      "name": "B retorno ao dashboard a partir da página de erro",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

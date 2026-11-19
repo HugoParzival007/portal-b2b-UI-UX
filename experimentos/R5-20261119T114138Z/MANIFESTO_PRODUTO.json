@@ -1,0 +1,32 @@
+{
+  "rodada": "R5-20261119T114138Z",
+  "conteudo": "saída final do gerador (após 2 ciclos internos de correção permitidos pelo protocolo), copiada sem alteração em 2026-11-19",
+  "metodo_hash": "SHA-256 dos bytes exatos copiados (sem normalização)",
+  "origem": "C:/Projetos/R5-geracao-20261119T114138Z",
+  "insumos_conferidos": "14/14 iguais a CONGELAMENTO.json",
+  "arquivos": {
+    "execucao/gerador/BLOQUEIOS.md": "c51d2506d767a0011a0b58449bf3b1a31c46515e327613aeeb2c1e5989c51371",
+    "execucao/gerador/evidencias/ciclo0_npm_test.txt": "3773c4564bfe07df0fa30b23578a6a1bb12b3d8ee6c7f75ed44fbb734941f7b5",
+    "execucao/gerador/evidencias/ciclo1_e2e_primeira_execucao.txt": "28f95cde08c5fe42072390717eec1718d0d64242ddee3c8268be7723c8dc99de",
+    "execucao/gerador/evidencias/ciclo1_npm_test.txt": "f39b861fdf7908b5cb6caf5ef028ec3d54ececdb1db8d4fd585bc55b0d7b8e16",
+    "execucao/gerador/evidencias/ciclo2_e2e_apos_correcao1.txt": "836828f0b5ef909804e4911fe2dc032497724fe0e61ff5eaa51d97b0dce89e1e",
+    "execucao/gerador/evidencias/ciclo3_e2e_apos_correcao2.txt": "1d03bc3f0aa4dc8a566cdec9d9910f0a0fcaff73155e2cd13b9df22faacd56ab",
+    "execucao/gerador/evidencias/ciclo3_npm_test_final.txt": "fbfc3269316b6862a1c9d5e249573117d25340c7abc3fb462cc9dbc03fe3d7d2",
+    "execucao/gerador/HANDOFF.md": "9cc1afe7efdef95cb564c4384b282df3cba0dff71029cdc6692e04b8b05975cf",
+    "execucao/gerador/LOG_GERACAO.md": "b98e820182de0e30bf7d712899fe16bb4bf1ec9df729f136e2406868c4a3bac8",
+    "produto/package.json": "3e75d19fcb739773fd43e7c56f8f5180350f70659660c9023164757c18c2cab3",
+    "produto/public/css/app.css": "c0cc404543adf27739dfd9917f279cee377e5b76e9ff6334ae89e20e6979e9f8",
+    "produto/public/fixtures.json": "44100c8d3027584a6046ad655c94ecfa9e6c1c6c287cf28ae9a85b38ee1f0962",
+    "produto/public/index.html": "8e2628d99b63221f1fe7e0da0af79f477e1c2b856ed4a68a361e59a860555056",
+    "produto/public/js/app.js": "d60e6c593db84d40e6f2890e613b761ee1c9fbeb7e84a31512d8402aa6cde196",
+    "produto/public/js/core.js": "516918978dd38c22984f69fefb7a6f95a666694b8087863f427062249d0698f5",
+    "produto/public/js/logic.js": "b0e164358974ccfa12b8df917a34470742894092fad37b417af8c926b070c25a",
+    "produto/public/js/pages.js": "05b2afaeabb19a94b1aed864600165e62517e17144d4698a49f82830ed2267b3",
+    "produto/README.md": "9b5e3c76e3bff137631f55f0b3777a170b1bdd040e4b5e138578c72648eefa9f",
+    "produto/server.js": "8f927075bc8c59c9f280994e63da2d00a38570cf8421a8ecc08a61718b61064e",
+    "produto/test/e2e/cdp.mjs": "28778d39a71d7bf9fd22c0795072406a3117424ca56c4e0ed28a73c12c9159fe",
+    "produto/test/e2e/run-e2e.mjs": "bf9b067debe97a1c4df7436febe8b82abb5b99abd35cbe3b3e2b6704fedb272f",
+    "produto/test/logic.test.mjs": "9685c06da36cc8b39b3cfff4107d82b7db6a7ac97536e5cb7cae278e9df2f660",
+    "produto/test/server.test.mjs": "95318883ca4c5ad1e7e36a488fa5ba5d459d75c4a53e7b5c7dda6e9b2ad47562"
+  }
+}

@@ -1,0 +1,270 @@
+Navegador: Chrome/158.0.8127.37 | base http://127.0.0.1:65165
+PASSOU | UX-GLB-01/A | 1440x900 /dashboard: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 1440x900 /dashboard: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 1440x900 /fornecimentos: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 1440x900 /fornecimentos: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 1440x900 /demandas/nova: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 1440x900 /demandas/nova: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 1440x900 /negociacoes/NG-2048: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 1440x900 /negociacoes/NG-2048: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 1440x900 /pedidos/PD-4578: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 1440x900 /pedidos/PD-4578: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 1440x900 /fretes/solicitacoes: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 1440x900 /fretes/solicitacoes: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 1440x900 /fretes/entregas/FR-1084: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 1440x900 /fretes/entregas/FR-1084: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 768x1024 /dashboard: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 768x1024 /dashboard: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 768x1024 /fornecimentos: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 768x1024 /fornecimentos: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 768x1024 /demandas/nova: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 768x1024 /demandas/nova: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 768x1024 /negociacoes/NG-2048: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 768x1024 /negociacoes/NG-2048: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 768x1024 /pedidos/PD-4578: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 768x1024 /pedidos/PD-4578: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 768x1024 /fretes/solicitacoes: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 768x1024 /fretes/solicitacoes: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 768x1024 /fretes/entregas/FR-1084: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 768x1024 /fretes/entregas/FR-1084: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 390x844 /dashboard: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 390x844 /dashboard: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 390x844 /fornecimentos: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 390x844 /fornecimentos: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 390x844 /demandas/nova: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 390x844 /demandas/nova: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 390x844 /negociacoes/NG-2048: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 390x844 /negociacoes/NG-2048: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 390x844 /pedidos/PD-4578: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 390x844 /pedidos/PD-4578: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 390x844 /fretes/solicitacoes: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 390x844 /fretes/solicitacoes: sem scroll horizontal da página
+PASSOU | UX-GLB-01/A | 390x844 /fretes/entregas/FR-1084: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/A | 390x844 /fretes/entregas/FR-1084: sem scroll horizontal da página
+PASSOU | UX-GLB-11/B | 320x640 /dashboard: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/B | 320x640 /dashboard: sem scroll horizontal da página
+PASSOU | UX-GLB-11/B | 320x640 /fornecimentos: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/B | 320x640 /fornecimentos: sem scroll horizontal da página
+PASSOU | UX-GLB-11/B | 320x640 /demandas/nova: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/B | 320x640 /demandas/nova: sem scroll horizontal da página
+PASSOU | UX-GLB-11/B | 320x640 /negociacoes/NG-2048: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/B | 320x640 /negociacoes/NG-2048: sem scroll horizontal da página
+PASSOU | UX-GLB-11/B | 320x640 /pedidos/PD-4578: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/B | 320x640 /pedidos/PD-4578: sem scroll horizontal da página
+PASSOU | UX-GLB-11/B | 320x640 /fretes/solicitacoes: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/B | 320x640 /fretes/solicitacoes: sem scroll horizontal da página
+PASSOU | UX-GLB-11/B | 320x640 /fretes/entregas/FR-1084: shell (marca, cabeçalho, usuário, menu, item ativo, 1 H1)
+PASSOU | UX-GLB-11/B | 320x640 /fretes/entregas/FR-1084: sem scroll horizontal da página
+PASSOU | UX-GLB-01/B | recarregar /fornecimentos preserva shell, perfil e item ativo
+PASSOU | UX-GLB-01/B | voltar no navegador restaura tela e item ativo
+PASSOU | UX-GLB-02/A | menu abre /demandas/nova
+PASSOU | UX-GLB-02/A | menu abre /negociacoes/NG-2048
+PASSOU | UX-GLB-02/A | menu abre /pedidos/PD-4578
+PASSOU | UX-GLB-02/A | menu abre /fretes/entregas/FR-1084
+PASSOU | UX-GLB-02/A | menu abre /dashboard
+PASSOU | UX-GLB-02/A | rota de outro perfil pede troca explícita e permanece na tela após trocar
+PASSOU | UX-GLB-02/B | Produtos fora do recorte com explicação
+PASSOU | UX-GLB-02/B | URL desconhecida: status 404, mensagem e retorno ao dashboard
+PASSOU | PERFIL-D/2 | troca explícita vai à tela inicial do novo perfil
+PASSOU | PERFIL-D/3 | troca de perfil com alteração não salva pede Descartar/Continuar editando
+PASSOU | PERFIL-D/3 | Continuar editando mantém perfil e dados
+PASSOU | UX-GLB-03/A | busca local "soja" filtra fornecimentos sem navegar e sem tocar a busca global
+PASSOU | UX-GLB-07/A | busca sem correspondência mostra vazio sem tabela
+PASSOU | UX-GLB-03/B | limpar restaura 8 linhas e preserva perfil
+PASSOU | UX-GLB-03/B | busca global é demonstrativa (aviso, sem navegação)
+PASSOU | UX-GLB-03/A | busca local "soja" em fretes filtra cargas
+PASSOU | UX-DASH-01/A | H1 Visão geral e texto de contexto
+PASSOU | UX-DASH-02/A | quatro KPIs 12/8/15/6
+PASSOU | UX-DASH-02/B | período, bases e variações 20/14/7/50%
+PASSOU | UX-DASH-03/A | fluxo Demanda concluída, Negociação em andamento, Pedido pendente
+PASSOU | UX-DASH-03/B | fluxo declarado ilustrativo
+PASSOU | UX-DASH-04/A | tabela de negociações com colunas e valores
+PASSOU | UX-DASH-05/A | cotações com origem, destino, carga, menor valor e status
+PASSOU | UX-DASH-06/A | atividades do mais recente ao mais antigo com tempo relativo
+PASSOU | UX-DASH-06/B | atividade do #4578 cita AgroBrasil e tem link; sem rota não vira link
+PASSOU | UX-DASH-04/B | registro sem detalhe: ação indisponível explicada
+PASSOU | UX-DASH-04/B | Abrir NG-2048 chega à negociação
+PASSOU | UX-DASH-05/B | acesso a Fretes abre a lista (com troca de perfil explícita)
+PASSOU | UX-DASH-07/A | Nova demanda abre etapa Informações sem submissão
+PASSOU | UX-DASH-07/B | voltar com alteração não salva pede Descartar/Continuar
+PASSOU | UX-DASH-07/B | Descartar volta ao dashboard
+PASSOU | UX-FOR-01/A | KPIs 5 | 6.900 t | 2 | 3
+PASSOU | UX-FOR-02/A | oito linhas com produto, categoria, origem, qtd, preço, status, data
+PASSOU | UX-FOR-02/B | ações com nome acessível
+PASSOU | UX-FOR-03/A | soja + Grãos + Ativo = somente FOR-01
+PASSOU | UX-FOR-01/B | KPIs não mudam com filtro
+PASSOU | UX-FOR-03/B | busca ignora maiúsculas e acentos
+PASSOU | UX-FOR-04/A | drawer com título, Fechar e foco no primeiro campo
+PASSOU | UX-FOR-05/A | campos obrigatórios com labels visíveis
+PASSOU | UX-FOR-04/B | Escape sem alterações fecha e devolve foco ao gatilho
+PASSOU | UX-FOR-04/B | com alterações, Escape oferece Descartar ou Continuar editando
+PASSOU | UX-FOR-04/B | Continuar editando mantém o drawer e os dados
+PASSOU | UX-FOR-06/A | inválidos: nenhum item, mensagens textuais associadas e foco no primeiro erro
+PASSOU | UX-FOR-06/A | quantidade -1 bloqueada
+PASSOU | UX-FOR-05/B | quantidade com 4 casas rejeitada
+PASSOU | UX-FOR-06/B | dados corrigidos publicam; tripla ativação cria um único registro
+PASSOU | UX-FOR-07/A | registro novo na lista e mensagem "Fornecimento publicado em demonstração"
+PASSOU | UX-FOR-07/B | drawer fecha e KPIs atualizam (6 | 6.902 t | 2 | 4)
+PASSOU | UX-FOR-04/B | foco volta ao botão Novo fornecimento após publicar
+PASSOU | UX-FOR-07/B | mudança permanece na sessão ao navegar
+PASSOU | UX-FOR-07/B | reset demo restaura fixture original (8 itens)
+PASSOU | UX-FOR-08/A | página 1 = 1–10 de 12, página 2 = 11–12 de 12, limites respeitados
+PASSOU | UX-FOR-08/B | filtrar volta à página 1 e mostra total filtrado
+PASSOU | UX-FOR-08/B | reset explícito com FOR-A: 8 itens e não avança
+PASSOU | UX-DEM-01/A | stepper Informações, Recorrência, Revisão
+PASSOU | UX-DEM-01/A | frequência/data final não estão na etapa 1
+PASSOU | UX-DEM-02/A | cinco campos obrigatórios bloqueiam continuar
+PASSOU | UX-DEM-06/A | resumo usa "Não informado"
+PASSOU | UX-DEM-02/A | quantidade 0 e data anterior ao relógio bloqueadas
+PASSOU | UX-DEM-02/B | erro acessível (aria-invalid) e unidade kg preservada
+PASSOU | UX-DEM-03/A | teclado alterna para recorrente; só uma opção marcada
+PASSOU | UX-DEM-04/A | quantidade rotulada por ocorrência
+PASSOU | UX-DEM-03/B | resumo reflete a seleção imediatamente
+PASSOU | UX-DEM-04/A | frequência e data final obrigatórias
+PASSOU | UX-DEM-05/A | fim 19/04 < início 20/04 bloqueia com a mensagem exigida
+PASSOU | UX-DEM-05/B | fim 20/04 (igual) aceito
+PASSOU | UX-DEM-05/B | fim 21/04 aceito; datas exibidas sem deslocamento de fuso
+PASSOU | UX-DEM-06/B | revisão com formatação de quantidade/unidade e datas
+PASSOU | UX-DEM-08/B | falha injetada: sem ID, conteúdo preservado, Tentar novamente
+PASSOU | UX-DEM-08/A | Publicar cria uma única demanda demo com ID e confirmação
+PASSOU | UX-DEM-08/B | retry conclui; sem matching real
+PASSOU | UX-DEM-01/B | demanda única marca Recorrência como Não aplicável
+PASSOU | UX-DEM-01/B | única pula a etapa 2
+PASSOU | UX-DEM-03/B | única não exige recorrência
+PASSOU | UX-DEM-01/B | voltar preserva dados
+PASSOU | UX-DEM-04/B | voltar e escolher única remove recorrência do payload
+PASSOU | UX-DEM-07/B | aviso de limitação antes de salvar rascunho
+PASSOU | UX-DEM-07/A | rascunho reaberto sem perda
+PASSOU | UX-DEM-07/B | recarregar limpa o rascunho
+PASSOU | UX-NEG-01/A | ID, etapas e contador/prazo do cenário NEG-A
+PASSOU | UX-NEG-02/A | três propostas com reputação, total, unitário, prazo, origem e frete
+PASSOU | UX-NEG-02/B | avaliações/verificação rotuladas fictícias e total = 500 t × preço
+PASSOU | UX-NEG-03/A | destaque ilustrativo junto ao preço, não é recomendação
+PASSOU | UX-NEG-03/B | CIF/FOB explícitos e aviso sobre custo posto
+PASSOU | UX-NEG-04/A | ordem crescente AgroBrasil, CoopAgro, CampoFértil
+PASSOU | UX-NEG-05/A | resumo soja, 500 t, Goiânia-GO, 20/04/2025, descrição
+PASSOU | UX-NEG-05/B | modalidade ilustrativa e sem vínculo com PD-4578
+PASSOU | UX-NEG-06/B | sem seleção: envio bloqueado com motivo
+PASSOU | UX-NEG-04/B | ordenação preserva seleção
+PASSOU | UX-NEG-06/A | modal mostra destinatário e campos valor, prazo e mensagem
+PASSOU | UX-NEG-06/B | valor inválido/prazo/mensagem 501 bloqueados
+PASSOU | UX-NEG-06/B | cancelar não registra contraproposta
+PASSOU | UX-NEG-06/A | confirmar registra contraproposta demo
+PASSOU | UX-NEG-07/A | diálogo mostra fornecedor, total, prazo e frete
+PASSOU | UX-NEG-07/B | cancelar mantém estado
+PASSOU | UX-NEG-07/A | confirmar muda para fornecedor selecionado
+PASSOU | UX-NEG-07/B | dupla confirmação não duplica; nenhum pedido criado
+PASSOU | UX-NEG-08/A | proposta vencida bloqueia seleção com motivo textual
+PASSOU | UX-NEG-08/B | proposta válida antes do limite permite confirmação
+PASSOU | UX-NEG-08/B | transição ao atingir expiresAt com a tela aberta
+PASSOU | UX-NEG-01/B | contador não fica negativo; ações explicam o prazo
+PASSOU | UX-NEG-08/A | negociação encerrada bloqueia seleção e contraproposta com motivo
+PASSOU | UX-PED-01/A | ID #4578 e status Em andamento destacados
+PASSOU | UX-PED-01/B | status corresponde ao evento Em transporte do PED-A
+PASSOU | UX-PED-02/A | linha do tempo na ordem aprovada
+PASSOU | UX-PED-02/B | Entregue previsto/pendente, distinguível por texto
+PASSOU | UX-PED-03/A | linhas 24 t x 2.450 = 58.800; 100 un x 320 = 32.000; 28 t x 1.285 = 35.980
+PASSOU | UX-PED-03/B | serviço de frete 8.200 rotulado incluído no frete, fora do subtotal
+PASSOU | UX-PED-04/A | subtotal 126.780,00 + frete 8.200,00 = total 134.980,00
+PASSOU | UX-PED-05/A | AgroBrasil, Santos-SP, TransLog demo e previsão
+PASSOU | UX-PED-05/B | contato fictício sem links; rastreio indisponível separado de FR-1084
+PASSOU | UX-PED-06/A | histórico do mais recente ao mais antigo
+PASSOU | UX-PED-06/B | previsão futura não é fato; fuso explícito
+PASSOU | UX-PED-07/A | Baixar pedido abre aviso de demonstração com Fechar
+PASSOU | UX-PED-07/B | teclado fecha e devolve foco
+PASSOU | UX-PED-07/B | Falar com fornecedor: fora do recorte, nenhum contato externo
+PASSOU | UX-FRT-02/A | tabela com origem/destino, carga, peso, coleta, prazo e status
+PASSOU | UX-FRT-02/B | ordem: coleta mais recente primeiro, empate por ID; contador 12
+PASSOU | UX-FRT-03/A | Sorriso-MT + Santos-SP + soja = FRT-01
+PASSOU | UX-FRT-01/A | quatro filtros e Buscar cargas aplicam consulta local
+PASSOU | UX-FRT-03/B | consulta incompatível (data diferente) exibe vazio
+PASSOU | UX-FRT-01/B | Limpar filtros restaura 12 cargas
+PASSOU | UX-FRT-04/B | sem seleção não há envio habilitado
+PASSOU | UX-FRT-04/A | painel mostra a carga atualmente selecionada
+PASSOU | UX-FRT-04/B | seleção e cabeçalho indicam o mesmo ID
+PASSOU | UX-FRT-05/A | valor, data estimada, validade (obrigatórios) e observações
+PASSOU | UX-FRT-05/B | contador de 500 e 501 sem truncamento
+PASSOU | UX-FRT-06/A | valor 0, entrega antes da coleta e validade anterior ao relógio bloqueiam; nada criado
+PASSOU | UX-FRT-06/B | entrega após o prazo da carga bloqueia
+PASSOU | UX-FRT-08/A | confirmação oferece Descartar e trocar / Continuar editando
+PASSOU | UX-FRT-08/A | continuar mantém carga e dados originais
+PASSOU | UX-FRT-07/B | falha injetada não registra sucesso e preserva dados
+PASSOU | UX-FRT-07/A | cotação demo com ID vinculada à carga e feedback
+PASSOU | UX-FRT-07/B | duplo clique não duplica
+PASSOU | UX-FRT-06/B | limites de igualdade aceitos (entrega = prazo, validade = relógio)
+PASSOU | UX-FRT-08/B | descartar troca carga e limpa formulário
+PASSOU | UX-RAS-01/A | ID, Em transporte, 68% e 4 de 5 em indicadores diferentes
+PASSOU | UX-RAS-01/B | confirmação de entrega pendente
+PASSOU | UX-RAS-02/A | previsão 26/09/2025 14:30, TransLog demo, ABC-1D23
+PASSOU | UX-RAS-02/B | relativo derivado de 24/09/2025 14:30
+PASSOU | UX-RAS-02/B | avançar relógio altera relativo sem alterar data absoluta
+PASSOU | UX-RAS-03/A | mapa identifica origem, destino, trajeto, veículo e Dados simulados
+PASSOU | UX-RAS-03/B | falha do mapa preserva origem/destino, último evento e atualização em texto
+PASSOU | UX-RAS-04/A | coleta, trânsito, parada, previsão atualizada, confirmação pendente em ordem
+PASSOU | UX-RAS-04/B | horários, previsão ocorrida x entrega pendente, última atualização explícita
+PASSOU | UX-RAS-05/A | Soja, 24 t (24.000 kg), R$ 192.000,00, origem, destino, coleta
+PASSOU | UX-RAS-05/B | cenário de setembro independente
+PASSOU | UX-RAS-06/A | motorista demonstrativo, placa e transportadora
+PASSOU | UX-RAS-06/B | sem CPF/CNH/telefone e com rótulo fictício
+FALHOU | UX-RAS | cenário executou sem exceção | obtido: Timeout esperando: !document.querySelector("dialog") | diálogos abertos: CT-e demonstrativo
+Fechar
+
+Tipo: CT-e.
+
+Demonstração Documento ilustrativo: nenhum arquivo é baixado, nenhum link extern
+PASSOU | UX-GLB-04/A | /dashboard: indicação visível de demonstração
+PASSOU | UX-GLB-04/A | /fornecimentos: indicação visível de demonstração
+PASSOU | UX-GLB-04/A | /demandas/nova: indicação visível de demonstração
+PASSOU | UX-GLB-04/A | /negociacoes/NG-2048: indicação visível de demonstração
+PASSOU | UX-GLB-04/A | /pedidos/PD-4578: indicação visível de demonstração
+PASSOU | UX-GLB-04/A | /fretes/solicitacoes: indicação visível de demonstração
+PASSOU | UX-GLB-04/A | /fretes/entregas/FR-1084: indicação visível de demonstração
+PASSOU | UX-GLB-04/B | seletor de perfil identificado como demo sem login
+PASSOU | UX-GLB-05/A | /dashboard: loading identificável durante 800 ms e conteúdo depois
+PASSOU | UX-GLB-05/A | /fornecimentos: loading identificável durante 800 ms e conteúdo depois
+PASSOU | UX-GLB-05/A | /demandas/nova: loading identificável durante 800 ms e conteúdo depois
+PASSOU | UX-GLB-05/A | /negociacoes/NG-2048: loading identificável durante 800 ms e conteúdo depois
+PASSOU | UX-GLB-05/A | /pedidos/PD-4578: loading identificável durante 800 ms e conteúdo depois
+PASSOU | UX-GLB-05/A | /fretes/solicitacoes: loading identificável durante 800 ms e conteúdo depois
+PASSOU | UX-GLB-05/A | /fretes/entregas/FR-1084: loading identificável durante 800 ms e conteúdo depois
+PASSOU | UX-GLB-05/B | carregamento não elimina valores já digitados
+PASSOU | UX-GLB-06/A | /dashboard: erro de leitura com Tentar novamente; retry carrega uma vez
+PASSOU | UX-GLB-06/A | /fornecimentos: erro de leitura com Tentar novamente; retry carrega uma vez
+PASSOU | UX-GLB-06/A | /demandas/nova: erro de leitura com Tentar novamente; retry carrega uma vez
+PASSOU | UX-GLB-06/A | /negociacoes/NG-2048: erro de leitura com Tentar novamente; retry carrega uma vez
+PASSOU | UX-GLB-06/A | /pedidos/PD-4578: erro de leitura com Tentar novamente; retry carrega uma vez
+PASSOU | UX-GLB-06/A | /fretes/solicitacoes: erro de leitura com Tentar novamente; retry carrega uma vez
+PASSOU | UX-GLB-06/A | /fretes/entregas/FR-1084: erro de leitura com Tentar novamente; retry carrega uma vez
+PASSOU | UX-GLB-07/A | /dashboard: lista vazia com mensagem e sem tabela
+PASSOU | UX-GLB-07/A | /fornecimentos: lista vazia com mensagem e sem tabela
+PASSOU | UX-GLB-07/A | /fretes/solicitacoes: lista vazia com mensagem e sem tabela
+PASSOU | UX-GLB-07/A | /negociacoes/NG-2048: lista vazia com mensagem e sem tabela
+PASSOU | UX-GLB-07/A | /fretes/entregas/FR-1084: lista vazia com mensagem e sem tabela
+PASSOU | UX-GLB-07/B | sem dados: ação de cadastro no contexto do fornecedor
+PASSOU | UX-GLB-08/B | regiões de status/alerta anunciáveis
+PASSOU | UX-GLB-10/A | /dashboard: inputs com label, botões com nome, 1 H1, tabelas com cabeçalho
+PASSOU | UX-GLB-09/A | /dashboard: Tab alcança 21 controles sem armadilha
+PASSOU | UX-GLB-10/A | /dashboard: foco visível (outline) em todos os elementos alcançados por Tab
+PASSOU | UX-GLB-10/A | /fornecimentos: inputs com label, botões com nome, 1 H1, tabelas com cabeçalho
+PASSOU | UX-GLB-09/A | /fornecimentos: Tab alcança 22 controles sem armadilha
+PASSOU | UX-GLB-10/A | /fornecimentos: foco visível (outline) em todos os elementos alcançados por Tab
+PASSOU | UX-GLB-10/A | /demandas/nova: inputs com label, botões com nome, 1 H1, tabelas com cabeçalho
+PASSOU | UX-GLB-09/A | /demandas/nova: Tab alcança 23 controles sem armadilha
+FALHOU | UX-GLB-10/A | /demandas/nova: foco visível (outline) em todos os elementos alcançados por Tab | obtido: f-data-g0hg|data ; f-data-g0hg|data
+PASSOU | UX-GLB-10/A | /negociacoes/NG-2048: inputs com label, botões com nome, 1 H1, tabelas com cabeçalho
+PASSOU | UX-GLB-09/A | /negociacoes/NG-2048: Tab alcança 17 controles sem armadilha
+PASSOU | UX-GLB-10/A | /negociacoes/NG-2048: foco visível (outline) em todos os elementos alcançados por Tab
+PASSOU | UX-GLB-10/A | /pedidos/PD-4578: inputs com label, botões com nome, 1 H1, tabelas com cabeçalho
+PASSOU | UX-GLB-09/A | /pedidos/PD-4578: Tab alcança 18 controles sem armadilha
+PASSOU | UX-GLB-10/A | /pedidos/PD-4578: foco visível (outline) em todos os elementos alcançados por Tab
+PASSOU | UX-GLB-10/A | /fretes/solicitacoes: inputs com label, botões com nome, 1 H1, tabelas com cabeçalho
+PASSOU | UX-GLB-09/A | /fretes/solicitacoes: Tab alcança 34 controles sem armadilha
+FALHOU | UX-GLB-10/A | /fretes/solicitacoes: foco visível (outline) em todos os elementos alcançados por Tab | obtido: frt-dt|data ; frt-dt|data
+PASSOU | UX-GLB-10/A | /fretes/entregas/FR-1084: inputs com label, botões com nome, 1 H1, tabelas com cabeçalho
+PASSOU | UX-GLB-09/A | /fretes/entregas/FR-1084: Tab alcança 17 controles sem armadilha
+PASSOU | UX-GLB-10/A | /fretes/entregas/FR-1084: foco visível (outline) em todos os elementos alcançados por Tab
+PASSOU | UX-GLB-09/B | drawer do menu recebe foco, fecha com Escape e devolve foco
+PASSOU | UX-GLB-10/B | contraste de texto ≥ 4,5:1 (3:1 grande) no dashboard
+PASSOU | CONSOLE | sem erros de JavaScript no console durante o E2E
+
+Resumo: 262 verificações, 259 passaram, 3 falharam.

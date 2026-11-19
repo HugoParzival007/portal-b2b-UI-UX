@@ -1,0 +1,876 @@
+[
+  {
+    "n": 1,
+    "el": "a.skip-link",
+    "text": "Pular para o conteúdo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 8,
+      "y": 8,
+      "w": 171.03125,
+      "h": 38.5
+    },
+    "bgAdjacenteOutline": "#fafbfc",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.47,
+    "contrasteOutlineVsElemento": 2.65,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_001.png",
+    "pixels": {
+      "pxAnel": 1228,
+      "pxInterno": 38
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 2,
+    "el": "a.brand",
+    "text": "B2B\nPortal B2B",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 24,
+      "y": 16.5,
+      "w": 208,
+      "h": 30
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_002.png",
+    "pixels": {
+      "pxAnel": 1512,
+      "pxInterno": 33
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 3,
+    "el": "input#global-q[type=search]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 288.484375,
+      "y": 9.5,
+      "w": 420,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_003.png",
+    "pixels": {
+      "pxAnel": 2752,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 4,
+    "el": "button#btn-bell.btn-icon",
+    "text": "🔔",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 720.484375,
+      "y": 9.5,
+      "w": 44,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_004.png",
+    "pixels": {
+      "pxAnel": 496,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 5,
+    "el": "select#perfil-select",
+    "text": "Comprador\nFornecedor\nTransportadora",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 868.125,
+      "y": 11.5,
+      "w": 182.09375,
+      "h": 40
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_005.png",
+    "pixels": {
+      "pxAnel": 1300,
+      "pxInterno": 31
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 6,
+    "el": "button#btn-account.user-chip",
+    "text": "JS\nJoão Silva\nFornecedor (perfil demo)",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1062.21875,
+      "y": 8.5,
+      "w": 193.8125,
+      "h": 46
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_006.png",
+    "pixels": {
+      "pxAnel": 1412,
+      "pxInterno": 46
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 7,
+    "el": "button#btn-demo.btn.btn-secondary",
+    "text": "Controles do demo",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1268.03125,
+      "y": 13.5,
+      "w": 147.96875,
+      "h": 36
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_007.png",
+    "pixels": {
+      "pxAnel": 1076,
+      "pxInterno": 49
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 8,
+    "el": "a.nav-item",
+    "text": "⌂\nVisão geral\nperfil Comprador",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 80,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_008.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 69
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 9,
+    "el": "button.nav-item.is-out",
+    "text": "◇\nProdutos\nfora do recorte",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 153,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_009.png",
+    "pixels": {
+      "pxAnel": 1424,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 10,
+    "el": "a.nav-item.is-active",
+    "text": "▣\nFornecimentos",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "rgb(63, 127, 0) 4px 0px 0px 0px inset",
+    "rect": {
+      "x": 12,
+      "y": 226,
+      "w": 207,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.26,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_010.png",
+    "pixels": {
+      "pxAnel": 1469,
+      "pxInterno": 44
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 11,
+    "el": "a.nav-item",
+    "text": "▤\nDemandas\nperfil Comprador",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 274,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_011.png",
+    "pixels": {
+      "pxAnel": 1620,
+      "pxInterno": 47
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 12,
+    "el": "a.nav-item",
+    "text": "⇄\nNegociações\nperfil Comprador",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 347,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_012.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 68
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 13,
+    "el": "a.nav-item",
+    "text": "☰\nPedidos\nperfil Comprador",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 420,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_013.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 42
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 14,
+    "el": "a.nav-item",
+    "text": "⛟\nFretes\nperfil Transportadora",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 493,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_014.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 30
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 15,
+    "el": "button.nav-item.is-out",
+    "text": "▦\nEmpresas\nfora do recorte",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 12,
+      "y": 566,
+      "w": 207,
+      "h": 69
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_015.png",
+    "pixels": {
+      "pxAnel": 1619,
+      "pxInterno": 13
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 16,
+    "el": "button#btn-novo-for.btn.btn-primary",
+    "text": "+\nNovo fornecimento",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1232.859375,
+      "y": 126,
+      "w": 183.140625,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#fafbfc",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.47,
+    "contrasteOutlineVsElemento": 4.45,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_016.png",
+    "pixels": {
+      "pxAnel": 1330,
+      "pxInterno": 8
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 17,
+    "el": "input#for-q[name=q][type=search]",
+    "text": "",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 281,
+      "y": 523.25,
+      "w": 474.90625,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_017.png",
+    "pixels": {
+      "pxAnel": 3087,
+      "pxInterno": 4
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 18,
+    "el": "select#for-cat[name=categoria]",
+    "text": "Todas as categorias\nGrãos\nInsumos\nSubprodutos",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 767.90625,
+      "y": 523.25,
+      "w": 237.453125,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_018.png",
+    "pixels": {
+      "pxAnel": 1654,
+      "pxInterno": 64
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 19,
+    "el": "select#for-st[name=status]",
+    "text": "Todos os status\nAtivo\nEm negociação\nPausado",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1017.359375,
+      "y": 523.25,
+      "w": 237.453125,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_019.png",
+    "pixels": {
+      "pxAnel": 1664,
+      "pxInterno": 65
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 20,
+    "el": "button#for-clear.btn.btn-secondary",
+    "text": "Limpar filtros",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1266.8125,
+      "y": 523.25,
+      "w": 124.1875,
+      "h": 44
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_020.png",
+    "pixels": {
+      "pxAnel": 976,
+      "pxInterno": 65
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 21,
+    "el": "div.table-scroll",
+    "text": "Fornecimentos (página 1 de 1)\nProduto\tCategoria\tOrigem\tQuant",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 281,
+      "y": 424.75,
+      "w": 1110,
+      "h": 476
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_021.png",
+    "pixels": {
+      "pxAnel": 6157,
+      "pxInterno": 397
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 22,
+    "el": "button.btn-link",
+    "text": "Ações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1324.453125,
+      "y": 477.75,
+      "w": 40.96875,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_022.png",
+    "pixels": {
+      "pxAnel": 528,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 23,
+    "el": "button.btn-link",
+    "text": "Ações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1324.453125,
+      "y": 531.75,
+      "w": 40.96875,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_023.png",
+    "pixels": {
+      "pxAnel": 528,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 24,
+    "el": "button.btn-link",
+    "text": "Ações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1324.453125,
+      "y": 585.75,
+      "w": 40.96875,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_024.png",
+    "pixels": {
+      "pxAnel": 528,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 25,
+    "el": "button.btn-link",
+    "text": "Ações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1324.453125,
+      "y": 639.75,
+      "w": 40.96875,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_025.png",
+    "pixels": {
+      "pxAnel": 528,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 26,
+    "el": "button.btn-link",
+    "text": "Ações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1324.453125,
+      "y": 693.75,
+      "w": 40.96875,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_026.png",
+    "pixels": {
+      "pxAnel": 528,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 27,
+    "el": "button.btn-link",
+    "text": "Ações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1324.453125,
+      "y": 747.75,
+      "w": 40.96875,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_027.png",
+    "pixels": {
+      "pxAnel": 528,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 28,
+    "el": "button.btn-link",
+    "text": "Ações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1324.453125,
+      "y": 801.75,
+      "w": 40.96875,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_028.png",
+    "pixels": {
+      "pxAnel": 528,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 29,
+    "el": "button.btn-link",
+    "text": "Ações",
+    "focus": true,
+    "focusVisible": true,
+    "outline": "rgb(29, 78, 216) solid 3px",
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(29, 78, 216)",
+    "outlineOffset": "2px",
+    "boxShadow": "none",
+    "rect": {
+      "x": 1324.453125,
+      "y": 855.75,
+      "w": 40.96875,
+      "h": 33
+    },
+    "bgAdjacenteOutline": "#ffffff",
+    "bgDesconhecido": false,
+    "contrasteOutlineVsFundo": 6.7,
+    "contrasteOutlineVsElemento": 6.7,
+    "indicador": "outline",
+    "png": "fornecimentos/tab_base/tab_029.png",
+    "pixels": {
+      "pxAnel": 528,
+      "pxInterno": 0
+    },
+    "dentroDoEscopo": null
+  },
+  {
+    "n": 30,
+    "dentroDoEscopo": null
+  }
+]

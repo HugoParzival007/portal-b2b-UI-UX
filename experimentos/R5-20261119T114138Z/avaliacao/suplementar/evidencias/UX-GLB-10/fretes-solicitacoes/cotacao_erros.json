@@ -1,0 +1,3338 @@
+{
+  "estado": "cotacao_erros",
+  "axe": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": "a[href$=\"dashboard\"][data-link=\"\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "button[data-out=\"Produtos\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href$=\"fornecimentos\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href$=\"nova\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href=\"/negociacoes/NG-2048\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href=\"/pedidos/PD-4578\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".is-active > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "button[data-out=\"Empresas\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".is-selected > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".is-selected > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(2) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(2) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(3) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(3) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(4) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(4) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(5) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(5) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(6) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(6) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(7) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(7) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(8) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(8) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(9) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(9) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(10) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(10) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(11) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(11) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(12) > td:nth-child(2) > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(12) > td:nth-child(7) > .tag.tag-ok > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          }
+        ]
+      }
+    ],
+    "passes": 33,
+    "testEngine": "4.12.1"
+  },
+  "ax": {
+    "total": 58,
+    "semNome": [],
+    "itens": [
+      {
+        "role": "link",
+        "name": "Pular para o conteúdo",
+        "describedBy": ""
+      },
+      {
+        "role": "banner",
+        "name": "",
+        "describedBy": ""
+      },
+      {
+        "role": "complementary",
+        "name": "Menu principal",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Portal B2B (demonstração) - Visão geral",
+        "describedBy": ""
+      },
+      {
+        "role": "navigation",
+        "name": "Navegação principal",
+        "describedBy": ""
+      },
+      {
+        "role": "main",
+        "name": "",
+        "describedBy": ""
+      },
+      {
+        "role": "search",
+        "name": "Busca global (demonstrativa)",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Notificações (demonstrativo)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "combobox",
+        "name": "Perfil demo (sem login)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Conta demonstrativa de João Silva",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Controles do demo",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "search",
+        "name": "Filtros de cargas",
+        "describedBy": ""
+      },
+      {
+        "role": "region",
+        "name": "Cargas disponíveis",
+        "describedBy": ""
+      },
+      {
+        "role": "complementary",
+        "name": "Enviar cotação",
+        "describedBy": ""
+      },
+      {
+        "role": "searchbox",
+        "name": "Busca global demonstrativa (sem busca real)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "textbox",
+        "name": "Origem",
+        "invalid": "false",
+        "required": false,
+        "describedBy": ""
+      },
+      {
+        "role": "textbox",
+        "name": "Destino",
+        "invalid": "false",
+        "required": false,
+        "describedBy": ""
+      },
+      {
+        "role": "combobox",
+        "name": "Tipo de carga",
+        "invalid": "false",
+        "required": false,
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Buscar cargas",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Limpar filtros",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Visão geral perfil Comprador",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Produtos fora do recorte",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Fornecimentos perfil Fornecedor",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Demandas perfil Comprador",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Negociações perfil Comprador",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Pedidos perfil Comprador",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Fretes",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Empresas fora do recorte",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Mostrar seletor de datas Mostrar seletor de datas",
+        "describedBy": ""
+      },
+      {
+        "role": "region",
+        "name": "Tabela de cargas (rolagem horizontal se necessário)",
+        "describedBy": ""
+      },
+      {
+        "role": "form",
+        "name": "",
+        "describedBy": ""
+      },
+      {
+        "role": "table",
+        "name": "Cargas disponíveis para cotação",
+        "describedBy": ""
+      },
+      {
+        "role": "textbox",
+        "name": "Valor do frete (R$) (obrigatório)",
+        "invalid": "true",
+        "required": true,
+        "describedBy": "⚠ Informe o valor do frete. Maior que zero; até 2 casas decimais."
+      },
+      {
+        "role": "textbox",
+        "name": "Observações (opcional)",
+        "invalid": "false",
+        "required": false,
+        "describedBy": "Até 500 caracteres; texto acima do limite é rejeitado, não cortado."
+      },
+      {
+        "role": "button",
+        "name": "Enviar cotação",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "spinbutton",
+        "name": "Dia Dia",
+        "required": false,
+        "describedBy": ""
+      },
+      {
+        "role": "spinbutton",
+        "name": "Mês Mês",
+        "required": false,
+        "describedBy": ""
+      },
+      {
+        "role": "spinbutton",
+        "name": "Ano Ano",
+        "required": false,
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Mostrar seletor de datas Mostrar seletor de datas",
+        "describedBy": "⚠ Informe a data estimada de entrega. Entre a coleta (22/04/2025) e o prazo da carga (29/04/2025), inclusive."
+      },
+      {
+        "role": "button",
+        "name": "Mostrar seletor de datas Mostrar seletor de datas",
+        "describedBy": "⚠ Informe a validade da proposta. A partir de 14/04/2025 (relógio do cenário)."
+      },
+      {
+        "role": "button",
+        "name": "Selecionada carga FRT-12",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-10",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-11",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-09",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-08",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-06",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-07",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-04",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-05",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-03",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-02",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Selecionar carga FRT-01",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "spinbutton",
+        "name": "Dia Dia",
+        "required": false,
+        "describedBy": "⚠ Informe a data estimada de entrega. Entre a coleta (22/04/2025) e o prazo da carga (29/04/2025), inclusive."
+      },
+      {
+        "role": "spinbutton",
+        "name": "Mês Mês",
+        "required": false,
+        "describedBy": "⚠ Informe a data estimada de entrega. Entre a coleta (22/04/2025) e o prazo da carga (29/04/2025), inclusive."
+      },
+      {
+        "role": "spinbutton",
+        "name": "Ano Ano",
+        "required": false,
+        "describedBy": "⚠ Informe a data estimada de entrega. Entre a coleta (22/04/2025) e o prazo da carga (29/04/2025), inclusive."
+      },
+      {
+        "role": "spinbutton",
+        "name": "Dia Dia",
+        "required": false,
+        "describedBy": "⚠ Informe a validade da proposta. A partir de 14/04/2025 (relógio do cenário)."
+      },
+      {
+        "role": "spinbutton",
+        "name": "Mês Mês",
+        "required": false,
+        "describedBy": "⚠ Informe a validade da proposta. A partir de 14/04/2025 (relógio do cenário)."
+      },
+      {
+        "role": "spinbutton",
+        "name": "Ano Ano",
+        "required": false,
+        "describedBy": "⚠ Informe a validade da proposta. A partir de 14/04/2025 (relógio do cenário)."
+      }
+    ]
+  },
+  "labels": [
+    {
+      "el": "input#global-q[type=search]",
+      "visivel": true,
+      "labels": [
+        "Busca global demonstrativa (sem busca real)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "select#perfil-select",
+      "visivel": true,
+      "labels": [
+        "Perfil demo (sem login)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#frt-o[name=origem][type=text]",
+      "visivel": true,
+      "labels": [
+        "Origem"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#frt-d[name=destino][type=text]",
+      "visivel": true,
+      "labels": [
+        "Destino"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#frt-c[name=carga][type=text]",
+      "visivel": true,
+      "labels": [
+        "Tipo de carga"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#frt-dt[name=data][type=date]",
+      "visivel": true,
+      "labels": [
+        "Data de coleta"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#f-valor-hjps[name=valor][type=text]",
+      "visivel": true,
+      "labels": [
+        "Valor do frete (R$) *\n(obrigatório)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#f-entrega-kzbb[name=entrega][type=date]",
+      "visivel": true,
+      "labels": [
+        "Data estimada de entrega *\n(obrigatório)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "input#f-validade-iu8d[name=validade][type=date]",
+      "visivel": true,
+      "labels": [
+        "Validade da proposta (último dia) *\n(obrigatório)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "textarea#f-observacoes-u174[name=observacoes]",
+      "visivel": true,
+      "labels": [
+        "Observações (opcional)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    }
+  ],
+  "errosAssociados": [
+    {
+      "el": "input#f-valor-hjps[name=valor][type=text]",
+      "describedby": [
+        "f-valor-hjps-err",
+        "f-valor-hjps-hint"
+      ],
+      "refs": [
+        {
+          "id": "f-valor-hjps-err",
+          "existe": true,
+          "hidden": false,
+          "texto": "Informe o valor do frete.",
+          "classe": "field-error"
+        },
+        {
+          "id": "f-valor-hjps-hint",
+          "existe": true,
+          "hidden": false,
+          "texto": "Maior que zero; até 2 casas decimais.",
+          "classe": "hint"
+        }
+      ],
+      "erroAssociado": true,
+      "textoErro": "Informe o valor do frete."
+    },
+    {
+      "el": "input#f-entrega-kzbb[name=entrega][type=date]",
+      "describedby": [
+        "f-entrega-kzbb-err",
+        "f-entrega-kzbb-hint"
+      ],
+      "refs": [
+        {
+          "id": "f-entrega-kzbb-err",
+          "existe": true,
+          "hidden": false,
+          "texto": "Informe a data estimada de entrega.",
+          "classe": "field-error"
+        },
+        {
+          "id": "f-entrega-kzbb-hint",
+          "existe": true,
+          "hidden": false,
+          "texto": "Entre a coleta (22/04/2025) e o prazo da carga (29/04/2025), inclusive.",
+          "classe": "hint"
+        }
+      ],
+      "erroAssociado": true,
+      "textoErro": "Informe a data estimada de entrega."
+    },
+    {
+      "el": "input#f-validade-iu8d[name=validade][type=date]",
+      "describedby": [
+        "f-validade-iu8d-err",
+        "f-validade-iu8d-hint"
+      ],
+      "refs": [
+        {
+          "id": "f-validade-iu8d-err",
+          "existe": true,
+          "hidden": false,
+          "texto": "Informe a validade da proposta.",
+          "classe": "field-error"
+        },
+        {
+          "id": "f-validade-iu8d-hint",
+          "existe": true,
+          "hidden": false,
+          "texto": "A partir de 14/04/2025 (relógio do cenário).",
+          "classe": "hint"
+        }
+      ],
+      "erroAssociado": true,
+      "textoErro": "Informe a validade da proposta."
+    }
+  ],
+  "errosOrfaos": [
+    {
+      "erro": "Informe o valor do frete.",
+      "id": "f-valor-hjps-err",
+      "referenciadoPorCampo": true,
+      "dataErrorFor": "valor"
+    },
+    {
+      "erro": "Informe a data estimada de entrega.",
+      "id": "f-entrega-kzbb-err",
+      "referenciadoPorCampo": true,
+      "dataErrorFor": "entrega"
+    },
+    {
+      "erro": "Informe a validade da proposta.",
+      "id": "f-validade-iu8d-err",
+      "referenciadoPorCampo": true,
+      "dataErrorFor": "validade"
+    }
+  ],
+  "estrutura": {
+    "h1": 1,
+    "cabecalhos": [
+      {
+        "nivel": 1,
+        "texto": "Solicitações de frete"
+      },
+      {
+        "nivel": 2,
+        "texto": "Cargas disponíveis"
+      },
+      {
+        "nivel": 2,
+        "texto": "Enviar cotação"
+      },
+      {
+        "nivel": 3,
+        "texto": "Cotação para a carga FRT-12"
+      },
+      {
+        "nivel": 3,
+        "texto": "Cotações enviadas para FRT-12 (demo)"
+      }
+    ],
+    "saltos": [],
+    "landmarks": [
+      {
+        "tag": "header",
+        "role": null,
+        "nome": null
+      },
+      {
+        "tag": "form",
+        "role": "search",
+        "nome": "Busca global (demonstrativa)"
+      },
+      {
+        "tag": "aside",
+        "role": null,
+        "nome": "Menu principal"
+      },
+      {
+        "tag": "nav",
+        "role": null,
+        "nome": "Navegação principal"
+      },
+      {
+        "tag": "main",
+        "role": null,
+        "nome": null
+      },
+      {
+        "tag": "form",
+        "role": "search",
+        "nome": "Filtros de cargas"
+      },
+      {
+        "tag": "section",
+        "role": null,
+        "nome": "Cargas disponíveis"
+      },
+      {
+        "tag": "div",
+        "role": "region",
+        "nome": "Tabela de cargas (rolagem horizontal se necessário)"
+      },
+      {
+        "tag": "aside",
+        "role": null,
+        "nome": "Enviar cotação"
+      }
+    ],
+    "mainUnico": 1,
+    "lang": "pt-BR",
+    "title": "Solicitações de frete · Portal B2B (demo)",
+    "tabelas": [
+      {
+        "caption": "Cargas disponíveis para cotação",
+        "th": 20,
+        "thSemScope": 0,
+        "theadThScope": [
+          "col",
+          "col",
+          "col",
+          "col",
+          "col",
+          "col",
+          "col",
+          "col"
+        ],
+        "linhasThRow": 12,
+        "linhasTbody": 12
+      }
+    ],
+    "status": [
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nAceitando cotações",
+        "icone": true,
+        "classe": "tag tag-ok"
+      }
+    ],
+    "statusSemTexto": 0
+  },
+  "contrasteTexto": [
+    {
+      "el": "a.skip-link",
+      "text": "Pular para o conteúdo",
+      "fg": "#ffffff",
+      "bg": "#111827",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.brand-name",
+      "text": "Portal B2B",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 20,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Perfil demo",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.muted",
+      "text": "(sem login)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.user-name",
+      "text": "João Silva",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span#user-role.user-role",
+      "text": "Transportadora (perfil demo)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 12,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button#btn-demo.btn.btn-secondary",
+      "text": "Controles do demo",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Visão geral",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "perfil Comprador",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Produtos",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "fora do recorte",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Fornecimentos",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "perfil Fornecedor",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Demandas",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "perfil Comprador",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Negociações",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "perfil Comprador",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Pedidos",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "perfil Comprador",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Fretes",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Empresas",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "fora do recorte",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "strong",
+      "text": "DEMONSTRAÇÃO",
+      "fg": "#111827",
+      "bg": "#fff8e1",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.7,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.demo-banner",
+      "text": "— dados fictícios guardados só na memória desta ab",
+      "fg": "#111827",
+      "bg": "#fff8e1",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.7,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h1#page-title",
+      "text": "Solicitações de frete",
+      "fg": "#111827",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 32,
+      "bold": true,
+      "large": true,
+      "ratio": 17.12,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.lead",
+      "text": "Encontre cargas disponíveis e envie cotações demon",
+      "fg": "#667085",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 16,
+      "bold": false,
+      "large": false,
+      "ratio": 4.8,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Origem",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Destino",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Tipo de carga",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Data de coleta",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-primary",
+      "text": "Buscar cargas",
+      "fg": "#111827",
+      "bg": "#9be800",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 11.77,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button#frt-clear.btn.btn-secondary",
+      "text": "Limpar filtros",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h2#cargas-t",
+      "text": "Cargas disponíveis",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 19,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.muted.small",
+      "text": "Ordem: data de coleta mais recente primeiro; empat",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#frt-count",
+      "text": "Mostrando 12 cargas encontradas.",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "ID",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Origem → Destino",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Carga",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th.num",
+      "text": "Peso",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Coleta",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Prazo de entrega",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Status",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Ação",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-12",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Lucas do Rio Verde-MT",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Soja",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "26 t",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "22/04/2025",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "29/04/2025",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-primary",
+      "text": "Selecionada",
+      "fg": "#111827",
+      "bg": "#9be800",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 11.77,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-10",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Sinop-MT",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Soja",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "27 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "21/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "26/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-11",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Balsas-MA",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Milho",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "30 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "21/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "28/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-09",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Campo Grande-MS",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Milho",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "32 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "20/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "27/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-08",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Uberaba-MG",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Açúcar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "29 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "19/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "25/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-06",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Rio Verde-GO",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Milho",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "28 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "18/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "24/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-07",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Primavera do Leste-MT",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Soja",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "25 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "18/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "23/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-04",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Sapezal-MT",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Soja",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "26 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "17/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "22/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-05",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Luís Eduardo Magalhães-BA",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Farelo de soja",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "30 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "17/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "23/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-03",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Uberlândia-MG",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Fertilizante",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "22 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "16/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "19/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-02",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Rondonópolis-MT",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Milho",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "28 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "15/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "20/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "FRT-01",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Sorriso-MT",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Soja",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "24 t",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "14/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "18/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Aceitando cotações",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-secondary",
+      "text": "Selecionar",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h2#quote-t",
+      "text": "Enviar cotação",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 19,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h3#quote-cargo",
+      "text": "Cotação para a carga FRT-12",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 16,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Origem",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "Lucas do Rio Verde-MT",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Destino",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "Santos-SP",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Carga",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "Soja",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Peso",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "26 t (26.000 kg)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Data de coleta",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "22/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dt",
+      "text": "Prazo de entrega da carga",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "dd",
+      "text": "29/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "strong",
+      "text": "Corrija 3 campos:",
+      "fg": "#7a1a12",
+      "bg": "#fdecea",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 9.26,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p",
+      "text": "Informe o valor do frete. Informe a data estimada ",
+      "fg": "#7a1a12",
+      "bg": "#fdecea",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 9.26,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Valor do frete (R$)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-valor-hjps-hint.hint",
+      "text": "Maior que zero; até 2 casas decimais.",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-valor-hjps-err.field-error",
+      "text": "Informe o valor do frete.",
+      "fg": "#b42318",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 6.57,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Data estimada de entrega",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-entrega-kzbb-hint.hint",
+      "text": "Entre a coleta (22/04/2025) e o prazo da carga (29",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-entrega-kzbb-err.field-error",
+      "text": "Informe a data estimada de entrega.",
+      "fg": "#b42318",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 6.57,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Validade da proposta (último dia)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-validade-iu8d-hint.hint",
+      "text": "A partir de 14/04/2025 (relógio do cenário).",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-validade-iu8d-err.field-error",
+      "text": "Informe a validade da proposta.",
+      "fg": "#b42318",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 6.57,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Observações",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.opt",
+      "text": "(opcional)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p#f-observacoes-u174-hint.hint",
+      "text": "Até 500 caracteres; texto acima do limite é rejeit",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.char-count",
+      "text": "0/500 caracteres",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn.btn-primary",
+      "text": "Enviar cotação",
+      "fg": "#111827",
+      "bg": "#9be800",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 11.77,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h3",
+      "text": "Cotações enviadas para FRT-12 (demo)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 16,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.muted",
+      "text": "Nenhuma cotação enviada para esta carga.",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    }
+  ],
+  "bordasControles": [
+    {
+      "el": "input#global-q[type=search]",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    },
+    {
+      "el": "select#perfil-select",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    },
+    {
+      "el": "input#frt-o[name=origem][type=text]",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    },
+    {
+      "el": "input#frt-d[name=destino][type=text]",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    },
+    {
+      "el": "input#frt-c[name=carga][type=text]",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    },
+    {
+      "el": "input#frt-dt[name=data][type=date]",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    },
+    {
+      "el": "input#f-valor-hjps[name=valor][type=text]",
+      "borderColor": "#b42318",
+      "borderWidth": 2,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 6.57,
+      "ok": true
+    },
+    {
+      "el": "input#f-entrega-kzbb[name=entrega][type=date]",
+      "borderColor": "#b42318",
+      "borderWidth": 2,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 6.57,
+      "ok": true
+    },
+    {
+      "el": "input#f-validade-iu8d[name=validade][type=date]",
+      "borderColor": "#b42318",
+      "borderWidth": 2,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 6.57,
+      "ok": true
+    },
+    {
+      "el": "textarea#f-observacoes-u174[name=observacoes]",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    }
+  ],
+  "ariaSnapshot": "- link \"Pular para o conteúdo\":\n  - /url: \"#main-content\"\n- banner:\n  - link \"Portal B2B (demonstração) - Visão geral\":\n    - /url: /dashboard\n    - text: Portal B2B\n  - search \"Busca global (demonstrativa)\":\n    - text: Busca global demonstrativa (sem busca real)\n    - searchbox \"Busca global demonstrativa (sem busca real)\"\n  - button \"Notificações (demonstrativo)\"\n  - text: Perfil demo (sem login)\n  - combobox \"Perfil demo (sem login)\":\n    - option \"Comprador\"\n    - option \"Fornecedor\"\n    - option \"Transportadora\" [selected]\n  - button \"Conta demonstrativa de João Silva\": João Silva Transportadora (perfil demo)\n  - button \"Controles do demo\"\n- complementary \"Menu principal\":\n  - navigation \"Navegação principal\":\n    - list:\n      - listitem:\n        - link \"Visão geral perfil Comprador\":\n          - /url: /dashboard\n      - listitem:\n        - button \"Produtos fora do recorte\"\n      - listitem:\n        - link \"Fornecimentos perfil Fornecedor\":\n          - /url: /fornecimentos\n      - listitem:\n        - link \"Demandas perfil Comprador\":\n          - /url: /demandas/nova\n      - listitem:\n        - link \"Negociações perfil Comprador\":\n          - /url: /negociacoes/NG-2048\n      - listitem:\n        - link \"Pedidos perfil Comprador\":\n          - /url: /pedidos/PD-4578\n      - listitem:\n        - link \"Fretes\":\n          - /url: /fretes/solicitacoes\n      - listitem:\n        - button \"Empresas fora do recorte\"\n- note:\n  - strong: DEMONSTRAÇÃO\n  - text: — dados fictícios guardados só na memória desta aba. Nenhuma transação, autenticação, envio, download ou GPS real. Recarregar ou resetar restaura os dados.\n- main:\n  - heading \"Solicitações de frete\" [level=1]\n  - paragraph: Encontre cargas disponíveis e envie cotações demonstrativas. Nenhuma contratação real é feita.\n  - search \"Filtros de cargas\":\n    - text: Origem\n    - textbox \"Origem\":\n      - /placeholder: \"Ex.: Sorriso-MT\"\n    - text: Destino\n    - textbox \"Destino\":\n      - /placeholder: \"Ex.: Santos-SP\"\n    - text: Tipo de carga\n    - combobox \"Tipo de carga\"\n    - text: Data de coleta\n    - textbox \"Data de coleta\"\n    - button \"Buscar cargas\"\n    - button \"Limpar filtros\"\n  - region \"Cargas disponíveis\":\n    - heading \"Cargas disponíveis\" [level=2]\n    - paragraph: \"Ordem: data de coleta mais recente primeiro; empate por ID crescente. Busca local, apenas nesta lista.\"\n    - paragraph: Mostrando 12 cargas encontradas.\n    - region \"Tabela de cargas (rolagem horizontal se necessário)\":\n      - table \"Cargas disponíveis para cotação\":\n        - caption: Cargas disponíveis para cotação\n        - rowgroup:\n          - row \"ID Origem → Destino Carga Peso Coleta Prazo de entrega Status Ação\":\n            - columnheader \"ID\"\n            - columnheader \"Origem → Destino\"\n            - columnheader \"Carga\"\n            - columnheader \"Peso\"\n            - columnheader \"Coleta\"\n            - columnheader \"Prazo de entrega\"\n            - columnheader \"Status\"\n            - columnheader \"Ação\"\n        - rowgroup:\n          - row \"FRT-12 Lucas do Rio Verde-MT para Santos-SP Soja 26 t 22/04/2025 29/04/2025 Aceitando cotações Selecionada carga FRT-12\":\n            - rowheader \"FRT-12\"\n            - cell \"Lucas do Rio Verde-MT para Santos-SP\"\n            - cell \"Soja\"\n            - cell \"26 t\"\n            - cell \"22/04/2025\"\n            - cell \"29/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionada carga FRT-12\":\n              - button \"Selecionada carga FRT-12\" [pressed]\n          - row \"FRT-10 Sinop-MT para Santos-SP Soja 27 t 21/04/2025 26/04/2025 Aceitando cotações Selecionar carga FRT-10\":\n            - rowheader \"FRT-10\"\n            - cell \"Sinop-MT para Santos-SP\"\n            - cell \"Soja\"\n            - cell \"27 t\"\n            - cell \"21/04/2025\"\n            - cell \"26/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-10\":\n              - button \"Selecionar carga FRT-10\"\n          - row \"FRT-11 Balsas-MA para Itaqui-MA Milho 30 t 21/04/2025 28/04/2025 Aceitando cotações Selecionar carga FRT-11\":\n            - rowheader \"FRT-11\"\n            - cell \"Balsas-MA para Itaqui-MA\"\n            - cell \"Milho\"\n            - cell \"30 t\"\n            - cell \"21/04/2025\"\n            - cell \"28/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-11\":\n              - button \"Selecionar carga FRT-11\"\n          - row \"FRT-09 Campo Grande-MS para Paranaguá-PR Milho 32 t 20/04/2025 27/04/2025 Aceitando cotações Selecionar carga FRT-09\":\n            - rowheader \"FRT-09\"\n            - cell \"Campo Grande-MS para Paranaguá-PR\"\n            - cell \"Milho\"\n            - cell \"32 t\"\n            - cell \"20/04/2025\"\n            - cell \"27/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-09\":\n              - button \"Selecionar carga FRT-09\"\n          - row \"FRT-08 Uberaba-MG para Santos-SP Açúcar 29 t 19/04/2025 25/04/2025 Aceitando cotações Selecionar carga FRT-08\":\n            - rowheader \"FRT-08\"\n            - cell \"Uberaba-MG para Santos-SP\"\n            - cell \"Açúcar\"\n            - cell \"29 t\"\n            - cell \"19/04/2025\"\n            - cell \"25/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-08\":\n              - button \"Selecionar carga FRT-08\"\n          - row \"FRT-06 Rio Verde-GO para Santos-SP Milho 28 t 18/04/2025 24/04/2025 Aceitando cotações Selecionar carga FRT-06\":\n            - rowheader \"FRT-06\"\n            - cell \"Rio Verde-GO para Santos-SP\"\n            - cell \"Milho\"\n            - cell \"28 t\"\n            - cell \"18/04/2025\"\n            - cell \"24/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-06\":\n              - button \"Selecionar carga FRT-06\"\n          - row \"FRT-07 Primavera do Leste-MT para Paranaguá-PR Soja 25 t 18/04/2025 23/04/2025 Aceitando cotações Selecionar carga FRT-07\":\n            - rowheader \"FRT-07\"\n            - cell \"Primavera do Leste-MT para Paranaguá-PR\"\n            - cell \"Soja\"\n            - cell \"25 t\"\n            - cell \"18/04/2025\"\n            - cell \"23/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-07\":\n              - button \"Selecionar carga FRT-07\"\n          - row \"FRT-04 Sapezal-MT para Santos-SP Soja 26 t 17/04/2025 22/04/2025 Aceitando cotações Selecionar carga FRT-04\":\n            - rowheader \"FRT-04\"\n            - cell \"Sapezal-MT para Santos-SP\"\n            - cell \"Soja\"\n            - cell \"26 t\"\n            - cell \"17/04/2025\"\n            - cell \"22/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-04\":\n              - button \"Selecionar carga FRT-04\"\n          - row \"FRT-05 Luís Eduardo Magalhães-BA para Suape-PE Farelo de soja 30 t 17/04/2025 23/04/2025 Aceitando cotações Selecionar carga FRT-05\":\n            - rowheader \"FRT-05\"\n            - cell \"Luís Eduardo Magalhães-BA para Suape-PE\"\n            - cell \"Farelo de soja\"\n            - cell \"30 t\"\n            - cell \"17/04/2025\"\n            - cell \"23/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-05\":\n              - button \"Selecionar carga FRT-05\"\n          - row \"FRT-03 Uberlândia-MG para Goiânia-GO Fertilizante 22 t 16/04/2025 19/04/2025 Aceitando cotações Selecionar carga FRT-03\":\n            - rowheader \"FRT-03\"\n            - cell \"Uberlândia-MG para Goiânia-GO\"\n            - cell \"Fertilizante\"\n            - cell \"22 t\"\n            - cell \"16/04/2025\"\n            - cell \"19/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-03\":\n              - button \"Selecionar carga FRT-03\"\n          - row \"FRT-02 Rondonópolis-MT para Paranaguá-PR Milho 28 t 15/04/2025 20/04/2025 Aceitando cotações Selecionar carga FRT-02\":\n            - rowheader \"FRT-02\"\n            - cell \"Rondonópolis-MT para Paranaguá-PR\"\n            - cell \"Milho\"\n            - cell \"28 t\"\n            - cell \"15/04/2025\"\n            - cell \"20/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-02\":\n              - button \"Selecionar carga FRT-02\"\n          - row \"FRT-01 Sorriso-MT para Santos-SP Soja 24 t 14/04/2025 18/04/2025 Aceitando cotações Selecionar carga FRT-01\":\n            - rowheader \"FRT-01\"\n            - cell \"Sorriso-MT para Santos-SP\"\n            - cell \"Soja\"\n            - cell \"24 t\"\n            - cell \"14/04/2025\"\n            - cell \"18/04/2025\"\n            - cell \"Aceitando cotações\"\n            - cell \"Selecionar carga FRT-01\":\n              - button \"Selecionar carga FRT-01\"\n  - complementary \"Enviar cotação\":\n    - heading \"Enviar cotação\" [level=2]\n    - heading \"Cotação para a carga FRT-12\" [level=3]\n    - term: Origem\n    - definition: Lucas do Rio Verde-MT\n    - term: Destino\n    - definition: Santos-SP\n    - term: Carga\n    - definition: Soja\n    - term: Peso\n    - definition: 26 t (26.000 kg)\n    - term: Data de coleta\n    - definition: 22/04/2025\n    - term: Prazo de entrega da carga\n    - definition: 29/04/2025\n    - alert:\n      - paragraph:\n        - strong: \"Corrija 3 campos:\"\n        - text: Informe o valor do frete. Informe a data estimada de entrega. Informe a validade da proposta.\n    - text: Valor do frete (R$) (obrigatório)\n    - paragraph: Maior que zero; até 2 casas decimais.\n    - textbox \"Valor do frete (R$) (obrigatório)\" [invalid]\n    - paragraph: ⚠ Informe o valor do frete.\n    - text: Data estimada de entrega (obrigatório)\n    - paragraph: Entre a coleta (22/04/2025) e o prazo da carga (29/04/2025), inclusive.\n    - textbox \"Data estimada de entrega (obrigatório)\" [invalid]\n    - paragraph: ⚠ Informe a data estimada de entrega.\n    - text: Validade da proposta (último dia) (obrigatório)\n    - paragraph: A partir de 14/04/2025 (relógio do cenário).\n    - textbox \"Validade da proposta (último dia) (obrigatório)\" [invalid]\n    - paragraph: ⚠ Informe a validade da proposta.\n    - text: Observações (opcional)\n    - paragraph: Até 500 caracteres; texto acima do limite é rejeitado, não cortado.\n    - textbox \"Observações (opcional)\"\n    - paragraph: 0/500 caracteres\n    - button \"Enviar cotação\"\n    - heading \"Cotações enviadas para FRT-12 (demo)\" [level=3]\n    - paragraph: Nenhuma cotação enviada para esta carga.\n- status\n- alert"
+}

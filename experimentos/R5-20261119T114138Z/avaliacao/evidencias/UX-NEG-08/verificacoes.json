@@ -1,0 +1,61 @@
+{
+  "A": [
+    {
+      "nome": "proposta vencida (PROP-3): seleção bloqueada com motivo textual",
+      "ok": true,
+      "obtido": {
+        "dis": true,
+        "txt": "Selecionar proposta de\nCampoFértil\nPROP-3\n✕\nProposta vencida em 10/04/2025 09:00\n\nReputação demo 4,4 ★ (76 avaliações fictícias)\n\nValor total\nR$ 2.710.000,00\n500 t × R$ 5.420,00\nPreço unitário\nR$ 5.420,00 / t\nPrazo de entrega\n10 dias\nOrigem\nUberlândia-MG\nFrete\nCIF (frete incluso no valor)"
+      }
+    },
+    {
+      "nome": "vencida forçada: seleção e contraproposta bloqueadas com motivo",
+      "ok": true,
+      "obtido": {
+        "c": true,
+        "s": true,
+        "r": "A proposta de CampoFértil venceu em 10/04/2025 09:00; escolha uma proposta válida."
+      }
+    },
+    {
+      "nome": "negociação encerrada: seleção e contraproposta bloqueadas com motivo",
+      "ok": true,
+      "obtido": {
+        "c": true,
+        "s": true,
+        "r": "Negociação encerrada em 10/04/2025 12:18: o prazo terminou, por isso seleção e contraproposta estão indisponíveis.",
+        "radios": true
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "proposta válida antes do limite permite confirmação",
+      "ok": true,
+      "obtido": {
+        "ok": {
+          "c": false,
+          "s": false
+        },
+        "temConfirm": true
+      }
+    },
+    {
+      "nome": "transição ocorre ao atingir expiresAt com a tela aberta (sem recarregar)",
+      "ok": true,
+      "obtido": {
+        "antes": true,
+        "quase": {
+          "en": true,
+          "dl": "Encerra em\n\n00h 00min 09s\n\nPrazo: 10/04/2025 12:18 · relógio do cenário: 10/04/2025 12:17"
+        },
+        "depois": {
+          "dis": true,
+          "dc": true,
+          "r": "Negociação encerrada em 10/04/2025 12:18: o prazo terminou, por isso seleção e contraproposta estão indisponíveis.",
+          "tag": "Selecionar proposta de\nAgroBrasil\nPROP-1\n✕\nNegociação encerrada\n\n✔ Fornecedor verificado (dado fictício) · Reputação demo 4,8 ★ (124 avaliações fictícias)\n\nValor total\nR$ 2.450.000,00\nDestaque ilustrativo — não é recomendação automática\n500 t × R$ 4.900,00\nPreço unitário\nR$ 4.900,00 / t\nPrazo de entrega\n12 dias\nOrigem\nSorriso-MT\nFrete\nCIF (frete incluso no valor)"
+        }
+      }
+    }
+  ]
+}

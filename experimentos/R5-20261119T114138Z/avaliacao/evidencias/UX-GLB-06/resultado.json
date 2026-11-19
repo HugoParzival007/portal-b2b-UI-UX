@@ -1,0 +1,213 @@
+{
+  "id": "UX-GLB-06",
+  "base": "http://127.0.0.1:4301",
+  "quando": "2026-11-19T17:36:33.775Z",
+  "navegador": "Chrome (executablePath) via Playwright 1.62.1",
+  "checks": [
+    {
+      "name": "A leitura /dashboard: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "[\"Erro: não foi possível carregar indicadores (falha simulada). Nenhum dado foi alterado. Te\",\"Erro: não foi possível carregar negociações recentes (falha simulada). Nenhum dado foi alt\",\"Erro: não foi possível carregar cotações de frete (falha simulada). Nenhum dado foi altera\",\"Erro: não foi possível carregar atividades recentes (falha simulada). Nenhum dado foi alte\"]"
+    },
+    {
+      "name": "B leitura /dashboard: sem nova tentativa automática (2,5 s)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B leitura /dashboard: Tentar novamente após desativar falha carrega conteúdo",
+      "pass": true,
+      "detail": "retries=4"
+    },
+    {
+      "name": "A leitura /fornecimentos: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "[\"Erro: não foi possível carregar indicadores de fornecimento (falha simulada). Nenhum dado \",\"Erro: não foi possível carregar lista de fornecimentos (falha simulada). Nenhum dado foi a\"]"
+    },
+    {
+      "name": "B leitura /fornecimentos: sem nova tentativa automática (2,5 s)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B leitura /fornecimentos: Tentar novamente após desativar falha carrega conteúdo",
+      "pass": true,
+      "detail": "retries=2"
+    },
+    {
+      "name": "A leitura /demandas/nova: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "[\"Erro: não foi possível carregar formulário da demanda (falha simulada). Nenhum dado foi al\"]"
+    },
+    {
+      "name": "B leitura /demandas/nova: sem nova tentativa automática (2,5 s)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B leitura /demandas/nova: Tentar novamente após desativar falha carrega conteúdo",
+      "pass": true,
+      "detail": "retries=1"
+    },
+    {
+      "name": "A leitura /negociacoes/NG-2048: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "[\"Erro: não foi possível carregar propostas (falha simulada). Nenhum dado foi alterado. Tent\"]"
+    },
+    {
+      "name": "B leitura /negociacoes/NG-2048: sem nova tentativa automática (2,5 s)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B leitura /negociacoes/NG-2048: Tentar novamente após desativar falha carrega conteúdo",
+      "pass": true,
+      "detail": "retries=1"
+    },
+    {
+      "name": "A leitura /pedidos/PD-4578: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "[\"Erro: não foi possível carregar dados do pedido (falha simulada). Nenhum dado foi alterado\"]"
+    },
+    {
+      "name": "B leitura /pedidos/PD-4578: sem nova tentativa automática (2,5 s)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B leitura /pedidos/PD-4578: Tentar novamente após desativar falha carrega conteúdo",
+      "pass": true,
+      "detail": "retries=1"
+    },
+    {
+      "name": "A leitura /fretes/solicitacoes: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "[\"Erro: não foi possível carregar cargas (falha simulada). Nenhum dado foi alterado. Tentar \"]"
+    },
+    {
+      "name": "B leitura /fretes/solicitacoes: sem nova tentativa automática (2,5 s)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B leitura /fretes/solicitacoes: Tentar novamente após desativar falha carrega conteúdo",
+      "pass": true,
+      "detail": "retries=1"
+    },
+    {
+      "name": "A leitura /fretes/entregas/FR-1084: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "[\"Erro: não foi possível carregar indicadores da entrega (falha simulada). Nenhum dado foi a\",\"Erro: não foi possível carregar mapa demonstrativo (falha simulada). Nenhum dado foi alter\",\"Erro: não foi possível carregar eventos da entrega (falha simulada). Nenhum dado foi alter\"]"
+    },
+    {
+      "name": "B leitura /fretes/entregas/FR-1084: sem nova tentativa automática (2,5 s)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B leitura /fretes/entregas/FR-1084: Tentar novamente após desativar falha carrega conteúdo",
+      "pass": true,
+      "detail": "retries=3"
+    },
+    {
+      "name": "A envio oferta: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "Erro: A publicação do fornecimento não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B envio oferta: sem repetição automática",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B envio oferta: dados digitados mantidos após falha",
+      "pass": true,
+      "detail": "{\"produto\":\"Soja em grão\",\"categoria\":\"Grãos\",\"quantidade\":\"2\",\"unidade\":\"t\",\"preco\":\"150,00\",\"origem\":\"Sorriso-MT\",\"status\":\"Ativo\"}"
+    },
+    {
+      "name": "B envio oferta: nova tentativa conclui uma única operação",
+      "pass": true,
+      "detail": "0->1->1 toasts=1"
+    },
+    {
+      "name": "A envio demanda: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "Erro: A publicação da demanda não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B envio demanda: sem repetição automática",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B envio demanda: dados digitados mantidos após falha",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "B envio demanda: nova tentativa conclui uma única operação",
+      "pass": true,
+      "detail": "0->1->1 toasts=1"
+    },
+    {
+      "name": "A envio contraproposta: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "Erro: O envio da contraproposta não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B envio contraproposta: sem repetição automática",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B envio contraproposta: dados digitados mantidos após falha",
+      "pass": true,
+      "detail": "{\"valor\":\"2400000,00\",\"prazo\":\"12\",\"mensagem\":\"Proposta de teste\"}"
+    },
+    {
+      "name": "B envio contraproposta: nova tentativa conclui uma única operação",
+      "pass": true,
+      "detail": "0->1->1 toasts=1"
+    },
+    {
+      "name": "A envio cotacao: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "Erro: O envio da cotação não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B envio cotacao: sem repetição automática",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B envio cotacao: dados digitados mantidos após falha",
+      "pass": true,
+      "detail": "{\"valor\":\"8200,00\",\"entrega\":\"2025-04-25\",\"validade\":\"2025-04-30\",\"observacoes\":\"Teste\"}"
+    },
+    {
+      "name": "B envio cotacao: nova tentativa conclui uma única operação",
+      "pass": true,
+      "detail": "0->1->1 toasts=1"
+    },
+    {
+      "name": "A envio ocorrencia: erro informa falha e oferece Tentar novamente, sem sucesso",
+      "pass": true,
+      "detail": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado. Tentar novamente Abrir painel demo"
+    },
+    {
+      "name": "B envio ocorrencia: sem repetição automática",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B envio ocorrencia: dados digitados mantidos após falha",
+      "pass": true,
+      "detail": "{\"tipo\":\"Atraso\",\"descricao\":\"Atraso de teste\"}"
+    },
+    {
+      "name": "B envio ocorrencia: nova tentativa conclui uma única operação",
+      "pass": true,
+      "detail": "0->1->1 toasts=1"
+    }
+  ]
+}

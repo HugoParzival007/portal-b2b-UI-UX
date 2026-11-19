@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "part": "OBS",
+      "name": "Toast sobre botão Próxima (informativo, não pontua)",
+      "ok": true,
+      "detail": {
+        "coberto": true,
+        "por": null,
+        "toasts": 2
+      }
+    },
+    {
+      "part": "A",
+      "name": "Página 1: 1-10 de 12, 10 linhas, Anterior desabilitado",
+      "ok": true,
+      "detail": {
+        "count": "Mostrando 1–10 de 12 fornecimentos.",
+        "rows": 10,
+        "pag": "Anterior Página 1 de 2 Próxima",
+        "prevDis": true,
+        "nextDis": false
+      }
+    },
+    {
+      "part": "A",
+      "name": "Página 2: 11-12 de 12, 2 linhas, Próxima desabilitado",
+      "ok": true,
+      "detail": {
+        "count": "Mostrando 11–12 de 12 fornecimentos.",
+        "rows": 2,
+        "pag": "Anterior Página 2 de 2 Próxima",
+        "prevDis": false,
+        "nextDis": true
+      }
+    },
+    {
+      "part": "B",
+      "name": "Filtrar na página 2 redefine para página 1 com total filtrado visível",
+      "ok": true,
+      "detail": {
+        "count": "Mostrando 1–5 de 5 fornecimentos.",
+        "rows": 5,
+        "pag": "Anterior Página 1 de 1 Próxima",
+        "prevDis": true,
+        "nextDis": true
+      }
+    },
+    {
+      "part": "B",
+      "name": "Após reset com FOR-A: 1-8 de 8 e Próxima desabilitado",
+      "ok": true,
+      "detail": {
+        "count": "Mostrando 1–8 de 8 fornecimentos.",
+        "rows": 8,
+        "pag": "Anterior Página 1 de 1 Próxima",
+        "prevDis": true,
+        "nextDis": true
+      }
+    }
+  ],
+  "erros": []
+}

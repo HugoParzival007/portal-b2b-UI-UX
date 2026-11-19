@@ -1,0 +1,2290 @@
+{
+  "estado": "base",
+  "axe": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": ".is-active > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "button[data-out=\"Produtos\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href$=\"fornecimentos\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".nav-item[href$=\"nova\"][data-link=\"\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".nav-item[href=\"/negociacoes/NG-2048\"][data-link=\"\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".nav-item[href=\"/pedidos/PD-4578\"][data-link=\"\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "a[href=\"/fretes/entregas/FR-1084\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "button[data-out=\"Empresas\"] > .nav-icon[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "article:nth-child(1) > .kpi-var > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "article:nth-child(2) > .kpi-var > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "article:nth-child(3) > .kpi-var > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "article:nth-child(4) > .kpi-var > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "div > .tag-ok.tag > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".tag-info > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": ".tag-neutral > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "#neg-block > .table-scroll[role=\"region\"] > table > tbody > tr:nth-child(1) > td:nth-child(5) > .tag-ok.tag > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(1) > td:nth-child(6)",
+            "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+          },
+          {
+            "target": "td:nth-child(7) > a[href=\"/negociacoes/NG-2048\"][data-link=\"\"]",
+            "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+          },
+          {
+            "target": "#neg-block > .table-scroll[role=\"region\"] > table > tbody > tr:nth-child(2) > td:nth-child(5) > .tag-warn.tag > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(2) > td:nth-child(6)",
+            "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+          },
+          {
+            "target": "#neg-block > .table-scroll[role=\"region\"] > table > tbody > tr:nth-child(3) > td:nth-child(5) > .tag-ok.tag > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "tr:nth-child(3) > td:nth-child(6)",
+            "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+          },
+          {
+            "target": "#cot-block > .table-scroll[role=\"region\"] > table > tbody > tr:nth-child(1) > td:nth-child(5) > .tag-ok.tag > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "#cot-block > .table-scroll[role=\"region\"] > table > tbody > tr:nth-child(2) > td:nth-child(5) > .tag-warn.tag > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          },
+          {
+            "target": "#cot-block > .table-scroll[role=\"region\"] > table > tbody > tr:nth-child(3) > td:nth-child(5) > .tag-ok.tag > span[aria-hidden=\"true\"]",
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+          }
+        ]
+      }
+    ],
+    "passes": 30,
+    "testEngine": "4.12.1"
+  },
+  "ax": {
+    "total": 39,
+    "semNome": [],
+    "itens": [
+      {
+        "role": "link",
+        "name": "Pular para o conteúdo",
+        "describedBy": ""
+      },
+      {
+        "role": "banner",
+        "name": "",
+        "describedBy": ""
+      },
+      {
+        "role": "complementary",
+        "name": "Menu principal",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Portal B2B (demonstração) - Visão geral",
+        "describedBy": ""
+      },
+      {
+        "role": "navigation",
+        "name": "Navegação principal",
+        "describedBy": ""
+      },
+      {
+        "role": "main",
+        "name": "",
+        "describedBy": ""
+      },
+      {
+        "role": "search",
+        "name": "Busca global (demonstrativa)",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Notificações (demonstrativo)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "combobox",
+        "name": "Perfil demo (sem login)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Conta demonstrativa de João Silva",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Controles do demo",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Nova demanda",
+        "describedBy": ""
+      },
+      {
+        "role": "region",
+        "name": "Indicadores de abril/2025",
+        "describedBy": ""
+      },
+      {
+        "role": "region",
+        "name": "Fluxo operacional",
+        "describedBy": ""
+      },
+      {
+        "role": "region",
+        "name": "Negociações recentes",
+        "describedBy": ""
+      },
+      {
+        "role": "region",
+        "name": "Cotações de frete",
+        "describedBy": ""
+      },
+      {
+        "role": "region",
+        "name": "Atividade recente",
+        "describedBy": ""
+      },
+      {
+        "role": "searchbox",
+        "name": "Busca global demonstrativa (sem busca real)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Ver todas as operações (indisponível)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Ver todas (indisponível)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Abrir solicitações de frete",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Ver todas (indisponível)",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Visão geral",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Produtos fora do recorte",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Fornecimentos perfil Fornecedor",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Demandas",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Negociações",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Pedidos",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Fretes",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Empresas fora do recorte",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "region",
+        "name": "Negociações recentes (rolagem horizontal se necessário)",
+        "describedBy": ""
+      },
+      {
+        "role": "region",
+        "name": "Cotações de frete (rolagem horizontal se necessário)",
+        "describedBy": ""
+      },
+      {
+        "role": "table",
+        "name": "Amostra de 3 negociações recentes (não é o total dos indicadores)",
+        "describedBy": ""
+      },
+      {
+        "role": "table",
+        "name": "Amostra de cotações de frete",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Nova proposta recebida na negociação de soja",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Atualização do pedido #4578 de AgroBrasil",
+        "describedBy": ""
+      },
+      {
+        "role": "link",
+        "name": "Abrir negociação NG-2048 (Soja em grão)",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Abrir Fertilizante NPK: indisponível",
+        "invalid": "false",
+        "describedBy": ""
+      },
+      {
+        "role": "button",
+        "name": "Abrir Milho: indisponível",
+        "invalid": "false",
+        "describedBy": ""
+      }
+    ]
+  },
+  "labels": [
+    {
+      "el": "input#global-q[type=search]",
+      "visivel": true,
+      "labels": [
+        "Busca global demonstrativa (sem busca real)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    },
+    {
+      "el": "select#perfil-select",
+      "visivel": true,
+      "labels": [
+        "Perfil demo (sem login)"
+      ],
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "placeholderSomente": false,
+      "ok": true
+    }
+  ],
+  "errosAssociados": [],
+  "errosOrfaos": [],
+  "estrutura": {
+    "h1": 1,
+    "cabecalhos": [
+      {
+        "nivel": 1,
+        "texto": "Visão geral"
+      },
+      {
+        "nivel": 2,
+        "texto": "Indicadores de abril/2025"
+      },
+      {
+        "nivel": 3,
+        "texto": "Demandas ativas"
+      },
+      {
+        "nivel": 3,
+        "texto": "Negociações abertas"
+      },
+      {
+        "nivel": 3,
+        "texto": "Pedidos em andamento"
+      },
+      {
+        "nivel": 3,
+        "texto": "Cotações de frete"
+      },
+      {
+        "nivel": 2,
+        "texto": "Fluxo operacional"
+      },
+      {
+        "nivel": 3,
+        "texto": "Demanda"
+      },
+      {
+        "nivel": 3,
+        "texto": "Negociação"
+      },
+      {
+        "nivel": 3,
+        "texto": "Pedido e entrega"
+      },
+      {
+        "nivel": 2,
+        "texto": "Negociações recentes"
+      },
+      {
+        "nivel": 2,
+        "texto": "Cotações de frete"
+      },
+      {
+        "nivel": 2,
+        "texto": "Atividade recente"
+      }
+    ],
+    "saltos": [],
+    "landmarks": [
+      {
+        "tag": "header",
+        "role": null,
+        "nome": null
+      },
+      {
+        "tag": "form",
+        "role": "search",
+        "nome": "Busca global (demonstrativa)"
+      },
+      {
+        "tag": "aside",
+        "role": null,
+        "nome": "Menu principal"
+      },
+      {
+        "tag": "nav",
+        "role": null,
+        "nome": "Navegação principal"
+      },
+      {
+        "tag": "main",
+        "role": null,
+        "nome": null
+      },
+      {
+        "tag": "section",
+        "role": null,
+        "nome": "Indicadores de abril/2025"
+      },
+      {
+        "tag": "section",
+        "role": null,
+        "nome": "Fluxo operacional"
+      },
+      {
+        "tag": "section",
+        "role": null,
+        "nome": "Negociações recentes"
+      },
+      {
+        "tag": "div",
+        "role": "region",
+        "nome": "Negociações recentes (rolagem horizontal se necessário)"
+      },
+      {
+        "tag": "section",
+        "role": null,
+        "nome": "Cotações de frete"
+      },
+      {
+        "tag": "div",
+        "role": "region",
+        "nome": "Cotações de frete (rolagem horizontal se necessário)"
+      },
+      {
+        "tag": "section",
+        "role": null,
+        "nome": "Atividade recente"
+      }
+    ],
+    "mainUnico": 1,
+    "lang": "pt-BR",
+    "title": "Visão geral · Portal B2B (demo)",
+    "tabelas": [
+      {
+        "caption": "Amostra de 3 negociações recentes (não é o total dos indicadores)",
+        "th": 10,
+        "thSemScope": 0,
+        "theadThScope": [
+          "col",
+          "col",
+          "col",
+          "col",
+          "col",
+          "col",
+          "col"
+        ],
+        "linhasThRow": 3,
+        "linhasTbody": 3
+      },
+      {
+        "caption": "Amostra de cotações de frete",
+        "th": 5,
+        "thSemScope": 0,
+        "theadThScope": [
+          "col",
+          "col",
+          "col",
+          "col",
+          "col"
+        ],
+        "linhasThRow": 0,
+        "linhasTbody": 3
+      }
+    ],
+    "status": [
+      {
+        "texto": "●\nConcluído",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "◆\nEm andamento",
+        "icone": true,
+        "classe": "tag tag-info"
+      },
+      {
+        "texto": "○\nPendente",
+        "icone": true,
+        "classe": "tag tag-neutral"
+      },
+      {
+        "texto": "●\nEm negociação",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "▲\nAguardando cotação",
+        "icone": true,
+        "classe": "tag tag-warn"
+      },
+      {
+        "texto": "●\nEm negociação",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "●\nCotações recebidas",
+        "icone": true,
+        "classe": "tag tag-ok"
+      },
+      {
+        "texto": "▲\nAguardando cotações",
+        "icone": true,
+        "classe": "tag tag-warn"
+      },
+      {
+        "texto": "●\nCotações recebidas",
+        "icone": true,
+        "classe": "tag tag-ok"
+      }
+    ],
+    "statusSemTexto": 0
+  },
+  "contrasteTexto": [
+    {
+      "el": "a.skip-link",
+      "text": "Pular para o conteúdo",
+      "fg": "#ffffff",
+      "bg": "#111827",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.brand-name",
+      "text": "Portal B2B",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 20,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "label",
+      "text": "Perfil demo",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.muted",
+      "text": "(sem login)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.user-name",
+      "text": "João Silva",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span#user-role.user-role",
+      "text": "Comprador (perfil demo)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 12,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button#btn-demo.btn.btn-secondary",
+      "text": "Controles do demo",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Visão geral",
+      "fg": "#111827",
+      "bg": "#f1fbdf",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": true,
+      "large": false,
+      "ratio": 16.56,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Produtos",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "fora do recorte",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Fornecimentos",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "perfil Fornecedor",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Demandas",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Negociações",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Pedidos",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Fretes",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Empresas",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.nav-badge",
+      "text": "fora do recorte",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 11,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "strong",
+      "text": "DEMONSTRAÇÃO",
+      "fg": "#111827",
+      "bg": "#fff8e1",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.7,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.demo-banner",
+      "text": "— dados fictícios guardados só na memória desta ab",
+      "fg": "#111827",
+      "bg": "#fff8e1",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 16.7,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h1#page-title",
+      "text": "Visão geral",
+      "fg": "#111827",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 32,
+      "bold": true,
+      "large": true,
+      "ratio": 17.12,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.lead",
+      "text": "Acompanhe suas demandas, negociações, pedidos e fr",
+      "fg": "#667085",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 16,
+      "bold": false,
+      "large": false,
+      "ratio": 4.8,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "strong",
+      "text": "abril/2025",
+      "fg": "#667085",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 16,
+      "bold": true,
+      "large": false,
+      "ratio": 4.8,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "a.btn.btn-primary",
+      "text": "Nova demanda",
+      "fg": "#111827",
+      "bg": "#9be800",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 11.77,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h3",
+      "text": "Demandas ativas",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-value",
+      "text": "12",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 28,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-var",
+      "text": "+20% em relação ao mês anterior (base: 10)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-period.muted",
+      "text": "Período: abril/2025",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h3",
+      "text": "Negociações abertas",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-value",
+      "text": "8",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 28,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-var",
+      "text": "+14% em relação ao mês anterior (base: 7)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-period.muted",
+      "text": "Período: abril/2025",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h3",
+      "text": "Pedidos em andamento",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-value",
+      "text": "15",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 28,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-var",
+      "text": "+7% em relação ao mês anterior (base: 14)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-period.muted",
+      "text": "Período: abril/2025",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h3",
+      "text": "Cotações de frete",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-value",
+      "text": "6",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 28,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-var",
+      "text": "+50% em relação ao mês anterior (base: 4)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.kpi-period.muted",
+      "text": "Período: abril/2025",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.muted.small",
+      "text": "Variação = (atual − anterior) ÷ anterior, arredond",
+      "fg": "#667085",
+      "bg": "#fafbfc",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.8,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h2#fluxo-t",
+      "text": "Fluxo operacional",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 19,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn-link.is-unavailable",
+      "text": "Ver todas as operações",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": true
+    },
+    {
+      "el": "span.muted",
+      "text": "(indisponível)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": true
+    },
+    {
+      "el": "p.muted",
+      "text": "Visão ilustrativa do fluxo de compra. Não altera n",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h3",
+      "text": "Demanda",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 16,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p",
+      "text": "Registro da necessidade de compra.",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Concluído",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h3",
+      "text": "Negociação",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 16,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p",
+      "text": "Recebimento e comparação de propostas.",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-info",
+      "text": "Em andamento",
+      "fg": "#1d4ed8",
+      "bg": "#e8eefc",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.77,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h3",
+      "text": "Pedido e entrega",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 16,
+      "bold": true,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p",
+      "text": "Emissão do pedido e acompanhamento da entrega.",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-neutral",
+      "text": "Pendente",
+      "fg": "#111827",
+      "bg": "#f2f4f7",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 16.1,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h2#neg-t",
+      "text": "Negociações recentes",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 19,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn-link.is-unavailable",
+      "text": "Ver todas",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": true
+    },
+    {
+      "el": "span.muted",
+      "text": "(indisponível)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": true
+    },
+    {
+      "el": "th",
+      "text": "Produto / Serviço",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Tipo",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Fornecedor",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th.num",
+      "text": "Valor (R$)",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Status",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Atualizado em",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Ações",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Soja em grão",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Compra",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "AgroBrasil",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "R$ 2.450.000,00",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Em negociação",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "14/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "a",
+      "text": "Abrir",
+      "fg": "#2e5e00",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 7.73,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Fertilizante NPK",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Compra",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "CampoFértil",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "R$ 320.000,00",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-warn",
+      "text": "Aguardando cotação",
+      "fg": "#8a4b00",
+      "bg": "#fff3dc",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 6.19,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "12/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn-link.is-unavailable",
+      "text": "Indisponível",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": true
+    },
+    {
+      "el": "th",
+      "text": "Milho",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Compra",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "CoopAgro",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "R$ 1.285.000,00",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Em negociação",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "10/04/2025",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn-link.is-unavailable",
+      "text": "Indisponível",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": true
+    },
+    {
+      "el": "p.muted.small",
+      "text": "Amostra ilustrativa; não representa o total de neg",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h2#cot-t",
+      "text": "Cotações de frete",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 19,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "a.btn-link",
+      "text": "Abrir solicitações de frete",
+      "fg": "#2e5e00",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 7.73,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.muted.small",
+      "text": "Solicitações de frete pertencem ao perfil demonstr",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Origem",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Destino",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Carga",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th.num",
+      "text": "Menor valor",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "th",
+      "text": "Status",
+      "fg": "#111827",
+      "bg": "#f7f8fa",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": true,
+      "large": false,
+      "ratio": 16.69,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Sorriso-MT",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Santos-SP",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Soja (24 t)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "R$ 8.200,00",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Cotações recebidas",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Rondonópolis-MT",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Paranaguá-PR",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Milho (28 t)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "R$ 9.450,00",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-warn",
+      "text": "Aguardando cotações",
+      "fg": "#8a4b00",
+      "bg": "#fff3dc",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 6.19,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Uberlândia-MG",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Santos-SP",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td",
+      "text": "Fertilizante (22 t)",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "td.num",
+      "text": "R$ 7.980,00",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 14,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span.tag.tag-ok",
+      "text": "Cotações recebidas",
+      "fg": "#1e6b12",
+      "bg": "#e9f7e2",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 5.96,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.muted.small",
+      "text": "Amostra rotulada de abril/2025; valores são cotaçõ",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "h2#atv-t",
+      "text": "Atividade recente",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 19,
+      "bold": true,
+      "large": true,
+      "ratio": 17.74,
+      "min": 3,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "button.btn-link.is-unavailable",
+      "text": "Ver todas",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": true
+    },
+    {
+      "el": "span.muted",
+      "text": "(indisponível)",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": true
+    },
+    {
+      "el": "a",
+      "text": "Nova proposta recebida na negociação de soja",
+      "fg": "#2e5e00",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 7.73,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "time",
+      "text": "há 2 horas",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Cotação de frete recebida para Sorriso-MT a Santos",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "time",
+      "text": "há 4 horas",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "a",
+      "text": "Atualização do pedido #4578 de AgroBrasil",
+      "fg": "#2e5e00",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 7.73,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "time",
+      "text": "há 6 horas",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "span",
+      "text": "Entrega demo de outro cenário concluída",
+      "fg": "#111827",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 15,
+      "bold": false,
+      "large": false,
+      "ratio": 17.74,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "time",
+      "text": "há 1 dia",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    },
+    {
+      "el": "p.muted.small",
+      "text": "Tempo relativo calculado pelo relógio do cenário (",
+      "fg": "#667085",
+      "bg": "#ffffff",
+      "bgDesconhecido": false,
+      "fontSize": 13,
+      "bold": false,
+      "large": false,
+      "ratio": 4.97,
+      "min": 4.5,
+      "ok": true,
+      "disabled": false
+    }
+  ],
+  "bordasControles": [
+    {
+      "el": "input#global-q[type=search]",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    },
+    {
+      "el": "select#perfil-select",
+      "borderColor": "#98a2b3",
+      "borderWidth": 1,
+      "bgFora": "#ffffff",
+      "appearance": "auto",
+      "ratio": 2.58,
+      "ok": false
+    }
+  ],
+  "ariaSnapshot": "- link \"Pular para o conteúdo\":\n  - /url: \"#main-content\"\n- banner:\n  - link \"Portal B2B (demonstração) - Visão geral\":\n    - /url: /dashboard\n    - text: Portal B2B\n  - search \"Busca global (demonstrativa)\":\n    - text: Busca global demonstrativa (sem busca real)\n    - searchbox \"Busca global demonstrativa (sem busca real)\"\n  - button \"Notificações (demonstrativo)\"\n  - text: Perfil demo (sem login)\n  - combobox \"Perfil demo (sem login)\":\n    - option \"Comprador\" [selected]\n    - option \"Fornecedor\"\n    - option \"Transportadora\"\n  - button \"Conta demonstrativa de João Silva\": João Silva Comprador (perfil demo)\n  - button \"Controles do demo\"\n- complementary \"Menu principal\":\n  - navigation \"Navegação principal\":\n    - list:\n      - listitem:\n        - link \"Visão geral\":\n          - /url: /dashboard\n      - listitem:\n        - button \"Produtos fora do recorte\"\n      - listitem:\n        - link \"Fornecimentos perfil Fornecedor\":\n          - /url: /fornecimentos\n      - listitem:\n        - link \"Demandas\":\n          - /url: /demandas/nova\n      - listitem:\n        - link \"Negociações\":\n          - /url: /negociacoes/NG-2048\n      - listitem:\n        - link \"Pedidos\":\n          - /url: /pedidos/PD-4578\n      - listitem:\n        - link \"Fretes\":\n          - /url: /fretes/entregas/FR-1084\n      - listitem:\n        - button \"Empresas fora do recorte\"\n- note:\n  - strong: DEMONSTRAÇÃO\n  - text: — dados fictícios guardados só na memória desta aba. Nenhuma transação, autenticação, envio, download ou GPS real. Recarregar ou resetar restaura os dados.\n- main:\n  - heading \"Visão geral\" [level=1]\n  - paragraph:\n    - text: Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período\n    - strong: abril/2025\n    - text: .\n  - link \"Nova demanda\":\n    - /url: /demandas/nova\n  - region \"Indicadores de abril/2025\":\n    - heading \"Indicadores de abril/2025\" [level=2]\n    - article:\n      - heading \"Demandas ativas\" [level=3]\n      - paragraph: \"12\"\n      - paragraph: \"+20% em relação ao mês anterior (base: 10)\"\n      - paragraph: \"Período: abril/2025\"\n    - article:\n      - heading \"Negociações abertas\" [level=3]\n      - paragraph: \"8\"\n      - paragraph: \"+14% em relação ao mês anterior (base: 7)\"\n      - paragraph: \"Período: abril/2025\"\n    - article:\n      - heading \"Pedidos em andamento\" [level=3]\n      - paragraph: \"15\"\n      - paragraph: \"+7% em relação ao mês anterior (base: 14)\"\n      - paragraph: \"Período: abril/2025\"\n    - article:\n      - heading \"Cotações de frete\" [level=3]\n      - paragraph: \"6\"\n      - paragraph: \"+50% em relação ao mês anterior (base: 4)\"\n      - paragraph: \"Período: abril/2025\"\n    - paragraph: Variação = (atual − anterior) ÷ anterior, arredondada ao inteiro. As tabelas abaixo são amostras e não somam os indicadores.\n  - region \"Fluxo operacional\":\n    - heading \"Fluxo operacional\" [level=2]\n    - button \"Ver todas as operações (indisponível)\" [disabled]\n    - paragraph: \"Visão ilustrativa do fluxo de compra. Não altera nem substitui o status de um pedido específico (o pedido #4578 tem status próprio).\"\n    - list:\n      - listitem:\n        - heading \"Demanda\" [level=3]\n        - paragraph: Registro da necessidade de compra.\n        - text: Concluído\n      - listitem:\n        - heading \"Negociação\" [level=3]\n        - paragraph: Recebimento e comparação de propostas.\n        - text: Em andamento\n      - listitem:\n        - heading \"Pedido e entrega\" [level=3]\n        - paragraph: Emissão do pedido e acompanhamento da entrega.\n        - text: Pendente\n  - region \"Negociações recentes\":\n    - heading \"Negociações recentes\" [level=2]\n    - button \"Ver todas (indisponível)\" [disabled]\n    - region \"Negociações recentes (rolagem horizontal se necessário)\":\n      - table \"Amostra de 3 negociações recentes (não é o total dos indicadores)\":\n        - caption: Amostra de 3 negociações recentes (não é o total dos indicadores)\n        - rowgroup:\n          - row \"Produto / Serviço Tipo Fornecedor Valor (R$) Status Atualizado em Ações\":\n            - columnheader \"Produto / Serviço\"\n            - columnheader \"Tipo\"\n            - columnheader \"Fornecedor\"\n            - columnheader \"Valor (R$)\"\n            - columnheader \"Status\"\n            - columnheader \"Atualizado em\"\n            - columnheader \"Ações\"\n        - rowgroup:\n          - row \"Soja em grão Compra AgroBrasil R$ 2.450.000,00 Em negociação 14/04/2025 Abrir negociação NG-2048 (Soja em grão)\":\n            - rowheader \"Soja em grão\"\n            - cell \"Compra\"\n            - cell \"AgroBrasil\"\n            - cell \"R$ 2.450.000,00\"\n            - cell \"Em negociação\"\n            - cell \"14/04/2025\"\n            - cell \"Abrir negociação NG-2048 (Soja em grão)\":\n              - link \"Abrir negociação NG-2048 (Soja em grão)\":\n                - /url: /negociacoes/NG-2048\n                - text: Abrir\n          - 'row \"Fertilizante NPK Compra CampoFértil R$ 320.000,00 Aguardando cotação 12/04/2025 Abrir Fertilizante NPK: indisponível\"':\n            - rowheader \"Fertilizante NPK\"\n            - cell \"Compra\"\n            - cell \"CampoFértil\"\n            - cell \"R$ 320.000,00\"\n            - cell \"Aguardando cotação\"\n            - cell \"12/04/2025\"\n            - 'cell \"Abrir Fertilizante NPK: indisponível\"':\n              - 'button \"Abrir Fertilizante NPK: indisponível\" [disabled]': Indisponível\n          - 'row \"Milho Compra CoopAgro R$ 1.285.000,00 Em negociação 10/04/2025 Abrir Milho: indisponível\"':\n            - rowheader \"Milho\"\n            - cell \"Compra\"\n            - cell \"CoopAgro\"\n            - cell \"R$ 1.285.000,00\"\n            - cell \"Em negociação\"\n            - cell \"10/04/2025\"\n            - 'cell \"Abrir Milho: indisponível\"':\n              - 'button \"Abrir Milho: indisponível\" [disabled]': Indisponível\n    - paragraph: Amostra ilustrativa; não representa o total de negociações dos indicadores.\n  - region \"Cotações de frete\":\n    - heading \"Cotações de frete\" [level=2]\n    - link \"Abrir solicitações de frete\":\n      - /url: /fretes/solicitacoes\n    - paragraph: Solicitações de frete pertencem ao perfil demonstrativo Transportadora. Consultar a lista não contrata frete.\n    - region \"Cotações de frete (rolagem horizontal se necessário)\":\n      - table \"Amostra de cotações de frete\":\n        - caption: Amostra de cotações de frete\n        - rowgroup:\n          - row \"Origem Destino Carga Menor valor Status\":\n            - columnheader \"Origem\"\n            - columnheader \"Destino\"\n            - columnheader \"Carga\"\n            - columnheader \"Menor valor\"\n            - columnheader \"Status\"\n        - rowgroup:\n          - row \"Sorriso-MT Santos-SP Soja (24 t) R$ 8.200,00 Cotações recebidas\":\n            - cell \"Sorriso-MT\"\n            - cell \"Santos-SP\"\n            - cell \"Soja (24 t)\"\n            - cell \"R$ 8.200,00\"\n            - cell \"Cotações recebidas\"\n          - row \"Rondonópolis-MT Paranaguá-PR Milho (28 t) R$ 9.450,00 Aguardando cotações\":\n            - cell \"Rondonópolis-MT\"\n            - cell \"Paranaguá-PR\"\n            - cell \"Milho (28 t)\"\n            - cell \"R$ 9.450,00\"\n            - cell \"Aguardando cotações\"\n          - row \"Uberlândia-MG Santos-SP Fertilizante (22 t) R$ 7.980,00 Cotações recebidas\":\n            - cell \"Uberlândia-MG\"\n            - cell \"Santos-SP\"\n            - cell \"Fertilizante (22 t)\"\n            - cell \"R$ 7.980,00\"\n            - cell \"Cotações recebidas\"\n    - paragraph: Amostra rotulada de abril/2025; valores são cotações demonstrativas, não fretes contratados.\n  - region \"Atividade recente\":\n    - heading \"Atividade recente\" [level=2]\n    - button \"Ver todas (indisponível)\" [disabled]\n    - list:\n      - listitem:\n        - link \"Nova proposta recebida na negociação de soja\":\n          - /url: /negociacoes/NG-2048\n        - time: há 2 horas\n      - listitem:\n        - text: Cotação de frete recebida para Sorriso-MT a Santos-SP\n        - time: há 4 horas\n      - listitem:\n        - 'link \"Atualização do pedido #4578 de AgroBrasil\"':\n          - /url: /pedidos/PD-4578\n        - time: há 6 horas\n      - listitem:\n        - text: Entrega demo de outro cenário concluída\n        - time: há 1 dia\n    - paragraph: Tempo relativo calculado pelo relógio do cenário (14/04/2025 18:00), não pelo relógio do computador.\n- status\n- alert"
+}

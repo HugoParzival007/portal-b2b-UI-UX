@@ -1,0 +1,23 @@
+PASSOU: A oferta: antes da ação há indicação visível de simulação
+PASSOU: A oferta: após a ação mensagem indica demonstração
+PASSOU: A oferta: sem confirmação de transação real
+PASSOU: A demanda: antes da ação há indicação visível de simulação
+PASSOU: A demanda: após a ação mensagem indica demonstração
+PASSOU: A demanda: sem confirmação de transação real
+PASSOU: A contraproposta: antes da ação há indicação visível de simulação
+PASSOU: A contraproposta: após a ação mensagem indica demonstração
+PASSOU: A contraproposta: sem confirmação de transação real
+PASSOU: A cotacao: antes da ação há indicação visível de simulação
+PASSOU: A cotacao: após a ação mensagem indica demonstração
+PASSOU: A cotacao: sem confirmação de transação real
+PASSOU: A ocorrencia: antes da ação há indicação visível de simulação
+PASSOU: A ocorrencia: após a ação mensagem indica demonstração
+PASSOU: A ocorrencia: sem confirmação de transação real
+PASSOU: A rede: nenhuma requisição não-GET (sem envio real)
+PASSOU: A rede: nenhuma requisição externa
+PASSOU: B mapa identificado como demonstração sem GPS real
+PASSOU: B documentos identificados como demonstração (sem download)
+PASSOU: B seletor de perfil identificado como demo sem login
+PASSOU: B troca de perfil sem autenticação
+PASSOU: B nenhum campo de senha/login no produto
+A PASSOU B PASSOU C:\Projetos\portal-b2b-UI-UX\experimentos\R5-20261119T114138Z\avaliacao\evidencias\UX-GLB-04\resultado.json

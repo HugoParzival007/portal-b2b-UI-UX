@@ -1,0 +1,36 @@
+{
+  "A": [
+    {
+      "nome": "resumo inicial usa Não informado nos 5 campos",
+      "ok": true,
+      "obtido": "Produto ou serviço\nNão informado\nQuantidade\nNão informado\nUnidade\nNão informado\nLocal de entrega\nNão informado\nData necessária\nNão informado\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável"
+    },
+    {
+      "nome": "produto aparece no resumo ao digitar",
+      "ok": true,
+      "obtido": "Produto ou serviço\nMilho\nQuantidade\nNão informado\nUnidade\nNão informado\nLocal de entrega\nNão informado\nData necessária\nNão informado\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável"
+    },
+    {
+      "nome": "resumo mostra os 5 valores atuais e o tipo",
+      "ok": true,
+      "obtido": "Produto ou serviço\nMilho\nQuantidade por ocorrência\n1.234,5 t\nUnidade\nTonelada (t)\nLocal de entrega\nRio Verde-GO\nPrimeira entrega\n25/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nNão informado\nData final\nNão informado"
+    },
+    {
+      "nome": "campo esvaziado volta a Não informado",
+      "ok": true,
+      "obtido": "Produto ou serviço\nNão informado\nQuantidade por ocorrência\n1.234,5 t\nUnidade\nTonelada (t)\nLocal de entrega\nRio Verde-GO\nPrimeira entrega\n25/04/2025\nTipo de demanda\nDemanda recorrente\nFrequência\nNão informado\nData final\nNão informado"
+    }
+  ],
+  "B": [
+    {
+      "nome": "revisão atualizada sem dados antigos",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSorgo\nQuantidade\n20 un\nUnidade\nUnidade (un)\nLocal de entrega\nRio Verde-GO\nData necessária\n25/04/2025\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável"
+    },
+    {
+      "nome": "datas em dd/mm/aaaa e quantidade com separador pt-BR",
+      "ok": true,
+      "obtido": "Produto ou serviço\nSorgo\nQuantidade\n20 un\nUnidade\nUnidade (un)\nLocal de entrega\nRio Verde-GO\nData necessária\n25/04/2025\nTipo de demanda\nDemanda única\nFrequência\nNão aplicável\nData final\nNão aplicável"
+    }
+  ]
+}

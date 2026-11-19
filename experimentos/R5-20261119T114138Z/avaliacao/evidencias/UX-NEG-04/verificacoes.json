@@ -1,0 +1,75 @@
+{
+  "A": [
+    {
+      "nome": "ordem crescente AgroBrasil 2.450.000, CoopAgro 2.560.000, CampoFértil 2.710.000 (BRL)",
+      "ok": true,
+      "obtido": {
+        "o1": [
+          "AgroBrasil",
+          "CoopAgro",
+          "CampoFértil"
+        ],
+        "t1": [
+          "R$ 2.450.000,00",
+          "R$ 2.560.000,00",
+          "R$ 2.710.000,00"
+        ]
+      }
+    },
+    {
+      "nome": "reordenar desc e voltar a crescente reproduz a ordem",
+      "ok": true,
+      "obtido": {
+        "o2": [
+          "CampoFértil",
+          "CoopAgro",
+          "AgroBrasil"
+        ],
+        "o3": [
+          "AgroBrasil",
+          "CoopAgro",
+          "CampoFértil"
+        ]
+      }
+    }
+  ],
+  "B": [
+    {
+      "nome": "ordenar pelo select preserva seleção e foco (no select)",
+      "ok": true,
+      "obtido": {
+        "checked": true,
+        "foco": "neg-sort"
+      }
+    },
+    {
+      "nome": "reordenar com foco no radio mantém foco e seleção em PROP-2",
+      "ok": true,
+      "obtido": {
+        "foco": "PROP-2",
+        "checked": "PROP-2"
+      }
+    },
+    {
+      "nome": "empate usa ID crescente",
+      "ok": true,
+      "obtido": {
+        "asc": [
+          "PROP-5",
+          "PROP-2",
+          "PROP-9"
+        ],
+        "desc": [
+          "PROP-2",
+          "PROP-9",
+          "PROP-5"
+        ]
+      }
+    },
+    {
+      "nome": "texto esclarece que não inclui frete FOB desconhecido",
+      "ok": true,
+      "obtido": "A ordenação considera apenas o valor total da proposta (empate: ID crescente). Frete FOB “a combinar” não está incluído; o sistema não calcula custo posto no destino."
+    }
+  ]
+}

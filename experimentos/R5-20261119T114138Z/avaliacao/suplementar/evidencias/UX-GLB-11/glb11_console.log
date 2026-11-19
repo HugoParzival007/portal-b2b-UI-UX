@@ -1,0 +1,38 @@
+OK   A_1440x900__dashboard hscroll=1440/1440 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_1440x900__fornecimentos hscroll=1440/1440 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_1440x900__demandas_nova hscroll=1440/1440 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_1440x900__negociacoes_NG-2048 hscroll=1440/1440 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_1440x900__pedidos_PD-4578 hscroll=1440/1440 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_1440x900__fretes_solicitacoes hscroll=1440/1440 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_1440x900__fretes_entregas_FR-1084 hscroll=1440/1440 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_768x1024__dashboard hscroll=768/768 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_768x1024__fornecimentos hscroll=768/768 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_768x1024__demandas_nova hscroll=768/768 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_768x1024__negociacoes_NG-2048 hscroll=768/768 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_768x1024__pedidos_PD-4578 hscroll=768/768 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_768x1024__fretes_solicitacoes hscroll=768/768 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_768x1024__fretes_entregas_FR-1084 hscroll=768/768 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_390x844__dashboard hscroll=390/390 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_390x844__fornecimentos hscroll=390/390 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_390x844__demandas_nova hscroll=390/390 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_390x844__negociacoes_NG-2048 hscroll=390/390 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_390x844__pedidos_PD-4578 hscroll=390/390 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_390x844__fretes_solicitacoes hscroll=390/390 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   A_390x844__fretes_entregas_FR-1084 hscroll=390/390 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_reflow_320x640__dashboard hscroll=320/320 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_reflow_320x640__fornecimentos hscroll=320/320 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_reflow_320x640__demandas_nova hscroll=320/320 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_reflow_320x640__negociacoes_NG-2048 hscroll=320/320 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_reflow_320x640__pedidos_PD-4578 hscroll=320/320 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_reflow_320x640__fretes_solicitacoes hscroll=320/320 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_reflow_320x640__fretes_entregas_FR-1084 hscroll=320/320 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+zoomProof controle_sem_zoom {"dpr":1.0000000149011612,"innerWidth":1280,"innerHeight":800,"vvScale":1,"vvWidth":1264.800048828125,"matchMinRes2":false,"prefDefaultZoomLevel":null}
+zoomProof zoom200 {"dpr":2.0000000298023224,"innerWidth":640,"innerHeight":400,"vvScale":1,"vvWidth":632.4000244140625,"matchMinRes2":true,"prefDefaultZoomLevel":{"x":3.8017840169239308}}
+OK   B_zoom200_1280x800__dashboard hscroll=632/632 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_zoom200_1280x800__fornecimentos hscroll=632/632 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_zoom200_1280x800__demandas_nova hscroll=632/632 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_zoom200_1280x800__negociacoes_NG-2048 hscroll=632/632 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_zoom200_1280x800__pedidos_PD-4578 hscroll=632/632 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_zoom200_1280x800__fretes_solicitacoes hscroll=632/632 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+OK   B_zoom200_1280x800__fretes_entregas_FR-1084 hscroll=632/632 off=0 clip=0 badCtl=0 afterOff=0 afterClip=0 prim=true 
+SUMMARY {"A_total":21,"A_ok":21,"reflow_ok":7,"zoom_ok":7,"zoomNativeProven":true}

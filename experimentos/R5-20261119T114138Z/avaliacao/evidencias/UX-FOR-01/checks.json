@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "part": "A",
+      "name": "KPIs: 5 ativos, 6.900 t, 2 em negociação, 3 baixo estoque (<500 t)",
+      "ok": true,
+      "detail": [
+        {
+          "t": "Ofertas ativas",
+          "v": "5"
+        },
+        {
+          "t": "Estoque disponível",
+          "v": "6.900 t"
+        },
+        {
+          "t": "Em negociação",
+          "v": "2"
+        },
+        {
+          "t": "Baixo estoque",
+          "v": "3"
+        }
+      ]
+    },
+    {
+      "part": "B",
+      "name": "KPIs iguais com filtros aplicados (lista completa de 8)",
+      "ok": true,
+      "detail": {
+        "k1": [
+          {
+            "t": "Ofertas ativas",
+            "v": "5"
+          },
+          {
+            "t": "Estoque disponível",
+            "v": "6.900 t"
+          },
+          {
+            "t": "Em negociação",
+            "v": "2"
+          },
+          {
+            "t": "Baixo estoque",
+            "v": "3"
+          }
+        ],
+        "nRowsF": 2,
+        "nota": "Ofertas ativas 5 Itens com status Ativo Estoque disponível 6.900 t Soma das quantidades de todos os itens (kg convertido para t) Em negociação 2 Itens com status Em negociação Baixo estoque 3 Itens com menos de 500 t Indicadores calculados sobre a lista completa (8 itens), antes de filtros."
+      }
+    },
+    {
+      "part": "B",
+      "name": "Publicar 2 t Ativo recalcula: 6 ativos, 6.902 t, 2 negociação, 4 baixo",
+      "ok": true,
+      "detail": [
+        {
+          "t": "Ofertas ativas",
+          "v": "6"
+        },
+        {
+          "t": "Estoque disponível",
+          "v": "6.902 t"
+        },
+        {
+          "t": "Em negociação",
+          "v": "2"
+        },
+        {
+          "t": "Baixo estoque",
+          "v": "4"
+        }
+      ]
+    }
+  ],
+  "erros": []
+}

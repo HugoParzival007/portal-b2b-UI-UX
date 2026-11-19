@@ -1,0 +1,41 @@
+{
+  "r": {
+    "dialog_titulo": "Reportar ocorrência",
+    "foco_inicial": "tipo",
+    "vazio_erros": [
+      "Selecione o tipo de ocorrência.",
+      "Descreva a ocorrência (1 a 500 caracteres)."
+    ],
+    "vazio_lista": "Nenhuma ocorrência registrada nesta sessão.",
+    "espacos_erros": [
+      "Descreva a ocorrência (1 a 500 caracteres)."
+    ],
+    "c501_erros": [
+      "Descrição tem 501 caracteres; o limite é 500."
+    ],
+    "c501_valor_len": 501,
+    "c501_contador": "501/500 caracteres — acima do limite",
+    "c501_lista": "Nenhuma ocorrência registrada nesta sessão.",
+    "semtipo_erros": [
+      "Selecione o tipo de ocorrência."
+    ],
+    "cancel_confirm": "Descartar alterações?",
+    "cancel_dialogs": 0,
+    "cancel_lista": "Nenhuma ocorrência registrada nesta sessão.",
+    "cancel_toasts": "",
+    "falha_msg": "Erro: O registro da ocorrência não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado.\n\nTentar novamente\nAbrir painel demo",
+    "falha_tipo_preservado": "Avaria na carga",
+    "falha_desc_preservada": "Lona rasgada no km 300",
+    "falha_toast_novo": "",
+    "falha_lista": "Nenhuma ocorrência registrada nesta sessão.",
+    "falha_dialogo_aberto": 1,
+    "retry_dialogs": 0,
+    "retry_lista": "Protocolo DEMO-OCR-001 — entrega FR-1084 · Avaria na carga: Lona rasgada no km 300 Demo",
+    "retry_toast": "✓\n\nSucesso (demo): Ocorrência registrada em demonstração: protocolo DEMO-OCR-001 (entrega FR-1084). Nenhum atendimento externo foi acionado.\n\n✕",
+    "c500_dialogs": 0,
+    "c1_dialogs": 0,
+    "lista_final": "Protocolo DEMO-OCR-001 — entrega FR-1084 · Avaria na carga: Lona rasgada no km 300 Demo\nProtocolo DEMO-OCR-002 — entrega FR-1084 · Outro: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy Demo\nProtocolo DEMO-OCR-003 — entrega FR-1084 · Desvio de rota: z Demo",
+    "revisita_lista": "Protocolo DEMO-OCR-001 — entrega FR-1084 · Avaria na carga: Lona rasgada no km 300 Demo\nProtocolo DEMO-OCR-002 — entrega FR-1084 · Outro: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy Demo\nProtocolo DEMO-OCR-003 — entrega FR-1084 · Desvio de rota: z Demo",
+    "revisita_dialogs": 1
+  }
+}
