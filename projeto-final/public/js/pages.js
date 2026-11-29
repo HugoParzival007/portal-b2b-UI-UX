@@ -974,8 +974,8 @@ export function rastreamento(main) {
           <title id="map-desc">Mapa estático demonstrativo: rota de ${esc(r.origem)} a ${esc(r.destino)}, veículo ${esc(r.veiculo)} em trânsito (${r.rota_percentual}% da rota). Dados simulados.</title>
           <rect width="400" height="240" fill="#EEF2F6"/>
           <path d="M60 40 C 90 90, 120 110, 160 150 S 260 170, 340 205" fill="none" stroke="#C5CCD6" stroke-width="5" stroke-dasharray="8 6"/>
-          <path d="M60 40 C 90 90, 120 110, 160 150 S 220 168, 262 176" fill="none" stroke="#3F7F00" stroke-width="5"/>
-          <circle cx="60" cy="40" r="9" fill="#fff" stroke="#3F7F00" stroke-width="4"/><text x="76" y="36" font-size="13" fill="#111827">Origem: ${esc(r.origem)}</text>
+          <path d="M60 40 C 90 90, 120 110, 160 150 S 220 168, 262 176" fill="none" stroke="#0E703C" stroke-width="5"/>
+          <circle cx="60" cy="40" r="9" fill="#fff" stroke="#0E703C" stroke-width="4"/><text x="76" y="36" font-size="13" fill="#111827">Origem: ${esc(r.origem)}</text>
           <circle cx="340" cy="205" r="9" fill="#fff" stroke="#475467" stroke-width="4"/><text x="214" y="228" font-size="13" fill="#111827">Destino: ${esc(r.destino)}</text>
           <rect x="248" y="162" width="28" height="28" rx="6" fill="#111827"/><text x="262" y="181" font-size="12" fill="#fff" text-anchor="middle">▶</text>
           <text x="196" y="150" font-size="12" fill="#111827">Veículo ${esc(r.veiculo)}</text>
