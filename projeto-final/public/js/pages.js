@@ -1008,7 +1008,7 @@ function desenharMapaReal(Leaflet, alvo, r) {
   }).addTo(mapa);
   const { percorrida, restante, ponto } = dividirRota(r.rota, r.rota_percentual / 100);
   Leaflet.polyline(restante, { color: '#98A2B3', weight: 4, dashArray: '8 8' }).addTo(mapa);
-  Leaflet.polyline(percorrida, { color: '#3F7F00', weight: 5, lineCap: 'round' }).addTo(mapa);
+  Leaflet.polyline(percorrida, { color: '#0E703C', weight: 5, lineCap: 'round' }).addTo(mapa);
   const pino = (classe) => Leaflet.divIcon({ className: '', html: `<div class="map-pin ${classe}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
   const aoLado = { permanent: true, direction: 'right', offset: [10, 0] };
   Leaflet.marker(r.rota[0], { icon: pino(''), keyboard: false }).addTo(mapa).bindTooltip(`Origem: ${esc(r.origem)}`, aoLado);
