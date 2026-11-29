@@ -595,7 +595,7 @@ await scenario('UX-RAS', async () => {
   await P.goto(BASE + '/fretes/entregas/FR-1084');
   await P.waitFor('!!document.querySelector("#ras-map figure")');
   const map = await P.text('#ras-map');
-  check('UX-RAS-03/A', 'mapa identifica origem, destino, trajeto, veículo e Dados simulados', /Sorriso-MT/.test(map) && /Santos-SP/.test(map) && /Dados simulados/.test(map) && /sem GPS real/.test(map) && /ABC-1D23/.test(await P.eval('document.querySelector("#ras-map svg title").textContent')));
+  check('UX-RAS-03/A', 'mapa identifica origem, destino, trajeto, veículo e Dados simulados', /Sorriso-MT/.test(map) && /Santos-SP/.test(map) && /Dados simulados/.test(map) && /sem GPS real/.test(map) && /ABC-1D23/.test(await P.eval('document.querySelector("#ras-leaflet").getAttribute("aria-label")')));
   await P.eval('window.portalDemo.setMock("mapaIndisponivel", true); window.portalDemo.rerender()');
   await P.waitFor('/Mapa indisponível/.test(document.querySelector("#ras-map").innerText)');
   const fb = await P.text('#ras-map');

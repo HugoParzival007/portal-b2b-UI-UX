@@ -277,3 +277,12 @@ dialog.dialog-drawer { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; wid
   .proposal-data { grid-template-columns: minmax(0, 1fr); }
   .profile-switch { flex-wrap: wrap; }
 }
+
+/* Mapa real do rastreamento (Leaflet) */
+/* A regra ".map svg { width: 100% }" do mapa antigo esticava os SVGs do Leaflet (a linha da rota sumia e a
+   bandeira dos créditos ficava gigante): dentro do mapa real, o tamanho dos SVGs é o que o Leaflet define. */
+.map-canvas svg { width: auto; height: auto; border-radius: 0; }
+.map-canvas { height: 340px; border-radius: var(--r); border: 1px solid #D0D5DD; }
+.map-pin { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid #3F7F00; box-sizing: border-box; }
+.map-pin.is-dest { border-color: #475467; }
+.map-truck { width: 34px; height: 34px; border-radius: 50%; background: #3F7F00; color: #fff; display: grid; place-items: center; font-size: 15px; box-shadow: 0 0 0 5px rgba(63, 127, 0, .25); }
