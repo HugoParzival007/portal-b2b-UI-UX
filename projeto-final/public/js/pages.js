@@ -1098,7 +1098,8 @@ export function rastreamento(main) {
     },
   });
 
-  main.addEventListener('click', (e) => {
+  // Na lista (recriada a cada render), não no `main`, que persiste: senão cada rerender empilha um listener e abre diálogos duplicados.
+  $('.docs', main).addEventListener('click', (e) => {
     const b = e.target.closest('[data-doc]');
     if (!b) return;
     const d = r.documentos.find((x) => x.id === b.dataset.doc);
