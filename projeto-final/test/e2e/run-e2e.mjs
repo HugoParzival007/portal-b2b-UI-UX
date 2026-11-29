@@ -53,7 +53,7 @@ async function scenario(name, fn) {
 
 // ---------- GLB-01 / GLB-11: shell e layout nas três resoluções + 320 px ----------
 await scenario('UX-GLB-01/11', async () => {
-  const NAV = 'Visão geral|Produtos|Fornecimentos|Demandas|Negociações|Pedidos|Fretes|Empresas';
+  const NAV = 'Visão geral|Produtos|Fornecimentos|Demandas|Mercado|Negociações|Pedidos|Fretes|Empresas';
   for (const [w, h] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
     await P.viewport(w, h);
     for (const [path, perfil, title, menu] of ROUTES) {
@@ -794,6 +794,46 @@ await scenario('PED-ISSUE-1', async () => {
   check('PED-ISSUE-2', 'suporte abre qualquer pedido sem formulário de destino', !(await P.eval('!!document.querySelector("#dest-form")')) && /somente de visualização/.test(await P.text('main')));
   await open('/pedidos', 'transportadora');
   check('PED-ISSUE-1', 'transportadora não abre pedidos (troca de perfil)', /troca de perfil/.test(await P.text('h1')));
+});
+
+// ---------- Mercado (issue #5): vitrine, mercado do fornecedor e negociações ----------
+await scenario('MRC-ISSUE-5', async () => {
+  const VIT = '/mercado/produtos/35000000-0000-4000-8000-000000000001/ofertas';
+  const DEM = '?demandaId=36000000-0000-4000-8000-000000000001';
+  const rotas = [[VIT + DEM, 'comprador', 'Vitrine'], [VIT, 'fornecedor', 'Vitrine'], ['/mercado/fornecedor', 'fornecedor', 'Mercado do fornecedor'],
+    ['/mercado/negociacoes', 'comprador', 'Negociações do Mercado'], ['/mercado/negociacoes/31000000-0000-4000-8000-000000000009', 'fornecedor', 'Leilão']];
+  for (const [w, h] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
+    await P.viewport(w, h);
+    for (const [path, perfil, title] of rotas) {
+      await open(path, perfil);
+      const s = await shell();
+      check('MRC-ISSUE-5', `${w}x${h} ${path}: 1 H1, menu Mercado ativo e sem scroll horizontal`, s.h1.length === 1 && s.h1[0].startsWith(title) && s.active === 'Mercado' && s.overflow <= 0, JSON.stringify(s));
+    }
+  }
+  await P.viewport(1440, 900);
+  await open(VIT + DEM, 'comprador');
+  await P.waitFor('!!document.querySelector("[data-negociar]")');
+  check('MRC-ISSUE-5', 'vitrine com demanda: oferta da própria empresa não apta', /Oferta da sua empresa/.test(await P.text('#vit-table')));
+  await P.click('[data-negociar]');
+  await P.fill('#neg-form [name="quantidade"]', '50');
+  await P.click('#neg-form [data-submit]');
+  check('MRC-ISSUE-5', 'janela A: quantidade acima do saldo negociável bloqueada', /saldo negociável/.test(await P.text('#neg-form')));
+  await P.fill('#neg-form [name="quantidade"]', '20');
+  await P.click('#neg-form [data-submit]');
+  await P.waitFor('location.pathname.startsWith("/mercado/negociacoes/") && !!document.querySelector("h1")');
+  check('MRC-ISSUE-5', 'janela A: negociação direta aberta e detalhe exibido', /Negociação direta/.test(await P.text('h1')));
+  await open('/mercado/fornecedor', 'fornecedor');
+  await P.waitFor('!!document.querySelector("[data-aceitar]")');
+  const nomes = await P.text('#mf-sug');
+  check('MRC-ISSUE-5', 'sugestões sem nomes de outros fornecedores (RN-16)', !/Laticínios|Cooperativa/.test(nomes));
+  await P.click('[data-aceitar="38000000-0000-4000-8000-000000000002"]');
+  await P.waitFor('!!document.querySelector("#ac-form")');
+  await P.fill('#ac-form [name="quantidade"]', '100');
+  await P.click('#ac-form [data-submit]');
+  await P.waitFor('/Leilão criado/.test(document.querySelector("#mf-aviso")?.innerText || "")');
+  check('MRC-ISSUE-5', 'janela B: aceite que fecha o lote mostra "Leilão criado"', true);
+  await open('/mercado/negociacoes', 'transportadora');
+  check('MRC-ISSUE-5', 'transportadora não abre o Mercado (troca de perfil)', /troca de perfil/.test(await P.text('h1')));
 });
 
 check('CONSOLE', 'sem erros de JavaScript no console durante o E2E', page.consoleErrors.length === 0, page.consoleErrors.join(' | '));

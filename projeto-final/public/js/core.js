@@ -3,6 +3,7 @@
 // MOCK: nenhum dado sai do navegador; não há backend, autenticação nem GPS.
 import * as L from './logic.js';
 import { createPedidosApi, AGORA_REF } from './pedidos.js';
+import { createMercadoApi } from './mercado.js';
 
 export const PROFILES = {
   comprador: { label: 'Comprador', home: '/dashboard' },
@@ -22,14 +23,27 @@ export const ROUTES = {
   '/fretes/solicitacoes': { page: 'fretes', perfil: 'transportadora', menu: 'fretes', title: 'Solicitações de frete' },
   '/fretes/entregas/FR-1084': { page: 'rastreamento', perfil: 'comprador', menu: 'fretes', title: 'Entrega #FR-1084' },
   '/pedidos': { page: 'pedidos', perfis: ['comprador', 'fornecedor', 'admin', 'suporte'], menu: 'pedidos', title: 'Pedidos' },
+  // Mercado (issue #5): página 2 e lista da página 3.
+  '/mercado/fornecedor': { page: 'mercadoFornecedor', perfil: 'fornecedor', menu: 'mercado', title: 'Mercado do fornecedor' },
+  '/mercado/negociacoes': { page: 'mercadoNegociacoes', perfis: ['comprador', 'fornecedor'], menu: 'mercado', title: 'Negociações do Mercado' },
 };
 // Rotas com parâmetro (issue #1): /pedidos/{pedidoId UUID}.
 const PEDIDO_DETALHE = { page: 'pedidoDetalhe', perfis: ['comprador', 'fornecedor', 'admin', 'suporte'], menu: 'pedidos', title: 'Detalhe do pedido' };
 
+const UUID_RE = '([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})';
+const ROTAS_PARAM = [
+  [new RegExp(`^/pedidos/${UUID_RE}$`), PEDIDO_DETALHE],
+  [new RegExp(`^/mercado/produtos/${UUID_RE}/ofertas$`), { page: 'mercadoVitrine', perfis: ['comprador', 'fornecedor'], menu: 'mercado', title: 'Vitrine do produto' }],
+  [new RegExp(`^/mercado/negociacoes/${UUID_RE}$`), { page: 'mercadoNegociacao', perfis: ['comprador', 'fornecedor'], menu: 'mercado', title: 'Negociação do Mercado' }],
+];
+
 export function matchRoute(path) {
   if (ROUTES[path]) return { ...ROUTES[path], params: [] };
-  const m = path.match(/^\/pedidos\/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/);
-  return m ? { ...PEDIDO_DETALHE, params: [m[1]] } : null;
+  for (const [re, route] of ROTAS_PARAM) {
+    const m = path.match(re);
+    if (m) return { ...route, params: [m[1]] };
+  }
+  return null;
 }
 export const routePerfis = (route) => route.perfis || [route.perfil];
 
@@ -40,8 +54,8 @@ export const MOCK_LABELS = {
   mapaIndisponivel: 'Mapa indisponível',
   listasVazias: 'Listas vazias',
   propostaExpirada: 'Proposta expirada (PROP-3 vencida)',
-  sessaoInvalida: 'Sessão inválida (pedidos respondem 401)',
-  semContexto: 'Empresa não selecionada (pedidos respondem 403)',
+  sessaoInvalida: 'Sessão inválida (pedidos e mercado respondem 401)',
+  semContexto: 'Empresa não selecionada (pedidos e mercado respondem 403)',
 };
 
 export const state = {
@@ -72,6 +86,11 @@ export function buildData() {
     cotacoes: [],
     ocorrencias: [],
     pedidosApi: createPedidosApi({
+      now: () => Date.parse(AGORA_REF) + (Date.now() - state.clockStartReal) + state.clockOffsetMs,
+      falha: (metodo) => (metodo === 'GET' ? state.mocks.falhaLeitura : state.mocks.falhaEnvio),
+      vazio: () => state.mocks.listasVazias,
+    }),
+    mercadoApi: createMercadoApi({
       now: () => Date.parse(AGORA_REF) + (Date.now() - state.clockStartReal) + state.clockOffsetMs,
       falha: (metodo) => (metodo === 'GET' ? state.mocks.falhaLeitura : state.mocks.falhaEnvio),
       vazio: () => state.mocks.listasVazias,

@@ -192,6 +192,8 @@ fieldset { border: 1px solid var(--border); border-radius: var(--r); padding: va
 .proposal-data dt { font-size: 13px; color: var(--text-2); } .proposal-data dd { margin: 0; font-weight: 600; }
 .proposal-data .price { font-size: 17px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .action-stack { display: grid; gap: var(--s2); margin-top: var(--s3); }
+td .action-stack { margin-top: 0; min-width: 150px; }
+.subnav { margin: 0 0 var(--s4); }
 .plain { padding-left: 18px; margin: 0; } .plain li { margin-bottom: 4px; }
 .timeline-h { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: var(--s3); }
 .timeline-h li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; border-top: 4px solid var(--brand-strong); padding-top: var(--s2); }

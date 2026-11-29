@@ -8,8 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 export const ROUTES = ['/', '/dashboard', '/fornecimentos', '/demandas/nova', '/negociacoes/NG-2048',
-  '/pedidos/PD-4578', '/fretes/solicitacoes', '/fretes/entregas/FR-1084', '/pedidos'];
-const PEDIDO_DETALHE = /^\/pedidos\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+  '/pedidos/PD-4578', '/fretes/solicitacoes', '/fretes/entregas/FR-1084', '/pedidos', '/mercado/fornecedor', '/mercado/negociacoes'];
+const ID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
+const ROTA_COM_ID = new RegExp(`^/(pedidos/${ID}|mercado/produtos/${ID}/ofertas|mercado/negociacoes/${ID})$`);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 
 export function createServer() {
@@ -29,7 +30,7 @@ export function createServer() {
       }
     }
     const html = await readFile(path.join(ROOT, 'index.html'));
-    res.writeHead(ROUTES.includes(p) || PEDIDO_DETALHE.test(p) ? 200 : 404, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
+    res.writeHead(ROUTES.includes(p) || ROTA_COM_ID.test(p) ? 200 : 404, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
     res.end(html);
   });
 }
