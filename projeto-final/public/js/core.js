@@ -8,6 +8,9 @@ export const PROFILES = {
   comprador: { label: 'Comprador', home: '/dashboard' },
   fornecedor: { label: 'Fornecedor', home: '/fornecimentos' },
   transportadora: { label: 'Transportadora', home: '/fretes/solicitacoes' },
+  // Perfis só de visualização (issue #2, ponto 8): usam apenas Pedidos.
+  admin: { label: 'Administrador da empresa', home: '/pedidos' },
+  suporte: { label: 'Suporte (somente leitura)', home: '/pedidos' },
 };
 
 export const ROUTES = {
@@ -18,10 +21,10 @@ export const ROUTES = {
   '/pedidos/PD-4578': { page: 'pedido', perfil: 'comprador', menu: 'pedidos', title: 'Pedido #4578' },
   '/fretes/solicitacoes': { page: 'fretes', perfil: 'transportadora', menu: 'fretes', title: 'Solicitações de frete' },
   '/fretes/entregas/FR-1084': { page: 'rastreamento', perfil: 'comprador', menu: 'fretes', title: 'Entrega #FR-1084' },
-  '/pedidos': { page: 'pedidos', perfis: ['comprador', 'fornecedor'], menu: 'pedidos', title: 'Pedidos' },
+  '/pedidos': { page: 'pedidos', perfis: ['comprador', 'fornecedor', 'admin', 'suporte'], menu: 'pedidos', title: 'Pedidos' },
 };
 // Rotas com parâmetro (issue #1): /pedidos/{pedidoId UUID}.
-const PEDIDO_DETALHE = { page: 'pedidoDetalhe', perfis: ['comprador', 'fornecedor'], menu: 'pedidos', title: 'Detalhe do pedido' };
+const PEDIDO_DETALHE = { page: 'pedidoDetalhe', perfis: ['comprador', 'fornecedor', 'admin', 'suporte'], menu: 'pedidos', title: 'Detalhe do pedido' };
 
 export function matchRoute(path) {
   if (ROUTES[path]) return { ...ROUTES[path], params: [] };
@@ -60,7 +63,9 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 export function buildData() {
   const f = state.fixtures;
   state.data = {
-    fornecimentos: f[state.forDataset].itens.map(L.fornecimentoFromFixture),
+    // Catálogo no formato do GET /api/v1/produtos; fornecimentos no formato da API-06 de Fornecimentos.
+    produtos: clone(f['PRD-A'].itens),
+    fornecimentos: f[state.forDataset].itens.map((i) => L.fornecimentoFromApi(i, f['PRD-A'].itens)),
     demandas: [],
     negociacao: { ...clone(f['NEG-A']), selecionado: null, contrapropostas: [] },
     cargas: clone(f['FRT-A'].cargas),

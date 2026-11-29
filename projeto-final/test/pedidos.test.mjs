@@ -104,6 +104,21 @@ test('CA-32 / CA-33: token, contexto, escopo e formato do erro', () => {
   assert.equal(cid, 'teste-ped-01');
 });
 
+test('RN-17: administrador da empresa e suporte só visualizam', () => {
+  const req = novo();
+  const admin = req('GET', '/api/v1/pedidos?size=100', { headers: auth('admin') }).body;
+  assert.equal(admin.total, 5); // 4 comprados + 1 vendido pela empresa do comprador demo
+  assert.ok(admin.items.some((p) => p.fornecedorId === 'b2000000-0000-4000-8000-000000000002'));
+  assert.equal(req('GET', '/api/v1/pedidos?size=100', { headers: auth('suporte') }).body.total, 8);
+  assert.equal(req('GET', `/api/v1/pedidos/${P5}`, { headers: auth('suporte') }).status, 200);
+  assert.equal(req('GET', `/api/v1/pedidos/${P5}`, { headers: auth('admin') }).body.codigo, 'PEDIDO_NAO_ENCONTRADO');
+  for (const perfil of ['admin', 'suporte']) {
+    const r = req('PUT', `/api/v1/pedidos/${P1}/destino`, { headers: auth(perfil), body: JSON.stringify({ cidade: 'Anápolis', uf: 'GO' }) });
+    assert.equal(r.body.codigo, 'ACESSO_NEGADO', perfil);
+  }
+  assert.equal(req('GET', `/api/v1/pedidos/${P1}`, { headers: auth('comprador') }).body.versao, 3);
+});
+
 test('falhas simuladas: 503 e lista vazia', () => {
   const req = novo({ falha: (m) => m === 'PUT', vazio: () => true });
   assert.equal(req('GET', '/api/v1/pedidos', { headers: auth('comprador') }).body.total, 0);

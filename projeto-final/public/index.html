@@ -6,6 +6,9 @@
   <meta name="description" content="Portal B2B - demonstração frontend (R5). Dados fictícios, sem backend.">
   <title>Portal B2B (demo)</title>
   <link rel="stylesheet" href="/css/app.css">
+  <!-- Mapa real da tela de rastreamento: Leaflet + OpenStreetMap (antes do app.js) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script type="module" src="/js/app.js"></script>
 </head>
 <body>
@@ -25,6 +28,8 @@
           <option value="comprador">Comprador</option>
           <option value="fornecedor">Fornecedor</option>
           <option value="transportadora">Transportadora</option>
+          <option value="admin">Administrador da empresa</option>
+          <option value="suporte">Suporte (somente leitura)</option>
         </select>
       </div>
       <button type="button" id="btn-account" class="user-chip" aria-label="Conta demonstrativa de João Silva"><span class="avatar" aria-hidden="true">JS</span><span class="user-text"><span class="user-name">João Silva</span><span class="user-role" id="user-role">Comprador (perfil demo)</span></span></button>

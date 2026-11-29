@@ -139,31 +139,36 @@ export function sortByDateDesc(list, key = 'data') {
   return [...list].sort((a, b) => parseISO(b[key]) - parseISO(a[key]));
 }
 
-// ---------- Fornecimentos ----------
-export const LIMITE_BAIXO_ESTOQUE_T = 500;
-// Converte item para milésimos de tonelada (regra de estoque proposta: kg / 1000).
-export function itemTonsMilesimos(item) {
-  return item.unidade === 'kg' ? Math.round(item.qtd_milesimos / 1000) : item.qtd_milesimos;
+// ---------- Fornecimentos (ESP-FRN-001 API-04/06/07; catálogo da ESP-PRD-001 API-06) ----------
+export const CATEGORIA_LABEL = { GRAOS: 'Grãos', INSUMOS: 'Insumos', SUBPRODUTOS: 'Subprodutos', LATICINIOS: 'Laticínios', CARNES: 'Carnes', HORTIFRUTI: 'Hortifrúti', BEBIDAS: 'Bebidas', OUTROS: 'Outros' };
+export const UNIDADE_LABEL = { KG: 'kg', TON: 't', UN: 'un', CX: 'cx', L: 'L' };
+export const UFS_IBGE = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
+const MAX_DECIMAL_CENT = 999999999999; // 9999999999.99 da API, em centésimos
+
+// Item da API (resposta da API-04/05/06) -> item da tela (centavos, milésimos e dados do produto do catálogo).
+export function fornecimentoFromApi(f, produtos) {
+  const p = produtos.find((x) => x.produto_id === f.produto_id);
+  return {
+    id: f.fornecimento_id, produto_id: f.produto_id, produto: p ? p.nome : f.produto_id, categoria: p ? p.categoria : '',
+    unidade: f.unidade, preco_centavos: Math.round(f.preco * 100), qtd_milesimos: Math.round(f.quantidade_disponivel * 1000),
+    origem: { cidade: f.origem.cidade, uf: f.origem.uf }, atualizado_em: f.atualizado_em,
+  };
 }
-export function fornecimentoFromFixture(f) {
-  return { ...f, qtd_milesimos: f.qtd_t * 1000 };
-}
+export const origemTexto = (o) => `${o.cidade}/${o.uf}`;
+// Estoque em toneladas só soma produtos em TON e KG; UN, CX e L não convertem para peso aqui.
 export function fornecimentoKpis(items) {
-  let ativos = 0, estoque = 0, negociacao = 0, baixo = 0;
+  let disponiveis = 0, zeradas = 0, estoque = 0;
   for (const it of items) {
-    const t = itemTonsMilesimos(it);
-    if (it.status === 'Ativo') ativos++;
-    if (it.status === 'Em negociação') negociacao++;
-    estoque += t;
-    if (t < LIMITE_BAIXO_ESTOQUE_T * 1000) baixo++;
+    if (it.qtd_milesimos > 0) disponiveis++; else zeradas++;
+    if (it.unidade === 'TON') estoque += it.qtd_milesimos;
+    if (it.unidade === 'KG') estoque += Math.round(it.qtd_milesimos / 1000);
   }
-  return { ativos, estoqueMilesimos: estoque, negociacao, baixo };
+  return { disponiveis, zeradas, estoqueMilesimos: estoque };
 }
-export function filterFornecimentos(items, { q = '', categoria = '', status = '' } = {}) {
+export function filterFornecimentos(items, { q = '', categoria = '' } = {}) {
   return items.filter((it) =>
-    (!q || matchesText(it.produto, q) || matchesText(it.categoria, q) || matchesText(it.origem, q)) &&
-    (!categoria || it.categoria === categoria) &&
-    (!status || it.status === status));
+    (!q || matchesText(it.produto, q) || matchesText(CATEGORIA_LABEL[it.categoria] || '', q) || matchesText(origemTexto(it.origem), q)) &&
+    (!categoria || it.categoria === categoria));
 }
 export function paginate(list, page, size = 10) {
   const total = list.length;
@@ -176,18 +181,62 @@ export function paginate(list, page, size = 10) {
 
 const req = (v) => String(v ?? '').trim() !== '';
 
-export function validateFornecimento(f) {
+// Decimal da API: até 2 casas, de 0 a 9999999999.99. Devolve { cent } ou { error }.
+function decimalApi(input, nome, { min = 0, vazio } = {}) {
+  const r = parseDecimal(input, 2);
+  if (!r.ok) return { error: r.error === 'vazio' ? vazio : r.error === 'casas' ? `${nome} aceita no máximo 2 casas decimais.` : `${nome} inválido(a). Use números, com vírgula para decimais.` };
+  if (r.value < min) return { error: min > 0 ? `${nome} deve ser maior que zero.` : `${nome} não pode ser negativo(a).` };
+  if (r.value > MAX_DECIMAL_CENT) return { error: `${nome} aceita no máximo 9.999.999.999,99.` };
+  return { cent: r.value };
+}
+
+// Formulário de novo fornecimento -> { errors, valid, corpo } com o corpo exato da API-04.
+export function validateFornecimento(f, produtos) {
   const errors = {};
-  if (!req(f.produto)) errors.produto = 'Informe o produto.';
-  const q = parseDecimal(f.quantidade, 3);
-  if (!q.ok) errors.quantidade = q.error === 'vazio' ? 'Informe a quantidade.' : q.error === 'casas' ? 'Quantidade aceita no máximo 3 casas decimais.' : 'Quantidade inválida. Use números, com vírgula para decimais.';
-  else if (q.value <= 0) errors.quantidade = 'Quantidade deve ser maior que zero.';
-  if (!['t', 'kg'].includes(f.unidade)) errors.unidade = 'Selecione a unidade.';
-  const p = parseDecimal(f.preco, 2);
-  if (!p.ok) errors.preco = p.error === 'vazio' ? 'Informe o preço unitário.' : p.error === 'casas' ? 'Preço aceita no máximo 2 casas decimais.' : 'Preço inválido. Use números, com vírgula para centavos.';
-  else if (p.value <= 0) errors.preco = 'Preço deve ser maior que zero.';
-  if (!req(f.origem)) errors.origem = 'Informe a origem.';
-  return { errors, valid: Object.keys(errors).length === 0, qtd_milesimos: q.ok ? q.value : null, preco_centavos: p.ok ? p.value : null };
+  const produto = produtos.find((p) => p.produto_id === f.produto_id);
+  if (!produto) errors.produto_id = 'Selecione o produto na lista.';
+  // Oferta com zero não aparece para compradores (RN-18); a tela pede quantidade positiva.
+  const q = decimalApi(f.quantidade, 'Quantidade', { min: 1, vazio: 'Informe a quantidade.' });
+  if (q.error) errors.quantidade = q.error;
+  const p = decimalApi(f.preco, 'Preço', { vazio: 'Informe o preço unitário.' });
+  if (p.error) errors.preco = p.error;
+  const cidade = String(f.cidade ?? '').trim();
+  if (!cidade) errors.cidade = 'Informe a cidade de origem.';
+  else if (cidade.length > 255) errors.cidade = 'A cidade deve ter até 255 caracteres.';
+  if (!UFS_IBGE.includes(f.uf)) errors.uf = 'Selecione a UF.';
+  const valid = Object.keys(errors).length === 0;
+  return {
+    errors, valid,
+    corpo: valid ? { produto_id: produto.produto_id, preco: p.cent / 100, quantidade_disponivel: q.cent / 100, origem: { cidade, uf: f.uf } } : null,
+  };
+}
+
+// Alteração da oferta (API-07): novo preço e/ou reposição. Encerrar vai sozinho como { encerrar: true }.
+export function validateAlteracao(f, item) {
+  const errors = {};
+  const corpo = {};
+  if (req(f.preco)) {
+    const p = decimalApi(f.preco, 'Preço');
+    if (p.error) errors.preco = p.error; else corpo.preco = p.cent / 100;
+  }
+  if (req(f.repor)) {
+    const r = decimalApi(f.repor, 'Reposição', { min: 1 });
+    if (r.error) errors.repor = r.error;
+    else if (item.qtd_milesimos / 10 + r.cent > MAX_DECIMAL_CENT) errors.repor = 'Com a reposição, o disponível passaria de 9.999.999.999,99.';
+    else corpo.repor = r.cent / 100;
+  }
+  if (!Object.keys(errors).length && !Object.keys(corpo).length) errors.preco = 'Informe um novo preço ou uma quantidade para repor.';
+  const valid = Object.keys(errors).length === 0;
+  return { errors, valid, corpo: valid ? corpo : null };
+}
+
+// Aplica o corpo da API-07 ao item da tela (mesmo efeito da resposta 200).
+export function aplicarAlteracao(item, corpo, atualizadoEm) {
+  const n = { ...item, atualizado_em: atualizadoEm };
+  if (corpo.encerrar) n.qtd_milesimos = 0;
+  if (corpo.preco != null) n.preco_centavos = Math.round(corpo.preco * 100);
+  if (corpo.repor != null) n.qtd_milesimos += Math.round(corpo.repor * 1000);
+  return n;
 }
 
 // ---------- Demanda ----------

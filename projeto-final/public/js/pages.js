@@ -109,14 +109,16 @@ export function dashboard(main, ctx) {
 
 // =====================================================================
 // Fornecimentos (/fornecimentos) - Fornecedor, cenário FOR-A / FOR-PAG
+// Contrato: ESP-FRN-001 (API-04 cadastrar, API-07 alterar/encerrar) e catálogo da ESP-PRD-001 (API-06).
+// shortcut: grava só na aba; para integrar, enviar o `corpo` validado por fetch ao gateway e usar L.fornecimentoFromApi na resposta.
 // =====================================================================
-const CATEGORIAS = ['Grãos', 'Insumos', 'Subprodutos'];
-const STATUS_FOR = ['Ativo', 'Em negociação', 'Pausado'];
-const statusTone = (s) => ({ 'Ativo': 'ok', 'Em negociação': 'info', 'Pausado': 'warn' }[s] || 'neutral');
+const catLabel = (c) => L.CATEGORIA_LABEL[c] || c;
+const un = (u) => L.UNIDADE_LABEL[u] || u;
 
 export function fornecimentos(main, ctx) {
-  const ui = { q: '', categoria: '', status: '', page: 1, loaded: false };
+  const ui = { q: '', categoria: '', page: 1, loaded: false };
   let items = [];
+  const produtos = () => state.data.produtos;
   main.innerHTML = `
     ${head('Fornecimentos', 'Gerencie os produtos disponíveis para negociação. Publicações ficam só na memória desta aba (demonstração).',
       '<button type="button" class="btn btn-primary" id="btn-novo-for"><span aria-hidden="true">+</span> Novo fornecimento</button>')}
@@ -127,8 +129,7 @@ export function fornecimentos(main, ctx) {
         <p class="muted small">Dados do cenário ${esc(state.forDataset)} (relógio ${L.formatDate(refDay('FOR-A'))}).</p></div></div>
       <form class="filters" id="for-filters" role="search" aria-label="Filtros da lista de fornecimentos">
         <div class="field"><label for="for-q">Buscar na lista (produto, categoria ou origem)</label><input id="for-q" name="q" type="search" autocomplete="off"></div>
-        <div class="field"><label for="for-cat">Categoria</label><select id="for-cat" name="categoria"><option value="">Todas as categorias</option>${CATEGORIAS.map((c) => `<option>${c}</option>`).join('')}</select></div>
-        <div class="field"><label for="for-st">Status</label><select id="for-st" name="status"><option value="">Todos os status</option>${STATUS_FOR.map((c) => `<option>${c}</option>`).join('')}</select></div>
+        <div class="field"><label for="for-cat">Categoria</label><select id="for-cat" name="categoria"><option value="">Todas as categorias</option>${Object.entries(L.CATEGORIA_LABEL).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>
         <div class="field field-btn"><button type="button" class="btn btn-secondary" id="for-clear">Limpar filtros</button></div>
       </form>
       <p id="for-count" class="muted" aria-live="polite"></p>
@@ -142,10 +143,9 @@ export function fornecimentos(main, ctx) {
   function renderKpis(el) {
     const k = L.fornecimentoKpis(items);
     const cards = [
-      ['Ofertas ativas', k.ativos, 'Itens com status Ativo'],
-      ['Estoque disponível', `${L.formatQty(k.estoqueMilesimos)} t`, 'Soma das quantidades de todos os itens (kg convertido para t)'],
-      ['Em negociação', k.negociacao, 'Itens com status Em negociação'],
-      ['Baixo estoque', k.baixo, 'Itens com menos de 500 t'],
+      ['Ofertas com estoque', k.disponiveis, 'Disponível maior que zero'],
+      ['Estoque disponível', `${L.formatQty(k.estoqueMilesimos)} t`, 'Soma dos produtos em t e kg (kg convertido para t)'],
+      ['Ofertas zeradas', k.zeradas, 'Disponível zero: não aparecem para compradores'],
     ];
     el.innerHTML = `<div class="kpi-grid">${cards.map(([t, v, d]) => `<article class="kpi"><h3>${t}</h3><p class="kpi-value">${v}</p><p class="kpi-var muted">${d}</p></article>`).join('')}</div>
       <p class="muted small">Indicadores calculados sobre a lista completa (${items.length} itens), antes de filtros.</p>`;
@@ -176,11 +176,11 @@ export function fornecimentos(main, ctx) {
     }
     countEl.textContent = `Mostrando ${pg.start}–${pg.end} de ${pg.total} fornecimentos.`;
     tableEl.innerHTML = tableWrap('Tabela de fornecimentos', `<table><caption class="sr-only">Fornecimentos (página ${pg.page} de ${pg.pages})</caption>
-      <thead><tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Origem</th><th scope="col" class="num">Quantidade</th><th scope="col" class="num">Preço unitário</th><th scope="col">Status</th><th scope="col">Atualizado em</th><th scope="col">Ações</th></tr></thead>
-      <tbody>${pg.items.map((it) => `<tr data-id="${esc(it.id)}"><th scope="row">${esc(it.produto)}${it.id.startsWith('DEMO') ? ' <span class="tag tag-demo">Novo (demo)</span>' : ''}</th><td>${esc(it.categoria)}</td><td>${esc(it.origem)}</td>
-        <td class="num">${L.formatQty(it.qtd_milesimos)} ${esc(it.unidade)}</td><td class="num">${L.formatBRL(it.preco_centavos)}/${esc(it.unidade)}</td>
-        <td>${statusTag(it.status, statusTone(it.status))}</td><td>${L.formatDate(it.atualizado_em)}</td>
-        <td><button type="button" class="btn-link" data-acoes="${esc(it.id)}" aria-label="Ações de ${esc(it.produto)} (${esc(it.id)})">Ações</button></td></tr>`).join('')}</tbody></table>`);
+      <thead><tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Origem</th><th scope="col" class="num">Disponível</th><th scope="col" class="num">Preço unitário</th><th scope="col">Atualizado em</th><th scope="col">Ações</th></tr></thead>
+      <tbody>${pg.items.map((it) => `<tr data-id="${esc(it.id)}"><th scope="row">${esc(it.produto)}${it.id.startsWith('DEMO') ? ' <span class="tag tag-demo">Novo (demo)</span>' : ''}</th><td>${esc(catLabel(it.categoria))}</td><td>${esc(L.origemTexto(it.origem))}</td>
+        <td class="num">${L.formatQty(it.qtd_milesimos)} ${esc(un(it.unidade))}${it.qtd_milesimos === 0 ? ` ${statusTag('Zerada', 'neutral')}` : ''}</td><td class="num">${L.formatBRL(it.preco_centavos)}/${esc(un(it.unidade))}</td>
+        <td>${L.formatDate(it.atualizado_em)}</td>
+        <td><button type="button" class="btn-link" data-acoes="${esc(it.id)}" aria-label="Alterar ou encerrar ${esc(it.produto)} (${esc(it.id)})">Alterar</button></td></tr>`).join('')}</tbody></table>`);
     pagEl.innerHTML = `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${pg.hasPrev ? '' : 'disabled'}>Anterior</button>
       <span>Página ${pg.page} de ${pg.pages}</span>
       <button type="button" class="btn btn-secondary" data-page="next" ${pg.hasNext ? '' : 'disabled'}>Próxima</button></div>`;
@@ -192,20 +192,37 @@ export function fornecimentos(main, ctx) {
     }));
   }
 
+  // Depois de gravar: atualiza KPIs, tabela e a mensagem da tela.
+  function afterSave(msg) {
+    if (!state.mocks.listasVazias) items = state.data.fornecimentos;
+    renderKpis($('#for-kpis', main));
+    ui.loaded = true;
+    renderTable();
+    $('#for-msg', main).innerHTML = `<p class="inline-ok"><span aria-hidden="true">✓</span> ${esc(msg)}</p>`;
+    toast(msg);
+  }
+  function salvar(id, corpo) {
+    const i = state.data.fornecimentos.findIndex((x) => x.id === id);
+    const novo = L.aplicarAlteracao(state.data.fornecimentos[i], corpo, new Date(scenarioNow('FOR-A')).toISOString());
+    state.data.fornecimentos[i] = novo;
+    const j = items.findIndex((x) => x.id === id);
+    if (j >= 0) items[j] = novo;
+  }
+
   tableEl.addEventListener('click', (e) => {
     const b = e.target.closest('[data-acoes]');
-    if (b) notice('Ações do fornecimento', `<p>Editar, pausar ou excluir o fornecimento ${esc(b.dataset.acoes)} está fora do recorte desta demonstração. Nenhuma alteração foi feita.</p>`);
+    if (b) openAlterar(b, b.dataset.acoes);
   });
 
   function clearFilters() {
     filtersForm.reset();
-    Object.assign(ui, { q: '', categoria: '', status: '', page: 1 });
+    Object.assign(ui, { q: '', categoria: '', page: 1 });
     renderTable();
     $('#for-q', main).focus();
   }
   filtersForm.addEventListener('input', () => {
     const v = formValues(filtersForm);
-    Object.assign(ui, { q: v.q, categoria: v.categoria, status: v.status, page: 1 });
+    Object.assign(ui, { q: v.q, categoria: v.categoria, page: 1 });
     if (ui.loaded) renderTable();
   });
   filtersForm.addEventListener('submit', (e) => e.preventDefault());
@@ -224,39 +241,39 @@ export function fornecimentos(main, ctx) {
   load();
 
   function openNovo(trigger) {
-    const initial = { produto: '', categoria: 'Grãos', quantidade: '', unidade: 't', preco: '', origem: '', status: 'Ativo' };
+    const initial = { produto_id: '', quantidade: '', preco: '', cidade: '', uf: '' };
     let form;
     const dirty = () => form && Object.entries(formValues(form)).some(([k, v]) => v !== initial[k]);
     const dlg = openDialog({
-      title: 'Novo fornecimento', kind: 'drawer', returnFocus: trigger, isDirty: dirty, initialFocus: '[name="produto"]',
+      title: 'Novo fornecimento', kind: 'drawer', returnFocus: trigger, isDirty: dirty, initialFocus: '[name="produto_id"]',
       build(body, api) {
         body.innerHTML = `<p class="muted">Publique um produto disponível para negociação. <span class="tag tag-demo">Demonstração</span> O registro existe só nesta aba.</p>
           <form novalidate id="for-form">
             <div class="form-summary" role="alert" hidden></div>
-            ${field({ name: 'produto', label: 'Produto', attrs: 'autocomplete="off" placeholder="Ex.: Soja em grão"' })}
-            ${field({ name: 'categoria', label: 'Categoria', required: false, options: CATEGORIAS.map((c) => [c, c]), value: 'Grãos' })}
+            ${field({ name: 'produto_id', label: 'Produto', hint: 'Escolha um produto do catálogo. Categoria e unidade vêm do produto.', options: [['', 'Selecione o produto…'], ...produtos().map((p) => [p.produto_id, p.nome])] })}
+            <p class="small muted" id="for-prod-info" aria-live="polite">Categoria e unidade: selecione um produto.</p>
+            ${field({ name: 'quantidade', label: 'Quantidade disponível', hint: 'Até 2 casas decimais; use vírgula (ex.: 2,5).', attrs: 'inputmode="decimal" autocomplete="off"' })}
+            ${field({ name: 'preco', label: 'Preço unitário (R$ por unidade)', hint: 'Até 2 casas decimais (ex.: 150,00). Preço 0 é aceito, mas a oferta não aparece para compradores.', attrs: 'inputmode="decimal" autocomplete="off"' })}
             <div class="field-row">
-              ${field({ name: 'quantidade', label: 'Quantidade', hint: 'Até 3 casas decimais; use vírgula (ex.: 2,5).', attrs: 'inputmode="decimal" autocomplete="off"' })}
-              ${field({ name: 'unidade', label: 'Unidade', options: [['t', 'Tonelada (t)'], ['kg', 'Quilograma (kg)']], value: 't' })}
+              ${field({ name: 'cidade', label: 'Cidade de origem', attrs: 'autocomplete="off" maxlength="255" placeholder="Ex.: Sorriso"' })}
+              ${field({ name: 'uf', label: 'UF', options: [['', 'Selecione…'], ...L.UFS_IBGE.map((u) => [u, u])] })}
             </div>
-            ${field({ name: 'preco', label: 'Preço unitário (R$ por t)', hint: 'Até 2 casas decimais (ex.: 150,00). O preço é por unidade escolhida.', attrs: 'inputmode="decimal" autocomplete="off"' })}
-            ${field({ name: 'origem', label: 'Origem', attrs: 'autocomplete="off" placeholder="Ex.: Sorriso-MT"' })}
-            ${field({ name: 'status', label: 'Status inicial', required: false, options: STATUS_FOR.map((c) => [c, c]), value: 'Ativo' })}
             <div class="send-error state state-error" role="alert" hidden></div>
             <div class="row-actions sticky-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button>
               <button type="submit" class="btn btn-primary" data-submit>Publicar fornecimento</button></div>
           </form>`;
         form = $('#for-form', body);
-        const unidade = form.querySelector('[name="unidade"]');
-        unidade.addEventListener('change', () => {
-          form.querySelector('[data-field="preco"] label').firstChild.textContent = `Preço unitário (R$ por ${unidade.value})`;
+        const sel = form.querySelector('[name="produto_id"]');
+        sel.addEventListener('change', () => {
+          const p = produtos().find((x) => x.produto_id === sel.value);
+          $('#for-prod-info', form).textContent = p ? `Categoria: ${catLabel(p.categoria)} · Unidade: ${un(p.unidade)}` : 'Categoria e unidade: selecione um produto.';
+          form.querySelector('[data-field="preco"] label').firstChild.textContent = `Preço unitário (R$ por ${p ? un(p.unidade) : 'unidade'})`;
         });
         $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           const sendErr = $('.send-error', form);
-          const values = formValues(form);
-          const r = L.validateFornecimento(values);
+          const r = L.validateFornecimento(formValues(form), produtos());
           showErrors(form, r.errors, $('.form-summary', form));
           if (!r.valid) return;
           sendErr.hidden = true;
@@ -265,16 +282,13 @@ export function fornecimentos(main, ctx) {
             onError() { sendErr.hidden = false; sendErr.innerHTML = sendErrorHtml('A publicação do fornecimento'); },
             onSuccess() {
               const id = nextId('FOR');
-              state.data.fornecimentos.unshift({ id, produto: values.produto.trim(), categoria: values.categoria, origem: values.origem.trim(), qtd_milesimos: r.qtd_milesimos, unidade: values.unidade, preco_centavos: r.preco_centavos, status: values.status, atualizado_em: refDay('FOR-A') });
+              const p = produtos().find((x) => x.produto_id === r.corpo.produto_id);
+              // Mesmo formato da resposta 201 da API-04.
+              const resposta = { ...r.corpo, fornecimento_id: id, unidade: p.unidade, quantidade_reservada: 0, atualizado_em: new Date(scenarioNow('FOR-A')).toISOString() };
+              state.data.fornecimentos.unshift(L.fornecimentoFromApi(resposta, produtos()));
               api.close();
-              items = state.mocks.listasVazias ? items : state.data.fornecimentos;
               if (state.mocks.listasVazias) items = [state.data.fornecimentos[0], ...items.filter((i) => i.id !== id)];
-              renderKpis($('#for-kpis', main));
-              ui.loaded = true;
-              renderTable();
-              const msg = `Fornecimento publicado em demonstração (ID ${id}). Nenhuma oferta real foi enviada.`;
-              $('#for-msg', main).innerHTML = `<p class="inline-ok"><span aria-hidden="true">✓</span> ${esc(msg)}</p>`;
-              toast(msg);
+              afterSave(`Fornecimento publicado em demonstração (ID ${id}). Nenhuma oferta real foi enviada.`);
             },
           });
         });
@@ -283,6 +297,50 @@ export function fornecimentos(main, ctx) {
     return dlg;
   }
   $('#btn-novo-for', main).addEventListener('click', (e) => openNovo(e.currentTarget));
+
+  // API-07: novo preço e/ou reposição; encerrar zera o disponível e mantém o histórico. Não existe pausar nem excluir.
+  function openAlterar(trigger, id) {
+    const it = state.data.fornecimentos.find((x) => x.id === id);
+    let form;
+    const dirty = () => form && Object.values(formValues(form)).some((v) => v !== '');
+    openDialog({
+      title: 'Alterar fornecimento', returnFocus: trigger, isDirty: dirty, initialFocus: '[name="preco"]',
+      build(body, api) {
+        body.innerHTML = `<dl class="summary"><div><dt>Produto</dt><dd>${esc(it.produto)} (${esc(it.id)})</dd></div>
+            <div><dt>Disponível</dt><dd>${L.formatQty(it.qtd_milesimos)} ${esc(un(it.unidade))}</dd></div>
+            <div><dt>Preço atual</dt><dd>${L.formatBRL(it.preco_centavos)}/${esc(un(it.unidade))}</dd></div></dl>
+          <form novalidate id="alt-form">
+            <div class="form-summary" role="alert" hidden></div>
+            ${field({ name: 'preco', label: `Novo preço (R$ por ${un(it.unidade)})`, required: false, hint: 'Vale para todo o estoque da oferta. Até 2 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off"' })}
+            ${field({ name: 'repor', label: `Repor quantidade (${un(it.unidade)})`, required: false, hint: 'Somada ao disponível. Até 2 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off"' })}
+            <div class="send-error state state-error" role="alert" hidden></div>
+            <div class="row-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button>
+              <button type="submit" class="btn btn-primary" data-submit>Salvar alteração</button></div>
+          </form>
+          <p class="small muted">Encerrar zera o disponível e mantém o histórico. A oferta deixa de aparecer para compradores.</p>
+          <div class="row-actions"><button type="button" class="btn btn-danger" data-encerrar ${it.qtd_milesimos === 0 ? 'disabled' : ''}>Encerrar oferta</button></div>`;
+        form = $('#alt-form', body);
+        const sendErr = $('.send-error', form);
+        $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
+        const enviar = (button, corpo, msg) => submitDemo({
+          button, busyText: 'Salvando…',
+          onError() { sendErr.hidden = false; sendErr.innerHTML = sendErrorHtml('A alteração do fornecimento'); },
+          onSuccess() { salvar(id, corpo); api.close(); afterSave(msg); },
+        });
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const r = L.validateAlteracao(formValues(form), it);
+          showErrors(form, r.errors, $('.form-summary', form));
+          if (r.valid) enviar($('[data-submit]', form), r.corpo, `Fornecimento ${id} alterado em demonstração. Nada foi enviado.`);
+        });
+        $('[data-encerrar]', body).addEventListener('click', async (e) => {
+          const btn = e.currentTarget;
+          const ok = await confirmDiscard({ title: 'Encerrar oferta?', message: `O disponível de ${it.produto} (${L.formatQty(it.qtd_milesimos)} ${un(it.unidade)}) vai a zero. O histórico é mantido e a oferta pode ser reposta depois.`, discardLabel: 'Encerrar oferta', keepLabel: 'Voltar' });
+          if (ok) enviar(btn, { encerrar: true }, `Fornecimento ${id} encerrado em demonstração. Nada foi enviado.`);
+        });
+      },
+    });
+  }
 }
 
 // =====================================================================
@@ -917,6 +975,52 @@ const DOC_TIPO = { 'DOC-1': 'CT-e', 'DOC-2': 'Romaneio de carga', 'DOC-3': 'Nota
 // Produto não consta na fixture RAS-A; texto da especificação (UX-RAS-05). Ver BLOQUEIOS.md.
 const RAS_PRODUTO = 'Soja';
 
+// ---------- Mapa real do rastreamento (Leaflet) ----------
+// Distância em km entre dois pontos [lat, lon] (haversine), para achar o ponto do progresso na rota.
+function distanciaKm([lat1, lon1], [lat2, lon2]) {
+  const rad = (g) => (g * Math.PI) / 180;
+  const a = Math.sin(rad(lat2 - lat1) / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(a));
+}
+
+// Divide a rota no ponto de `fracao` (0 a 1) da distância: trecho percorrido, trecho restante e o ponto.
+function dividirRota(rota, fracao) {
+  const trechos = rota.slice(1).map((p, i) => distanciaKm(rota[i], p));
+  const alvo = trechos.reduce((s, d) => s + d, 0) * Math.min(Math.max(fracao, 0), 1);
+  let andado = 0;
+  for (let i = 0; i < trechos.length; i += 1) {
+    if (andado + trechos[i] >= alvo) {
+      const f = trechos[i] ? (alvo - andado) / trechos[i] : 0;
+      const ponto = [rota[i][0] + (rota[i + 1][0] - rota[i][0]) * f, rota[i][1] + (rota[i + 1][1] - rota[i][1]) * f];
+      return { percorrida: [...rota.slice(0, i + 1), ponto], restante: [ponto, ...rota.slice(i + 1)], ponto };
+    }
+    andado += trechos[i];
+  }
+  return { percorrida: rota, restante: [rota[rota.length - 1]], ponto: rota[rota.length - 1] };
+}
+
+function desenharMapaReal(Leaflet, alvo, r) {
+  const mapa = Leaflet.map(alvo, { scrollWheelZoom: false });
+  // Créditos em texto, sem link: a tela não pode ter links externos ativos (UX-RAS-06/B).
+  mapa.attributionControl.setPrefix('Leaflet');
+  Leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18, attribution: '&copy; colaboradores do OpenStreetMap (ODbL)',
+  }).addTo(mapa);
+  const { percorrida, restante, ponto } = dividirRota(r.rota, r.rota_percentual / 100);
+  Leaflet.polyline(restante, { color: '#98A2B3', weight: 4, dashArray: '8 8' }).addTo(mapa);
+  Leaflet.polyline(percorrida, { color: '#0E703C', weight: 5, lineCap: 'round' }).addTo(mapa);
+  const pino = (classe) => Leaflet.divIcon({ className: '', html: `<div class="map-pin ${classe}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
+  const aoLado = { permanent: true, direction: 'right', offset: [10, 0] };
+  Leaflet.marker(r.rota[0], { icon: pino(''), keyboard: false }).addTo(mapa).bindTooltip(`Origem: ${esc(r.origem)}`, aoLado);
+  Leaflet.marker(r.rota[r.rota.length - 1], { icon: pino('is-dest'), keyboard: false }).addTo(mapa)
+    .bindTooltip(`Destino: ${esc(r.destino)}`, { ...aoLado, direction: 'left', offset: [-10, 0] });
+  Leaflet.marker(ponto, {
+    icon: Leaflet.divIcon({ className: '', html: '<div class="map-truck">▶</div>', iconSize: [34, 34], iconAnchor: [17, 17] }),
+    keyboard: false, zIndexOffset: 1000,
+  }).addTo(mapa).bindTooltip(`Veículo ${esc(r.veiculo)} · ${r.rota_percentual}% da rota`, { permanent: true, direction: 'top', offset: [0, -18] });
+  mapa.fitBounds(Leaflet.latLngBounds(r.rota), { padding: [30, 30] });
+}
+
 export function rastreamento(main) {
   const r = state.fixtures['RAS-A'];
   const now = () => scenarioNow('RAS-A');
@@ -970,17 +1074,17 @@ export function rastreamento(main) {
         el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Mapa indisponível</strong> (falha simulada). As informações da viagem continuam em texto:</p>${textual}</div>`;
         return;
       }
-      el.innerHTML = `<figure class="map"><svg viewBox="0 0 400 240" role="img" aria-labelledby="map-desc">
-          <title id="map-desc">Mapa estático demonstrativo: rota de ${esc(r.origem)} a ${esc(r.destino)}, veículo ${esc(r.veiculo)} em trânsito (${r.rota_percentual}% da rota). Dados simulados.</title>
-          <rect width="400" height="240" fill="#EEF2F6"/>
-          <path d="M60 40 C 90 90, 120 110, 160 150 S 260 170, 340 205" fill="none" stroke="#C5CCD6" stroke-width="5" stroke-dasharray="8 6"/>
-          <path d="M60 40 C 90 90, 120 110, 160 150 S 220 168, 262 176" fill="none" stroke="#3F7F00" stroke-width="5"/>
-          <circle cx="60" cy="40" r="9" fill="#fff" stroke="#3F7F00" stroke-width="4"/><text x="76" y="36" font-size="13" fill="#111827">Origem: ${esc(r.origem)}</text>
-          <circle cx="340" cy="205" r="9" fill="#fff" stroke="#475467" stroke-width="4"/><text x="214" y="228" font-size="13" fill="#111827">Destino: ${esc(r.destino)}</text>
-          <rect x="248" y="162" width="28" height="28" rx="6" fill="#111827"/><text x="262" y="181" font-size="12" fill="#fff" text-anchor="middle">▶</text>
-          <text x="196" y="150" font-size="12" fill="#111827">Veículo ${esc(r.veiculo)}</text>
-          <text x="10" y="232" font-size="11" fill="#475467">Dados simulados</text></svg>
-        <figcaption><span class="tag tag-demo">Dados simulados</span> Mapa estático demonstrativo, sem GPS real nem atualização automática. Linha contínua: trecho percorrido; tracejada: trecho restante.</figcaption></figure>${textual}`;
+      // Mapa real: rota pelas estradas (fixture RAS-A.rota, fornecida pelo grupo 5) sobre o OpenStreetMap.
+      // Sem o Leaflet (CDN fora do ar) ou sem a rota, cai no texto, como no mock "mapa indisponível".
+      const Leaflet = window.L; // neste arquivo, `L` é o logic.js; o Leaflet é window.L
+      if (!Leaflet || !Array.isArray(r.rota) || r.rota.length < 2) {
+        el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Mapa indisponível.</strong> As informações da viagem continuam em texto:</p>${textual}</div>`;
+        return;
+      }
+      el.innerHTML = `<figure class="map"><div class="map-canvas" id="ras-leaflet" role="img"
+          aria-label="Mapa demonstrativo: rota de ${esc(r.origem)} a ${esc(r.destino)} pelas estradas, veículo ${esc(r.veiculo)} em trânsito (${r.rota_percentual}% da rota). Dados simulados."></div>
+        <figcaption><span class="tag tag-demo">Dados simulados</span> Rota pelas estradas, sem GPS real nem atualização automática. Linha contínua: trecho percorrido; tracejada: trecho restante.</figcaption></figure>${textual}`;
+      desenharMapaReal(Leaflet, $('#ras-leaflet', el), r);
     },
   });
 
@@ -994,7 +1098,8 @@ export function rastreamento(main) {
     },
   });
 
-  main.addEventListener('click', (e) => {
+  // Na lista (recriada a cada render), não no `main`, que persiste: senão cada rerender empilha um listener e abre diálogos duplicados.
+  $('.docs', main).addEventListener('click', (e) => {
     const b = e.target.closest('[data-doc]');
     if (!b) return;
     const d = r.documentos.find((x) => x.id === b.dataset.doc);
@@ -1066,7 +1171,7 @@ const ORIGEM_HIST = {
   reserva_estoque_recusada: 'Reserva de estoque recusada', negociacao_fechada: 'Fechamento da negociação',
   http_destino: 'Destino informado pelo comprador', frete_selecionado: 'Frete selecionado pela logística', entrega_concluida: 'Entrega concluída',
 };
-const UNIDADE = { KG: 'kg', TON: 't', UN: 'un', CX: 'cx', L: 'L' };
+const UNIDADE = L.UNIDADE_LABEL;
 // Etapas do pedido (issue #2, ponto 3): cada uma vem do primeiro registro do histórico que a cumpre.
 const ETAPAS = [
   ['Pedido criado', (h) => h.versao === 1],
@@ -1131,17 +1236,23 @@ async function apiBlock(el, label, call, render, token = state.renderToken) {
   render(el, res.body);
 }
 
+const LEAD_PEDIDOS = {
+  comprador: 'Pedidos das compras concluídas pela sua empresa. Um pedido aparece aqui depois que a negociação fecha com venda.',
+  fornecedor: 'Pedidos das suas ofertas, inclusive os temporários, criados na abertura de leilões e negociações diretas.',
+  admin: 'Pedidos da sua empresa como compradora e como fornecedora. Somente visualização: o destino é informado pelo comprador.',
+  suporte: 'Todos os pedidos da plataforma, para atendimento. Somente visualização.',
+};
+
 export function pedidos(main) {
   const comprador = state.perfil === 'comprador';
+  const verFornecedor = state.perfil === 'admin' || state.perfil === 'suporte';
   const negociacaoId = new URLSearchParams(location.search).get('negociacaoId');
   const ui = { status: '', page: 1 };
   const SIZE = 5;
   main.innerHTML = `
-    ${head('Pedidos', comprador
-      ? 'Pedidos das compras concluídas pela sua empresa. Um pedido aparece aqui depois que a negociação fecha com venda.'
-      : 'Pedidos das suas ofertas, inclusive os temporários, criados na abertura de leilões e negociações diretas.')}
+    ${head('Pedidos', LEAD_PEDIDOS[state.perfil])}
     <section class="card" aria-labelledby="ped-list-t">
-      <h2 id="ped-list-t">${comprador ? 'Meus pedidos' : 'Pedidos das minhas ofertas'}</h2>
+      <h2 id="ped-list-t">${{ comprador: 'Meus pedidos', fornecedor: 'Pedidos das minhas ofertas', admin: 'Pedidos da empresa', suporte: 'Pedidos da plataforma' }[state.perfil]}</h2>
       <form class="filters" id="ped-filters" role="search" aria-label="Filtros da lista de pedidos">
         <div class="field"><label for="ped-st">Status</label><select id="ped-st" name="status"><option value="">Todos os status</option>${STATUS.map((s) => `<option value="${s}">${esc(STATUS_PED[s][0])}</option>`).join('')}</select></div>
         ${negociacaoId ? `<div class="field field-btn"><p class="note">Filtrado pela negociação <code>…${esc(curto(negociacaoId))}</code> <a href="/pedidos" data-link>Remover filtro</a></p></div>` : ''}
@@ -1173,10 +1284,11 @@ export function pedidos(main) {
     }
     countEl.textContent = `Mostrando ${(page - 1) * SIZE + 1}–${(page - 1) * SIZE + items.length} de ${total} pedidos.`;
     el.innerHTML = tableWrap('Tabela de pedidos', `<table><caption class="sr-only">Pedidos (página ${page} de ${pages})</caption>
-      <thead><tr><th scope="col">Pedido</th><th scope="col">Status</th>${comprador ? '' : '<th scope="col">Comprador</th>'}<th scope="col" class="num">Valor total</th><th scope="col">Criado em</th><th scope="col">Negociação</th></tr></thead>
+      <thead><tr><th scope="col">Pedido</th><th scope="col">Status</th>${comprador ? '' : '<th scope="col">Comprador</th>'}${verFornecedor ? '<th scope="col">Fornecedor</th>' : ''}<th scope="col" class="num">Valor total</th><th scope="col">Criado em</th><th scope="col">Negociação</th></tr></thead>
       <tbody>${items.map((p) => `<tr><th scope="row"><a href="/pedidos/${esc(p.pedidoId)}" data-link>Pedido ${esc(curto(p.pedidoId))}</a></th>
         <td>${pedTag(p.status)}${comprador && p.status === 'VENDA_CONCLUIDA' ? ' <span class="small">Informe o destino</span>' : ''}</td>
         ${comprador ? '' : `<td>${p.compradorId ? idCurto(p.compradorId, 'comprador') : '<span class="muted">Sem comprador (temporário)</span>'}</td>`}
+        ${verFornecedor ? `<td>${idCurto(p.fornecedorId, 'fornecedor')}</td>` : ''}
         <td class="num">${reais(p.valorTotal)}</td><td>${L.formatDateTime(p.criadoEm)}</td>
         <td><a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link aria-label="Ver pedidos da negociação ${esc(p.negociacaoId)}">…${esc(curto(p.negociacaoId))}</a></td></tr>`).join('')}</tbody></table>`);
     pagEl.innerHTML = pages > 1 ? `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${page > 1 ? '' : 'disabled'}>Anterior</button>
@@ -1215,6 +1327,7 @@ export function pedidoDetalhe(main, ctx) {
       <div class="page-head"><div><h1 id="page-title" tabindex="-1">Pedido ${esc(curto(p.pedidoId))} <span class="status-pill">${pedTag(p.status)}</span></h1>
         <p class="lead">${esc(p.produtoNome)} · ${qtd(p)} · ${p.tipoNegociacao === 'LEILAO' ? 'Leilão' : 'Venda direta'}</p></div>
         <div class="head-actions"><a class="btn btn-secondary" href="/pedidos" data-link>Voltar aos pedidos</a></div></div>
+      ${(state.perfil === 'admin' || state.perfil === 'suporte') && p.status === 'VENDA_CONCLUIDA' ? '<div class="card state state-info"><p>Aguardando o comprador informar o destino. Este perfil é somente de visualização.</p></div>' : ''}
       ${podeDestino ? `<section class="card" aria-labelledby="dest-t"><h2 id="dest-t">Informe o destino da entrega</h2>
         <p>Você venceu esta negociação. A logística só cota o frete depois que você informa para onde entregar. Depois de enviado, o destino não pode ser alterado.</p>
         <form id="dest-form" novalidate><div class="form-summary" role="alert" hidden></div>
