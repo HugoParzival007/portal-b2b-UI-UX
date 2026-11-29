@@ -2,6 +2,7 @@
 // diálogos acessíveis, avisos (toasts) e guarda de alterações não salvas.
 // MOCK: nenhum dado sai do navegador; não há backend, autenticação nem GPS.
 import * as L from './logic.js';
+import { createPedidosApi, AGORA_REF } from './pedidos.js';
 
 export const PROFILES = {
   comprador: { label: 'Comprador', home: '/dashboard' },
@@ -17,7 +18,17 @@ export const ROUTES = {
   '/pedidos/PD-4578': { page: 'pedido', perfil: 'comprador', menu: 'pedidos', title: 'Pedido #4578' },
   '/fretes/solicitacoes': { page: 'fretes', perfil: 'transportadora', menu: 'fretes', title: 'Solicitações de frete' },
   '/fretes/entregas/FR-1084': { page: 'rastreamento', perfil: 'comprador', menu: 'fretes', title: 'Entrega #FR-1084' },
+  '/pedidos': { page: 'pedidos', perfis: ['comprador', 'fornecedor'], menu: 'pedidos', title: 'Pedidos' },
 };
+// Rotas com parâmetro (issue #1): /pedidos/{pedidoId UUID}.
+const PEDIDO_DETALHE = { page: 'pedidoDetalhe', perfis: ['comprador', 'fornecedor'], menu: 'pedidos', title: 'Detalhe do pedido' };
+
+export function matchRoute(path) {
+  if (ROUTES[path]) return { ...ROUTES[path], params: [] };
+  const m = path.match(/^\/pedidos\/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/);
+  return m ? { ...PEDIDO_DETALHE, params: [m[1]] } : null;
+}
+export const routePerfis = (route) => route.perfis || [route.perfil];
 
 export const MOCK_LABELS = {
   latencia: 'Atraso de 800 ms nas leituras e envios',
@@ -26,6 +37,8 @@ export const MOCK_LABELS = {
   mapaIndisponivel: 'Mapa indisponível',
   listasVazias: 'Listas vazias',
   propostaExpirada: 'Proposta expirada (PROP-3 vencida)',
+  sessaoInvalida: 'Sessão inválida (pedidos respondem 401)',
+  semContexto: 'Empresa não selecionada (pedidos respondem 403)',
 };
 
 export const state = {
@@ -35,7 +48,7 @@ export const state = {
   data: null,
   counters: null,
   drafts: null,
-  mocks: { latencia: false, falhaLeitura: false, falhaEnvio: false, mapaIndisponivel: false, listasVazias: false, propostaExpirada: false },
+  mocks: { latencia: false, falhaLeitura: false, falhaEnvio: false, mapaIndisponivel: false, listasVazias: false, propostaExpirada: false, sessaoInvalida: false, semContexto: false },
   clockStartReal: Date.now(),
   clockOffsetMs: 0,
   guard: null, // { isDirty: () => bool }
@@ -53,6 +66,11 @@ export function buildData() {
     cargas: clone(f['FRT-A'].cargas),
     cotacoes: [],
     ocorrencias: [],
+    pedidosApi: createPedidosApi({
+      now: () => Date.parse(AGORA_REF) + (Date.now() - state.clockStartReal) + state.clockOffsetMs,
+      falha: (metodo) => (metodo === 'GET' ? state.mocks.falhaLeitura : state.mocks.falhaEnvio),
+      vazio: () => state.mocks.listasVazias,
+    }),
   };
   state.counters = { FOR: 0, DEM: 0, CTP: 0, COT: 0, OCR: 0 };
   state.drafts = { demanda: null };

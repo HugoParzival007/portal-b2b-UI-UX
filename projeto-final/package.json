@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\"",
     "test:e2e": "node test/e2e/run-e2e.mjs"
   },
   "engines": { "node": ">=22" }

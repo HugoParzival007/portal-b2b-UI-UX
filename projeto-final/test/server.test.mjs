@@ -13,10 +13,12 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
       assert.equal(res.status, 200, r);
       assert.match(await res.text(), /<main id="main-content"/);
     }
+    assert.equal((await fetch(base + '/pedidos/32000000-0000-4000-8000-000000000001')).status, 200);
+    assert.equal((await fetch(base + '/pedidos/abc')).status, 404);
     const nf = await fetch(base + '/rota/inexistente');
     assert.equal(nf.status, 404);
     assert.match(await nf.text(), /\/js\/app\.js/);
-    for (const a of ['/js/app.js', '/js/core.js', '/js/pages.js', '/js/logic.js', '/css/app.css', '/fixtures.json']) {
+    for (const a of ['/js/app.js', '/js/core.js', '/js/pages.js', '/js/logic.js', '/js/pedidos.js', '/css/app.css', '/fixtures.json']) {
       assert.equal((await fetch(base + a)).status, 200, a);
     }
     assert.equal((await fetch(base + '/js/nao-existe.js')).status, 404);

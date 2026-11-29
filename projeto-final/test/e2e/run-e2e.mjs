@@ -74,8 +74,8 @@ await scenario('UX-GLB-01/B', async () => {
   let s = await shell();
   check('UX-GLB-01/B', 'recarregar /fornecimentos preserva shell, perfil e item ativo', s.active === 'Fornecimentos' && s.h1[0] === 'Fornecimentos' && s.h1Visible, JSON.stringify(s));
   await open('/dashboard', 'comprador');
-  await P.click('a[href="/pedidos/PD-4578"].nav-item');
-  await P.waitFor('location.pathname === "/pedidos/PD-4578"');
+  await P.click('a[href="/pedidos"].nav-item');
+  await P.waitFor('location.pathname === "/pedidos"');
   await P.eval('history.back()');
   await P.waitFor('location.pathname === "/dashboard" && document.querySelector("h1").innerText === "Visão geral"');
   s = await shell();
@@ -85,7 +85,7 @@ await scenario('UX-GLB-01/B', async () => {
 // ---------- GLB-02: navegação, fora do recorte e 404 ----------
 await scenario('UX-GLB-02', async () => {
   await open('/dashboard', 'comprador');
-  const links = [['/demandas/nova', 'Nova demanda'], ['/negociacoes/NG-2048', 'Negociação #NG-2048'], ['/pedidos/PD-4578', 'Pedido #4578'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
+  const links = [['/demandas/nova', 'Nova demanda'], ['/negociacoes/NG-2048', 'Negociação #NG-2048'], ['/pedidos', 'Pedidos'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
   for (const [href, h1] of links) {
     await P.click(`#nav-list a[href="${href}"]`);
     await P.waitFor(`location.pathname === ${JSON.stringify(href)} && document.querySelector('h1').innerText.startsWith(${JSON.stringify(h1)})`);
@@ -732,6 +732,29 @@ await scenario('UX-GLB-10/B', async () => {
     return bad;
   })()`);
   check('UX-GLB-10/B', 'contraste de texto ≥ 4,5:1 (3:1 grande) no dashboard', pairs.length === 0, pairs.join(' ; '));
+});
+
+// ---------- Pedidos (issue #1): lista, visibilidade, destino e histórico ----------
+await scenario('PED-ISSUE-1', async () => {
+  const P1 = '/pedidos/32000000-0000-4000-8000-000000000001';
+  await open('/pedidos', 'fornecedor');
+  await P.waitFor('document.querySelector("#ped-count")?.innerText.includes("de 7")');
+  check('PED-ISSUE-1', 'fornecedor vê os 7 pedidos, inclusive temporários', /Sem comprador \(temporário\)/.test(await P.text('#ped-table')));
+  await open('/pedidos', 'comprador');
+  await P.waitFor('document.querySelector("#ped-count")?.innerText.includes("de 4")');
+  check('PED-ISSUE-1', 'comprador vê só os 4 pedidos vendidos a ele', true);
+  await open(P1, 'comprador');
+  await P.waitFor('!!document.querySelector("#dest-form")');
+  await P.click('#dest-form button.btn-primary');
+  check('PED-ISSUE-1', 'destino vazio mostra erros por campo', /Informe a cidade/.test(await P.text('#dest-form')));
+  await P.fill('#dest-form [name="cidade"]', 'Anápolis');
+  await P.fill('#dest-form [name="uf"]', 'GO');
+  await P.click('#dest-form button.btn-primary');
+  await P.waitFor('!document.querySelector("#dest-form") && document.querySelector("h1")?.innerText.includes("Aguardando frete")');
+  const t = await P.text('main');
+  check('PED-ISSUE-1', 'destino enviado: status Aguardando frete, destino e histórico versão 4', /Anápolis-GO/.test(t) && /Destino informado pelo comprador/.test(t) && /versão 4/.test(t), t.slice(0, 300));
+  await open('/pedidos', 'transportadora');
+  check('PED-ISSUE-1', 'transportadora não abre pedidos (troca de perfil)', /troca de perfil/.test(await P.text('h1')));
 });
 
 check('CONSOLE', 'sem erros de JavaScript no console durante o E2E', page.consoleErrors.length === 0, page.consoleErrors.join(' | '));

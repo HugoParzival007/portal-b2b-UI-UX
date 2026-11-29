@@ -1,5 +1,5 @@
 // Shell, roteador (History API), perfis demonstrativos e painel de controles do demo.
-import { state, PROFILES, ROUTES, MOCK_LABELS, buildData, esc, $, $$, toast, openDialog, confirmDiscard, notice, outOfScope, L } from './core.js';
+import { state, PROFILES, matchRoute, routePerfis, MOCK_LABELS, buildData, esc, $, $$, toast, openDialog, confirmDiscard, notice, outOfScope, L } from './core.js';
 import { PAGES } from './pages.js';
 
 const MENU = [
@@ -8,14 +8,15 @@ const MENU = [
   { key: 'fornecimentos', label: 'Fornecimentos', href: () => '/fornecimentos', icon: '▣' },
   { key: 'demandas', label: 'Demandas', href: () => '/demandas/nova', icon: '▤' },
   { key: 'negociacoes', label: 'Negociações', href: () => '/negociacoes/NG-2048', icon: '⇄' },
-  { key: 'pedidos', label: 'Pedidos', href: () => '/pedidos/PD-4578', icon: '☰' },
+  { key: 'pedidos', label: 'Pedidos', href: () => '/pedidos', icon: '☰' },
   { key: 'fretes', label: 'Fretes', href: () => (state.perfil === 'comprador' ? '/fretes/entregas/FR-1084' : '/fretes/solicitacoes'), icon: '⛟' },
   { key: 'empresas', label: 'Empresas', out: true, icon: '▦' },
 ];
 
 let currentPath = null;
 let cleanups = [];
-const ctxFor = () => ({
+const ctxFor = (params = []) => ({
+  params,
   setGuard: (g) => { state.guard = g; },
   onCleanup: (fn) => cleanups.push(fn),
 });
@@ -32,8 +33,9 @@ function renderNav(activeKey) {
       return `<li><button type="button" class="nav-item is-out" data-out="${esc(m.label)}"><span class="nav-icon" aria-hidden="true">${m.icon}</span><span>${esc(m.label)}</span><span class="nav-badge">fora do recorte</span></button></li>`;
     }
     const href = m.href();
-    const owner = ROUTES[href]?.perfil;
-    const hint = owner && owner !== state.perfil ? `<span class="nav-badge">perfil ${esc(PROFILES[owner].label)}</span>` : '';
+    const r = matchRoute(href);
+    const owner = r && !routePerfis(r).includes(state.perfil) ? routePerfis(r)[0] : null;
+    const hint = owner ? `<span class="nav-badge">perfil ${esc(PROFILES[owner].label)}</span>` : '';
     return `<li><a class="nav-item${m.key === activeKey ? ' is-active' : ''}" href="${href}" data-link ${m.key === activeKey ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${m.icon}</span><span>${esc(m.label)}</span>${hint}</a></li>`;
   }).join('');
 }
@@ -45,13 +47,14 @@ function renderUser() {
 
 // ---------- Rotas ----------
 function blockedPage(main, route, path) {
-  const owner = PROFILES[route.perfil];
+  const perfis = routePerfis(route);
+  const owner = PROFILES[perfis[0]];
   main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(route.title)}: troca de perfil necessária</h1>
-    <p class="lead">Esta tela pertence ao perfil demonstrativo <strong>${esc(owner.label)}</strong>. O perfil demo atual é <strong>${esc(PROFILES[state.perfil].label)}</strong>.</p></div></div>
+    <p class="lead">Esta tela pertence ao perfil demonstrativo <strong>${perfis.map((p) => esc(PROFILES[p].label)).join('</strong> ou <strong>')}</strong>. O perfil demo atual é <strong>${esc(PROFILES[state.perfil].label)}</strong>.</p></div></div>
     <div class="card state state-info"><p>Para continuar, troque explicitamente o contexto da demonstração. Isto não é controle de acesso nem autorização de servidor: o seletor de perfil é apenas demonstrativo, sem login.</p>
     <div class="row-actions"><button type="button" class="btn btn-primary" id="btn-switch">Trocar para perfil ${esc(owner.label)} (demo)</button>
     <a class="btn btn-secondary" href="${PROFILES[state.perfil].home}" data-link>Ir para a tela inicial do perfil ${esc(PROFILES[state.perfil].label)}</a></div></div>`;
-  $('#btn-switch', main).addEventListener('click', () => switchProfile(route.perfil, { skipGuard: true }));
+  $('#btn-switch', main).addEventListener('click', () => switchProfile(perfis[0], { skipGuard: true }));
 }
 
 function notFoundPage(main, path) {
@@ -65,22 +68,25 @@ function render(path, { focus = true } = {}) {
   cleanups = [];
   state.guard = null;
   state.renderToken += 1;
-  path = normPath(path);
-  if (path === '/' || path === '') {
-    path = PROFILES[state.perfil].home;
-    history.replaceState({}, '', path);
+  let [pathname, query] = path.split('?');
+  pathname = normPath(pathname);
+  if (pathname === '/' || pathname === '') {
+    pathname = PROFILES[state.perfil].home;
+    query = undefined;
+    history.replaceState({}, '', pathname);
   }
-  currentPath = path;
+  path = pathname;
+  currentPath = query ? `${pathname}?${query}` : pathname;
   const main = $('#main-content');
-  const route = ROUTES[path];
+  const route = matchRoute(pathname);
   if (!route) {
     renderNav(null);
     notFoundPage(main, path);
     document.title = 'Página não encontrada · Portal B2B (demo)';
   } else {
     renderNav(route.menu);
-    if (route.perfil !== state.perfil) blockedPage(main, route, path);
-    else PAGES[route.page](main, ctxFor());
+    if (!routePerfis(route).includes(state.perfil)) blockedPage(main, route, path);
+    else PAGES[route.page](main, ctxFor(route.params));
     document.title = `${route.title} · Portal B2B (demo)`;
   }
   renderUser();
@@ -108,11 +114,11 @@ async function switchProfile(perfil, { skipGuard = false } = {}) {
   if (!skipGuard && !(await guardOk())) { renderUser(); return; }
   state.perfil = perfil;
   try { sessionStorage.setItem('portal-demo-perfil', perfil); } catch { /* sem storage: perfil só em memória */ }
-  const route = ROUTES[currentPath];
+  const route = matchRoute(currentPath.split('?')[0]);
   const p = PROFILES[perfil];
   toast(`Perfil demonstrativo alterado para ${p.label}. Nenhuma autenticação foi realizada.`, 'info');
   state.guard = null;
-  if (route && route.perfil === perfil) render(currentPath);
+  if (route && routePerfis(route).includes(perfil)) render(currentPath);
   else { history.pushState({}, '', p.home); render(p.home); }
 }
 
@@ -213,7 +219,7 @@ async function boot() {
     if (e.target.closest('[data-open-demo]')) openDemoPanel(e.target.closest('[data-open-demo]'));
   });
   window.addEventListener('popstate', async () => {
-    const target = normPath(location.pathname);
+    const target = normPath(location.pathname) + location.search;
     if (state.guard && state.guard.isDirty()) {
       history.pushState({}, '', currentPath);
       if (!(await guardOk())) return;
@@ -243,7 +249,7 @@ async function boot() {
     advanceClock: (ms) => { state.clockOffsetMs += ms; },
     rerender: () => render(currentPath),
   };
-  render(location.pathname, { focus: false });
+  render(location.pathname + location.search, { focus: false });
 }
 
 boot();

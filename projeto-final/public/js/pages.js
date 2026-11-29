@@ -1,8 +1,9 @@
 // As sete telas do recorte NAV-01. Cada página recebe (main, ctx) e usa apenas dados em memória.
 import {
   state, L, esc, $, $$, loadBlock, submitDemo, sendErrorHtml, toast, openDialog, confirmDiscard,
-  notice, outOfScope, showErrors, formValues, field, counter, statusTag, scenarioNow, refDay, nextId,
+  notice, outOfScope, showErrors, formValues, field, counter, statusTag, scenarioNow, refDay, nextId, delay, latency, isCurrent,
 } from './core.js';
+import { STATUS, UFS, MENSAGENS, AGORA_REF, validarDestino } from './pedidos.js';
 
 const head = (title, lead, actions = '') => `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(title)}</h1>
   <p class="lead">${lead}</p></div>${actions ? `<div class="head-actions">${actions}</div>` : ''}</div>`;
@@ -1049,5 +1050,240 @@ export function rastreamento(main) {
   });
 }
 
-export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento };
+// =====================================================================
+// Pedidos (/pedidos e /pedidos/{pedidoId}) - issue #1, ESP-PED-001 v2.2 (mock em memória)
+// =====================================================================
+const STATUS_PED = {
+  CRIADO: ['Criado (aguardando fechamento)', 'neutral'], VENDA_CONCLUIDA: ['Venda concluída', 'warn'],
+  AGUARDANDO_FRETE: ['Aguardando frete', 'info'], FRETE_SELECIONADO: ['Frete selecionado', 'info'],
+  ENTREGUE: ['Entregue', 'ok'], CANCELADO: ['Cancelado', 'bad'],
+};
+const RESERVA = { PENDENTE: 'Pendente', CONFIRMADA: 'Confirmada', RECUSADA: 'Recusada', ENCERRADA: 'Encerrada' };
+const MOTIVO = { ESTOQUE_INSUFICIENTE: 'Estoque insuficiente', FORNECIMENTO_INEXISTENTE: 'Fornecimento inexistente', FORA_DO_LOTE: 'Fora do lote vendido', NEGOCIACAO_SEM_VENDA: 'Negociação encerrada sem venda' };
+const OCORRENCIA = { SEM_COTACAO: 'nenhuma cotação recebida', SEM_TRANSPORTADORA_DISPONIVEL: 'nenhuma transportadora disponível' };
+const ORIGEM_HIST = {
+  pedido_temporario_solicitado: 'Pedido temporário criado na abertura da negociação', estoque_atualizado: 'Reserva de estoque atualizada',
+  reserva_estoque_recusada: 'Reserva de estoque recusada', negociacao_fechada: 'Fechamento da negociação',
+  http_destino: 'Destino informado pelo comprador', frete_selecionado: 'Frete selecionado pela logística', entrega_concluida: 'Entrega concluída',
+};
+const UNIDADE = { KG: 'kg', TON: 't', UN: 'un', CX: 'cx', L: 'L' };
+const pedTag = (s) => statusTag(...(STATUS_PED[s] || [s, 'neutral']));
+const curto = (id) => (id ? id.slice(-8) : ''); // final do UUID: distingue os IDs sequenciais do mock e os aleatórios
+const idCurto = (id, label) => `<span title="${esc(id)}">…${esc(curto(id))}</span><span class="sr-only"> (${esc(label)} ${esc(id)})</span>`;
+const reais = (v) => L.formatBRL(Math.round(v * 100));
+const qtd = (p) => `${esc(String(p.quantidade).replace('.', ','))} ${esc(UNIDADE[p.unidade] || p.unidade)}`;
+const local = (l) => (l ? `${esc(l.cidade)}-${esc(l.uf)}` : '<span class="ni">Não informado</span>');
+const hojePedidos = () => L.spDay(Date.parse(AGORA_REF) + (Date.now() - state.clockStartReal) + state.clockOffsetMs);
+
+function pedidosApi(method, url, { body, headers = {} } = {}) {
+  const token = state.mocks.sessaoInvalida ? 'expirado' : state.mocks.semContexto ? 'demo-sem-contexto' : `demo-${state.perfil}`;
+  return delay(latency()).then(() => state.data.pedidosApi.request(method, url, {
+    headers: { Authorization: `Bearer ${token}`, ...headers }, body: body === undefined ? undefined : JSON.stringify(body),
+  }));
+}
+
+function problemaHtml(res, retry = true) {
+  const pb = res.body || {};
+  const msg = MENSAGENS[pb.codigo] || 'Não foi possível concluir a operação.';
+  const extra = pb.codigo === 'CONTEXTO_NAO_SELECIONADO' ? '<p class="muted small">Nesta demonstração não há seleção de empresa real: desligue “Empresa não selecionada” no painel demo.</p>'
+    : pb.codigo === 'TOKEN_INVALIDO' ? '<p class="muted small">Nesta demonstração não há login: desligue “Sessão inválida” no painel demo.</p>' : '';
+  return `<p><strong>Erro:</strong> ${esc(msg)}</p>${extra}${pb.correlationId ? `<p class="muted small">Código para o suporte: <code>${esc(pb.correlationId)}</code></p>` : ''}
+    ${retry ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button><button type="button" class="btn btn-ghost" data-open-demo>Abrir painel demo</button></div>' : ''}`;
+}
+
+// Carga assíncrona com loading, erro problem+json e "tentar novamente".
+async function apiBlock(el, label, call, render, token = state.renderToken) {
+  el.setAttribute('aria-busy', 'true');
+  el.innerHTML = `<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando ${esc(label)}…</div>`;
+  const res = await call();
+  if (!isCurrent(token) || !el.isConnected) return;
+  el.removeAttribute('aria-busy');
+  if (res.status >= 400) {
+    el.innerHTML = `<div class="state state-error" role="alert">${problemaHtml(res)}</div>`;
+    $('[data-retry]', el).addEventListener('click', () => apiBlock(el, label, call, render, token));
+    return;
+  }
+  render(el, res.body);
+}
+
+export function pedidos(main) {
+  const comprador = state.perfil === 'comprador';
+  const negociacaoId = new URLSearchParams(location.search).get('negociacaoId');
+  const ui = { status: '', page: 1 };
+  const SIZE = 5;
+  main.innerHTML = `
+    ${head('Pedidos', comprador
+      ? 'Pedidos das compras concluídas pela sua empresa. Um pedido aparece aqui depois que a negociação fecha com venda.'
+      : 'Pedidos das suas ofertas, inclusive os temporários, criados na abertura de leilões e negociações diretas.')}
+    <section class="card" aria-labelledby="ped-list-t">
+      <h2 id="ped-list-t">${comprador ? 'Meus pedidos' : 'Pedidos das minhas ofertas'}</h2>
+      <form class="filters" id="ped-filters" role="search" aria-label="Filtros da lista de pedidos">
+        <div class="field"><label for="ped-st">Status</label><select id="ped-st" name="status"><option value="">Todos os status</option>${STATUS.map((s) => `<option value="${s}">${esc(STATUS_PED[s][0])}</option>`).join('')}</select></div>
+        ${negociacaoId ? `<div class="field field-btn"><p class="note">Filtrado pela negociação <code>…${esc(curto(negociacaoId))}</code> <a href="/pedidos" data-link>Remover filtro</a></p></div>` : ''}
+      </form>
+      <p id="ped-count" class="muted" aria-live="polite"></p>
+      <div id="ped-table"></div>
+      <nav id="ped-pag" aria-label="Paginação de pedidos"></nav>
+    </section>`;
+  const tableEl = $('#ped-table', main);
+
+  function load() {
+    const q = new URLSearchParams({ page: ui.page, size: SIZE });
+    if (ui.status) q.set('status', ui.status);
+    if (negociacaoId) q.set('negociacaoId', negociacaoId);
+    apiBlock(tableEl, 'pedidos', () => pedidosApi('GET', `/api/v1/pedidos?${q}`), render);
+  }
+
+  function render(el, { items, page, total }) {
+    const pages = Math.max(1, Math.ceil(total / SIZE));
+    const countEl = $('#ped-count', main);
+    const pagEl = $('#ped-pag', main);
+    if (total === 0) {
+      countEl.textContent = '';
+      pagEl.innerHTML = '';
+      el.innerHTML = `<div class="state state-empty"><p>${ui.status || negociacaoId ? 'Nenhum pedido corresponde ao filtro.'
+        : comprador ? 'Nenhum pedido ainda. Seus pedidos aparecem aqui depois que você vence um leilão ou fecha uma negociação direta.'
+          : 'Nenhum pedido das suas ofertas nesta demonstração.'}</p></div>`;
+      return;
+    }
+    countEl.textContent = `Mostrando ${(page - 1) * SIZE + 1}–${(page - 1) * SIZE + items.length} de ${total} pedidos.`;
+    el.innerHTML = tableWrap('Tabela de pedidos', `<table><caption class="sr-only">Pedidos (página ${page} de ${pages})</caption>
+      <thead><tr><th scope="col">Pedido</th><th scope="col">Status</th>${comprador ? '' : '<th scope="col">Comprador</th>'}<th scope="col" class="num">Valor total</th><th scope="col">Criado em</th><th scope="col">Negociação</th></tr></thead>
+      <tbody>${items.map((p) => `<tr><th scope="row"><a href="/pedidos/${esc(p.pedidoId)}" data-link>Pedido ${esc(curto(p.pedidoId))}</a></th>
+        <td>${pedTag(p.status)}${comprador && p.status === 'VENDA_CONCLUIDA' ? ' <span class="small">Informe o destino</span>' : ''}</td>
+        ${comprador ? '' : `<td>${p.compradorId ? idCurto(p.compradorId, 'comprador') : '<span class="muted">Sem comprador (temporário)</span>'}</td>`}
+        <td class="num">${reais(p.valorTotal)}</td><td>${L.formatDateTime(p.criadoEm)}</td>
+        <td><a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link aria-label="Ver pedidos da negociação ${esc(p.negociacaoId)}">…${esc(curto(p.negociacaoId))}</a></td></tr>`).join('')}</tbody></table>`);
+    pagEl.innerHTML = pages > 1 ? `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${page > 1 ? '' : 'disabled'}>Anterior</button>
+      <span>Página ${page} de ${pages}</span><button type="button" class="btn btn-secondary" data-page="next" ${page < pages ? '' : 'disabled'}>Próxima</button></div>` : '';
+    $$('[data-page]', pagEl).forEach((b) => b.addEventListener('click', () => { ui.page += b.dataset.page === 'next' ? 1 : -1; load(); }));
+  }
+
+  $('#ped-st', main).addEventListener('change', (e) => { ui.status = e.target.value; ui.page = 1; load(); });
+  load();
+}
+
+export function pedidoDetalhe(main, ctx) {
+  const [pedidoId] = ctx.params;
+  main.innerHTML = '<div id="ped-det"></div>';
+  const root = $('#ped-det', main);
+  let form = null;
+  ctx.setGuard({ isDirty: () => !!form && [...form.elements].some((el) => el.name && el.value), message: 'O destino digitado ainda não foi enviado.' });
+
+  function load() {
+    form = null;
+    apiBlock(root, 'pedido', async () => {
+      const [det, hist] = await Promise.all([
+        pedidosApi('GET', `/api/v1/pedidos/${pedidoId}`),
+        // shortcut: uma página de até 100 versões; paginar o histórico se algum pedido passar disso.
+        pedidosApi('GET', `/api/v1/pedidos/${pedidoId}/historico?size=100`),
+      ]);
+      return det.status >= 400 ? det : hist.status >= 400 ? hist : { status: 200, body: { p: det.body, hist: hist.body.items } };
+    }, render);
+  }
+
+  function render(el, { p, hist }) {
+    const podeDestino = state.perfil === 'comprador' && p.status === 'VENDA_CONCLUIDA';
+    const f = p.frete;
+    const un = esc(UNIDADE[p.unidade] || p.unidade);
+    el.innerHTML = `
+      <div class="page-head"><div><h1 id="page-title" tabindex="-1">Pedido ${esc(curto(p.pedidoId))} <span class="status-pill">${pedTag(p.status)}</span></h1>
+        <p class="lead">${esc(p.produtoNome)} · ${qtd(p)} · ${p.tipoNegociacao === 'LEILAO' ? 'Leilão' : 'Venda direta'}</p></div>
+        <div class="head-actions"><a class="btn btn-secondary" href="/pedidos" data-link>Voltar aos pedidos</a></div></div>
+      ${podeDestino ? `<section class="card" aria-labelledby="dest-t"><h2 id="dest-t">Informe o destino da entrega</h2>
+        <p>Você venceu esta negociação. A logística só cota o frete depois que você informa para onde entregar. Depois de enviado, o destino não pode ser alterado.</p>
+        <form id="dest-form" novalidate><div class="form-summary" role="alert" hidden></div>
+          ${field({ name: 'cidade', label: 'Cidade', attrs: 'autocomplete="address-level2" maxlength="255"' })}
+          ${field({ name: 'uf', label: 'UF', options: [['', 'Selecione'], ...UFS.map((u) => [u, u])] })}
+          ${field({ name: 'dataEntregaDesejada', label: 'Data de entrega desejada', type: 'date', required: false, hint: 'Opcional. Não pode ser anterior a hoje.', attrs: `min="${hojePedidos()}"` })}
+          <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
+          <div class="row-actions"><button type="submit" class="btn btn-primary">Enviar destino</button></div>
+        </form></section>` : ''}
+      ${p.status === 'CANCELADO' ? `<div class="card state state-info"><p><strong>Pedido cancelado:</strong> ${esc(MOTIVO[p.motivoCancelamento] || p.motivoCancelamento || 'motivo não informado')}.</p></div>` : ''}
+      ${p.status === 'CRIADO' ? '<div class="card state state-info"><p>Pedido temporário: reserva a oferta enquanto a negociação está aberta. Só vira venda no fechamento.</p></div>' : ''}
+      <div class="grid-main-aside">
+        <div class="stack">
+          <section class="card" aria-labelledby="val-t"><h2 id="val-t">Produto e valores</h2><dl class="summary money">
+            <div><dt>Produto</dt><dd>${esc(p.produtoNome)}</dd></div>
+            <div><dt>Quantidade</dt><dd>${qtd(p)}</dd></div>
+            <div><dt>Valor unitário</dt><dd>${reais(p.valorUnitario)} / ${un}</dd></div>
+            <div><dt>Peso</dt><dd>${L.formatInt(p.pesoKg)} kg</dd></div>
+            <div class="total"><dt>Valor total</dt><dd>${reais(p.valorTotal)}</dd></div></dl>
+            <p class="muted small">Frete cobrado à parte, conforme a cotação selecionada.</p></section>
+          <section class="card" aria-labelledby="hist-t"><h2 id="hist-t">Histórico do pedido</h2>
+            <ol class="history">${hist.map((h) => `<li><time datetime="${esc(h.ocorridoEm)}">${L.formatDateTime(h.ocorridoEm)}</time> ${pedTag(h.status)}
+              <span>${esc(ORIGEM_HIST[h.origem] || h.origem)}${h.motivo ? ` — ${esc(MOTIVO[h.motivo] || h.motivo)}` : ''}</span>
+              <span class="muted small">Reserva ${esc((RESERVA[h.reservaSituacao] || h.reservaSituacao).toLowerCase())} · versão ${h.versao}</span></li>`).join('')}</ol>
+            <p class="muted small">Do mais antigo ao mais recente, em America/Sao_Paulo (-03:00).</p></section>
+        </div>
+        <aside class="stack">
+          <section class="card" aria-labelledby="sit-t"><h2 id="sit-t">Situação</h2><dl class="summary">
+            <div><dt>Status</dt><dd>${pedTag(p.status)}</dd></div>
+            <div><dt>Reserva de estoque</dt><dd>${esc(RESERVA[p.reservaSituacao] || p.reservaSituacao)}</dd></div>
+            ${p.motivoCancelamento ? `<div><dt>Motivo do cancelamento</dt><dd>${esc(MOTIVO[p.motivoCancelamento] || p.motivoCancelamento)}</dd></div>` : ''}
+            <div><dt>Criado em</dt><dd>${L.formatDateTime(p.criadoEm)}</dd></div>
+            <div><dt>Venda concluída em</dt><dd>${p.vendidoEm ? L.formatDateTime(p.vendidoEm) : '<span class="ni">—</span>'}</dd></div>
+            <div><dt>Atualizado em</dt><dd>${L.formatDateTime(p.atualizadoEm)}</dd></div></dl></section>
+          <section class="card" aria-labelledby="ent-t"><h2 id="ent-t">Entrega e frete</h2><dl class="summary">
+            <div><dt>Origem</dt><dd>${local(p.origem)}</dd></div>
+            <div><dt>Destino</dt><dd>${local(p.destino)}</dd></div>
+            <div><dt>Data desejada</dt><dd>${p.dataEntregaDesejada ? L.formatDate(p.dataEntregaDesejada) : '<span class="ni">Não informada</span>'}</dd></div>
+            <div><dt>Frete</dt><dd>${f ? `${reais(f.preco)} · ${f.prazoDias} ${f.prazoDias === 1 ? 'dia' : 'dias'}` : '<span class="ni">Ainda não selecionado</span>'}</dd></div>
+            ${f ? `<div><dt>Transportadora</dt><dd>${idCurto(f.transportadoraId, 'transportadora')}</dd></div>
+              <div><dt>Previsão de entrega</dt><dd>${f.dataEntregaPrevista ? L.formatDate(f.dataEntregaPrevista) : '<span class="ni">Sem previsão</span>'}</dd></div>` : ''}
+            <div><dt>Entregue em</dt><dd>${p.entregueEm ? L.formatDateTime(p.entregueEm) : '<span class="ni">—</span>'}</dd></div></dl>
+            ${p.ocorrenciaFrete ? `<p class="note"><strong>Frete indisponível</strong> em ${L.formatDateTime(p.ocorrenciaFrete.ocorridoEm)}: ${esc(OCORRENCIA[p.ocorrenciaFrete.motivo] || p.ocorrenciaFrete.motivo)}. A logística reabre a cotação.</p>` : ''}</section>
+          <section class="card" aria-labelledby="env-t"><h2 id="env-t">Empresas e negociação</h2><dl class="summary">
+            <div><dt>Comprador</dt><dd>${p.compradorId ? idCurto(p.compradorId, 'comprador') : '<span class="ni">Sem comprador (temporário)</span>'}</dd></div>
+            <div><dt>Fornecedor</dt><dd>${idCurto(p.fornecedorId, 'fornecedor')}</dd></div>
+            <div><dt>Negociação</dt><dd><a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link>…${esc(curto(p.negociacaoId))}</a></dd></div></dl>
+            <p class="muted small">A API de pedidos devolve só os identificadores das empresas; os nomes dependem de outro serviço.</p></section>
+        </aside>
+      </div>`;
+    if (podeDestino) bindDestino($('#dest-form', el));
+  }
+
+  function bindDestino(f) {
+    form = f;
+    let chave = null; // mesma Idempotency-Key enquanto o corpo não muda: reenviar após falha não duplica.
+    f.addEventListener('input', () => { chave = null; });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('button.btn-primary[type=submit]', f);
+      if (btn.dataset.busy === '1') return;
+      const v = formValues(f);
+      const corpo = { cidade: v.cidade.trim(), uf: v.uf, ...(v.dataEntregaDesejada ? { dataEntregaDesejada: v.dataEntregaDesejada } : {}) };
+      const erros = validarDestino(corpo, hojePedidos());
+      showErrors(f, erros, $('.form-summary', f));
+      const sendErr = $('.send-error', f);
+      sendErr.hidden = true;
+      if (Object.keys(erros).length) return;
+      btn.dataset.busy = '1';
+      btn.setAttribute('aria-disabled', 'true');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Enviando…';
+      chave = chave || globalThis.crypto.randomUUID();
+      const res = await pedidosApi('PUT', `/api/v1/pedidos/${pedidoId}/destino`, { body: corpo, headers: { 'Idempotency-Key': chave } });
+      btn.dataset.busy = '0';
+      btn.removeAttribute('aria-disabled');
+      btn.innerHTML = original;
+      if (!f.isConnected) return;
+      if (res.status === 200) {
+        toast(`Destino ${corpo.cidade}-${corpo.uf} enviado. O pedido agora aguarda a cotação de frete.`);
+        load();
+        return;
+      }
+      sendErr.innerHTML = problemaHtml(res, false) + (res.status === 409
+        ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-reload>Recarregar pedido</button></div>'
+        : '<div class="row-actions"><button type="submit" class="btn btn-secondary">Tentar novamente</button></div>');
+      sendErr.hidden = false;
+      $('[data-reload]', sendErr)?.addEventListener('click', load);
+      sendErr.focus();
+    });
+  }
+
+  load();
+}
+
+export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, pedidos, pedidoDetalhe };
 export { outOfScope };

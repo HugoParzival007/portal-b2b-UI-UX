@@ -32,9 +32,20 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Fornecimentos | `/fornecimentos` | Fornecedor |
 | Nova demanda | `/demandas/nova` | Comprador |
 | Negociação | `/negociacoes/NG-2048` | Comprador |
-| Pedido | `/pedidos/PD-4578` | Comprador |
+| Pedido (histórico PED-A, fora do menu) | `/pedidos/PD-4578` | Comprador |
+| Pedidos (issue #1) | `/pedidos` | Comprador ou Fornecedor |
+| Detalhe do pedido, destino e histórico (issue #1) | `/pedidos/{pedidoId}` | Comprador ou Fornecedor |
 | Solicitações de frete | `/fretes/solicitacoes` | Transportadora |
 | Rastreamento | `/fretes/entregas/FR-1084` | Comprador |
+
+### Pedidos (issue #1, ESP-PED-001 v2.2)
+
+As telas de pedidos chamam `public/js/pedidos.js`, um **mock em memória** do `pedidos-service`. Ele segue o contrato das API-04 a API-07: formato JSON, paginação, visibilidade (RN-16, RN-17), destino (RN-14, RN-15), `Idempotency-Key` (RN-24) e erros `problem+json` do §10. O perfil demo vira um token fictício (`BUYER`, `SUPPLIER` ou `CARRIER`). No painel demo, “Sessão inválida” simula `401`, e “Empresa não selecionada” simula `403 CONTEXTO_NAO_SELECIONADO`. Para integrar, troque `request()` por `fetch` ao gateway, mantendo o retorno `{ status, body }`.
+
+Pendências com o grupo de Pedidos:
+- Endereço do gateway, CORS e emissão do token.
+- A API devolve só IDs de empresas, sem nomes.
+- A lista (API-04) não traz `produtoNome`.
 
 `/` vai à tela inicial do perfil atual. Rota desconhecida: servidor responde 404 e o app mostra página local de erro com retorno ao dashboard.
 
