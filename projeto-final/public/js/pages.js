@@ -1235,8 +1235,16 @@ async function apiBlock(el, label, call, render, token = state.renderToken) {
   render(el, res.body);
 }
 
+const LEAD_PEDIDOS = {
+  comprador: 'Pedidos das compras concluídas pela sua empresa. Um pedido aparece aqui depois que a negociação fecha com venda.',
+  fornecedor: 'Pedidos das suas ofertas, inclusive os temporários, criados na abertura de leilões e negociações diretas.',
+  admin: 'Pedidos da sua empresa como compradora e como fornecedora. Somente visualização: o destino é informado pelo comprador.',
+  suporte: 'Todos os pedidos da plataforma, para atendimento. Somente visualização.',
+};
+
 export function pedidos(main) {
   const comprador = state.perfil === 'comprador';
+  const verFornecedor = state.perfil === 'admin' || state.perfil === 'suporte';
   const negociacaoId = new URLSearchParams(location.search).get('negociacaoId');
   const ui = { status: '', page: 1 };
   const SIZE = 5;
@@ -1279,16 +1287,9 @@ export function pedidos(main) {
       <tbody>${items.map((p) => `<tr><th scope="row"><a href="/pedidos/${esc(p.pedidoId)}" data-link>Pedido ${esc(curto(p.pedidoId))}</a></th>
         <td>${pedTag(p.status)}${comprador && p.status === 'VENDA_CONCLUIDA' ? ' <span class="small">Informe o destino</span>' : ''}</td>
         ${comprador ? '' : `<td>${p.compradorId ? idCurto(p.compradorId, 'comprador') : '<span class="muted">Sem comprador (temporário)</span>'}</td>`}
-const LEAD_PEDIDOS = {
-  comprador: 'Pedidos das compras concluídas pela sua empresa. Um pedido aparece aqui depois que a negociação fecha com venda.',
-  fornecedor: 'Pedidos das suas ofertas, inclusive os temporários, criados na abertura de leilões e negociações diretas.',
-  admin: 'Pedidos da sua empresa como compradora e como fornecedora. Somente visualização: o destino é informado pelo comprador.',
-  suporte: 'Todos os pedidos da plataforma, para atendimento. Somente visualização.',
-};
-
+        ${verFornecedor ? `<td>${idCurto(p.fornecedorId, 'fornecedor')}</td>` : ''}
         <td class="num">${reais(p.valorTotal)}</td><td>${L.formatDateTime(p.criadoEm)}</td>
         <td><a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link aria-label="Ver pedidos da negociação ${esc(p.negociacaoId)}">…${esc(curto(p.negociacaoId))}</a></td></tr>`).join('')}</tbody></table>`);
-  const verFornecedor = state.perfil === 'admin' || state.perfil === 'suporte';
     pagEl.innerHTML = pages > 1 ? `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${page > 1 ? '' : 'disabled'}>Anterior</button>
       <span>Página ${page} de ${pages}</span><button type="button" class="btn btn-secondary" data-page="next" ${page < pages ? '' : 'disabled'}>Próxima</button></div>` : '';
     $$('[data-page]', pagEl).forEach((b) => b.addEventListener('click', () => { ui.page += b.dataset.page === 'next' ? 1 : -1; load(); }));
@@ -1325,6 +1326,7 @@ export function pedidoDetalhe(main, ctx) {
       <div class="page-head"><div><h1 id="page-title" tabindex="-1">Pedido ${esc(curto(p.pedidoId))} <span class="status-pill">${pedTag(p.status)}</span></h1>
         <p class="lead">${esc(p.produtoNome)} · ${qtd(p)} · ${p.tipoNegociacao === 'LEILAO' ? 'Leilão' : 'Venda direta'}</p></div>
         <div class="head-actions"><a class="btn btn-secondary" href="/pedidos" data-link>Voltar aos pedidos</a></div></div>
+      ${(state.perfil === 'admin' || state.perfil === 'suporte') && p.status === 'VENDA_CONCLUIDA' ? '<div class="card state state-info"><p>Aguardando o comprador informar o destino. Este perfil é somente de visualização.</p></div>' : ''}
       ${podeDestino ? `<section class="card" aria-labelledby="dest-t"><h2 id="dest-t">Informe o destino da entrega</h2>
         <p>Você venceu esta negociação. A logística só cota o frete depois que você informa para onde entregar. Depois de enviado, o destino não pode ser alterado.</p>
         <form id="dest-form" novalidate><div class="form-summary" role="alert" hidden></div>
@@ -1333,7 +1335,6 @@ export function pedidoDetalhe(main, ctx) {
           ${field({ name: 'dataEntregaDesejada', label: 'Data de entrega desejada', type: 'date', required: false, hint: 'Opcional. Não pode ser anterior a hoje.', attrs: `min="${hojePedidos()}"` })}
           <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
           <div class="row-actions"><button type="submit" class="btn btn-primary">Enviar destino</button></div>
-        ${verFornecedor ? `<td>${idCurto(p.fornecedorId, 'fornecedor')}</td>` : ''}
         </form></section>` : ''}
       ${p.status === 'CANCELADO' ? `<div class="card state state-error"><p><strong>Pedido cancelado:</strong> ${esc(MOTIVO[p.motivoCancelamento] || p.motivoCancelamento || 'motivo não informado')}.</p></div>` : ''}
       ${p.status === 'CRIADO' ? '<div class="card state state-info"><p>Pedido temporário: reserva a oferta enquanto a negociação está aberta. Só vira venda no fechamento.</p></div>' : ''}
@@ -1372,7 +1373,6 @@ export function pedidoDetalhe(main, ctx) {
             ${p.ocorrenciaFrete ? `<p class="note"><strong>Frete indisponível</strong> em ${L.formatDateTime(p.ocorrenciaFrete.ocorridoEm)}: ${esc(OCORRENCIA[p.ocorrenciaFrete.motivo] || p.ocorrenciaFrete.motivo)}. A logística reabre a cotação.</p>` : ''}</section>
           <section class="card" aria-labelledby="env-t"><h2 id="env-t">Empresas e negociação</h2><dl class="summary">
             <div><dt>Comprador</dt><dd>${p.compradorId ? idCurto(p.compradorId, 'comprador') : `<span class="ni">${p.status === 'CANCELADO' ? 'Nenhum: a negociação fechou sem este pedido' : 'Sem comprador (temporário)'}</span>`}</dd></div>
-      ${(state.perfil === 'admin' || state.perfil === 'suporte') && p.status === 'VENDA_CONCLUIDA' ? '<div class="card state state-info"><p>Aguardando o comprador informar o destino. Este perfil é somente de visualização.</p></div>' : ''}
             <div><dt>Fornecedor</dt><dd>${idCurto(p.fornecedorId, 'fornecedor')}</dd></div>
             <div><dt>Negociação</dt><dd><a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link>…${esc(curto(p.negociacaoId))}</a></dd></div></dl>
             <p class="muted small">A API de pedidos devolve só os identificadores das empresas; os nomes dependem de outro serviço.</p></section>
