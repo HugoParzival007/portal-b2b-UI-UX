@@ -64,14 +64,14 @@ const SOJA = { produtoId: uuid(35, 2), produtoNome: 'Soja em grão', unidade: 'T
 const LEITE = { produtoId: uuid(35, 3), produtoNome: 'Leite UHT integral', unidade: 'CX', tipoTransporte: 'REFRIGERADO', origem: { cidade: 'Uberlândia', uf: 'MG' }, fornecimentoId: uuid(34, 3) };
 
 // passos: [status, reservaSituacao, origem, ocorridoEm, motivo?] → versões 1..n do histórico.
-function montar(n, { produto, quantidade, valorUnitario, pesoKg, compradorId = COMPRADOR, negociacao = n, tipoNegociacao = 'LEILAO', extra = {} }, passos) {
+function montar(n, { produto, quantidade, valorUnitario, pesoKg, compradorId = COMPRADOR, fornecedorId = FORNECEDOR, negociacao = n, tipoNegociacao = 'LEILAO', extra = {} }, passos) {
   const historico = passos.map(([status, reservaSituacao, origem, ocorridoEm, motivo = null], i) => ({
     versao: i + 1, statusAnterior: i ? passos[i - 1][0] : null, status, reservaSituacao, origem, motivo, ocorridoEm,
   }));
   const ultimo = historico[historico.length - 1];
   const venda = historico.find((h) => h.status === 'VENDA_CONCLUIDA');
   const pedido = {
-    pedidoId: uuid(32, n), negociacaoId: uuid(31, negociacao), tipoNegociacao, compradorId, fornecedorId: FORNECEDOR,
+    pedidoId: uuid(32, n), negociacaoId: uuid(31, negociacao), tipoNegociacao, compradorId, fornecedorId,
     ...produto, quantidade, valorUnitario, valorTotal: Math.round(quantidade * valorUnitario * 100) / 100, pesoKg,
     destino: null, dataEntregaDesejada: null, status: ultimo.status, reservaSituacao: ultimo.reservaSituacao,
     motivoCancelamento: ultimo.status === 'CANCELADO' ? ultimo.motivo : null, frete: null, ocorrenciaFrete: null,
@@ -105,6 +105,8 @@ export function massaPedidos() {
       [['CRIADO', 'PENDENTE', 'pedido_temporario_solicitado', '2026-11-18T12:00:00.000Z'], ['CRIADO', 'CONFIRMADA', 'estoque_atualizado', '2026-11-18T12:00:05.000Z'], ['CANCELADO', 'ENCERRADA', 'negociacao_fechada', '2026-11-19T12:00:00.000Z', 'NEGOCIACAO_SEM_VENDA']]),
     // Vendido a outra empresa: o fornecedor vê, o comprador demo não.
     montar(7, { produto: MILHO, quantidade: 3, valorUnitario: 131, pesoKg: 3000, compradorId: OUTRO_COMPRADOR, negociacao: 1 }, vendido('20')),
+    // A empresa do comprador demo também vende: só o administrador dela (TENANT_ADMIN) e o suporte veem.
+    montar(8, { produto: LEITE, quantidade: 120, valorUnitario: 41.5, pesoKg: 1440, compradorId: OUTRO_COMPRADOR, fornecedorId: COMPRADOR, negociacao: 10 }, vendido('19')),
   ];
 }
 
@@ -114,6 +116,8 @@ const TOKENS = {
   'demo-fornecedor': { sub: 'u-fornecedor', tenant: FORNECEDOR, scope: 'SUPPLIER' },
   'demo-transportadora': { sub: 'u-transportadora', tenant: 'c1000000-0000-4000-8000-000000000001', scope: 'CARRIER' },
   'demo-sem-contexto': { sub: 'u-comprador', tenant: null, scope: null },
+  'demo-admin': { sub: 'u-admin', tenant: COMPRADOR, scope: 'TENANT_ADMIN' }, // vê os dois lados da empresa
+  'demo-suporte': { sub: 'u-suporte', platform: true }, // PLATFORM_ADMIN: vê tudo, só leitura
 };
 
 const iso = (ms) => new Date(ms).toISOString();
@@ -141,7 +145,7 @@ export function createPedidosApi({ now = () => Date.parse(AGORA_REF), falha = ()
     const ctx = TOKENS[(headers.Authorization || '').replace(/^Bearer\s+/i, '')];
     if (!ctx) return erro('TOKEN_INVALIDO');
     if (falha(method)) return erro('DEPENDENCIA_INDISPONIVEL');
-    if (!ctx.tenant || !ctx.scope) return erro('CONTEXTO_NAO_SELECIONADO');
+    if (!ctx.platform && (!ctx.tenant || !ctx.scope)) return erro('CONTEXTO_NAO_SELECIONADO');
     if (ctx.scope === 'CARRIER') return erro('ACESSO_NEGADO');
 
     const m = instance.match(/^\/api\/v1\/pedidos(?:\/([^/]+)(\/historico|\/destino)?)?$/);
@@ -168,7 +172,9 @@ export function createPedidosApi({ now = () => Date.parse(AGORA_REF), falha = ()
     if (q.negociacaoId !== undefined && (q.negociacaoId.length < 1 || q.negociacaoId.length > 64)) return erro('VALIDACAO_INVALIDA');
 
     // RN-17: visibilidade antes da paginação.
-    const visivel = (p) => (ctx.scope === 'BUYER' ? p.compradorId === ctx.tenant : p.fornecedorId === ctx.tenant);
+    const visivel = (p) => ctx.platform
+      || (ctx.scope !== 'SUPPLIER' && p.compradorId === ctx.tenant)
+      || (ctx.scope !== 'BUYER' && p.fornecedorId === ctx.tenant);
     const pagina = (lista) => ({ items: lista.slice((page - 1) * size, page * size), page, size, total: lista.length });
 
     if (rota === 'lista') {

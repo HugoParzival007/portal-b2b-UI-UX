@@ -1195,11 +1195,9 @@ export function pedidos(main) {
   const ui = { status: '', page: 1 };
   const SIZE = 5;
   main.innerHTML = `
-    ${head('Pedidos', comprador
-      ? 'Pedidos das compras concluídas pela sua empresa. Um pedido aparece aqui depois que a negociação fecha com venda.'
-      : 'Pedidos das suas ofertas, inclusive os temporários, criados na abertura de leilões e negociações diretas.')}
+    ${head('Pedidos', LEAD_PEDIDOS[state.perfil])}
     <section class="card" aria-labelledby="ped-list-t">
-      <h2 id="ped-list-t">${comprador ? 'Meus pedidos' : 'Pedidos das minhas ofertas'}</h2>
+      <h2 id="ped-list-t">${{ comprador: 'Meus pedidos', fornecedor: 'Pedidos das minhas ofertas', admin: 'Pedidos da empresa', suporte: 'Pedidos da plataforma' }[state.perfil]}</h2>
       <form class="filters" id="ped-filters" role="search" aria-label="Filtros da lista de pedidos">
         <div class="field"><label for="ped-st">Status</label><select id="ped-st" name="status"><option value="">Todos os status</option>${STATUS.map((s) => `<option value="${s}">${esc(STATUS_PED[s][0])}</option>`).join('')}</select></div>
         ${negociacaoId ? `<div class="field field-btn"><p class="note">Filtrado pela negociação <code>…${esc(curto(negociacaoId))}</code> <a href="/pedidos" data-link>Remover filtro</a></p></div>` : ''}
@@ -1231,12 +1229,20 @@ export function pedidos(main) {
     }
     countEl.textContent = `Mostrando ${(page - 1) * SIZE + 1}–${(page - 1) * SIZE + items.length} de ${total} pedidos.`;
     el.innerHTML = tableWrap('Tabela de pedidos', `<table><caption class="sr-only">Pedidos (página ${page} de ${pages})</caption>
-      <thead><tr><th scope="col">Pedido</th><th scope="col">Status</th>${comprador ? '' : '<th scope="col">Comprador</th>'}<th scope="col" class="num">Valor total</th><th scope="col">Criado em</th><th scope="col">Negociação</th></tr></thead>
+      <thead><tr><th scope="col">Pedido</th><th scope="col">Status</th>${comprador ? '' : '<th scope="col">Comprador</th>'}${verFornecedor ? '<th scope="col">Fornecedor</th>' : ''}<th scope="col" class="num">Valor total</th><th scope="col">Criado em</th><th scope="col">Negociação</th></tr></thead>
       <tbody>${items.map((p) => `<tr><th scope="row"><a href="/pedidos/${esc(p.pedidoId)}" data-link>Pedido ${esc(curto(p.pedidoId))}</a></th>
         <td>${pedTag(p.status)}${comprador && p.status === 'VENDA_CONCLUIDA' ? ' <span class="small">Informe o destino</span>' : ''}</td>
         ${comprador ? '' : `<td>${p.compradorId ? idCurto(p.compradorId, 'comprador') : '<span class="muted">Sem comprador (temporário)</span>'}</td>`}
+const LEAD_PEDIDOS = {
+  comprador: 'Pedidos das compras concluídas pela sua empresa. Um pedido aparece aqui depois que a negociação fecha com venda.',
+  fornecedor: 'Pedidos das suas ofertas, inclusive os temporários, criados na abertura de leilões e negociações diretas.',
+  admin: 'Pedidos da sua empresa como compradora e como fornecedora. Somente visualização: o destino é informado pelo comprador.',
+  suporte: 'Todos os pedidos da plataforma, para atendimento. Somente visualização.',
+};
+
         <td class="num">${reais(p.valorTotal)}</td><td>${L.formatDateTime(p.criadoEm)}</td>
         <td><a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link aria-label="Ver pedidos da negociação ${esc(p.negociacaoId)}">…${esc(curto(p.negociacaoId))}</a></td></tr>`).join('')}</tbody></table>`);
+  const verFornecedor = state.perfil === 'admin' || state.perfil === 'suporte';
     pagEl.innerHTML = pages > 1 ? `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${page > 1 ? '' : 'disabled'}>Anterior</button>
       <span>Página ${page} de ${pages}</span><button type="button" class="btn btn-secondary" data-page="next" ${page < pages ? '' : 'disabled'}>Próxima</button></div>` : '';
     $$('[data-page]', pagEl).forEach((b) => b.addEventListener('click', () => { ui.page += b.dataset.page === 'next' ? 1 : -1; load(); }));
@@ -1281,6 +1287,7 @@ export function pedidoDetalhe(main, ctx) {
           ${field({ name: 'dataEntregaDesejada', label: 'Data de entrega desejada', type: 'date', required: false, hint: 'Opcional. Não pode ser anterior a hoje.', attrs: `min="${hojePedidos()}"` })}
           <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
           <div class="row-actions"><button type="submit" class="btn btn-primary">Enviar destino</button></div>
+        ${verFornecedor ? `<td>${idCurto(p.fornecedorId, 'fornecedor')}</td>` : ''}
         </form></section>` : ''}
       ${p.status === 'CANCELADO' ? `<div class="card state state-error"><p><strong>Pedido cancelado:</strong> ${esc(MOTIVO[p.motivoCancelamento] || p.motivoCancelamento || 'motivo não informado')}.</p></div>` : ''}
       ${p.status === 'CRIADO' ? '<div class="card state state-info"><p>Pedido temporário: reserva a oferta enquanto a negociação está aberta. Só vira venda no fechamento.</p></div>' : ''}
@@ -1319,6 +1326,7 @@ export function pedidoDetalhe(main, ctx) {
             ${p.ocorrenciaFrete ? `<p class="note"><strong>Frete indisponível</strong> em ${L.formatDateTime(p.ocorrenciaFrete.ocorridoEm)}: ${esc(OCORRENCIA[p.ocorrenciaFrete.motivo] || p.ocorrenciaFrete.motivo)}. A logística reabre a cotação.</p>` : ''}</section>
           <section class="card" aria-labelledby="env-t"><h2 id="env-t">Empresas e negociação</h2><dl class="summary">
             <div><dt>Comprador</dt><dd>${p.compradorId ? idCurto(p.compradorId, 'comprador') : `<span class="ni">${p.status === 'CANCELADO' ? 'Nenhum: a negociação fechou sem este pedido' : 'Sem comprador (temporário)'}</span>`}</dd></div>
+      ${(state.perfil === 'admin' || state.perfil === 'suporte') && p.status === 'VENDA_CONCLUIDA' ? '<div class="card state state-info"><p>Aguardando o comprador informar o destino. Este perfil é somente de visualização.</p></div>' : ''}
             <div><dt>Fornecedor</dt><dd>${idCurto(p.fornecedorId, 'fornecedor')}</dd></div>
             <div><dt>Negociação</dt><dd><a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link>…${esc(curto(p.negociacaoId))}</a></dd></div></dl>
             <p class="muted small">A API de pedidos devolve só os identificadores das empresas; os nomes dependem de outro serviço.</p></section>

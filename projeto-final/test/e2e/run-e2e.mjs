@@ -786,6 +786,12 @@ await scenario('PED-ISSUE-1', async () => {
   await P.waitFor('!!document.querySelector(".timeline-h")');
   const etapas = await P.eval('[...document.querySelectorAll(".timeline-h li")].map((li) => li.className).join(",")');
   check('PED-ISSUE-2', 'cancelado: etapa interrompida marcada e seguintes "não ocorreu"', etapas === 'is-done,is-done,is-canceled,is-planned,is-planned,is-planned' && /Não ocorreu/.test(await P.text('.timeline-h')), etapas);
+  await open('/pedidos', 'admin');
+  await P.waitFor('document.querySelector("#ped-count")?.innerText.includes("de 5")');
+  check('PED-ISSUE-2', 'administrador da empresa vê compras e vendas (5) com coluna Fornecedor', /Fornecedor/.test(await P.text('#ped-table thead')));
+  await open('/pedidos/32000000-0000-4000-8000-000000000007', 'suporte');
+  await P.waitFor('!!document.querySelector(".timeline-h")');
+  check('PED-ISSUE-2', 'suporte abre qualquer pedido sem formulário de destino', !(await P.eval('!!document.querySelector("#dest-form")')) && /somente de visualização/.test(await P.text('main')));
   await open('/pedidos', 'transportadora');
   check('PED-ISSUE-1', 'transportadora não abre pedidos (troca de perfil)', /troca de perfil/.test(await P.text('h1')));
 });
