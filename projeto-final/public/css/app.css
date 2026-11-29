@@ -192,12 +192,13 @@ fieldset { border: 1px solid var(--border); border-radius: var(--r); padding: va
 .proposal-data .price { font-size: 17px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .action-stack { display: grid; gap: var(--s2); margin-top: var(--s3); }
 .plain { padding-left: 18px; margin: 0; } .plain li { margin-bottom: 4px; }
-.timeline-h { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); }
+.timeline-h { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: var(--s3); }
 .timeline-h li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; border-top: 4px solid var(--brand-strong); padding-top: var(--s2); }
 .timeline-h li.is-planned { border-top: 4px dashed #98A2B3; color: var(--text-2); }
 .timeline-h .dot, .timeline .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); font-weight: 700; flex: none; }
 .timeline-h li.is-current .dot { background: var(--surface); border: 3px solid var(--brand-strong); }
 .timeline-h li.is-planned .dot, .timeline li.is-planned .dot { background: var(--surface); border: 2px dashed #98A2B3; }
+.timeline-h li.is-canceled { border-top-color: var(--bad); } .timeline-h li.is-canceled .dot { background: var(--bad); color: #fff; }
 .history, .timeline { list-style: none; padding: 0; margin: 0; }
 .history li { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; padding: var(--s2) 0; border-bottom: 1px solid var(--border); }
 .history time { font-variant-numeric: tabular-nums; min-width: 130px; }

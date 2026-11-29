@@ -752,7 +752,12 @@ await scenario('PED-ISSUE-1', async () => {
   await P.click('#dest-form button.btn-primary');
   await P.waitFor('!document.querySelector("#dest-form") && document.querySelector("h1")?.innerText.includes("Aguardando frete")');
   const t = await P.text('main');
-  check('PED-ISSUE-1', 'destino enviado: status Aguardando frete, destino e histórico versão 4', /Anápolis-GO/.test(t) && /Destino informado pelo comprador/.test(t) && /versão 4/.test(t), t.slice(0, 300));
+  const atual = await P.eval('document.querySelector(".timeline-h li.is-current strong")?.textContent');
+  check('PED-ISSUE-1', 'destino enviado: status Aguardando frete, destino no histórico e etapa atual Frete selecionado', /Anápolis-GO/.test(t) && /Destino informado pelo comprador/.test(t) && atual === 'Frete selecionado', `${atual} | ${t.slice(0, 300)}`);
+  await open('/pedidos/32000000-0000-4000-8000-000000000006', 'fornecedor');
+  await P.waitFor('!!document.querySelector(".timeline-h")');
+  const etapas = await P.eval('[...document.querySelectorAll(".timeline-h li")].map((li) => li.className).join(",")');
+  check('PED-ISSUE-2', 'cancelado: etapa interrompida marcada e seguintes "não ocorreu"', etapas === 'is-done,is-done,is-canceled,is-planned,is-planned,is-planned' && /Não ocorreu/.test(await P.text('.timeline-h')), etapas);
   await open('/pedidos', 'transportadora');
   check('PED-ISSUE-1', 'transportadora não abre pedidos (troca de perfil)', /troca de perfil/.test(await P.text('h1')));
 });

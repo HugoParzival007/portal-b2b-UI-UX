@@ -1067,6 +1067,31 @@ const ORIGEM_HIST = {
   http_destino: 'Destino informado pelo comprador', frete_selecionado: 'Frete selecionado pela logística', entrega_concluida: 'Entrega concluída',
 };
 const UNIDADE = { KG: 'kg', TON: 't', UN: 'un', CX: 'cx', L: 'L' };
+// Etapas do pedido (issue #2, ponto 3): cada uma vem do primeiro registro do histórico que a cumpre.
+const ETAPAS = [
+  ['Pedido criado', (h) => h.versao === 1],
+  ['Estoque reservado', (h) => h.reservaSituacao === 'CONFIRMADA'],
+  ['Venda concluída', (h) => h.status === 'VENDA_CONCLUIDA'],
+  ['Destino informado', (h) => h.status === 'AGUARDANDO_FRETE'],
+  ['Frete selecionado', (h) => h.status === 'FRETE_SELECIONADO'],
+  ['Entregue', (h) => h.status === 'ENTREGUE'],
+];
+function etapasHtml(p, hist) {
+  let aberta = false; // primeira etapa não cumprida: atual ou interrompida
+  const itens = ETAPAS.map(([titulo, cumpre]) => {
+    const h = hist.find(cumpre);
+    if (h) return `<li class="is-done"><span class="dot" aria-hidden="true">✓</span><strong>${titulo}</strong><span class="small">${L.formatDateTime(h.ocorridoEm)}</span><span class="sr-only">Concluída.</span></li>`;
+    const primeira = !aberta;
+    aberta = true;
+    if (p.status === 'CANCELADO') {
+      return primeira ? `<li class="is-canceled"><span class="dot" aria-hidden="true">✕</span><strong>${titulo}</strong><span class="small">Interrompida: pedido cancelado</span></li>`
+        : `<li class="is-planned"><span class="dot" aria-hidden="true">–</span><strong>${titulo}</strong><span class="small">Não ocorreu</span></li>`;
+    }
+    return primeira ? `<li class="is-current"><span class="dot" aria-hidden="true">●</span><strong>${titulo}</strong><span class="small">Etapa atual</span></li>`
+      : `<li class="is-planned"><span class="dot" aria-hidden="true">○</span><strong>${titulo}</strong><span class="small">Pendente</span></li>`;
+  });
+  return `<section class="card" aria-labelledby="etp-t"><h2 id="etp-t">Etapas</h2><ol class="timeline-h" style="--cols: 6">${itens.join('')}</ol></section>`;
+}
 const pedTag = (s) => statusTag(...(STATUS_PED[s] || [s, 'neutral']));
 const curto = (id) => (id ? id.slice(-8) : ''); // final do UUID: distingue os IDs sequenciais do mock e os aleatórios
 const idCurto = (id, label) => `<span title="${esc(id)}">…${esc(curto(id))}</span><span class="sr-only"> (${esc(label)} ${esc(id)})</span>`;
@@ -1199,8 +1224,9 @@ export function pedidoDetalhe(main, ctx) {
           <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
           <div class="row-actions"><button type="submit" class="btn btn-primary">Enviar destino</button></div>
         </form></section>` : ''}
-      ${p.status === 'CANCELADO' ? `<div class="card state state-info"><p><strong>Pedido cancelado:</strong> ${esc(MOTIVO[p.motivoCancelamento] || p.motivoCancelamento || 'motivo não informado')}.</p></div>` : ''}
+      ${p.status === 'CANCELADO' ? `<div class="card state state-error"><p><strong>Pedido cancelado:</strong> ${esc(MOTIVO[p.motivoCancelamento] || p.motivoCancelamento || 'motivo não informado')}.</p></div>` : ''}
       ${p.status === 'CRIADO' ? '<div class="card state state-info"><p>Pedido temporário: reserva a oferta enquanto a negociação está aberta. Só vira venda no fechamento.</p></div>' : ''}
+      ${etapasHtml(p, hist)}
       <div class="grid-main-aside">
         <div class="stack">
           <section class="card" aria-labelledby="val-t"><h2 id="val-t">Produto e valores</h2><dl class="summary money">
@@ -1208,12 +1234,12 @@ export function pedidoDetalhe(main, ctx) {
             <div><dt>Quantidade</dt><dd>${qtd(p)}</dd></div>
             <div><dt>Valor unitário</dt><dd>${reais(p.valorUnitario)} / ${un}</dd></div>
             <div><dt>Peso</dt><dd>${L.formatInt(p.pesoKg)} kg</dd></div>
-            <div class="total"><dt>Valor total</dt><dd>${reais(p.valorTotal)}</dd></div></dl>
+            <div class="total"><dt>Valor total</dt><dd>${p.status === 'CANCELADO' ? `<s>${reais(p.valorTotal)}</s> <span class="ni">sem cobrança</span>` : reais(p.valorTotal)}</dd></div></dl>
             <p class="muted small">Frete cobrado à parte, conforme a cotação selecionada.</p></section>
           <section class="card" aria-labelledby="hist-t"><h2 id="hist-t">Histórico do pedido</h2>
             <ol class="history">${hist.map((h) => `<li><time datetime="${esc(h.ocorridoEm)}">${L.formatDateTime(h.ocorridoEm)}</time> ${pedTag(h.status)}
               <span>${esc(ORIGEM_HIST[h.origem] || h.origem)}${h.motivo ? ` — ${esc(MOTIVO[h.motivo] || h.motivo)}` : ''}</span>
-              <span class="muted small">Reserva ${esc((RESERVA[h.reservaSituacao] || h.reservaSituacao).toLowerCase())} · versão ${h.versao}</span></li>`).join('')}</ol>
+              <span class="muted small">Reserva ${esc((RESERVA[h.reservaSituacao] || h.reservaSituacao).toLowerCase())}</span></li>`).join('')}</ol>
             <p class="muted small">Do mais antigo ao mais recente, em America/Sao_Paulo (-03:00).</p></section>
         </div>
         <aside class="stack">
@@ -1234,7 +1260,7 @@ export function pedidoDetalhe(main, ctx) {
             <div><dt>Entregue em</dt><dd>${p.entregueEm ? L.formatDateTime(p.entregueEm) : '<span class="ni">—</span>'}</dd></div></dl>
             ${p.ocorrenciaFrete ? `<p class="note"><strong>Frete indisponível</strong> em ${L.formatDateTime(p.ocorrenciaFrete.ocorridoEm)}: ${esc(OCORRENCIA[p.ocorrenciaFrete.motivo] || p.ocorrenciaFrete.motivo)}. A logística reabre a cotação.</p>` : ''}</section>
           <section class="card" aria-labelledby="env-t"><h2 id="env-t">Empresas e negociação</h2><dl class="summary">
-            <div><dt>Comprador</dt><dd>${p.compradorId ? idCurto(p.compradorId, 'comprador') : '<span class="ni">Sem comprador (temporário)</span>'}</dd></div>
+            <div><dt>Comprador</dt><dd>${p.compradorId ? idCurto(p.compradorId, 'comprador') : `<span class="ni">${p.status === 'CANCELADO' ? 'Nenhum: a negociação fechou sem este pedido' : 'Sem comprador (temporário)'}</span>`}</dd></div>
             <div><dt>Fornecedor</dt><dd>${idCurto(p.fornecedorId, 'fornecedor')}</dd></div>
             <div><dt>Negociação</dt><dd><a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link>…${esc(curto(p.negociacaoId))}</a></dd></div></dl>
             <p class="muted small">A API de pedidos devolve só os identificadores das empresas; os nomes dependem de outro serviço.</p></section>
