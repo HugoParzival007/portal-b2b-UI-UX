@@ -2,10 +2,10 @@
 // compartilhadas pelo mock e pelo formulário de destino.
 // shortcut: mock na aba no lugar do gateway real; para integrar, trocar request() por fetch(BASE + url, {method, headers, body})
 // mantendo o mesmo retorno { status, body } quando houver gateway, CORS e token do Identity-Service.
-import { spDay } from './logic.js';
+import { spDay, UFS_IBGE as UFS } from './logic.js';
 
 export const STATUS = ['CRIADO', 'VENDA_CONCLUIDA', 'AGUARDANDO_FRETE', 'FRETE_SELECIONADO', 'ENTREGUE', 'CANCELADO'];
-export const UFS = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
+export { UFS };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHAVE = /^[A-Za-z0-9._-]{1,128}$/;
 

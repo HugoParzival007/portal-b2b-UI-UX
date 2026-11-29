@@ -38,6 +38,16 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Solicitações de frete | `/fretes/solicitacoes` | Transportadora |
 | Rastreamento | `/fretes/entregas/FR-1084` | Comprador |
 
+### Fornecimentos (ESP-FRN-001 e ESP-PRD-001, issue #22 do grupo de Fornecimento)
+
+As fixtures `PRD-A`, `FOR-A` e `FOR-PAG` seguem o formato das APIs. `PRD-A` imita o `GET /api/v1/produtos`. `FOR-A` e `FOR-PAG` imitam o `GET /api/v1/fornecimentos`. A tela segue o contrato destas formas:
+- O produto é escolhido na lista do catálogo. Categoria e unidade (`KG`, `TON`, `UN`, `CX`, `L`) vêm do produto.
+- A origem é enviada como `{"cidade", "uf"}`, e a UF é escolhida entre as 27 siglas do IBGE.
+- Quantidade e preço aceitam até 2 casas decimais e no máximo 9.999.999.999,99. O preço 0 é aceito.
+- O fornecimento não tem status. “Alterar” monta o corpo do `PATCH` (`preco`, `repor` ou `encerrar: true`). Encerrar zera o disponível e mantém a oferta na lista como “Zerada”.
+
+`L.validateFornecimento` e `L.validateAlteracao` (`public/js/logic.js`) devolvem o `corpo` exato do `POST` e do `PATCH`. A tela ainda grava só na aba. Para integrar, envie esse `corpo` com `fetch` e converta a resposta com `L.fornecimentoFromApi`. Os erros 401, 403 e 422 por campo ainda não têm tratamento próprio. A falha simulada de envio cobre o caso 503 (tentar de novo).
+
 ### Pedidos (issue #1, ESP-PED-001 v2.2)
 
 As telas de pedidos chamam `public/js/pedidos.js`, um **mock em memória** do `pedidos-service`. Ele segue o contrato das API-04 a API-07: formato JSON, paginação, visibilidade (RN-16, RN-17), destino (RN-14, RN-15), `Idempotency-Key` (RN-24) e erros `problem+json` do §10. O perfil demo vira um token fictício (`BUYER`, `SUPPLIER` ou `CARRIER`). No painel demo, “Sessão inválida” simula `401`, e “Empresa não selecionada” simula `403 CONTEXTO_NAO_SELECIONADO`. Para integrar, troque `request()` por `fetch` ao gateway, mantendo o retorno `{ status, body }`.

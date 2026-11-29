@@ -53,20 +53,42 @@ test('UX-DASH-06: atividades em ordem decrescente e tempo relativo pelo relógio
   assert.equal(d.atividade_pedido.fornecedor, fx['PED-A'].fornecedor);
 });
 
-test('UX-FOR-01: KPIs de FOR-A = 5 ativos, 6900 t, 2 em negociação, 3 abaixo de 500 t', () => {
-  const items = fx['FOR-A'].itens.map(L.fornecimentoFromFixture);
-  assert.deepEqual(L.fornecimentoKpis(items), { ativos: 5, estoqueMilesimos: 6900000, negociacao: 2, baixo: 3 });
-  const v = fx['FOR-VALIDO'];
-  const after = L.fornecimentoKpis([...items, { ...v, qtd_milesimos: v.qtd_milesimos }]);
-  assert.deepEqual(after, { ativos: 6, estoqueMilesimos: 6902000, negociacao: 2, baixo: 4 });
+const PRD = fx['PRD-A'].itens;
+const forA = () => fx['FOR-A'].itens.map((i) => L.fornecimentoFromApi(i, PRD));
+
+test('UX-FOR-01: KPIs de FOR-A = 7 com estoque, 6.600 t, 1 zerada (sem status, ESP-FRN-001)', () => {
+  const items = forA();
+  assert.deepEqual(L.fornecimentoKpis(items), { disponiveis: 7, zeradas: 1, estoqueMilesimos: 6600000 });
+  const r = L.validateFornecimento({ produto_id: 'PROD-01', quantidade: '2', preco: '150', cidade: 'Sorriso', uf: 'MT' }, PRD);
+  assert.deepEqual(r.corpo, fx['FOR-VALIDO']);
+  const novo = L.fornecimentoFromApi({ ...r.corpo, fornecimento_id: 'X', unidade: 'TON', atualizado_em: '2025-04-14T21:00:00Z' }, PRD);
+  assert.deepEqual(L.fornecimentoKpis([...items, novo]), { disponiveis: 8, zeradas: 1, estoqueMilesimos: 6602000 });
+  // UN, CX e L não entram no estoque em toneladas; KG converte.
+  assert.equal(L.fornecimentoKpis([{ unidade: 'L', qtd_milesimos: 5000 }, { unidade: 'KG', qtd_milesimos: 500000 }]).estoqueMilesimos, 500);
+});
+
+test('UX-FOR-02: fixtures no formato da API (produto do catálogo, origem {cidade, uf}, sem status)', () => {
+  const cats = Object.keys(L.CATEGORIA_LABEL);
+  for (const p of PRD) assert.ok(cats.includes(p.categoria) && Object.keys(L.UNIDADE_LABEL).includes(p.unidade), p.produto_id);
+  for (const f of [...fx['FOR-A'].itens, ...fx['FOR-PAG'].itens]) {
+    const p = PRD.find((x) => x.produto_id === f.produto_id);
+    assert.ok(p, f.fornecimento_id);
+    assert.equal(f.unidade, p.unidade);
+    assert.deepEqual(Object.keys(f.origem).sort(), ['cidade', 'uf']);
+    assert.ok(L.UFS_IBGE.includes(f.origem.uf));
+    assert.equal(f.status, undefined);
+  }
+  const it = forA()[0];
+  assert.deepEqual([it.produto, it.categoria, it.unidade, L.origemTexto(it.origem), it.qtd_milesimos, it.preco_centavos], ['Soja em grão', 'GRAOS', 'TON', 'Sorriso/MT', 2500000, 15200]);
 });
 
 test('UX-FOR-03: filtros combinados, sem acento/maiúsculas, vazio e limpar', () => {
-  const items = fx['FOR-A'].itens.map(L.fornecimentoFromFixture);
-  const r = L.filterFornecimentos(items, { q: 'soja', categoria: 'Grãos', status: 'Ativo' });
-  assert.deepEqual(r.map((i) => i.id), ['FOR-01']);
+  const items = forA();
+  assert.deepEqual(L.filterFornecimentos(items, { q: 'soja', categoria: 'GRAOS' }).map((i) => i.id), ['FOR-01']);
   assert.deepEqual(L.filterFornecimentos(items, { q: 'SÓJA' }).map((i) => i.id), ['FOR-01', 'FOR-04', 'FOR-07']);
   assert.deepEqual(L.filterFornecimentos(items, { q: 'oleo' }).map((i) => i.id), ['FOR-07']);
+  assert.deepEqual(L.filterFornecimentos(items, { q: 'graos' }).map((i) => i.id), ['FOR-01', 'FOR-02', 'FOR-06']);
+  assert.deepEqual(L.filterFornecimentos(items, { q: 'parana' }).map((i) => i.id), ['FOR-05']);
   assert.equal(L.filterFornecimentos(items, { q: 'inexistente-xyz' }).length, 0);
   assert.equal(L.filterFornecimentos(items, {}).length, 8);
 });
@@ -82,19 +104,43 @@ test('UX-FOR-08: paginação 10 por página (FOR-PAG e FOR-A)', () => {
   assert.deepEqual([a.start, a.end, a.total, a.hasNext], [1, 8, 8, false]);
 });
 
-test('UX-FOR-06: validações do fornecimento', () => {
-  const ok = { produto: 'Soja em grão', quantidade: '2', unidade: 't', preco: '150,00', origem: 'Sorriso-MT' };
-  const r = L.validateFornecimento(ok);
+test('UX-FOR-06: validações do fornecimento e corpo da API-04', () => {
+  const ok = { produto_id: 'PROD-01', quantidade: '2.500,5', preco: '150,00', cidade: ' Sorriso ', uf: 'MT' };
+  const r = L.validateFornecimento(ok, PRD);
   assert.equal(r.valid, true);
-  assert.equal(r.qtd_milesimos, 2000);
-  assert.equal(r.preco_centavos, 15000);
-  assert.ok(L.validateFornecimento({ ...ok, produto: '' }).errors.produto);
-  assert.ok(L.validateFornecimento({ ...ok, quantidade: '0' }).errors.quantidade);
-  assert.ok(L.validateFornecimento({ ...ok, quantidade: '-1' }).errors.quantidade);
-  assert.ok(L.validateFornecimento({ ...ok, quantidade: '1,2345' }).errors.quantidade);
-  assert.ok(L.validateFornecimento({ ...ok, preco: '1,234' }).errors.preco);
-  assert.ok(L.validateFornecimento({ ...ok, preco: 'abc' }).errors.preco);
-  assert.ok(L.validateFornecimento({ ...ok, origem: ' ' }).errors.origem);
+  assert.deepEqual(r.corpo, { produto_id: 'PROD-01', preco: 150, quantidade_disponivel: 2500.5, origem: { cidade: 'Sorriso', uf: 'MT' } });
+  const e = (over) => L.validateFornecimento({ ...ok, ...over }, PRD).errors;
+  assert.ok(e({ produto_id: '' }).produto_id);
+  assert.ok(e({ produto_id: 'PROD-X' }).produto_id); // evita 422 PRODUTO_INEXISTENTE
+  assert.ok(e({ quantidade: '0' }).quantidade);
+  assert.ok(e({ quantidade: '-1' }).quantidade);
+  assert.match(e({ quantidade: '1,234' }).quantidade, /2 casas/);
+  assert.ok(e({ quantidade: '10.000.000.000' }).quantidade);
+  assert.equal(e({ quantidade: '9.999.999.999,99' }).quantidade, undefined);
+  assert.equal(e({ preco: '0' }).preco, undefined); // RN-16: preço zero é permitido
+  assert.ok(e({ preco: '1,234' }).preco);
+  assert.ok(e({ preco: 'abc' }).preco);
+  assert.ok(e({ preco: '-0,01' }).preco);
+  assert.ok(e({ cidade: '   ' }).cidade);
+  assert.ok(e({ cidade: 'a'.repeat(256) }).cidade);
+  assert.ok(e({ uf: 'mt' }).uf);
+  assert.ok(e({ uf: 'XX' }).uf);
+});
+
+test('UX-FOR-09: alterar e encerrar seguem a API-07 (preco, repor, encerrar)', () => {
+  const it = forA()[0];
+  const v = (f) => L.validateAlteracao({ preco: '', repor: '', ...f }, it);
+  assert.deepEqual(v({ preco: '12', repor: '5' }).corpo, { preco: 12, repor: 5 });
+  assert.deepEqual(v({ preco: '0' }).corpo, { preco: 0 });
+  assert.ok(v({}).errors.preco); // corpo vazio não é aceito
+  assert.ok(v({ repor: '0' }).errors.repor);
+  assert.ok(v({ repor: '1,234' }).errors.repor);
+  assert.ok(v({ repor: '9.999.999.999' }).errors.repor); // passaria do máximo com os 2.500 atuais
+  const t = '2025-04-15T12:00:00Z';
+  const alt = L.aplicarAlteracao(it, { preco: 12, repor: 5.25 }, t);
+  assert.deepEqual([alt.preco_centavos, alt.qtd_milesimos, alt.atualizado_em], [1200, 2505250, t]);
+  const enc = L.aplicarAlteracao(it, { encerrar: true }, t);
+  assert.deepEqual([enc.qtd_milesimos, enc.preco_centavos, enc.id], [0, it.preco_centavos, it.id]);
 });
 
 test('UX-DEM-02/05: campos obrigatórios e limites de data', () => {
@@ -191,14 +237,14 @@ test('UX-RAS-08: ocorrência exige tipo e descrição 1..500', () => {
 
 test('UX-GLB-12: IDs únicos, referências existentes e cenários coerentes', () => {
   const ids = [
-    ...fx['FOR-A'].itens.map((i) => i.id), ...fx['FRT-A'].cargas.map((c) => c.id), ...fx['NEG-A'].propostas.map((p) => p.id),
+    ...fx['FOR-A'].itens.map((i) => i.fornecimento_id), ...fx['PRD-A'].itens.map((p) => p.produto_id), ...fx['FRT-A'].cargas.map((c) => c.id), ...fx['NEG-A'].propostas.map((p) => p.id),
     ...fx['DASH-A'].negociacoes.map((n) => n.id), ...fx['DASH-A'].atividades.map((a) => a.id), ...fx['DASH-A'].cotacoes.map((c) => c.id),
     ...fx['RAS-A'].eventos.map((e) => e.id), ...fx['RAS-A'].documentos.map((d) => d.id), fx['PED-A'].id, fx['RAS-A'].id,
   ];
   // NG-2048 aparece no dashboard como referência à negociação NEG-A (mesma entidade, não duplicata).
   assert.ok(fx['DASH-A'].negociacoes.some((n) => n.id === fx['NEG-A'].id));
   assert.equal(new Set(ids).size, ids.length);
-  assert.equal(new Set(fx['FOR-PAG'].itens.map((i) => i.id)).size, 12);
+  assert.equal(new Set(fx['FOR-PAG'].itens.map((i) => i.fornecimento_id)).size, 12);
   const routes = ['/negociacoes/NG-2048', '/pedidos/PD-4578'];
   for (const a of [...fx['DASH-A'].atividades, ...fx['DASH-A'].negociacoes]) if (a.rota) assert.ok(routes.includes(a.rota));
   const ng = fx['DASH-A'].negociacoes.find((n) => n.id === 'NG-2048');

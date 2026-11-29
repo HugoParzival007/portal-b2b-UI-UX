@@ -60,7 +60,9 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 export function buildData() {
   const f = state.fixtures;
   state.data = {
-    fornecimentos: f[state.forDataset].itens.map(L.fornecimentoFromFixture),
+    // Catálogo no formato do GET /api/v1/produtos; fornecimentos no formato da API-06 de Fornecimentos.
+    produtos: clone(f['PRD-A'].itens),
+    fornecimentos: f[state.forDataset].itens.map((i) => L.fornecimentoFromApi(i, f['PRD-A'].itens)),
     demandas: [],
     negociacao: { ...clone(f['NEG-A']), selecionado: null, contrapropostas: [] },
     cargas: clone(f['FRT-A'].cargas),

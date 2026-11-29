@@ -112,96 +112,200 @@
     ],
     "aviso": "Widgets são retratos ilustrativos independentes; abrir detalhe carrega o relógio do respectivo cenário."
   },
+  "PRD-A": {
+    "REFERENCE_DATE": "2025-04-14T18:00:00-03:00",
+    "itens": [
+      {
+        "produto_id": "PROD-01",
+        "nome": "Soja em grão",
+        "categoria": "GRAOS",
+        "unidade": "TON",
+        "tipo_transporte": "GRANEL",
+        "peso_unitario_kg": null
+      },
+      {
+        "produto_id": "PROD-02",
+        "nome": "Milho",
+        "categoria": "GRAOS",
+        "unidade": "TON",
+        "tipo_transporte": "GRANEL",
+        "peso_unitario_kg": null
+      },
+      {
+        "produto_id": "PROD-03",
+        "nome": "Fertilizante NPK",
+        "categoria": "INSUMOS",
+        "unidade": "TON",
+        "tipo_transporte": "CARGA_SECA",
+        "peso_unitario_kg": null
+      },
+      {
+        "produto_id": "PROD-04",
+        "nome": "Farelo de soja",
+        "categoria": "SUBPRODUTOS",
+        "unidade": "TON",
+        "tipo_transporte": "GRANEL",
+        "peso_unitario_kg": null
+      },
+      {
+        "produto_id": "PROD-05",
+        "nome": "Ureia",
+        "categoria": "INSUMOS",
+        "unidade": "TON",
+        "tipo_transporte": "CARGA_SECA",
+        "peso_unitario_kg": null
+      },
+      {
+        "produto_id": "PROD-06",
+        "nome": "Trigo",
+        "categoria": "GRAOS",
+        "unidade": "TON",
+        "tipo_transporte": "GRANEL",
+        "peso_unitario_kg": null
+      },
+      {
+        "produto_id": "PROD-07",
+        "nome": "Óleo de soja",
+        "categoria": "SUBPRODUTOS",
+        "unidade": "TON",
+        "tipo_transporte": "CARGA_SECA",
+        "peso_unitario_kg": null
+      },
+      {
+        "produto_id": "PROD-08",
+        "nome": "Semente de milho",
+        "categoria": "INSUMOS",
+        "unidade": "TON",
+        "tipo_transporte": "CARGA_SECA",
+        "peso_unitario_kg": null
+      },
+      {
+        "produto_id": "PROD-09",
+        "nome": "Leite integral",
+        "categoria": "LATICINIOS",
+        "unidade": "L",
+        "tipo_transporte": "REFRIGERADO",
+        "peso_unitario_kg": 1.03
+      },
+      {
+        "produto_id": "PROD-10",
+        "nome": "Café arábica (saca 60 kg)",
+        "categoria": "GRAOS",
+        "unidade": "UN",
+        "tipo_transporte": "CARGA_SECA",
+        "peso_unitario_kg": 60
+      }
+    ],
+    "page": 1,
+    "size": 100,
+    "total": 10
+  },
   "FOR-A": {
     "REFERENCE_DATE": "2025-04-14T18:00:00-03:00",
     "itens": [
       {
-        "id": "FOR-01",
-        "produto": "Soja em grão",
-        "qtd_t": 2500,
-        "categoria": "Grãos",
-        "status": "Ativo",
-        "preco_centavos": 15200,
-        "origem": "Sorriso-MT",
-        "unidade": "t",
-        "atualizado_em": "2025-04-14"
+        "fornecimento_id": "FOR-01",
+        "produto_id": "PROD-01",
+        "unidade": "TON",
+        "preco": 152,
+        "quantidade_disponivel": 2500,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Sorriso",
+          "uf": "MT"
+        },
+        "atualizado_em": "2025-04-14T15:00:00Z"
       },
       {
-        "id": "FOR-02",
-        "produto": "Milho",
-        "qtd_t": 1200,
-        "categoria": "Grãos",
-        "status": "Em negociação",
-        "preco_centavos": 7850,
-        "origem": "Rondonópolis-MT",
-        "unidade": "t",
-        "atualizado_em": "2025-04-13"
+        "fornecimento_id": "FOR-02",
+        "produto_id": "PROD-02",
+        "unidade": "TON",
+        "preco": 78.5,
+        "quantidade_disponivel": 1200,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Rondonópolis",
+          "uf": "MT"
+        },
+        "atualizado_em": "2025-04-13T15:00:00Z"
       },
       {
-        "id": "FOR-03",
-        "produto": "Fertilizante NPK",
-        "qtd_t": 500,
-        "categoria": "Insumos",
-        "status": "Ativo",
-        "preco_centavos": 398000,
-        "origem": "Uberlândia-MG",
-        "unidade": "t",
-        "atualizado_em": "2025-04-12"
+        "fornecimento_id": "FOR-03",
+        "produto_id": "PROD-03",
+        "unidade": "TON",
+        "preco": 3980,
+        "quantidade_disponivel": 500,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Uberlândia",
+          "uf": "MG"
+        },
+        "atualizado_em": "2025-04-12T15:00:00Z"
       },
       {
-        "id": "FOR-04",
-        "produto": "Farelo de soja",
-        "qtd_t": 800,
-        "categoria": "Subprodutos",
-        "status": "Ativo",
-        "preco_centavos": 142000,
-        "origem": "Santos-SP",
-        "unidade": "t",
-        "atualizado_em": "2025-04-11"
+        "fornecimento_id": "FOR-04",
+        "produto_id": "PROD-04",
+        "unidade": "TON",
+        "preco": 1420,
+        "quantidade_disponivel": 800,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Santos",
+          "uf": "SP"
+        },
+        "atualizado_em": "2025-04-11T15:00:00Z"
       },
       {
-        "id": "FOR-05",
-        "produto": "Ureia",
-        "qtd_t": 300,
-        "categoria": "Insumos",
-        "status": "Pausado",
-        "preco_centavos": 425000,
-        "origem": "Paranaguá-PR",
-        "unidade": "t",
-        "atualizado_em": "2025-04-10"
+        "fornecimento_id": "FOR-05",
+        "produto_id": "PROD-05",
+        "unidade": "TON",
+        "preco": 4250,
+        "quantidade_disponivel": 0,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Paranaguá",
+          "uf": "PR"
+        },
+        "atualizado_em": "2025-04-10T15:00:00Z"
       },
       {
-        "id": "FOR-06",
-        "produto": "Trigo",
-        "qtd_t": 1000,
-        "categoria": "Grãos",
-        "status": "Ativo",
-        "preco_centavos": 9200,
-        "origem": "Cascavel-PR",
-        "unidade": "t",
-        "atualizado_em": "2025-04-09"
+        "fornecimento_id": "FOR-06",
+        "produto_id": "PROD-06",
+        "unidade": "TON",
+        "preco": 92,
+        "quantidade_disponivel": 1000,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Cascavel",
+          "uf": "PR"
+        },
+        "atualizado_em": "2025-04-09T15:00:00Z"
       },
       {
-        "id": "FOR-07",
-        "produto": "Óleo de soja",
-        "qtd_t": 400,
-        "categoria": "Subprodutos",
-        "status": "Em negociação",
-        "preco_centavos": 560000,
-        "origem": "Rio Grande-RS",
-        "unidade": "t",
-        "atualizado_em": "2025-04-08"
+        "fornecimento_id": "FOR-07",
+        "produto_id": "PROD-07",
+        "unidade": "TON",
+        "preco": 5600,
+        "quantidade_disponivel": 400,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Rio Grande",
+          "uf": "RS"
+        },
+        "atualizado_em": "2025-04-08T15:00:00Z"
       },
       {
-        "id": "FOR-08",
-        "produto": "Semente de milho",
-        "qtd_t": 200,
-        "categoria": "Insumos",
-        "status": "Ativo",
-        "preco_centavos": 230000,
-        "origem": "Londrina-PR",
-        "unidade": "t",
-        "atualizado_em": "2025-04-07"
+        "fornecimento_id": "FOR-08",
+        "produto_id": "PROD-08",
+        "unidade": "TON",
+        "preco": 2300,
+        "quantidade_disponivel": 200,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Londrina",
+          "uf": "PR"
+        },
+        "atualizado_em": "2025-04-07T15:00:00Z"
       }
     ]
   },
@@ -535,146 +639,170 @@
     "REFERENCE_DATE": "2025-04-14T18:00:00-03:00",
     "itens": [
       {
-        "id": "FOR-01",
-        "produto": "Soja em grão",
-        "qtd_t": 2500,
-        "categoria": "Grãos",
-        "status": "Ativo",
-        "preco_centavos": 15200,
-        "origem": "Sorriso-MT",
-        "unidade": "t",
-        "atualizado_em": "2025-04-14"
+        "fornecimento_id": "FOR-01",
+        "produto_id": "PROD-01",
+        "unidade": "TON",
+        "preco": 152,
+        "quantidade_disponivel": 2500,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Sorriso",
+          "uf": "MT"
+        },
+        "atualizado_em": "2025-04-14T15:00:00Z"
       },
       {
-        "id": "FOR-02",
-        "produto": "Milho",
-        "qtd_t": 1200,
-        "categoria": "Grãos",
-        "status": "Em negociação",
-        "preco_centavos": 7850,
-        "origem": "Rondonópolis-MT",
-        "unidade": "t",
-        "atualizado_em": "2025-04-13"
+        "fornecimento_id": "FOR-02",
+        "produto_id": "PROD-02",
+        "unidade": "TON",
+        "preco": 78.5,
+        "quantidade_disponivel": 1200,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Rondonópolis",
+          "uf": "MT"
+        },
+        "atualizado_em": "2025-04-13T15:00:00Z"
       },
       {
-        "id": "FOR-03",
-        "produto": "Fertilizante NPK",
-        "qtd_t": 500,
-        "categoria": "Insumos",
-        "status": "Ativo",
-        "preco_centavos": 398000,
-        "origem": "Uberlândia-MG",
-        "unidade": "t",
-        "atualizado_em": "2025-04-12"
+        "fornecimento_id": "FOR-03",
+        "produto_id": "PROD-03",
+        "unidade": "TON",
+        "preco": 3980,
+        "quantidade_disponivel": 500,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Uberlândia",
+          "uf": "MG"
+        },
+        "atualizado_em": "2025-04-12T15:00:00Z"
       },
       {
-        "id": "FOR-04",
-        "produto": "Farelo de soja",
-        "qtd_t": 800,
-        "categoria": "Subprodutos",
-        "status": "Ativo",
-        "preco_centavos": 142000,
-        "origem": "Santos-SP",
-        "unidade": "t",
-        "atualizado_em": "2025-04-11"
+        "fornecimento_id": "FOR-04",
+        "produto_id": "PROD-04",
+        "unidade": "TON",
+        "preco": 1420,
+        "quantidade_disponivel": 800,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Santos",
+          "uf": "SP"
+        },
+        "atualizado_em": "2025-04-11T15:00:00Z"
       },
       {
-        "id": "FOR-05",
-        "produto": "Ureia",
-        "qtd_t": 300,
-        "categoria": "Insumos",
-        "status": "Pausado",
-        "preco_centavos": 425000,
-        "origem": "Paranaguá-PR",
-        "unidade": "t",
-        "atualizado_em": "2025-04-10"
+        "fornecimento_id": "FOR-05",
+        "produto_id": "PROD-05",
+        "unidade": "TON",
+        "preco": 4250,
+        "quantidade_disponivel": 0,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Paranaguá",
+          "uf": "PR"
+        },
+        "atualizado_em": "2025-04-10T15:00:00Z"
       },
       {
-        "id": "FOR-06",
-        "produto": "Trigo",
-        "qtd_t": 1000,
-        "categoria": "Grãos",
-        "status": "Ativo",
-        "preco_centavos": 9200,
-        "origem": "Cascavel-PR",
-        "unidade": "t",
-        "atualizado_em": "2025-04-09"
+        "fornecimento_id": "FOR-06",
+        "produto_id": "PROD-06",
+        "unidade": "TON",
+        "preco": 92,
+        "quantidade_disponivel": 1000,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Cascavel",
+          "uf": "PR"
+        },
+        "atualizado_em": "2025-04-09T15:00:00Z"
       },
       {
-        "id": "FOR-07",
-        "produto": "Óleo de soja",
-        "qtd_t": 400,
-        "categoria": "Subprodutos",
-        "status": "Em negociação",
-        "preco_centavos": 560000,
-        "origem": "Rio Grande-RS",
-        "unidade": "t",
-        "atualizado_em": "2025-04-08"
+        "fornecimento_id": "FOR-07",
+        "produto_id": "PROD-07",
+        "unidade": "TON",
+        "preco": 5600,
+        "quantidade_disponivel": 400,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Rio Grande",
+          "uf": "RS"
+        },
+        "atualizado_em": "2025-04-08T15:00:00Z"
       },
       {
-        "id": "FOR-08",
-        "produto": "Semente de milho",
-        "qtd_t": 200,
-        "categoria": "Insumos",
-        "status": "Ativo",
-        "preco_centavos": 230000,
-        "origem": "Londrina-PR",
-        "unidade": "t",
-        "atualizado_em": "2025-04-07"
+        "fornecimento_id": "FOR-08",
+        "produto_id": "PROD-08",
+        "unidade": "TON",
+        "preco": 2300,
+        "quantidade_disponivel": 200,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Londrina",
+          "uf": "PR"
+        },
+        "atualizado_em": "2025-04-07T15:00:00Z"
       },
       {
-        "id": "FOR-09",
-        "produto": "Soja em grão",
-        "qtd_t": 2500,
-        "categoria": "Grãos",
-        "status": "Ativo",
-        "preco_centavos": 15200,
-        "origem": "Sorriso-MT",
-        "unidade": "t",
-        "atualizado_em": "2025-04-14"
+        "fornecimento_id": "FOR-09",
+        "produto_id": "PROD-01",
+        "unidade": "TON",
+        "preco": 152,
+        "quantidade_disponivel": 2500,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Sorriso",
+          "uf": "MT"
+        },
+        "atualizado_em": "2025-04-14T15:00:00Z"
       },
       {
-        "id": "FOR-10",
-        "produto": "Milho",
-        "qtd_t": 1200,
-        "categoria": "Grãos",
-        "status": "Em negociação",
-        "preco_centavos": 7850,
-        "origem": "Rondonópolis-MT",
-        "unidade": "t",
-        "atualizado_em": "2025-04-13"
+        "fornecimento_id": "FOR-10",
+        "produto_id": "PROD-02",
+        "unidade": "TON",
+        "preco": 78.5,
+        "quantidade_disponivel": 1200,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Rondonópolis",
+          "uf": "MT"
+        },
+        "atualizado_em": "2025-04-13T15:00:00Z"
       },
       {
-        "id": "FOR-11",
-        "produto": "Fertilizante NPK",
-        "qtd_t": 500,
-        "categoria": "Insumos",
-        "status": "Ativo",
-        "preco_centavos": 398000,
-        "origem": "Uberlândia-MG",
-        "unidade": "t",
-        "atualizado_em": "2025-04-12"
+        "fornecimento_id": "FOR-11",
+        "produto_id": "PROD-03",
+        "unidade": "TON",
+        "preco": 3980,
+        "quantidade_disponivel": 500,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Uberlândia",
+          "uf": "MG"
+        },
+        "atualizado_em": "2025-04-12T15:00:00Z"
       },
       {
-        "id": "FOR-12",
-        "produto": "Farelo de soja",
-        "qtd_t": 800,
-        "categoria": "Subprodutos",
-        "status": "Ativo",
-        "preco_centavos": 142000,
-        "origem": "Santos-SP",
-        "unidade": "t",
-        "atualizado_em": "2025-04-11"
+        "fornecimento_id": "FOR-12",
+        "produto_id": "PROD-04",
+        "unidade": "TON",
+        "preco": 1420,
+        "quantidade_disponivel": 800,
+        "quantidade_reservada": 0,
+        "origem": {
+          "cidade": "Santos",
+          "uf": "SP"
+        },
+        "atualizado_em": "2025-04-11T15:00:00Z"
       }
     ]
   },
   "FOR-VALIDO": {
-    "produto": "Soja em grão",
-    "categoria": "Grãos",
-    "qtd_milesimos": 2000,
-    "unidade": "t",
-    "preco_centavos": 15000,
-    "origem": "Sorriso-MT",
-    "status": "Ativo"
+    "produto_id": "PROD-01",
+    "preco": 150,
+    "quantidade_disponivel": 2,
+    "origem": {
+      "cidade": "Sorriso",
+      "uf": "MT"
+    }
   }
 }
