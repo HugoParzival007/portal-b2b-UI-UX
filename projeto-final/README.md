@@ -35,6 +35,9 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Pedido (histórico PED-A, fora do menu) | `/pedidos/PD-4578` | Comprador |
 | Pedidos (issue #1) | `/pedidos` | Comprador ou Fornecedor |
 | Detalhe do pedido, destino e histórico (issue #1) | `/pedidos/{pedidoId}` | Comprador ou Fornecedor |
+| Mercado: vitrine do produto (issue #5) | `/mercado/produtos/{produtoId}/ofertas` (opcional `?demandaId=`) | Comprador ou Fornecedor |
+| Mercado do fornecedor (issue #5) | `/mercado/fornecedor` | Fornecedor |
+| Negociações do Mercado, lista e detalhe (issue #5) | `/mercado/negociacoes` e `/mercado/negociacoes/{negociacaoId}` | Comprador ou Fornecedor |
 | Solicitações de frete | `/fretes/solicitacoes` | Transportadora |
 | Rastreamento | `/fretes/entregas/FR-1084` | Comprador |
 
@@ -57,6 +60,14 @@ Pendências com o grupo de Pedidos:
 - A API devolve só IDs de empresas, sem nomes.
 - A lista (API-04) não traz `produtoNome`.
 
+### Mercado (issue #5, ESP-MRC-001 v0.13)
+
+As telas do Mercado chamam `public/js/mercado.js`, um **mock em memória** do `mercado-service` no mesmo formato do `pedidos.js`. Ele segue as API-04 a API-13: paginação, visibilidade (RN-12, RN-16), `Idempotency-Key` na API-07 e na API-11, fechamento do lote (RN-21: fim da janela, todos os elegíveis no lote ou gatilho que deixa de valer) e erros `problem+json`. Parâmetros opcionais vazios são omitidos, e o mock recusa os que chegam vazios. Para integrar, troque `request()` por `fetch` ao gateway (`/api/v1/mercado`), mantendo o retorno `{ status, body }`.
+- Item “Mercado” no menu, entre Demandas e Negociações. O comprador entra pela vitrine e escolhe a demanda ali. O fornecedor entra pelo próprio mercado. Os três pontos “a confirmar com o UX/UI” da issue continuam em aberto.
+- A API devolve só IDs. Os nomes de produtos e empresas são fictícios e fixos por ID (`PRODUTOS` e `nomeEmpresa` em `mercado.js`). A lista de demandas do comprador (`demandasDoComprador`) faz o papel do serviço de Demanda.
+- “Ir para a negociação” mostra “em processamento” nos primeiros 15 s do relógio do cenário. Depois, explica que o protótipo só tem a tela da NG-2048.
+- O status HTTP dos erros de negócio (409) é suposição: a issue não o fixa. Conferir na especificação antes de integrar.
+
 `/` vai à tela inicial do perfil atual. Rota desconhecida: servidor responde 404 e o app mostra página local de erro com retorno ao dashboard.
 
 ## Testar
@@ -66,7 +77,7 @@ cd produto
 npm test
 ```
 
-Executa `test/logic.test.mjs` (regras de dinheiro, datas, filtros, ordenação, validações e coerência das fixtures) e `test/server.test.mjs` (rotas, recarga e 404).
+Executa `test/logic.test.mjs` (regras de dinheiro, datas, filtros, ordenação, validações e coerência das fixtures), `test/pedidos.test.mjs` e `test/mercado.test.mjs` (mocks dos serviços) e `test/server.test.mjs` (rotas, recarga e 404).
 
 ```powershell
 cd produto
@@ -95,6 +106,8 @@ produto/
   public/js/core.js        estado em memória, mocks, relógio, diálogos, avisos
   public/js/pages.js       as sete telas
   public/js/app.js         roteador, perfis, painel de controles do demo
+  public/js/pedidos.js     mock do pedidos-service (issue #1/#2)
+  public/js/mercado.js     mock do mercado-service (issue #5)
   public/fixtures.json     cópia byte a byte de entrada/07_FIXTURES_DEMO.json
   test/                    testes unitários, de servidor e E2E
 ```

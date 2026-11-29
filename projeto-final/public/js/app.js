@@ -1,12 +1,15 @@
 // Shell, roteador (History API), perfis demonstrativos e painel de controles do demo.
 import { state, PROFILES, matchRoute, routePerfis, MOCK_LABELS, buildData, esc, $, $$, toast, openDialog, confirmDiscard, notice, outOfScope, L } from './core.js';
 import { PAGES } from './pages.js';
+import { PRODUTOS } from './mercado.js';
 
 const MENU = [
   { key: 'dashboard', label: 'Visão geral', href: () => '/dashboard', icon: '⌂' },
   { key: 'produtos', label: 'Produtos', out: true, icon: '◇' },
   { key: 'fornecimentos', label: 'Fornecimentos', href: () => '/fornecimentos', icon: '▣' },
   { key: 'demandas', label: 'Demandas', href: () => '/demandas/nova', icon: '▤' },
+  // Mercado (issue #5): fica entre a Demanda e a Negociação. Comprador entra pela vitrine; fornecedor, pelo próprio mercado.
+  { key: 'mercado', label: 'Mercado', href: () => (state.perfil === 'fornecedor' ? '/mercado/fornecedor' : state.perfil === 'comprador' ? `/mercado/produtos/${PRODUTOS[0].produtoId}/ofertas` : '/mercado/negociacoes'), icon: '◈' },
   { key: 'negociacoes', label: 'Negociações', href: () => '/negociacoes/NG-2048', icon: '⇄' },
   { key: 'pedidos', label: 'Pedidos', href: () => '/pedidos', icon: '☰' },
   { key: 'fretes', label: 'Fretes', href: () => (state.perfil === 'comprador' ? '/fretes/entregas/FR-1084' : '/fretes/solicitacoes'), icon: '⛟' },
