@@ -3,7 +3,7 @@ import {
   state, L, esc, $, $$, loadBlock, submitDemo, sendErrorHtml, toast, openDialog, confirmDiscard,
   notice, outOfScope, showErrors, formValues, field, counter, statusTag, scenarioNow, refDay, nextId, delay, latency, isCurrent,
 } from './core.js';
-import { STATUS_NEG } from './negociacao.js';
+import { STATUS_NEG, FINAIS, lerValor } from './negociacao.js';
 import { navigate } from './app.js'; // ciclo intencional: usado só em tempo de execução, depois do boot
 import { STATUS, UFS, MENSAGENS, AGORA_REF, validarDestino, COMPRADOR, FORNECEDOR } from './pedidos.js';
 import { MENSAGENS as MENSAGENS_MERCADO, PRODUTOS, produtoPorId, nomeEmpresa, motivoNaoApta, lerQuantidade, valorDe, MODOS, SITUACOES_NEG, SITUACOES_BALANCO, DURACAO_PADRAO_H } from './mercado.js';
@@ -1967,6 +1967,196 @@ export function negociacoes(main) {
   load();
 }
 
+// ---------- Negociação (issue #8): detalhe (esqueleto comum; o ramo VENDA_DIRETA chega na Task 5) ----------
+const RES_TOM = { CONFIRMADA: 'ok', PENDENTE: 'warn', RECUSADA: 'bad' };
+const centavos = (v) => Math.round(v * 100);
+// RN-09: o mock já mascara os outros compradores como 'OCULTO'.
+const quemLance = (id) => (state.perfil === 'comprador' && id === COMPRADOR ? 'Você' : id === 'OCULTO' ? 'Outro comprador (oculto)' : esc(nomeEmpresa(id)));
+const proximoMinimo = (n) => (n.melhorLance ? centavos(n.melhorLance.valor) + centavos(n.incrementoMinimo) : centavos(n.precoInicial));
+const dicaDemanda = (v) => (v ? 'Se você vencer, a quantidade é abatida desta demanda.' : 'Sem demanda: se você vencer, o saldo das suas demandas não será abatido.');
+
+function etapasLeilao(n) {
+  const passo = (cls, num, titulo, sub) => `<li class="${cls}"${cls === 'is-current' ? ' aria-current="step"' : ''}><span class="step-num" aria-hidden="true">${cls === 'is-done' ? '✓' : num}</span><span>${titulo}<small>${sub}</small></span></li>`;
+  const reservando = n.status === 'AGUARDANDO_RESERVAS';
+  const fim = FINAIS.includes(n.status);
+  return `<ol class="stepper card" aria-label="Etapas do leilão">
+    ${passo(reservando ? 'is-current' : 'is-done', 1, 'Reserva das ofertas', reservando ? 'Aguardando' : 'Concluída')}
+    ${passo(fim ? 'is-done' : reservando ? '' : 'is-current', 2, 'Lances', `${n.totalLances} ${n.totalLances === 1 ? 'lance' : 'lances'}`)}
+    ${n.status === 'ENCERRADO' ? passo('is-done', 3, 'Vencedor definido', n.compradorId === 'OCULTO' ? 'Outro comprador (oculto)' : empresa(n.compradorId))
+    : n.status === 'DESERTO' ? passo('is-done', 3, 'Deserto', `Sem venda em ${L.formatDateTime(n.encerradoEm)}`)
+      : passo('', 3, 'Encerramento', L.formatDateTime(n.dataFim))}</ol>`;
+}
+
+function dadosLeilao(n, lances) {
+  const linhas = [...lances].reverse().map((l) => {
+    const melhor = n.melhorLance?.lanceId === l.lanceId;
+    return `<tr${melhor ? ' class="is-selected"' : ''}><th scope="row">${l.sequencia}</th><td>${quemLance(l.compradorId)}${melhor ? ` ${statusTag(n.status === 'ENCERRADO' ? 'Vencedor' : 'Melhor lance', 'ok')}` : ''}</td>
+      <td class="num">${reais(l.valor)}</td><td>${L.formatDateTime(l.criadoEm)}</td></tr>`;
+  }).join('');
+  const ofertas = n.ofertas.map((o) => `<tr><th scope="row">${empresa(o.fornecedorId)}</th>
+    <td class="num">${qtdM(o.quantidade, n.produtoId)}<br><small class="muted">${reais(o.precoUnitario)} / ${unProd(n.produtoId)}</small></td>
+    <td class="num">${reais(o.valorItem)}<br><small class="muted">${o.situacao === 'RECUSADA' ? 'fora do lote' : `${pct(o.participacao)} do lote`}</small></td>
+    <td>${statusTag(RESERVA[o.situacao] || o.situacao, RES_TOM[o.situacao])}</td></tr>`).join('');
+  return `<section class="card" id="neg-lances" aria-labelledby="nd-l-t"><h2 id="nd-l-t">Lances</h2>${lances.length ? tableWrap('Lances', `<table><caption class="sr-only">Lances do leilão, do mais recente ao mais antigo</caption>
+      <thead><tr><th scope="col">Lance</th><th scope="col">Comprador</th><th scope="col" class="num">Valor do lote</th><th scope="col">Quando</th></tr></thead><tbody>${linhas}</tbody></table>`)
+    : '<p class="state state-empty">Nenhum lance ainda.</p>'}</section>
+    <section class="card" aria-labelledby="nd-o-t"><h2 id="nd-o-t">Ofertas do lote</h2>${tableWrap('Ofertas do lote', `<table><caption class="sr-only">Ofertas do lote e situação da reserva de estoque</caption>
+      <thead><tr><th scope="col">Fornecedor</th><th scope="col" class="num">Quantidade</th><th scope="col" class="num">Valor no lote</th><th scope="col">Reserva</th></tr></thead><tbody>${ofertas}</tbody></table>`)}</section>`;
+}
+
+function resumoLeilao(n) {
+  const fim = FINAIS.includes(n.status);
+  return `<dl class="summary">
+    <div><dt>Preço inicial</dt><dd>${reais(n.precoInicial)}</dd></div>
+    <div><dt>Incremento mínimo</dt><dd>${reais(n.incrementoMinimo)}</dd></div>
+    <div><dt>Melhor lance</dt><dd>${n.melhorLance ? reais(n.melhorLance.valor) : '<span class="ni">Nenhum</span>'}</dd></div>
+    ${fim ? '' : `<div><dt>Próximo lance mínimo</dt><dd>${L.formatBRL(proximoMinimo(n))}</dd></div>`}
+    ${n.status === 'ENCERRADO' ? `<div><dt>Vencedor</dt><dd>${quemLance(n.compradorId)}</dd></div>` : ''}</dl>
+    ${!fim && state.perfil === 'comprador' ? '<p class="note">Os outros compradores aparecem como ocultos. Os valores são sempre visíveis.</p>' : ''}`;
+}
+
+// Só o que está em acoesPermitidas vira botão; o motivo é apenas explicação.
+function acoesLeilao(n) {
+  if (n.status === 'ENCERRADO') return `<a class="btn btn-secondary btn-block" href="/pedidos?negociacaoId=${esc(n.negociacaoId)}" data-link>Pedidos desta negociação</a>`;
+  if (!n.acoesPermitidas.includes('DAR_LANCE')) {
+    const motivo = FINAIS.includes(n.status) ? '' : n.status === 'AGUARDANDO_RESERVAS' ? 'Os lances abrem quando os fornecedores confirmarem a reserva do estoque.'
+      : n.ofertas.some((o) => o.fornecedorId === tenant()) ? 'Sua empresa fornece neste leilão, por isso não pode dar lances nele.'
+        : state.perfil === 'fornecedor' ? 'Só compradores dão lances.' : '';
+    return motivo ? `<p class="note">${motivo}</p>` : '';
+  }
+  // Decisão 6: demandas abertas do comprador para o produto; no real viriam do serviço de Demanda.
+  const demandas = state.data.mercadoApi.demandasDoComprador(COMPRADOR).filter((d) => d.produtoId === n.produtoId && d.situacao === 'ABERTA');
+  const inicial = demandas[0]?.demandaId ?? '';
+  return `<form id="lance-form" novalidate>
+    ${field({ name: 'demandaId', label: 'Demanda atendida', required: false, hint: dicaDemanda(inicial), value: inicial,
+    options: [...demandas.map((d) => [d.demandaId, `${produtoPorId(d.produtoId)?.nome}, ${fmt2(d.quantidade)} ${unLabel(d.produtoId)}`]), ['', 'Sem demanda']] })}
+    ${field({ name: 'valor', label: 'Seu lance (valor total pelo lote)', hint: 'Mínimo agora:', attrs: 'inputmode="decimal" autocomplete="off"' })}
+    <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
+    <button type="submit" class="btn btn-primary btn-block" data-lance>Dar lance</button></form>`;
+}
+
+export function negociacaoDetalhe(main, ctx) {
+  const id = ctx.params[0].toLowerCase();
+  const token = state.renderToken;
+  const vivo = () => isCurrent(token) && main.isConnected;
+  const chave = chaveIdempotente();
+  let n = null;
+  let base = 0; // agora da resposta menos o relógio local: a contagem segue o relógio do serviço
+  let chaveAcoes = null;
+  let ultima = 0;
+  let pediuFim = false;
+  main.innerHTML = '<div id="neg-det"></div>';
+  const root = $('#neg-det', main);
+
+  async function buscar() {
+    const det = await negociacaoApi('GET', `/${id}`);
+    if (det.status >= 400 || det.body.modo !== 'LEILAO_DIRETO') return det.status >= 400 ? det : { status: 200, body: { n: det.body, lances: [] } };
+    // shortcut: uma página de até 100 lances; paginar se algum leilão passar disso.
+    const l = await negociacaoApi('GET', `/${id}/lances?size=100`);
+    return l.status >= 400 ? l : { status: 200, body: { n: det.body, lances: l.body.items } };
+  }
+
+  async function atualizar() {
+    const minha = ++ultima;
+    const r = await buscar();
+    // shortcut: falha no polling mantém os últimos dados na tela; o próximo ciclo tenta de novo.
+    if (minha === ultima && vivo() && r.status < 400) aplicar(r.body);
+  }
+
+  function contar() {
+    const el = $('#neg-prazo', root);
+    if (FINAIS.includes(n.status)) {
+      el.innerHTML = `<p class="deadline-label">Encerrada em</p><p><strong>${L.formatDateTime(n.encerradoEm)}</strong></p>`;
+      return;
+    }
+    const fim = Date.parse(n.dataFim ?? n.expiraEm);
+    const c = L.countdown(Date.now() + base, fim);
+    el.innerHTML = `<p class="deadline-label">Encerra em</p><p class="deadline-value"><span role="timer" aria-live="off">${c.text}</span></p><p class="small muted">Prazo: ${L.formatDateTime(fim)}</p>`;
+    if (c.expired && !pediuFim) { pediuFim = true; atualizar(); } // Review Focus 4
+  }
+
+  function aplicar({ n: novo, lances }) {
+    const antes = n?.status;
+    n = novo;
+    base = Date.parse(n.agora) - Date.now();
+    const leilao = n.modo === 'LEILAO_DIRETO';
+    const k = leilao ? n.ofertas.filter((o) => o.situacao !== 'RECUSADA').length : 0;
+    $('#neg-status', root).innerHTML = statusNegTag(n.modo, n.status);
+    $('#neg-lead', root).innerHTML = leilao ? `${nomeProd(n.produtoId)} · lote de ${qtdM(n.quantidadeTotal, n.produtoId)} · ${k} ${k === 1 ? 'oferta' : 'ofertas'}` : `${nomeProd(n.produtoId)} · ${qtdM(n.quantidade, n.produtoId)}`;
+    $('#neg-etapas', root).innerHTML = leilao ? etapasLeilao(n) : '';
+    $('#neg-dados', root).innerHTML = leilao ? dadosLeilao(n, lances) : '<section class="card"><p class="muted">Propostas da venda direta: em construção.</p></section>';
+    $('#neg-resumo', root).innerHTML = leilao ? resumoLeilao(n) : '';
+    contar();
+    if (antes && antes !== n.status) $('#neg-live', root).textContent = `Situação atualizada: ${STATUS_NEG[n.modo][n.status]}.`;
+    // Review Focus 1: o formulário só é refeito quando status ou ações mudam; o polling não apaga o que foi digitado.
+    if (`${n.status}|${n.acoesPermitidas}` !== chaveAcoes) {
+      chaveAcoes = `${n.status}|${n.acoesPermitidas}`;
+      $('#neg-acoes', root).innerHTML = leilao ? acoesLeilao(n) : '';
+      bindLance($('#lance-form', root));
+    }
+    const f = $('#lance-form', root);
+    if (f) {
+      const min = proximoMinimo(n);
+      $('[data-field="valor"] .hint', f).textContent = `Mínimo agora: ${L.formatBRL(min)}`;
+      f.elements.valor.placeholder = fmt2(min / 100);
+    }
+  }
+
+  function bindLance(f) {
+    if (!f) return;
+    const sel = f.elements.demandaId;
+    sel.addEventListener('change', () => { $('[data-field="demandaId"] .hint', f).textContent = dicaDemanda(sel.value); });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = lerValor(f.elements.valor.value);
+      showErrors(f, v.ok ? {} : { valor: v.erro });
+      const sendErr = $('.send-error', f);
+      sendErr.hidden = true;
+      if (!v.ok) return;
+      const corpo = { valor: v.valor, ...(sel.value ? { demandaId: sel.value } : {}) };
+      const res = await ocupado($('[data-lance]', f), 'Enviando…', () => negociacaoApi('POST', `/${id}/lances`, { body: corpo, headers: { 'Idempotency-Key': chave(corpo) } }));
+      if (!res || !f.isConnected) return;
+      if (res.status === 201) {
+        f.elements.valor.value = '';
+        toast(`Lance registrado: ${reais(res.body.valor)}.`);
+        atualizar();
+        return;
+      }
+      erroEnvio(sendErr, res, ['Recarregar valores', atualizar]);
+    });
+  }
+
+  function montar(el, r) {
+    const leilao = r.n.modo === 'LEILAO_DIRETO';
+    el.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${leilao ? 'Leilão' : 'Venda direta'} …${esc(curto(id))} <span class="status-pill" id="neg-status"></span></h1>
+        <p class="lead" id="neg-lead"></p></div><div class="head-actions"><div class="deadline card" id="neg-prazo"></div></div></div>
+      <p class="sr-only" aria-live="polite" id="neg-live"></p>
+      <div id="neg-etapas"></div>
+      <div class="grid-main-aside"><div class="stack" id="neg-dados"></div>
+        <aside class="stack"><section class="card" aria-labelledby="neg-res-t"><h2 id="neg-res-t">${leilao ? 'Resumo do lote' : 'Resumo'}</h2>
+          <div id="neg-resumo"></div><div id="neg-acoes" class="action-stack"></div></section></aside></div>`;
+    chaveAcoes = null;
+    aplicar(r);
+  }
+
+  // Polling a cada 5 s (sem WebSocket) e contagem a cada 1 s; os dois param ao sair da tela (Review Focus 2).
+  const tick = setInterval(() => { if (n && !FINAIS.includes(n.status)) contar(); }, 1000);
+  const poll = setInterval(() => { if (n && !FINAIS.includes(n.status)) atualizar(); }, 5000);
+  ctx.onCleanup(() => { clearInterval(tick); clearInterval(poll); });
+
+  // Decisão 3: logo após a abertura no Mercado a Negociação ainda pode responder 404; tenta de novo a cada 3 s, até 10 vezes.
+  apiBlock(root, 'negociação', async () => {
+    for (let i = 0; ; i += 1) {
+      const r = await buscar();
+      if (r.status !== 404 || i === 10 || !vivo()) return r;
+      root.removeAttribute('aria-busy');
+      if (!$('[data-processando]', root)) root.innerHTML = '<div class="state state-loading" role="status" data-processando><span class="spinner" aria-hidden="true"></span> Em processamento: a Negociação ainda está criando esta negociação.</div>';
+      await delay(3000);
+      if (!vivo()) return r;
+    }
+  }, montar);
+}
+
 const diretaHtml = (n) => `<div class="grid-2">
   <section class="card" aria-labelledby="nd-of-t"><h2 id="nd-of-t">Oferta e valores</h2><dl class="summary money">
     <div><dt>Fornecedor</dt><dd>${empresa(n.fornecedorId)}</dd></div>
@@ -2012,5 +2202,5 @@ export function mercadoNegociacao(main, ctx) {
   });
 }
 
-export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes };
+export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
 export { outOfScope };

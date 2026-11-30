@@ -89,7 +89,6 @@ function render(path, { focus = true } = {}) {
   } else {
     renderNav(route.menu);
     if (!routePerfis(route).includes(state.perfil)) blockedPage(main, route, path);
-    else if (!PAGES[route.page]) notFoundPage(main, path); // provisório: páginas da Negociação (issue #8) chegam nas próximas tarefas
     else PAGES[route.page](main, ctxFor(route.params));
     document.title = `${route.title} · Portal B2B (demo)`;
   }
