@@ -28,6 +28,7 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 
 | Tela | Rota | Perfil demo |
 |---|---|---|
+| Login demonstrativo | `/login` (opcional `?next=`) | Sem sessão |
 | Dashboard | `/dashboard` | Comprador |
 | Fornecimentos | `/fornecimentos` | Fornecedor |
 | Nova demanda | `/demandas/nova` | Comprador |
@@ -42,6 +43,10 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Negociações do Mercado, lista e detalhe (issue #5) | `/mercado/negociacoes` e `/mercado/negociacoes/{negociacaoId}` | Comprador ou Fornecedor |
 | Solicitações de frete | `/fretes/solicitacoes` | Transportadora |
 | Rastreamento | `/fretes/entregas/FR-1084` | Comprador |
+
+### Login demonstrativo
+
+Sem sessão, qualquer rota leva a `/login?next=<rota>`. Contas fictícias, uma por perfil (`comprador@demo.com.br`, `fornecedor@`, `transportadora@`, `admin@`, `suporte@demo.com.br`), senha `demo123`. A senha é conferida só no navegador, em `public/js/app.js`: **não é segurança**. A sessão é o perfil gravado em `sessionStorage` e acaba com “Sair” ou ao fechar a aba. O seletor “Perfil demo” continua trocando o perfil sem senha. Para integrar quando o contrato de autenticação existir (P-02), troque a conferência de `CONTAS` por `fetch` ao serviço de autenticação.
 
 ### Fornecimentos (ESP-FRN-001 e ESP-PRD-001, issue #22 do grupo de Fornecimento)
 

@@ -59,6 +59,8 @@ code { background: #EEF1F4; padding: 1px 4px; border-radius: 4px; overflow-wrap:
 .user-text { display: flex; flex-direction: column; line-height: 1.2; }
 .user-name { font-weight: 700; } .user-role { font-size: 12px; color: var(--text-2); }
 .menu-toggle { display: none; }
+body.sem-sessao .topbar-tools, body.sem-sessao .sidebar, body.sem-sessao .menu-toggle { display: none !important; }
+.login-card { max-width: 480px; }
 .layout { display: flex; align-items: flex-start; }
 .sidebar { position: sticky; top: 64px; width: var(--sidebar); flex: none; min-height: calc(100vh - 64px); background: var(--surface); border-right: 1px solid var(--border); padding: var(--s4) var(--s3); }
 .sidebar-head { display: none; }
