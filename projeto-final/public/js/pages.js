@@ -1967,7 +1967,7 @@ export function negociacoes(main) {
   load();
 }
 
-// ---------- Negociação (issue #8): detalhe (esqueleto comum; o ramo VENDA_DIRETA chega na Task 5) ----------
+// ---------- Negociação (issue #8): detalhe (esqueleto comum ao leilão e à venda direta) ----------
 const RES_TOM = { CONFIRMADA: 'ok', PENDENTE: 'warn', RECUSADA: 'bad' };
 const centavos = (v) => Math.round(v * 100);
 // RN-09: o mock já mascara os outros compradores como 'OCULTO'.
@@ -1975,14 +1975,16 @@ const quemLance = (id) => (state.perfil === 'comprador' && id === COMPRADOR ? 'V
 const proximoMinimo = (n) => (n.melhorLance ? centavos(n.melhorLance.valor) + centavos(n.incrementoMinimo) : centavos(n.precoInicial));
 const dicaDemanda = (v) => (v ? 'Se você vencer, a quantidade é abatida desta demanda.' : 'Sem demanda: se você vencer, o saldo das suas demandas não será abatido.');
 
+const passo = (cls, num, titulo, sub) => `<li class="${cls}"${cls === 'is-current' ? ' aria-current="step"' : ''}><span class="step-num" aria-hidden="true">${cls === 'is-done' ? '✓' : num}</span><span>${titulo}<small>${sub}</small></span></li>`;
+const linkPedidos = (n) => `<a class="btn btn-secondary btn-block" href="/pedidos?negociacaoId=${esc(n.negociacaoId)}" data-link>Pedidos desta negociação</a>`;
+
 function etapasLeilao(n) {
-  const passo = (cls, num, titulo, sub) => `<li class="${cls}"${cls === 'is-current' ? ' aria-current="step"' : ''}><span class="step-num" aria-hidden="true">${cls === 'is-done' ? '✓' : num}</span><span>${titulo}<small>${sub}</small></span></li>`;
   const reservando = n.status === 'AGUARDANDO_RESERVAS';
   const fim = FINAIS.includes(n.status);
   return `<ol class="stepper card" aria-label="Etapas do leilão">
     ${passo(reservando ? 'is-current' : 'is-done', 1, 'Reserva das ofertas', reservando ? 'Aguardando' : 'Concluída')}
     ${passo(fim ? 'is-done' : reservando ? '' : 'is-current', 2, 'Lances', `${n.totalLances} ${n.totalLances === 1 ? 'lance' : 'lances'}`)}
-    ${n.status === 'ENCERRADO' ? passo('is-done', 3, 'Vencedor definido', n.compradorId === 'OCULTO' ? 'Outro comprador (oculto)' : empresa(n.compradorId))
+    ${n.status === 'ENCERRADO' ? passo('is-done', 3, 'Vencedor definido', quemLance(n.compradorId))
     : n.status === 'DESERTO' ? passo('is-done', 3, 'Deserto', `Sem venda em ${L.formatDateTime(n.encerradoEm)}`)
       : passo('', 3, 'Encerramento', L.formatDateTime(n.dataFim))}</ol>`;
 }
@@ -2017,7 +2019,7 @@ function resumoLeilao(n) {
 
 // Só o que está em acoesPermitidas vira botão; o motivo é apenas explicação.
 function acoesLeilao(n) {
-  if (n.status === 'ENCERRADO') return `<a class="btn btn-secondary btn-block" href="/pedidos?negociacaoId=${esc(n.negociacaoId)}" data-link>Pedidos desta negociação</a>`;
+  if (n.status === 'ENCERRADO') return linkPedidos(n);
   if (!n.acoesPermitidas.includes('DAR_LANCE')) {
     const motivo = FINAIS.includes(n.status) ? '' : n.status === 'AGUARDANDO_RESERVAS' ? 'Os lances abrem quando os fornecedores confirmarem a reserva do estoque.'
       : n.ofertas.some((o) => o.fornecedorId === tenant()) ? 'Sua empresa fornece neste leilão, por isso não pode dar lances nele.'
@@ -2035,6 +2037,64 @@ function acoesLeilao(n) {
     <button type="submit" class="btn btn-primary btn-block" data-lance>Dar lance</button></form>`;
 }
 
+// Venda direta: preço por unidade do produto; "Você" é o escopo do perfil demo.
+const UN_NOME = { KG: 'quilo', TON: 'tonelada', UN: 'unidade', CX: 'caixa', L: 'litro' };
+const unNome = (produtoId) => UN_NOME[produtoPorId(produtoId)?.unidade] || 'unidade';
+const escopo = () => (state.perfil === 'fornecedor' ? 'SUPPLIER' : 'BUYER');
+const parte = (autor) => (autor === escopo() ? 'Você' : autor === 'BUYER' ? 'Comprador' : 'Fornecedor');
+const ESTOQUE_TAG = { PENDENTE: ['Aguardando reserva', 'warn'], CONFIRMADA: ['Confirmado', 'ok'], RECUSADA: ['Recusado', 'bad'] };
+
+function etapasDireta(n) {
+  const fim = FINAIS.includes(n.status);
+  return `<ol class="stepper card" aria-label="Etapas da venda direta">
+    ${passo('is-done', 1, 'Negociação aberta', L.formatDateTime(n.criadoEm))}
+    ${passo(fim ? 'is-done' : 'is-current', 2, 'Propostas', `${n.totalPropostas} ${n.totalPropostas === 1 ? 'proposta' : 'propostas'}`)}
+    ${passo(fim ? 'is-done' : '', 3, 'Fechamento', fim ? STATUS_NEG.VENDA_DIRETA[n.status] : 'Aguardando acordo')}</ol>`;
+}
+
+function diretaNegHtml(n, propostas) {
+  const lista = [...propostas].sort((a, b) => a.sequencia - b.sequencia);
+  const cards = lista.map((p, i) => {
+    const atual = i === lista.length - 1;
+    return `<li><article class="proposal${atual ? ' is-selected' : ''}" aria-labelledby="pp-${p.sequencia} pp-${p.sequencia}-n">
+      <div class="proposal-head"><strong id="pp-${p.sequencia}">${parte(p.autor)}</strong><span class="muted small" id="pp-${p.sequencia}-n">Proposta ${p.sequencia}${i === 0 ? ' · preço anunciado' : ''}</span>${atual ? statusTag('Preço atual', 'info') : ''}</div>
+      <dl class="proposal-data proposal-data-3">
+        <div><dt>Preço por ${unNome(n.produtoId)}</dt><dd>${reais(p.precoUnitario)}</dd></div>
+        <div><dt>Total (${qtdM(n.quantidade, n.produtoId)})</dt><dd>${reais(valorDe(n.quantidade, p.precoUnitario))}</dd></div>
+        <div><dt>Enviada em</dt><dd>${L.formatDateTime(p.criadoEm)}</dd></div></dl></article></li>`;
+  }).join('');
+  return `<section class="card" id="neg-propostas" aria-labelledby="nd-p-t"><h2 id="nd-p-t">Propostas</h2><ol class="proposals">${cards}</ol></section>`;
+}
+
+function resumoDireta(n) {
+  const un = unProd(n.produtoId);
+  return `<dl class="summary">
+    <div><dt>Preço anunciado</dt><dd>${reais(n.precoOferta)} / ${un}</dd></div>
+    <div><dt>Preço atual</dt><dd>${reais(n.precoAtual)} / ${un}</dd></div>
+    <div><dt>Total atual</dt><dd>${reais(valorDe(n.quantidade, n.precoAtual))}</dd></div>
+    ${FINAIS.includes(n.status) || n.compraImediata ? '' : `<div><dt>Vez de</dt><dd>${parte(n.vez)}</dd></div>`}
+    <div><dt>Estoque</dt><dd>${tagDe(ESTOQUE_TAG, n.reservaSituacao)}</dd></div></dl>`;
+}
+
+// Só o que está em acoesPermitidas vira botão; as notas apenas explicam.
+function formDireta(n) {
+  if (n.status === 'ENCERRADO') return linkPedidos(n);
+  if (FINAIS.includes(n.status)) return '';
+  if (n.compraImediata) return '<p class="note">Compra pelo preço anunciado: fecha sozinha quando o estoque for reservado.</p>';
+  const a = n.acoesPermitidas;
+  const nota = n.vez !== escopo() ? 'Aguardando a outra parte.' : a.includes('ACEITAR') ? '' : 'Estoque ainda não confirmado: o aceite libera quando a reserva for confirmada.';
+  const notaHtml = nota ? `<p class="note">${nota}</p>` : '';
+  if (!a.length) return notaHtml;
+  // O erro de envio fica depois dos botões: Enter no campo envia a contraproposta, não o "Tentar novamente".
+  return `<form id="direta-form" novalidate>
+    ${a.includes('PROPOR') ? field({ name: 'preco', label: `Sua contraproposta (R$ por ${unNome(n.produtoId)})`, hint: `Até ${reais(n.precoOferta)}`, attrs: `inputmode="decimal" autocomplete="off" placeholder="${fmt2(n.precoAtual)}"` }) : ''}
+    ${notaHtml}<div class="action-stack">
+      ${a.includes('ACEITAR') ? '<button type="button" class="btn btn-primary btn-block" data-acao="aceitar">Aceitar preço atual</button>' : ''}
+      ${a.includes('PROPOR') ? '<button type="submit" class="btn btn-secondary btn-block" data-acao="propostas">Enviar contraproposta</button>' : ''}
+      ${a.includes('RECUSAR') ? '<button type="button" class="btn btn-ghost btn-block" data-acao="recusar">Recusar negociação</button>' : ''}</div>
+    <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div></form>`;
+}
+
 export function negociacaoDetalhe(main, ctx) {
   const id = ctx.params[0].toLowerCase();
   const token = state.renderToken;
@@ -2047,52 +2107,73 @@ export function negociacaoDetalhe(main, ctx) {
   let pediuFim = false;
   main.innerHTML = '<div id="neg-det"></div>';
   const root = $('#neg-det', main);
+  // Só troca o HTML de uma região quando ele muda: o polling não derruba o foco nem o cursor do leitor de tela.
+  const pintado = new WeakMap();
+  const pintar = (sel, html) => {
+    const el = $(sel, root);
+    if (pintado.get(el) !== html) { pintado.set(el, html); el.innerHTML = html; }
+  };
 
   async function buscar() {
     const det = await negociacaoApi('GET', `/${id}`);
-    if (det.status >= 400 || det.body.modo !== 'LEILAO_DIRETO') return det.status >= 400 ? det : { status: 200, body: { n: det.body, lances: [] } };
-    // shortcut: uma página de até 100 lances; paginar se algum leilão passar disso.
-    const l = await negociacaoApi('GET', `/${id}/lances?size=100`);
-    return l.status >= 400 ? l : { status: 200, body: { n: det.body, lances: l.body.items } };
+    if (det.status >= 400) return det;
+    // shortcut: uma página de até 100 lances ou propostas; paginar se alguma negociação passar disso.
+    const l = await negociacaoApi('GET', `/${id}/${det.body.modo === 'LEILAO_DIRETO' ? 'lances' : 'propostas'}?size=100`);
+    return l.status >= 400 ? l : { status: 200, body: { n: det.body, itens: l.body.items } };
   }
 
   async function atualizar() {
     const minha = ++ultima;
     const r = await buscar();
     // shortcut: falha no polling mantém os últimos dados na tela; o próximo ciclo tenta de novo.
-    if (minha === ultima && vivo() && r.status < 400) aplicar(r.body);
+    const ok = minha === ultima && vivo() && r.status < 400;
+    if (ok) aplicar(r.body);
+    return ok;
   }
 
+  // Depois de "Recarregar valores" bem-sucedido, o erro antigo some.
+  const recarregar = (f, campo) => async () => {
+    if (!(await atualizar()) || !f.isConnected) return;
+    $('.send-error', f).hidden = true;
+    showErrors(f, {});
+    f.elements[campo]?.focus();
+  };
+
   function contar() {
-    const el = $('#neg-prazo', root);
     if (FINAIS.includes(n.status)) {
-      el.innerHTML = `<p class="deadline-label">Encerrada em</p><p><strong>${L.formatDateTime(n.encerradoEm)}</strong></p>`;
+      pintar('#neg-prazo', `<p class="deadline-label">Encerrada em</p><p><strong>${L.formatDateTime(n.encerradoEm)}</strong></p>`);
+      return;
+    }
+    if (n.compraImediata) {
+      pintar('#neg-prazo', '<p class="deadline-label">Compra imediata</p><p><strong>Aguardando reserva do estoque</strong></p>');
       return;
     }
     const fim = Date.parse(n.dataFim ?? n.expiraEm);
     const c = L.countdown(Date.now() + base, fim);
-    el.innerHTML = `<p class="deadline-label">Encerra em</p><p class="deadline-value"><span role="timer" aria-live="off">${c.text}</span></p><p class="small muted">Prazo: ${L.formatDateTime(fim)}</p>`;
+    pintar('#neg-prazo', `<p class="deadline-label">${n.modo === 'LEILAO_DIRETO' ? 'Encerra em' : 'Responder em até'}</p><p class="deadline-value"><span role="timer" aria-live="off">${c.text}</span></p><p class="small muted">Prazo: ${L.formatDateTime(fim)}</p>`);
     if (c.expired && !pediuFim) { pediuFim = true; atualizar(); } // Review Focus 4
   }
 
-  function aplicar({ n: novo, lances }) {
+  function aplicar({ n: novo, itens }) {
     const antes = n?.status;
     n = novo;
     base = Date.parse(n.agora) - Date.now();
     const leilao = n.modo === 'LEILAO_DIRETO';
     const k = leilao ? n.ofertas.filter((o) => o.situacao !== 'RECUSADA').length : 0;
-    $('#neg-status', root).innerHTML = statusNegTag(n.modo, n.status);
-    $('#neg-lead', root).innerHTML = leilao ? `${nomeProd(n.produtoId)} · lote de ${qtdM(n.quantidadeTotal, n.produtoId)} · ${k} ${k === 1 ? 'oferta' : 'ofertas'}` : `${nomeProd(n.produtoId)} · ${qtdM(n.quantidade, n.produtoId)}`;
-    $('#neg-etapas', root).innerHTML = leilao ? etapasLeilao(n) : '';
-    $('#neg-dados', root).innerHTML = leilao ? dadosLeilao(n, lances) : '<section class="card"><p class="muted">Propostas da venda direta: em construção.</p></section>';
-    $('#neg-resumo', root).innerHTML = leilao ? resumoLeilao(n) : '';
+    const outra = state.perfil === 'fornecedor' ? `Comprador: ${esc(nomeEmpresa(n.compradorId))}` : `Fornecedor: ${esc(nomeEmpresa(n.fornecedorId))}`;
+    pintar('#neg-status', statusNegTag(n.modo, n.status));
+    pintar('#neg-lead', leilao ? `${nomeProd(n.produtoId)} · lote de ${qtdM(n.quantidadeTotal, n.produtoId)} · ${k} ${k === 1 ? 'oferta' : 'ofertas'}` : `${nomeProd(n.produtoId)} · ${qtdM(n.quantidade, n.produtoId)} · ${outra}`);
+    pintar('#neg-etapas', leilao ? etapasLeilao(n) : etapasDireta(n));
+    pintar('#neg-dados', leilao ? dadosLeilao(n, itens) : diretaNegHtml(n, itens));
+    pintar('#neg-resumo', leilao ? resumoLeilao(n) : resumoDireta(n));
     contar();
     if (antes && antes !== n.status) $('#neg-live', root).textContent = `Situação atualizada: ${STATUS_NEG[n.modo][n.status]}.`;
     // Review Focus 1: o formulário só é refeito quando status ou ações mudam; o polling não apaga o que foi digitado.
     if (`${n.status}|${n.acoesPermitidas}` !== chaveAcoes) {
       chaveAcoes = `${n.status}|${n.acoesPermitidas}`;
-      $('#neg-acoes', root).innerHTML = leilao ? acoesLeilao(n) : '';
+      $('#neg-acoes', root).innerHTML = leilao ? acoesLeilao(n) : formDireta(n);
       bindLance($('#lance-form', root));
+      bindDireta($('#direta-form', root));
     }
     const f = $('#lance-form', root);
     if (f) {
@@ -2122,8 +2203,50 @@ export function negociacaoDetalhe(main, ctx) {
         atualizar();
         return;
       }
-      erroEnvio(sendErr, res, ['Recarregar valores', atualizar]);
+      erroEnvio(sendErr, res, ['Recarregar valores', recarregar(f, 'valor')]);
     });
+  }
+
+  function bindDireta(f) {
+    if (!f) return;
+    const sendErr = $('.send-error', f);
+    const ESPERA = { propostas: 'Enviando…', aceitar: 'Aceitando…', recusar: 'Recusando…' };
+    let ultimaAcao = 'propostas';
+    async function enviar(acao, btn) {
+      ultimaAcao = acao;
+      sendErr.hidden = true;
+      let corpo = {};
+      if (acao === 'propostas') {
+        const v = lerValor(f.elements.preco.value);
+        // RN-23: acima do preço anunciado nem vai ao serviço (comparação em centavos).
+        const erro = !v.ok ? v.erro : centavos(v.valor) > centavos(n.precoOferta) ? `A contraproposta não pode passar de ${reais(n.precoOferta)}, o preço anunciado.` : null;
+        showErrors(f, erro ? { preco: erro } : {});
+        if (erro) return;
+        corpo = { precoUnitario: v.valor };
+      }
+      // A chave muda por ação e por rodada: a mesma contraproposta numa rodada futura é um envio novo.
+      const res = await ocupado(btn, ESPERA[acao], () => negociacaoApi('POST', `/${id}/${acao}`, { body: corpo, headers: { 'Idempotency-Key': chave({ acao, apos: n.totalPropostas, ...corpo }) } }));
+      if (!res) return;
+      if (res.status < 300) {
+        toast(acao === 'propostas' ? `Contraproposta enviada: ${reais(corpo.precoUnitario)} / ${unLabel(n.produtoId)}.` : acao === 'aceitar' ? 'Venda fechada pelo preço atual.' : 'Negociação recusada.');
+        atualizar();
+        return;
+      }
+      if (f.isConnected) erroEnvio(sendErr, res, ['Recarregar valores', recarregar(f, 'preco')]);
+    }
+    // "Tentar novamente" (erro 5xx) não tem data-acao: repete a última ação.
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      enviar(e.submitter?.dataset.acao || ultimaAcao, e.submitter || $('[data-acao=propostas]', f));
+    });
+    const confirmar = {
+      aceitar: () => confirmDiscard({ title: 'Aceitar o preço atual?', message: `A venda fecha por ${reais(n.precoAtual)} / ${unLabel(n.produtoId)}, total de ${reais(valorDe(n.quantidade, n.precoAtual))}. Depois do aceite não há mais propostas.`, discardLabel: 'Aceitar preço atual', keepLabel: 'Voltar' }),
+      recusar: () => confirmDiscard({ title: 'Recusar a negociação?', message: 'A negociação termina sem venda e não pode ser reaberta.', discardLabel: 'Recusar negociação', keepLabel: 'Voltar' }),
+    };
+    $$('[data-acao=aceitar], [data-acao=recusar]', f).forEach((b) => b.addEventListener('click', async () => {
+      if (b.dataset.busy === '1') return;
+      if (await confirmar[b.dataset.acao]() && f.isConnected) enviar(b.dataset.acao, b);
+    }));
   }
 
   function montar(el, r) {

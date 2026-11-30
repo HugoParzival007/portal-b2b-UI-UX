@@ -890,6 +890,9 @@ await scenario('NEG-ISSUE-8', async () => {
   await P.click('#lance-form [data-lance]');
   await P.waitFor('/igual ou maior/.test(document.querySelector("#lance-form .send-error")?.innerText || "")');
   check('NEG-ISSUE-8', 'lance abaixo do mínimo: LANCE_INSUFICIENTE com "Recarregar valores"', /Recarregar valores/.test(await P.text('#lance-form .send-error')));
+  await P.click('#lance-form [data-reload]');
+  await P.waitFor('document.querySelector("#lance-form .send-error").hidden');
+  check('NEG-ISSUE-8', '"Recarregar valores" com sucesso esconde o erro de envio e limpa o campo', !(await P.eval('!!document.querySelector("#lance-form [aria-invalid]")')));
   await P.fill('#lance-form [name=valor]', '7.000,00');
   const g0 = await P.eval('window.__gets');
   await P.eval('window.portalDemo.advanceClock(6000)');
@@ -900,10 +903,17 @@ await scenario('NEG-ISSUE-8', async () => {
   await P.click('#lance-form [data-lance]');
   await P.waitFor('/^3 Você.*Melhor lance/.test(document.querySelector("#neg-lances tbody tr")?.innerText.replace(/\\s+/g, " ") || "")');
   check('NEG-ISSUE-8', 'lance no mínimo: nova linha "Você · Melhor lance"', (await lances()).length === 3, JSON.stringify(await lances()));
+  // Polling sem mudança não refaz #neg-dados: o foco na tabela rolável fica onde estava.
+  await P.eval('document.querySelector("#neg-lances .table-scroll").focus()');
+  const g2 = await P.eval('window.__gets');
+  await P.waitFor(`window.__gets > ${g2}`, 8000);
+  await sleep(300);
+  check('NEG-ISSUE-8', 'polling sem mudança mantém o foco na tabela de lances', await P.eval('document.activeElement === document.querySelector("#neg-lances .table-scroll")'));
   await P.eval('window.portalDemo.advanceClock(23 * 3600000)');
   await P.waitFor('/Encerrado com venda/.test(document.querySelector("h1")?.innerText || "")', 9000);
   check('NEG-ISSUE-8', 'após o prazo: "Encerrado com venda", link de pedidos, vencedor e sem "Dar lance"',
     await P.eval(`!!document.querySelector('a[href="/pedidos?negociacaoId=31000000-0000-4000-8000-000000000009"]') && !document.querySelector('#lance-form') && /Vencedor/.test(document.querySelector('#neg-dados').innerText) && /Encerrada em/.test(document.querySelector('#neg-prazo').innerText)`));
+  check('NEG-ISSUE-8', 'vencedor nas etapas igual ao do resumo ("Você")', /Vencedor definido\s*Você/.test(await P.text('#neg-etapas')), await P.text('#neg-etapas'));
 
   // Caso com demanda: leilão de milho só com a oferta 4 (Cerealista), aberto direto no mock.
   await open('/negociacoes', 'comprador');
@@ -952,6 +962,66 @@ await scenario('NEG-ISSUE-8', async () => {
   await P.eval('window.portalDemo.advanceClock(15000)');
   await P.waitFor('/^Venda direta/.test(document.querySelector("h1")?.innerText || "")', 5000);
   check('NEG-ISSUE-8', 'depois de 15 s no relógio do cenário, o detalhe aparece', true);
+});
+
+// ---------- Negociação (issue #8): detalhe da venda direta ----------
+await scenario('NEG-ISSUE-8', async () => {
+  const N = (n) => `/negociacoes/31000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+  const cards = () => P.eval('[...document.querySelectorAll("#neg-propostas .proposal")].map((c) => c.innerText.replace(/\\s+/g, " ").trim())');
+  const botoes = () => P.eval('JSON.stringify([...document.querySelectorAll("#neg-acoes button")].map((b) => b.innerText.trim()))');
+  const confirmar = async () => {
+    await P.waitFor('!!document.querySelector("dialog.dialog-confirm [data-discard]")');
+    await P.click('dialog.dialog-confirm [data-discard]');
+  };
+
+  await P.viewport(320, 640);
+  await open(N(13), 'fornecedor');
+  await P.waitFor('!!document.querySelector("#neg-propostas")');
+  const s = await shell();
+  check('NEG-ISSUE-8', '320x640 detalhe da venda direta: 1 H1 e sem scroll horizontal', s.h1.length === 1 && s.h1[0].startsWith('Venda direta') && s.active === 'Negociações' && s.overflow <= 0, JSON.stringify(s));
+  await P.viewport(1440, 900);
+
+  await open(N(13), 'fornecedor');
+  await P.waitFor('!!document.querySelector("#direta-form")');
+  const c13 = await cards();
+  check('NEG-ISSUE-8', 'direta 13 (fornecedor): 2 propostas, "Preço atual" na 2, "Você" na 1 com preço anunciado',
+    c13.length === 2 && /^Você/.test(c13[0]) && /preço anunciado/.test(c13[0]) && !/Preço atual/.test(c13[0]) && /^Comprador/.test(c13[1]) && /Preço atual/.test(c13[1]) && /Preço por tonelada R\$ 125,00/.test(c13[1]), JSON.stringify(c13));
+  check('NEG-ISSUE-8', 'direta 13: lead com o comprador e "Responder em até"', /Comprador: /.test(await P.text('#neg-lead')) && /Responder em até/.test(await P.text('#neg-prazo')), await P.text('#neg-lead'));
+  check('NEG-ISSUE-8', 'direta 13: botões Aceitar, Enviar contraproposta e Recusar', (await botoes()) === '["Aceitar preço atual","Enviar contraproposta","Recusar negociação"]', await botoes());
+  check('NEG-ISSUE-8', 'direta 13: resumo com vez "Você" e estoque confirmado', /Vez de\s*Você/.test(await P.text('#neg-resumo')) && /Confirmado/.test(await P.text('#neg-resumo')), await P.text('#neg-resumo'));
+  await P.fill('#direta-form [name=preco]', '126,00');
+  await P.click('#direta-form [data-acao=propostas]');
+  await P.waitFor('document.querySelectorAll("#neg-propostas .proposal").length === 3 && !document.querySelector("[data-acao=aceitar]")');
+  check('NEG-ISSUE-8', 'contraproposta 126: 3 propostas, vez do Comprador, só Recusar e "Aguardando a outra parte"',
+    /Vez de\s*Comprador/.test(await P.text('#neg-resumo')) && (await botoes()) === '["Recusar negociação"]' && /Aguardando a outra parte/.test(await P.text('#neg-acoes')), `${await botoes()} ${await P.text('#neg-resumo')}`);
+
+  await P.eval('window.portalDemo.switchProfile("comprador")');
+  await P.waitFor('!!document.querySelector("#direta-form [data-acao=aceitar]")');
+  check('NEG-ISSUE-8', 'comprador na 13: lead com o fornecedor e a proposta 3 do Fornecedor como preço atual', /Fornecedor: /.test(await P.text('#neg-lead')) && /^Fornecedor.*Preço atual.*R\$ 126,00/.test((await cards())[2]), JSON.stringify(await cards()));
+  await P.click('#direta-form [data-acao=aceitar]');
+  await confirmar();
+  await P.waitFor('/Venda fechada/.test(document.querySelector("h1")?.innerText || "")');
+  check('NEG-ISSUE-8', 'aceite: "Venda fechada", link de pedidos e sem botões',
+    await P.eval(`!!document.querySelector('a[href="/pedidos?negociacaoId=31000000-0000-4000-8000-000000000013"]') && !document.querySelector('#neg-acoes button')`) && /Venda fechada/.test(await P.text('#neg-etapas')));
+
+  await open(N(12), 'comprador');
+  await P.waitFor('!!document.querySelector("#direta-form")');
+  check('NEG-ISSUE-8', 'direta 12: dica "Até R$ 126,90"', /Até R\$ 126,90/.test(await P.text('#direta-form')), await P.text('#direta-form'));
+  await P.fill('#direta-form [name=preco]', '127,00');
+  await P.click('#direta-form [data-acao=propostas]');
+  check('NEG-ISSUE-8', 'proposta acima de 126,90: erro no campo, sem envio', /126,90/.test(await P.text('#direta-form [data-error-for=preco]')) && (await cards()).length === 1);
+  await P.click('#direta-form [data-acao=recusar]');
+  await confirmar();
+  await P.waitFor('/Recusada/.test(document.querySelector("h1")?.innerText || "")');
+  check('NEG-ISSUE-8', 'recusar com confirmação: "Recusada" e sem botões', !(await P.eval('!!document.querySelector("#neg-acoes button")')) && /Recusada/.test(await P.text('#neg-etapas')));
+
+  await open(N(11), 'comprador');
+  await P.waitFor('!!document.querySelector("#neg-propostas")');
+  check('NEG-ISSUE-8', 'compra imediata 11: nota, "Aguardando reserva do estoque" e sem botões',
+    /Compra pelo preço anunciado: fecha sozinha quando o estoque for reservado\./.test(await P.text('#neg-acoes')) && /Aguardando reserva do estoque/.test(await P.text('#neg-prazo')) && !(await P.eval('!!document.querySelector("#neg-acoes button")')));
+  await P.eval('window.portalDemo.advanceClock(21000)');
+  await P.waitFor('/Venda fechada/.test(document.querySelector("h1")?.innerText || "")', 8000);
+  check('NEG-ISSUE-8', 'reserva confirmada: o polling mostra "Venda fechada"', /Pedidos desta negociação/.test(await P.text('#neg-acoes')));
 });
 
 check('CONSOLE', 'sem erros de JavaScript no console durante o E2E', page.consoleErrors.length === 0, page.consoleErrors.join(' | '));
