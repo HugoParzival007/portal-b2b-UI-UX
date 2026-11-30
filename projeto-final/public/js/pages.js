@@ -2080,9 +2080,10 @@ function resumoDireta(n) {
 function formDireta(n) {
   if (n.status === 'ENCERRADO') return linkPedidos(n);
   if (FINAIS.includes(n.status)) return '';
-  if (n.compraImediata) return '<p class="note">Compra pelo preço anunciado: fecha sozinha quando o estoque for reservado.</p>';
   const a = n.acoesPermitidas;
-  const nota = n.vez !== escopo() ? 'Aguardando a outra parte.' : a.includes('ACEITAR') ? '' : 'Estoque ainda não confirmado: o aceite libera quando a reserva for confirmada.';
+  const nota = n.compraImediata ? 'Compra pelo preço anunciado: fecha sozinha quando o estoque for reservado.'
+    : n.vez !== escopo() ? 'Aguardando a outra parte.'
+      : !a.includes('ACEITAR') && n.reservaSituacao === 'PENDENTE' ? 'Estoque ainda não confirmado: o aceite libera quando a reserva for confirmada.' : '';
   const notaHtml = nota ? `<p class="note">${nota}</p>` : '';
   if (!a.length) return notaHtml;
   // O erro de envio fica depois dos botões: Enter no campo envia a contraproposta, não o "Tentar novamente".
@@ -2213,6 +2214,7 @@ export function negociacaoDetalhe(main, ctx) {
     const ESPERA = { propostas: 'Enviando…', aceitar: 'Aceitando…', recusar: 'Recusando…' };
     let ultimaAcao = 'propostas';
     async function enviar(acao, btn) {
+      if ($('[data-busy="1"]', f)) return; // uma ação por vez no formulário
       ultimaAcao = acao;
       sendErr.hidden = true;
       let corpo = {};
@@ -2240,7 +2242,7 @@ export function negociacaoDetalhe(main, ctx) {
       enviar(e.submitter?.dataset.acao || ultimaAcao, e.submitter || $('[data-acao=propostas]', f));
     });
     const confirmar = {
-      aceitar: () => confirmDiscard({ title: 'Aceitar o preço atual?', message: `A venda fecha por ${reais(n.precoAtual)} / ${unLabel(n.produtoId)}, total de ${reais(valorDe(n.quantidade, n.precoAtual))}. Depois do aceite não há mais propostas.`, discardLabel: 'Aceitar preço atual', keepLabel: 'Voltar' }),
+      aceitar: () => confirmDiscard({ title: 'Aceitar o preço atual?', message: `A venda fecha por ${reais(n.precoAtual)} / ${unLabel(n.produtoId)}, total de ${reais(valorDe(n.quantidade, n.precoAtual))}. Depois do aceite não há mais propostas.`, discardLabel: 'Aceitar preço atual', keepLabel: 'Voltar', discardClass: 'btn-primary' }),
       recusar: () => confirmDiscard({ title: 'Recusar a negociação?', message: 'A negociação termina sem venda e não pode ser reaberta.', discardLabel: 'Recusar negociação', keepLabel: 'Voltar' }),
     };
     $$('[data-acao=aceitar], [data-acao=recusar]', f).forEach((b) => b.addEventListener('click', async () => {

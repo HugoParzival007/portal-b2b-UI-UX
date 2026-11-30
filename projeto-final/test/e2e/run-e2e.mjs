@@ -860,11 +860,12 @@ await scenario('NEG-ISSUE-8', async () => {
 });
 
 // ---------- Negociação (issue #8): detalhe do leilão ----------
+// Espia o mock: último corpo de POST (a API não devolve demandaId) e quantas leituras de detalhe já houve.
+const espiar = () => P.eval(`(() => { const api = window.portalDemo.state.data.negociacaoApi; const orig = api.request; window.__post = null; window.__gets = 0;
+  api.request = (m, u, o) => { if (m === 'POST') window.__post = JSON.parse(o.body); else if (/negociacoes\\/[^/?]+$/.test(u)) window.__gets += 1; return orig(m, u, o); }; return true; })()`);
+
 await scenario('NEG-ISSUE-8', async () => {
   const N = (n) => `/negociacoes/31000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
-  // Espia o mock: último corpo de POST (a API não devolve demandaId) e quantas leituras de detalhe já houve.
-  const espiar = () => P.eval(`(() => { const api = window.portalDemo.state.data.negociacaoApi; const orig = api.request; window.__post = null; window.__gets = 0;
-    api.request = (m, u, o) => { if (m === 'POST') window.__post = JSON.parse(o.body); else if (/negociacoes\\/[^/?]+$/.test(u)) window.__gets += 1; return orig(m, u, o); }; return true; })()`);
   const lances = () => P.eval('[...document.querySelectorAll("#neg-lances tbody tr")].map((r) => r.innerText.replace(/\\s+/g, " ").trim())');
 
   for (const [w, h] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
@@ -999,6 +1000,8 @@ await scenario('NEG-ISSUE-8', async () => {
   await P.waitFor('!!document.querySelector("#direta-form [data-acao=aceitar]")');
   check('NEG-ISSUE-8', 'comprador na 13: lead com o fornecedor e a proposta 3 do Fornecedor como preço atual', /Fornecedor: /.test(await P.text('#neg-lead')) && /^Fornecedor.*Preço atual.*R\$ 126,00/.test((await cards())[2]), JSON.stringify(await cards()));
   await P.click('#direta-form [data-acao=aceitar]');
+  await P.waitFor('!!document.querySelector("dialog.dialog-confirm [data-discard]")');
+  check('NEG-ISSUE-8', 'confirmação do aceite com botão primário (não vermelho)', await P.eval('document.querySelector("dialog.dialog-confirm [data-discard]").classList.contains("btn-primary")'));
   await confirmar();
   await P.waitFor('/Venda fechada/.test(document.querySelector("h1")?.innerText || "")');
   check('NEG-ISSUE-8', 'aceite: "Venda fechada", link de pedidos e sem botões',
@@ -1006,10 +1009,12 @@ await scenario('NEG-ISSUE-8', async () => {
 
   await open(N(12), 'comprador');
   await P.waitFor('!!document.querySelector("#direta-form")');
+  await espiar();
   check('NEG-ISSUE-8', 'direta 12: dica "Até R$ 126,90"', /Até R\$ 126,90/.test(await P.text('#direta-form')), await P.text('#direta-form'));
   await P.fill('#direta-form [name=preco]', '127,00');
   await P.click('#direta-form [data-acao=propostas]');
-  check('NEG-ISSUE-8', 'proposta acima de 126,90: erro no campo, sem envio', /126,90/.test(await P.text('#direta-form [data-error-for=preco]')) && (await cards()).length === 1);
+  await sleep(300);
+  check('NEG-ISSUE-8', 'proposta acima de 126,90: erro no campo, sem envio', /126,90/.test(await P.text('#direta-form [data-error-for=preco]')) && (await P.eval('window.__post')) === null);
   await P.click('#direta-form [data-acao=recusar]');
   await confirmar();
   await P.waitFor('/Recusada/.test(document.querySelector("h1")?.innerText || "")');

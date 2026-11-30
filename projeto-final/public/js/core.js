@@ -237,7 +237,7 @@ export function openDialog({ title, describedBy, kind = 'modal', className = '',
   return api;
 }
 
-export function confirmDiscard({ title = 'Descartar alterações?', message = 'Há alterações não salvas. Se descartar, os dados digitados serão perdidos.', discardLabel = 'Descartar', keepLabel = 'Continuar editando' }) {
+export function confirmDiscard({ title = 'Descartar alterações?', message = 'Há alterações não salvas. Se descartar, os dados digitados serão perdidos.', discardLabel = 'Descartar', keepLabel = 'Continuar editando', discardClass = 'btn-danger' }) {
   return new Promise((resolve) => {
     let result = false;
     const d = openDialog({
@@ -245,7 +245,7 @@ export function confirmDiscard({ title = 'Descartar alterações?', message = 'H
       build(body, api) {
         body.innerHTML = `<p>${esc(message)}</p><div class="row-actions">
           <button type="button" class="btn btn-secondary" data-keep>${esc(keepLabel)}</button>
-          <button type="button" class="btn btn-danger" data-discard>${esc(discardLabel)}</button></div>`;
+          <button type="button" class="btn ${discardClass}" data-discard>${esc(discardLabel)}</button></div>`;
         body.querySelector('[data-keep]').addEventListener('click', () => { result = false; api.close(); });
         body.querySelector('[data-discard]').addEventListener('click', () => { result = true; api.close(); });
       },
