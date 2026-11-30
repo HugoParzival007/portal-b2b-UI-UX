@@ -85,7 +85,7 @@ await scenario('UX-GLB-01/B', async () => {
 // ---------- GLB-02: navegação, fora do recorte e 404 ----------
 await scenario('UX-GLB-02', async () => {
   await open('/dashboard', 'comprador');
-  const links = [['/demandas/nova', 'Nova demanda'], ['/negociacoes/NG-2048', 'Negociação #NG-2048'], ['/pedidos', 'Pedidos'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
+  const links = [['/demandas/nova', 'Nova demanda'], ['/pedidos', 'Pedidos'], ['/negociacoes', 'Negociações'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
   for (const [href, h1] of links) {
     await P.click(`#nav-list a[href="${href}"]`);
     await P.waitFor(`location.pathname === ${JSON.stringify(href)} && document.querySelector('h1').innerText.startsWith(${JSON.stringify(h1)})`);
@@ -834,6 +834,212 @@ await scenario('MRC-ISSUE-5', async () => {
   check('MRC-ISSUE-5', 'janela B: aceite que fecha o lote mostra "Leilão criado"', true);
   await open('/mercado/negociacoes', 'transportadora');
   check('MRC-ISSUE-5', 'transportadora não abre o Mercado (troca de perfil)', /troca de perfil/.test(await P.text('h1')));
+});
+
+// ---------- Negociação (issue #8): lista ----------
+await scenario('NEG-ISSUE-8', async () => {
+  for (const [w, h] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
+    await P.viewport(w, h);
+    for (const perfil of ['comprador', 'fornecedor']) {
+      await open('/negociacoes', perfil);
+      const s = await shell();
+      check('NEG-ISSUE-8', `${w}x${h} ${perfil}: 1 H1, menu Negociações ativo e sem scroll horizontal`, s.h1.length === 1 && s.h1[0] === 'Negociações' && s.active === 'Negociações' && s.overflow <= 0, JSON.stringify(s));
+    }
+  }
+  await P.viewport(1440, 900);
+  const sufixos = async () => (await P.eval('[...document.querySelectorAll("#ng-table tbody tr th a")].map((a) => a.getAttribute("href").slice(-2))')).sort().join(',');
+  await open('/negociacoes', 'comprador');
+  check('NEG-ISSUE-8', 'comprador vê 9 linhas (leilões 01, 08, 09, 14, 15; diretas 03, 11, 12, 13), sem a 10', await sufixos() === '01,03,08,09,11,12,13,14,15' || [...(await sufixos()).split(',')].sort().join(',') === '01,03,08,09,11,12,13,14,15', await sufixos());
+  await P.eval('(() => { const m = document.querySelector("#ng-modo"); m.value = "VENDA_DIRETA"; m.dispatchEvent(new Event("change", { bubbles: true })); })()');
+  await P.waitFor('document.querySelectorAll("#ng-table tbody tr").length === 4');
+  check('NEG-ISSUE-8', 'filtro Venda direta deixa só diretas', await P.eval('[...document.querySelectorAll("#ng-table tbody tr")].every((r) => /^Venda direta/.test(r.querySelector("th").innerText))'));
+  await open('/negociacoes', 'fornecedor');
+  check('NEG-ISSUE-8', 'fornecedor vê 7 linhas', await sufixos() === '01,03,08,09,13,14,15', await sufixos());
+  await open('/negociacoes', 'transportadora');
+  check('NEG-ISSUE-8', 'transportadora não abre negociações (troca de perfil)', /troca de perfil/.test(await P.text('h1')));
+});
+
+// ---------- Negociação (issue #8): detalhe do leilão ----------
+// Espia o mock: último corpo de POST (a API não devolve demandaId) e quantas leituras de detalhe já houve.
+const espiar = () => P.eval(`(() => { const api = window.portalDemo.state.data.negociacaoApi; const orig = api.request; window.__post = null; window.__gets = 0;
+  api.request = (m, u, o) => { if (m === 'POST') window.__post = JSON.parse(o.body); else if (/negociacoes\\/[^/?]+$/.test(u)) window.__gets += 1; return orig(m, u, o); }; return true; })()`);
+
+await scenario('NEG-ISSUE-8', async () => {
+  const N = (n) => `/negociacoes/31000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+  const lances = () => P.eval('[...document.querySelectorAll("#neg-lances tbody tr")].map((r) => r.innerText.replace(/\\s+/g, " ").trim())');
+
+  for (const [w, h] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
+    await P.viewport(w, h);
+    await open(N(9), 'comprador');
+    await P.waitFor('!!document.querySelector("#neg-dados table")');
+    const s = await shell();
+    check('NEG-ISSUE-8', `${w}x${h} detalhe do leilão: 1 H1, menu Negociações ativo e sem scroll horizontal`, s.h1.length === 1 && s.h1[0].startsWith('Leilão') && s.active === 'Negociações' && s.overflow <= 0, JSON.stringify(s));
+  }
+  await P.viewport(1440, 900);
+
+  await open(N(9), 'comprador');
+  await P.waitFor('!!document.querySelector("#lance-form")');
+  await espiar();
+  const t9 = await P.text('main');
+  check('NEG-ISSUE-8', 'leilão 9: H1 "Leilão", "Você", "Outro comprador (oculto)" e botão Dar lance', (await P.text('h1')).startsWith('Leilão') && /Você/.test(t9) && /Outro comprador \(oculto\)/.test(t9) && /Dar lance/.test(await P.text('#lance-form [data-lance]')), t9.slice(0, 300));
+  const dem9 = await P.eval('[...document.querySelectorAll("#lance-form [name=demandaId] option")].map((o) => o.textContent)');
+  check('NEG-ISSUE-8', 'sem demanda de soja: select só com "Sem demanda" e aviso de saldo não abatido', dem9.length === 1 && dem9[0] === 'Sem demanda' && /não será abatido/.test(await P.text('#lance-form')), JSON.stringify(dem9));
+  await P.fill('#lance-form [name=valor]', 'abc');
+  await P.click('#lance-form [data-lance]');
+  check('NEG-ISSUE-8', 'valor inválido: erro no campo, sem envio', /Use só números/.test(await P.text('#lance-form [data-error-for=valor]')) && (await P.eval('window.__post')) === null);
+  await P.fill('#lance-form [name=valor]', '6.800,00');
+  await P.click('#lance-form [data-lance]');
+  await P.waitFor('/igual ou maior/.test(document.querySelector("#lance-form .send-error")?.innerText || "")');
+  check('NEG-ISSUE-8', 'lance abaixo do mínimo: LANCE_INSUFICIENTE com "Recarregar valores"', /Recarregar valores/.test(await P.text('#lance-form .send-error')));
+  await P.click('#lance-form [data-reload]');
+  await P.waitFor('document.querySelector("#lance-form .send-error").hidden');
+  check('NEG-ISSUE-8', '"Recarregar valores" com sucesso esconde o erro de envio e o marcador de erro do campo', !(await P.eval('!!document.querySelector("#lance-form [aria-invalid]")')));
+  await P.fill('#lance-form [name=valor]', '7.000,00');
+  const g0 = await P.eval('window.__gets');
+  await P.eval('window.portalDemo.advanceClock(6000)');
+  await P.waitFor(`window.__gets > ${g0}`, 8000);
+  await sleep(300);
+  check('NEG-ISSUE-8', 'polling não apaga o valor digitado (Review Focus 1)', (await P.eval('document.querySelector("#lance-form [name=valor]").value')) === '7.000,00');
+  await P.fill('#lance-form [name=valor]', '6.867,13');
+  await P.click('#lance-form [data-lance]');
+  await P.waitFor('/^3 Você.*Melhor lance/.test(document.querySelector("#neg-lances tbody tr")?.innerText.replace(/\\s+/g, " ") || "")');
+  check('NEG-ISSUE-8', 'lance no mínimo: nova linha "Você · Melhor lance"', (await lances()).length === 3, JSON.stringify(await lances()));
+  // Polling sem mudança não refaz #neg-dados: o foco na tabela rolável fica onde estava.
+  await P.eval('document.querySelector("#neg-lances .table-scroll").focus()');
+  const g2 = await P.eval('window.__gets');
+  await P.waitFor(`window.__gets > ${g2}`, 8000);
+  await sleep(300);
+  check('NEG-ISSUE-8', 'polling sem mudança mantém o foco na tabela de lances', await P.eval('document.activeElement === document.querySelector("#neg-lances .table-scroll")'));
+  // Review Focus 4: o refetch vem da contagem (c.expired), não do poll de 5 s.
+  // Logo depois de um poll, avança o relógio até 7 s antes do fim; o poll seguinte (+5 s) renova a base
+  // com ~2 s restantes e a contagem expira antes do poll depois dele (+10 s). Com 3 s o poll cairia depois do fim.
+  const gP = await P.eval('window.__gets');
+  await P.waitFor(`window.__gets > ${gP}`, 8000);
+  const ag = await P.eval(`(() => { const d = window.portalDemo.state.data.negociacaoApi.request('GET', '/api/v1/negociacoes/31000000-0000-4000-8000-000000000009', { headers: { Authorization: 'Bearer demo-comprador' } }).body; return Date.parse(d.dataFim) - Date.parse(d.agora); })()`);
+  await P.eval(`window.portalDemo.advanceClock(${ag - 7000})`);
+  const gB = await P.eval('window.__gets');
+  await P.waitFor(`window.__gets > ${gB}`, 8000);
+  await sleep(200);
+  const gE = await P.eval('window.__gets');
+  await P.waitFor(`window.__gets > ${gE}`, 4000);
+  check('NEG-ISSUE-8', 'fim do prazo: a contagem refaz a consulta antes do próximo poll e some o "Dar lance"',
+    !(await P.eval('!!document.querySelector("#lance-form")')) && /Encerrado com venda/.test(await P.text('h1')));
+  await P.waitFor('/Encerrado com venda/.test(document.querySelector("h1")?.innerText || "")', 9000);
+  check('NEG-ISSUE-8', 'após o prazo: "Encerrado com venda", link de pedidos, vencedor e sem "Dar lance"',
+    await P.eval(`!!document.querySelector('a[href="/pedidos?negociacaoId=31000000-0000-4000-8000-000000000009"]') && !document.querySelector('#lance-form') && /Vencedor/.test(document.querySelector('#neg-dados').innerText) && /Encerrada em/.test(document.querySelector('#neg-prazo').innerText)`));
+  check('NEG-ISSUE-8', 'vencedor nas etapas igual ao do resumo ("Você")', /Vencedor definido\s*Você/.test(await P.text('#neg-etapas')), await P.text('#neg-etapas'));
+
+  // Caso com demanda: leilão de milho só com a oferta 4 (Cerealista), aberto direto no mock.
+  await open('/negociacoes', 'comprador');
+  const ID = '31000000-0000-4000-8000-000000000099';
+  await P.eval(`window.portalDemo.state.data.negociacaoApi.abrirLeilao({ negociacaoId: '${ID}', produtoId: '35000000-0000-4000-8000-000000000001', quantidadeTotal: 20, precoInicial: 2538, incrementoMinimo: 25.38, incrementoMinimoPercentual: 1,
+    itens: [{ fornecimentoId: '34000000-0000-4000-8000-000000000004', fornecedorId: 'a1000000-0000-4000-8000-000000000002', quantidade: 20, precoUnitario: 126.9, valorItem: 2538, participacao: 1 }],
+    iniciaEm: '2026-11-20T15:00:00.000Z', encerraEm: '2026-11-21T15:00:00.000Z', disponivelEm: 0, reservaEm: 0 })`);
+  await P.eval(`window.portalDemo.navigate('/negociacoes/${ID}')`);
+  await P.waitFor('!!document.querySelector("#lance-form")');
+  await espiar();
+  const sel = await P.eval('(() => { const s = document.querySelector("#lance-form [name=demandaId]"); return { v: s.value, t: s.selectedOptions[0].textContent, n: s.options.length }; })()');
+  check('NEG-ISSUE-8', 'com demanda de milho: demanda 1 (Milho em grão, 60 t) selecionada; encerrada fora', sel.v === '36000000-0000-4000-8000-000000000001' && /Milho em grão, 60,00 t/.test(sel.t) && sel.n === 2, JSON.stringify(sel));
+  await P.fill('#lance-form [name=valor]', '2.538,00');
+  await P.click('#lance-form [data-lance]');
+  await P.waitFor('!!window.__post && /Melhor lance/.test(document.querySelector("#neg-lances tbody tr")?.innerText || "")');
+  const post = await P.eval('window.__post');
+  check('NEG-ISSUE-8', 'lance enviado leva o demandaId da demanda escolhida', post.demandaId === '36000000-0000-4000-8000-000000000001' && post.valor === 2538, JSON.stringify(post));
+  // Review Focus 2: depois de sair, nenhuma leitura do detalhe.
+  await P.eval('window.portalDemo.navigate("/negociacoes")');
+  const g1 = await P.eval('window.__gets');
+  await sleep(6000);
+  check('NEG-ISSUE-8', 'ao sair do detalhe, o polling para (Review Focus 2)', (await P.eval('window.__gets')) === g1, `${g1} → ${await P.eval('window.__gets')}`);
+
+  await open(N(14), 'comprador');
+  await P.waitFor('!!document.querySelector("#neg-dados table")');
+  const t14 = await P.text('main');
+  check('NEG-ISSUE-8', 'leilão 14: sem "Dar lance", nota de conflito e oferta 6 recusada fora do lote', !(await P.eval('!!document.querySelector("#lance-form")')) && /Sua empresa fornece neste leilão/.test(t14) && /Recusada/.test(t14) && /fora do lote/.test(t14), t14.slice(0, 400));
+
+  await open(N(15), 'fornecedor');
+  await P.waitFor('!!document.querySelector("#neg-dados")');
+  check('NEG-ISSUE-8', 'leilão 15 (fornecedor): "Aguardando reservas"', /Aguardando reservas/.test(await P.text('h1')));
+  await P.eval('window.portalDemo.advanceClock(31000)');
+  await P.waitFor('/Aberto para lances/.test(document.querySelector("h1")?.innerText || "")', 8000);
+  check('NEG-ISSUE-8', 'reservas confirmadas: o polling mostra "Aberto para lances"', /Concluída/.test(await P.text('#neg-etapas')));
+
+  // Direta nova do Mercado: 404 por 15 s ("Em processamento") e depois o detalhe.
+  await open('/mercado/produtos/35000000-0000-4000-8000-000000000001/ofertas?demandaId=36000000-0000-4000-8000-000000000001', 'comprador');
+  await P.waitFor('!!document.querySelector("[data-negociar]")');
+  await P.click('[data-negociar]');
+  await P.fill('#neg-form [name="quantidade"]', '20');
+  await P.click('#neg-form [data-submit]');
+  await P.waitFor('location.pathname.startsWith("/mercado/negociacoes/") && !!document.querySelector("#mn-ir")');
+  await P.click('#mn-ir');
+  await P.waitFor('/Em processamento/.test(document.querySelector("main")?.innerText || "")');
+  check('NEG-ISSUE-8', 'Ir para a negociação: "Em processamento" enquanto a Negociação responde 404', true);
+  await P.eval('window.portalDemo.advanceClock(15000)');
+  await P.waitFor('/^Venda direta/.test(document.querySelector("h1")?.innerText || "")', 5000);
+  check('NEG-ISSUE-8', 'depois de 15 s no relógio do cenário, o detalhe aparece', true);
+});
+
+// ---------- Negociação (issue #8): detalhe da venda direta ----------
+await scenario('NEG-ISSUE-8', async () => {
+  const N = (n) => `/negociacoes/31000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+  const cards = () => P.eval('[...document.querySelectorAll("#neg-propostas .proposal")].map((c) => c.innerText.replace(/\\s+/g, " ").trim())');
+  const botoes = () => P.eval('JSON.stringify([...document.querySelectorAll("#neg-acoes button")].map((b) => b.innerText.trim()))');
+  const confirmar = async () => {
+    await P.waitFor('!!document.querySelector("dialog.dialog-confirm [data-discard]")');
+    await P.click('dialog.dialog-confirm [data-discard]');
+  };
+
+  await P.viewport(320, 640);
+  await open(N(13), 'fornecedor');
+  await P.waitFor('!!document.querySelector("#neg-propostas")');
+  const s = await shell();
+  check('NEG-ISSUE-8', '320x640 detalhe da venda direta: 1 H1 e sem scroll horizontal', s.h1.length === 1 && s.h1[0].startsWith('Venda direta') && s.active === 'Negociações' && s.overflow <= 0, JSON.stringify(s));
+  await P.viewport(1440, 900);
+
+  await open(N(13), 'fornecedor');
+  await P.waitFor('!!document.querySelector("#direta-form")');
+  const c13 = await cards();
+  check('NEG-ISSUE-8', 'direta 13 (fornecedor): 2 propostas, "Preço atual" na 2, "Você" na 1 com preço anunciado',
+    c13.length === 2 && /^Você/.test(c13[0]) && /preço anunciado/.test(c13[0]) && !/Preço atual/.test(c13[0]) && /^Comprador/.test(c13[1]) && /Preço atual/.test(c13[1]) && /Preço por tonelada R\$ 125,00/.test(c13[1]), JSON.stringify(c13));
+  check('NEG-ISSUE-8', 'direta 13: lead com o comprador e "Responder em até"', /Comprador: /.test(await P.text('#neg-lead')) && /Responder em até/.test(await P.text('#neg-prazo')), await P.text('#neg-lead'));
+  check('NEG-ISSUE-8', 'direta 13: botões Aceitar, Enviar contraproposta e Recusar', (await botoes()) === '["Aceitar preço atual","Enviar contraproposta","Recusar negociação"]', await botoes());
+  check('NEG-ISSUE-8', 'direta 13: resumo com vez "Você" e estoque confirmado', /Vez de\s*Você/.test(await P.text('#neg-resumo')) && /Confirmado/.test(await P.text('#neg-resumo')), await P.text('#neg-resumo'));
+  await P.fill('#direta-form [name=preco]', '126,00');
+  await P.click('#direta-form [data-acao=propostas]');
+  await P.waitFor('document.querySelectorAll("#neg-propostas .proposal").length === 3 && !document.querySelector("[data-acao=aceitar]")');
+  check('NEG-ISSUE-8', 'contraproposta 126: 3 propostas, vez do Comprador, só Recusar e "Aguardando a outra parte"',
+    /Vez de\s*Comprador/.test(await P.text('#neg-resumo')) && (await botoes()) === '["Recusar negociação"]' && /Aguardando a outra parte/.test(await P.text('#neg-acoes')), `${await botoes()} ${await P.text('#neg-resumo')}`);
+
+  await P.eval('window.portalDemo.switchProfile("comprador")');
+  await P.waitFor('!!document.querySelector("#direta-form [data-acao=aceitar]")');
+  check('NEG-ISSUE-8', 'comprador na 13: lead com o fornecedor e a proposta 3 do Fornecedor como preço atual', /Fornecedor: /.test(await P.text('#neg-lead')) && /^Fornecedor.*Preço atual.*R\$ 126,00/.test((await cards())[2]), JSON.stringify(await cards()));
+  await P.click('#direta-form [data-acao=aceitar]');
+  await P.waitFor('!!document.querySelector("dialog.dialog-confirm [data-discard]")');
+  check('NEG-ISSUE-8', 'confirmação do aceite com botão primário (não vermelho)', await P.eval('document.querySelector("dialog.dialog-confirm [data-discard]").classList.contains("btn-primary")'));
+  await confirmar();
+  await P.waitFor('/Venda fechada/.test(document.querySelector("h1")?.innerText || "")');
+  check('NEG-ISSUE-8', 'aceite: "Venda fechada", link de pedidos e sem botões',
+    await P.eval(`!!document.querySelector('a[href="/pedidos?negociacaoId=31000000-0000-4000-8000-000000000013"]') && !document.querySelector('#neg-acoes button')`) && /Venda fechada/.test(await P.text('#neg-etapas')));
+
+  await open(N(12), 'comprador');
+  await P.waitFor('!!document.querySelector("#direta-form")');
+  await espiar();
+  check('NEG-ISSUE-8', 'direta 12: dica "Até R$ 126,90"', /Até R\$ 126,90/.test(await P.text('#direta-form')), await P.text('#direta-form'));
+  await P.fill('#direta-form [name=preco]', '127,00');
+  await P.click('#direta-form [data-acao=propostas]');
+  await sleep(300);
+  check('NEG-ISSUE-8', 'proposta acima de 126,90: erro no campo, sem envio', /126,90/.test(await P.text('#direta-form [data-error-for=preco]')) && (await P.eval('window.__post')) === null);
+  await P.click('#direta-form [data-acao=recusar]');
+  await confirmar();
+  await P.waitFor('/Recusada/.test(document.querySelector("h1")?.innerText || "")');
+  check('NEG-ISSUE-8', 'recusar com confirmação: "Recusada" e sem botões', !(await P.eval('!!document.querySelector("#neg-acoes button")')) && /Recusada/.test(await P.text('#neg-etapas')));
+
+  await open(N(11), 'comprador');
+  await P.waitFor('!!document.querySelector("#neg-propostas")');
+  check('NEG-ISSUE-8', 'compra imediata 11: nota, "Aguardando reserva do estoque" e sem botões',
+    /Compra pelo preço anunciado: fecha sozinha quando o estoque for reservado\./.test(await P.text('#neg-acoes')) && /Aguardando reserva do estoque/.test(await P.text('#neg-prazo')) && !(await P.eval('!!document.querySelector("#neg-acoes button")')));
+  await P.eval('window.portalDemo.advanceClock(21000)');
+  await P.waitFor('/Venda fechada/.test(document.querySelector("h1")?.innerText || "")', 8000);
+  check('NEG-ISSUE-8', 'reserva confirmada: o polling mostra "Venda fechada"', /Pedidos desta negociação/.test(await P.text('#neg-acoes')));
 });
 
 check('CONSOLE', 'sem erros de JavaScript no console durante o E2E', page.consoleErrors.length === 0, page.consoleErrors.join(' | '));

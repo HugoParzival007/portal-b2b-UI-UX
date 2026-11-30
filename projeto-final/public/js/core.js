@@ -4,6 +4,7 @@
 import * as L from './logic.js';
 import { createPedidosApi, AGORA_REF } from './pedidos.js';
 import { createMercadoApi } from './mercado.js';
+import { createNegociacaoApi } from './negociacao.js';
 
 export const PROFILES = {
   comprador: { label: 'Comprador', home: '/dashboard' },
@@ -25,6 +26,7 @@ export const ROUTES = {
   '/pedidos': { page: 'pedidos', perfis: ['comprador', 'fornecedor', 'admin', 'suporte'], menu: 'pedidos', title: 'Pedidos' },
   // Mercado (issue #5): página 2 e lista da página 3.
   '/mercado/fornecedor': { page: 'mercadoFornecedor', perfil: 'fornecedor', menu: 'mercado', title: 'Mercado do fornecedor' },
+  '/negociacoes': { page: 'negociacoes', perfis: ['comprador', 'fornecedor'], menu: 'negociacoes', title: 'Negociações' },
   '/mercado/negociacoes': { page: 'mercadoNegociacoes', perfis: ['comprador', 'fornecedor'], menu: 'mercado', title: 'Negociações do Mercado' },
 };
 // Rotas com parâmetro (issue #1): /pedidos/{pedidoId UUID}.
@@ -35,6 +37,7 @@ const ROTAS_PARAM = [
   [new RegExp(`^/pedidos/${UUID_RE}$`), PEDIDO_DETALHE],
   [new RegExp(`^/mercado/produtos/${UUID_RE}/ofertas$`), { page: 'mercadoVitrine', perfis: ['comprador', 'fornecedor'], menu: 'mercado', title: 'Vitrine do produto' }],
   [new RegExp(`^/mercado/negociacoes/${UUID_RE}$`), { page: 'mercadoNegociacao', perfis: ['comprador', 'fornecedor'], menu: 'mercado', title: 'Negociação do Mercado' }],
+  [new RegExp(`^/negociacoes/${UUID_RE}$`), { page: 'negociacaoDetalhe', perfis: ['comprador', 'fornecedor'], menu: 'negociacoes', title: 'Negociação' }],
 ];
 
 export function matchRoute(path) {
@@ -54,8 +57,8 @@ export const MOCK_LABELS = {
   mapaIndisponivel: 'Mapa indisponível',
   listasVazias: 'Listas vazias',
   propostaExpirada: 'Proposta expirada (PROP-3 vencida)',
-  sessaoInvalida: 'Sessão inválida (pedidos e mercado respondem 401)',
-  semContexto: 'Empresa não selecionada (pedidos e mercado respondem 403)',
+  sessaoInvalida: 'Sessão inválida (pedidos, mercado e negociação respondem 401)',
+  semContexto: 'Empresa não selecionada (pedidos, mercado e negociação respondem 403)',
 };
 
 export const state = {
@@ -76,6 +79,10 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 
 export function buildData() {
   const f = state.fixtures;
+  const now = () => Date.parse(AGORA_REF) + (Date.now() - state.clockStartReal) + state.clockOffsetMs;
+  const falha = (metodo) => (metodo === 'GET' ? state.mocks.falhaLeitura : state.mocks.falhaEnvio);
+  const vazio = () => state.mocks.listasVazias;
+  const negociacaoApi = createNegociacaoApi({ now, falha, vazio });
   state.data = {
     // Catálogo no formato do GET /api/v1/produtos; fornecimentos no formato da API-06 de Fornecimentos.
     produtos: clone(f['PRD-A'].itens),
@@ -90,10 +97,13 @@ export function buildData() {
       falha: (metodo) => (metodo === 'GET' ? state.mocks.falhaLeitura : state.mocks.falhaEnvio),
       vazio: () => state.mocks.listasVazias,
     }),
+    negociacaoApi,
     mercadoApi: createMercadoApi({
-      now: () => Date.parse(AGORA_REF) + (Date.now() - state.clockStartReal) + state.clockOffsetMs,
-      falha: (metodo) => (metodo === 'GET' ? state.mocks.falhaLeitura : state.mocks.falhaEnvio),
-      vazio: () => state.mocks.listasVazias,
+      now,
+      falha,
+      vazio,
+      // A Negociação cria a dela de forma assíncrona: 15 s de 404 depois da abertura no Mercado.
+      aoAbrir: (e) => (e.modo === 'LEILAO_DIRETO' ? negociacaoApi.abrirLeilao({ ...e, disponivelEm: now() + 15000 }) : negociacaoApi.abrirDireta({ ...e, disponivelEm: now() + 15000 })),
     }),
   };
   state.counters = { FOR: 0, DEM: 0, CTP: 0, COT: 0, OCR: 0 };
@@ -227,7 +237,7 @@ export function openDialog({ title, describedBy, kind = 'modal', className = '',
   return api;
 }
 
-export function confirmDiscard({ title = 'Descartar alterações?', message = 'Há alterações não salvas. Se descartar, os dados digitados serão perdidos.', discardLabel = 'Descartar', keepLabel = 'Continuar editando' }) {
+export function confirmDiscard({ title = 'Descartar alterações?', message = 'Há alterações não salvas. Se descartar, os dados digitados serão perdidos.', discardLabel = 'Descartar', keepLabel = 'Continuar editando', discardClass = 'btn-danger' }) {
   return new Promise((resolve) => {
     let result = false;
     const d = openDialog({
@@ -235,7 +245,7 @@ export function confirmDiscard({ title = 'Descartar alterações?', message = 'H
       build(body, api) {
         body.innerHTML = `<p>${esc(message)}</p><div class="row-actions">
           <button type="button" class="btn btn-secondary" data-keep>${esc(keepLabel)}</button>
-          <button type="button" class="btn btn-danger" data-discard>${esc(discardLabel)}</button></div>`;
+          <button type="button" class="btn ${discardClass}" data-discard>${esc(discardLabel)}</button></div>`;
         body.querySelector('[data-keep]').addEventListener('click', () => { result = false; api.close(); });
         body.querySelector('[data-discard]').addEventListener('click', () => { result = true; api.close(); });
       },

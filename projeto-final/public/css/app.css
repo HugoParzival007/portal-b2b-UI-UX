@@ -190,6 +190,7 @@ fieldset { border: 1px solid var(--border); border-radius: var(--r); padding: va
 .proposal-pick input { width: 22px; min-height: 22px; accent-color: var(--brand-strong); }
 .proposal-data { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); background: #F7F8FA; border-radius: var(--r); padding: var(--s3); margin: 0; }
 .proposal-data dt { font-size: 13px; color: var(--text-2); } .proposal-data dd { margin: 0; font-weight: 600; }
+.proposal-data-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .proposal-data .price { font-size: 17px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .action-stack { display: grid; gap: var(--s2); margin-top: var(--s3); }
 td .action-stack { margin-top: 0; min-width: 150px; }

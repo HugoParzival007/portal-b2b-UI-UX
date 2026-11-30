@@ -31,7 +31,9 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Dashboard | `/dashboard` | Comprador |
 | Fornecimentos | `/fornecimentos` | Fornecedor |
 | Nova demanda | `/demandas/nova` | Comprador |
-| Negociação | `/negociacoes/NG-2048` | Comprador |
+| Negociação (histórico NEG-A, fora do menu) | `/negociacoes/NG-2048` | Comprador |
+| Negociações, lista (issue #8) | `/negociacoes` | Comprador ou Fornecedor |
+| Negociação, detalhe de leilão e venda direta (issue #8) | `/negociacoes/{negociacaoId}` | Comprador ou Fornecedor |
 | Pedido (histórico PED-A, fora do menu) | `/pedidos/PD-4578` | Comprador |
 | Pedidos (issue #1) | `/pedidos` | Comprador ou Fornecedor |
 | Detalhe do pedido, destino e histórico (issue #1) | `/pedidos/{pedidoId}` | Comprador ou Fornecedor |
@@ -65,8 +67,31 @@ Pendências com o grupo de Pedidos:
 As telas do Mercado chamam `public/js/mercado.js`, um **mock em memória** do `mercado-service` no mesmo formato do `pedidos.js`. Ele segue as API-04 a API-13: paginação, visibilidade (RN-12, RN-16), `Idempotency-Key` na API-07 e na API-11, fechamento do lote (RN-21: fim da janela, todos os elegíveis no lote ou gatilho que deixa de valer) e erros `problem+json`. Parâmetros opcionais vazios são omitidos, e o mock recusa os que chegam vazios. Para integrar, troque `request()` por `fetch` ao gateway (`/api/v1/mercado`), mantendo o retorno `{ status, body }`.
 - Item “Mercado” no menu, entre Demandas e Negociações. O comprador entra pela vitrine e escolhe a demanda ali. O fornecedor entra pelo próprio mercado. Os três pontos “a confirmar com o UX/UI” da issue continuam em aberto.
 - A API devolve só IDs. Os nomes de produtos e empresas são fictícios e fixos por ID (`PRODUTOS` e `nomeEmpresa` em `mercado.js`). A lista de demandas do comprador (`demandasDoComprador`) faz o papel do serviço de Demanda.
-- “Ir para a negociação” mostra “em processamento” nos primeiros 15 s do relógio do cenário. Depois, explica que o protótipo só tem a tela da NG-2048.
+- “Ir para a negociação” abre `/negociacoes/{negociacaoId}`. A tela mostra “em processamento” enquanto a Negociação ainda cria a negociação (ver issue #8).
 - O status HTTP dos erros de negócio (409) é suposição: a issue não o fixa. Conferir na especificação antes de integrar.
+
+### Negociação (issue #8, ESP-NEG-001 v1.7)
+
+As telas de negociação chamam `public/js/negociacao.js`, um **mock em memória** do `negociacao-service` no mesmo formato `{ status, body }` do `mercado.js`. Ele segue as API-04 a API-11. Para integrar, troque `request()` por `fetch` ao gateway (`/api/v1/negociacoes`).
+- Lista `/negociacoes` com filtros Modo e Situação.
+- Detalhe do leilão: lances com sigilo (outro comprador aparece como “Outro comprador (oculto)”), ofertas do lote, demanda atendida. O lance é o valor total do lote.
+- Detalhe da venda direta: propostas, contraproposta (no máximo o preço da oferta), aceitar e recusar. A compra imediata fecha sozinha quando a reserva do estoque é confirmada.
+- Os botões vêm só de `acoesPermitidas`. A contagem regressiva parte do `agora` da resposta. A tela consulta a cada 5 s e mostra “em processamento” no 404.
+
+Decisões:
+1. `/negociacoes/NG-2048` (cenário NEG-A) continua, fora do menu, como `/pedidos/PD-4578`.
+2. O item “Mercado” já é separado desde a issue #5.
+3. “Em processamento”: o mock deixa a negociação disponível 15 s (relógio do cenário) depois de o Mercado abri-la. O detalhe tenta de novo a cada 3 s, até 10 vezes.
+4. As reservas são simuladas pelo relógio: negociações novas confirmam 10 s depois de abertas.
+5. Sem rateio (RN-11) e sem pedidos novos ao encerrar. “Pedidos desta negociação” mostra só o que o `pedidos.js` já tem.
+6. A demanda do lance vem de `demandasDoComprador` (`mercado.js`, fictícias). A opção “Sem demanda” avisa que o saldo não é abatido.
+7. **A conferir:** a ESP-NEG usa `precoInicial` como total do lote. O `mercado.js` guarda o `precoInicial` do leilão por unidade (“/ un” na tela do Mercado), e o evento enviado à Negociação converte (`precoInicial = valorReferencia`, incremento de 1%). Conferir a ESP-MRC-001 antes de integrar.
+
+Pendências:
+- A API devolve só IDs. Os nomes são fictícios e fixos por ID, como na issue #5.
+- Endereço do gateway, CORS e emissão do token (as mesmas da issue #1).
+
+Limitações: se a consulta periódica falha, a tela mantém os últimos dados sem avisar. Lances e propostas são lidos como uma página de até 100. Não há aviso ao sair da tela com um lance digitado e não enviado. Todo 404 no detalhe mostra cerca de 30 s de “Em processamento” antes do erro, inclusive IDs que não existem e diretas que o usuário não pode ver.
 
 `/` vai à tela inicial do perfil atual. Rota desconhecida: servidor responde 404 e o app mostra página local de erro com retorno ao dashboard.
 
@@ -77,7 +102,7 @@ cd produto
 npm test
 ```
 
-Executa `test/logic.test.mjs` (regras de dinheiro, datas, filtros, ordenação, validações e coerência das fixtures), `test/pedidos.test.mjs` e `test/mercado.test.mjs` (mocks dos serviços) e `test/server.test.mjs` (rotas, recarga e 404).
+Executa `test/logic.test.mjs` (regras de dinheiro, datas, filtros, ordenação, validações e coerência das fixtures), `test/pedidos.test.mjs`, `test/mercado.test.mjs` e `test/negociacao.test.mjs` (mocks dos serviços) e `test/server.test.mjs` (rotas, recarga e 404).
 
 ```powershell
 cd produto
@@ -108,6 +133,7 @@ produto/
   public/js/app.js         roteador, perfis, painel de controles do demo
   public/js/pedidos.js     mock do pedidos-service (issue #1/#2)
   public/js/mercado.js     mock do mercado-service (issue #5)
+  public/js/negociacao.js  mock do negociacao-service (issue #8)
   public/fixtures.json     cópia byte a byte de entrada/07_FIXTURES_DEMO.json
   test/                    testes unitários, de servidor e E2E
 ```

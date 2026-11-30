@@ -158,3 +158,21 @@ test('lerQuantidade: positiva, 2 casas, máximo 9.999.999.999,99', () => {
   assert.equal(lerQuantidade('9999999999,99').valor, 9999999999.99);
   for (const t of ['', '0', '1,234', '-1', '10000000000', 'abc', '1,']) assert.equal(lerQuantidade(t).ok, false, t);
 });
+
+test('aoAbrir recebe o evento da direta (API-07) e do fechamento do lote', () => {
+  let t = Date.parse(AGORA_REF_TESTE);
+  const eventos = [];
+  const req = novo({ now: () => t, aoAbrir: (e) => eventos.push(e) });
+  const r = negociar(req, { demandaId: IDS.demanda(1), fornecimentoId: IDS.fornecimento(5), quantidade: 20.5, compraImediata: true });
+  assert.equal(eventos.length, 1);
+  assert.deepEqual(eventos[0], { modo: 'VENDA_DIRETA', negociacaoId: r.body.negociacaoId, produtoId: r.body.produtoId, compradorId: E.COMPRADOR, fornecimentoId: IDS.fornecimento(5), fornecedorId: r.body.fornecedorId, quantidade: 20.5, precoUnitario: r.body.precoUnitario, compraImediata: true });
+  t += 26 * 60000; // passa a janela do sorgo: o lote vira leilão
+  get(req, 'fornecedor', '/sugestoes-leilao');
+  const ev = eventos.find((e) => e.modo === 'LEILAO_DIRETO');
+  const soma = ev.itens.reduce((a, i) => a + i.valorItem, 0);
+  assert.equal(ev.precoInicial, Math.round(soma * 100) / 100);
+  assert.equal(ev.incrementoMinimoPercentual, 1);
+  assert.equal(ev.incrementoMinimo, Math.max(0.01, Math.round(ev.precoInicial) / 100));
+  assert.ok(ev.itens.every((i) => i.participacao > 0 && i.fornecimentoId && i.fornecedorId));
+  assert.deepEqual([ev.iniciaEm < ev.encerraEm, ev.quantidadeTotal, ev.produtoId], [true, 50, P.SORGO]);
+});
