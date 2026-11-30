@@ -29,7 +29,7 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Tela | Rota | Perfil demo |
 |---|---|---|
 | Dashboard | `/dashboard` | Comprador |
-| Fornecimentos | `/fornecimentos` | Fornecedor |
+| Fornecimentos | `/fornecimentos` | Fornecedor ou Administrador da empresa |
 | Nova demanda | `/demandas/nova` | Comprador |
 | Negociação (histórico NEG-A, fora do menu) | `/negociacoes/NG-2048` | Comprador |
 | Negociações, lista (issue #8) | `/negociacoes` | Comprador ou Fornecedor |
@@ -50,6 +50,18 @@ As fixtures `PRD-A`, `FOR-A` e `FOR-PAG` seguem o formato das APIs. `PRD-A` imit
 - A origem é enviada como `{"cidade", "uf"}`, e a UF é escolhida entre as 27 siglas do IBGE.
 - Quantidade e preço aceitam até 2 casas decimais e no máximo 9.999.999.999,99. O preço 0 é aceito.
 - O fornecimento não tem status. “Alterar” monta o corpo do `PATCH` (`preco`, `repor` ou `encerrar: true`). Encerrar zera o disponível e mantém a oferta na lista como “Zerada”.
+- Oferta com preço 0 e disponível maior que zero não aparece na vitrine do Mercado. A lista marca essa oferta como “Fora da vitrine” e o KPI “Ofertas sem preço” a conta à parte.
+- O Administrador da empresa também cadastra e altera ofertas (regra nova do professor). A lista dele se chama “Fornecimentos da empresa”.
+
+#### Critérios de Fornecimentos revisados (QA da versão final)
+
+O inventário em `entrega-academica/.../03_EXPERIMENTO/01_INVENTARIO_CRITERIOS.csv` faz parte do pacote congelado por SHA-256 e descreve a versão anterior à API. Para avaliar o `projeto-final`, estes três critérios substituem os do inventário:
+
+| ID | Resultado esperado revisado | Motivo |
+|---|---|---|
+| UX-FOR-01 | Com FOR-A, os KPIs mostram 7 ofertas na vitrine, 0 sem preço, 1 zerada e 6.600 t disponíveis. As contagens usam a lista completa, antes dos filtros. Publicar um item válido recalcula os KPIs. | A API não tem status “em negociação”. A vitrine exige disponível e preço maiores que zero. |
+| UX-FOR-02 | Oito linhas mostram produto, categoria, origem, disponível com unidade, preço unitário por unidade, atualização e ação “Alterar”. Oferta com disponível 0 mostra “Zerada”. Oferta com preço 0 mostra “Fora da vitrine”. | O fornecimento da ESP-FRN-001 não tem status. |
+| UX-FOR-05 | Produto, quantidade, preço e origem (cidade e UF) são obrigatórios e têm labels visíveis. A unidade vem do produto e aparece junto do preço. Quantidade e preço aceitam até 2 casas decimais. | A API aceita 2 casas decimais, não 3. |
 
 `L.validateFornecimento` e `L.validateAlteracao` (`public/js/logic.js`) devolvem o `corpo` exato do `POST` e do `PATCH`. A tela ainda grava só na aba. Para integrar, envie esse `corpo` com `fetch` e converta a resposta com `L.fornecimentoFromApi`. Os erros 401, 403 e 422 por campo ainda não têm tratamento próprio. A falha simulada de envio cobre o caso 503 (tentar de novo).
 

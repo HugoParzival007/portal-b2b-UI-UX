@@ -58,11 +58,13 @@ const forA = () => fx['FOR-A'].itens.map((i) => L.fornecimentoFromApi(i, PRD));
 
 test('UX-FOR-01: KPIs de FOR-A = 7 com estoque, 6.600 t, 1 zerada (sem status, ESP-FRN-001)', () => {
   const items = forA();
-  assert.deepEqual(L.fornecimentoKpis(items), { disponiveis: 7, zeradas: 1, estoqueMilesimos: 6600000 });
+  assert.deepEqual(L.fornecimentoKpis(items), { disponiveis: 7, semPreco: 0, zeradas: 1, estoqueMilesimos: 6600000 });
   const r = L.validateFornecimento({ produto_id: 'PROD-01', quantidade: '2', preco: '150', cidade: 'Sorriso', uf: 'MT' }, PRD);
   assert.deepEqual(r.corpo, fx['FOR-VALIDO']);
   const novo = L.fornecimentoFromApi({ ...r.corpo, fornecimento_id: 'X', unidade: 'TON', atualizado_em: '2025-04-14T21:00:00Z' }, PRD);
-  assert.deepEqual(L.fornecimentoKpis([...items, novo]), { disponiveis: 8, zeradas: 1, estoqueMilesimos: 6602000 });
+  assert.deepEqual(L.fornecimentoKpis([...items, novo]), { disponiveis: 8, semPreco: 0, zeradas: 1, estoqueMilesimos: 6602000 });
+  // Preço 0 com estoque fica fora da vitrine do Mercado: não conta como oferta na vitrine.
+  assert.deepEqual(L.fornecimentoKpis([...items, { ...novo, preco_centavos: 0 }]), { disponiveis: 7, semPreco: 1, zeradas: 1, estoqueMilesimos: 6602000 });
   // UN, CX e L não entram no estoque em toneladas; KG converte.
   assert.equal(L.fornecimentoKpis([{ unidade: 'L', qtd_milesimos: 5000 }, { unidade: 'KG', qtd_milesimos: 500000 }]).estoqueMilesimos, 500);
 });

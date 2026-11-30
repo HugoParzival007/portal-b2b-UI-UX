@@ -195,7 +195,7 @@ await scenario('UX-DASH', async () => {
 await scenario('UX-FOR', async () => {
   await open('/fornecimentos', 'fornecedor');
   const kpi = () => P.eval('[...document.querySelectorAll("#for-kpis .kpi-value")].map((k) => k.innerText).join("|")');
-  check('UX-FOR-01/A', 'KPIs 7 | 6.600 t | 1', (await kpi()) === '7|6.600 t|1', await kpi());
+  check('UX-FOR-01/A', 'KPIs 7 | 6.600 t | 1 | 0', (await kpi()) === '7|6.600 t|1|0', await kpi());
   const rows = await P.eval('[...document.querySelectorAll("#for-table tbody tr")].map((r) => r.innerText.replace(/\\s+/g, " "))');
   check('UX-FOR-02/A', 'oito linhas com produto, categoria, origem cidade/UF, disponível, preço e data (sem status)', rows.length === 8 && /Soja em grão Grãos Sorriso\/MT 2\.500 t R\$ 152,00\/t 14\/04\/2025/.test(rows[0]) && !/Ativo|Pausado|Em negociação/.test(rows.join()), rows[0]);
   check('UX-FOR-02/A', 'oferta encerrada aparece como Zerada', /Ureia .*0 t \S* ?Zerada/.test(rows[4]), rows[4]);
@@ -204,7 +204,7 @@ await scenario('UX-FOR', async () => {
   await P.fill('#for-q', 'soja'); await P.fill('#for-cat', 'GRAOS');
   const f = await P.eval('[...document.querySelectorAll("#for-table tbody tr")].map((r) => r.dataset.id)');
   check('UX-FOR-03/A', 'soja + Grãos = somente FOR-01', f.join() === 'FOR-01', f);
-  check('UX-FOR-01/B', 'KPIs não mudam com filtro', (await kpi()) === '7|6.600 t|1');
+  check('UX-FOR-01/B', 'KPIs não mudam com filtro', (await kpi()) === '7|6.600 t|1|0');
   await P.click('#for-clear');
   await P.fill('#for-q', 'ÓLEO');
   check('UX-FOR-03/B', 'busca ignora maiúsculas e acentos', (await P.eval('[...document.querySelectorAll("#for-table tbody tr")].map((r) => r.dataset.id).join()')) === 'FOR-07');
@@ -256,7 +256,7 @@ await scenario('UX-FOR', async () => {
   const after = await P.eval('({ n: window.portalDemo.state.data.fornecimentos.length, first: window.portalDemo.state.data.fornecimentos[0], msg: document.querySelector("#for-msg").innerText, focus: document.activeElement.id })');
   check('UX-FOR-06/B', 'dados corrigidos publicam; tripla ativação cria um único registro', after.n === 9, JSON.stringify(after));
   check('UX-FOR-07/A', 'registro novo na lista e mensagem "Fornecimento publicado em demonstração"', /Fornecimento publicado em demonstração/.test(after.msg) && after.first.id === 'DEMO-FOR-001' && after.first.unidade === 'TON' && after.first.origem.uf === 'MT' && (await P.eval('!!document.querySelector("#for-table tr[data-id=DEMO-FOR-001]")')), after.msg);
-  check('UX-FOR-07/B', 'drawer fecha e KPIs atualizam (8 | 6.602 t | 1)', (await kpi()) === '8|6.602 t|1', await kpi());
+  check('UX-FOR-07/B', 'drawer fecha e KPIs atualizam (8 | 6.602 t | 1 | 0)', (await kpi()) === '8|6.602 t|1|0', await kpi());
   check('UX-FOR-04/B', 'foco volta ao botão Novo fornecimento após publicar', after.focus === 'btn-novo-for', after.focus);
 
   // Alterar e encerrar (API-07)
@@ -269,7 +269,7 @@ await scenario('UX-FOR', async () => {
   await P.eval('document.querySelector("#alt-form").requestSubmit()');
   await P.waitFor('!document.querySelector("dialog")', 3000);
   const r1 = await P.eval('document.querySelector("#for-table tr[data-id=FOR-01]").innerText.replace(/\\s+/g, " ")');
-  check('UX-FOR-09/A', 'novo preço e reposição aplicados', /2\.505 t R\$ 12,00\/t/.test(r1) && (await kpi()) === '8|6.607 t|1', r1);
+  check('UX-FOR-09/A', 'novo preço e reposição aplicados', /2\.505 t R\$ 12,00\/t/.test(r1) && (await kpi()) === '8|6.607 t|1|0', r1);
   await P.click('[data-acoes="FOR-02"]');
   await P.waitFor('!!document.querySelector("#alt-form")');
   await P.click('dialog [data-encerrar]');
@@ -277,7 +277,15 @@ await scenario('UX-FOR', async () => {
   await P.click('dialog.dialog-confirm [data-discard]');
   await P.waitFor('/encerrado/.test(document.querySelector("#for-msg").innerText)', 3000);
   const r2 = await P.eval('document.querySelector("#for-table tr[data-id=FOR-02]").innerText.replace(/\\s+/g, " ")');
-  check('UX-FOR-09/B', 'encerrar zera o disponível e mantém a oferta na lista', /0 t \S* ?Zerada/.test(r2) && (await kpi()) === '7|5.407 t|2', r2);
+  check('UX-FOR-09/B', 'encerrar zera o disponível e mantém a oferta na lista', /0 t \S* ?Zerada/.test(r2) && (await kpi()) === '7|5.407 t|2|0', r2);
+  // QA final: preço 0 com estoque sai da vitrine e não conta como oferta na vitrine.
+  await P.click('[data-acoes="FOR-03"]');
+  await P.waitFor('!!document.querySelector("#alt-form")');
+  await P.fill('#alt-form [name="preco"]', '0');
+  await P.eval('document.querySelector("#alt-form").requestSubmit()');
+  await P.waitFor('!document.querySelector("dialog")', 3000);
+  const r3 = await P.eval('document.querySelector("#for-table tr[data-id=FOR-03]").innerText.replace(/\\s+/g, " ")');
+  check('UX-FOR-QA', 'preço 0 marca "Fora da vitrine" e conta em Ofertas sem preço', /R\$ 0,00\/\S+ \S* ?Fora da vitrine/.test(r3) && (await kpi()) === '6|5.407 t|2|1', `${r3} | ${await kpi()}`);
 
   await P.click('#nav-list a[href="/fretes/solicitacoes"]');
   await P.waitFor('/troca de perfil/.test(document.querySelector("h1").innerText)');
@@ -286,7 +294,11 @@ await scenario('UX-FOR', async () => {
   check('UX-FOR-07/B', 'mudança permanece na sessão ao navegar', await P.eval('!!document.querySelector("#for-table tr[data-id=DEMO-FOR-001]")'));
   await P.eval('window.portalDemo.reset("FOR-A")');
   await P.waitFor('!!document.querySelector("#for-table tbody")');
-  check('UX-FOR-07/B', 'reset demo restaura fixture original (8 itens)', (await kpi()) === '7|6.600 t|1' && (await P.eval('document.querySelectorAll("#for-table tbody tr").length')) === 8);
+  check('UX-FOR-07/B', 'reset demo restaura fixture original (8 itens)', (await kpi()) === '7|6.600 t|1|0' && (await P.eval('document.querySelectorAll("#for-table tbody tr").length')) === 8);
+  // QA final: o administrador da empresa cadastra e altera ofertas.
+  await open('/fornecimentos', 'admin');
+  await P.waitFor('!!document.querySelector("#for-table tbody")');
+  check('UX-FOR-QA', 'administrador da empresa acessa Fornecimentos com Novo fornecimento e Alterar', /Fornecimentos da empresa/.test(await P.text('#for-list-t')) && (await P.eval('!!document.querySelector("#btn-novo-for") && !!document.querySelector("[data-acoes]")')));
 });
 
 // ---------- Paginação ----------

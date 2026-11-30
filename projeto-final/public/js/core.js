@@ -10,14 +10,14 @@ export const PROFILES = {
   comprador: { label: 'Comprador', home: '/dashboard' },
   fornecedor: { label: 'Fornecedor', home: '/fornecimentos' },
   transportadora: { label: 'Transportadora', home: '/fretes/solicitacoes' },
-  // Perfis só de visualização (issue #2, ponto 8): usam apenas Pedidos.
+  // Suporte só visualiza Pedidos (issue #2, ponto 8). O admin da empresa também cadastra e altera ofertas (regra nova do professor).
   admin: { label: 'Administrador da empresa', home: '/pedidos' },
   suporte: { label: 'Suporte (somente leitura)', home: '/pedidos' },
 };
 
 export const ROUTES = {
   '/dashboard': { page: 'dashboard', perfil: 'comprador', menu: 'dashboard', title: 'Visão geral' },
-  '/fornecimentos': { page: 'fornecimentos', perfil: 'fornecedor', menu: 'fornecimentos', title: 'Fornecimentos' },
+  '/fornecimentos': { page: 'fornecimentos', perfis: ['fornecedor', 'admin'], menu: 'fornecimentos', title: 'Fornecimentos' },
   '/demandas/nova': { page: 'demanda', perfil: 'comprador', menu: 'demandas', title: 'Nova demanda' },
   '/negociacoes/NG-2048': { page: 'negociacao', perfil: 'comprador', menu: 'negociacoes', title: 'Negociação #NG-2048' },
   '/pedidos/PD-4578': { page: 'pedido', perfil: 'comprador', menu: 'pedidos', title: 'Pedido #4578' },

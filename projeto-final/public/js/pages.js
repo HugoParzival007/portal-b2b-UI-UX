@@ -128,7 +128,7 @@ export function fornecimentos(main, ctx) {
     <div id="for-msg" role="status" class="inline-status"></div>
     <section aria-labelledby="for-kpi-t"><h2 id="for-kpi-t" class="sr-only">Indicadores de fornecimento</h2><div id="for-kpis"></div></section>
     <section class="card" aria-labelledby="for-list-t">
-      <div class="card-head"><div><h2 id="for-list-t">Meus fornecimentos <span id="for-total" class="muted"></span></h2>
+      <div class="card-head"><div><h2 id="for-list-t">${state.perfil === 'admin' ? 'Fornecimentos da empresa' : 'Meus fornecimentos'} <span id="for-total" class="muted"></span></h2>
         <p class="muted small">Dados do cenário ${esc(state.forDataset)} (relógio ${L.formatDate(refDay('FOR-A'))}).</p></div></div>
       <form class="filters" id="for-filters" role="search" aria-label="Filtros da lista de fornecimentos">
         <div class="field"><label for="for-q">Buscar na lista (produto, categoria ou origem)</label><input id="for-q" name="q" type="search" autocomplete="off"></div>
@@ -146,9 +146,10 @@ export function fornecimentos(main, ctx) {
   function renderKpis(el) {
     const k = L.fornecimentoKpis(items);
     const cards = [
-      ['Ofertas com estoque', k.disponiveis, 'Disponível maior que zero'],
+      ['Ofertas na vitrine', k.disponiveis, 'Disponível e preço maiores que zero'],
       ['Estoque disponível', `${L.formatQty(k.estoqueMilesimos)} t`, 'Soma dos produtos em t e kg (kg convertido para t)'],
       ['Ofertas zeradas', k.zeradas, 'Disponível zero: não aparecem para compradores'],
+      ['Ofertas sem preço', k.semPreco, 'Preço zero: fora da vitrine, compradores não veem'],
     ];
     el.innerHTML = `<div class="kpi-grid">${cards.map(([t, v, d]) => `<article class="kpi"><h3>${t}</h3><p class="kpi-value">${v}</p><p class="kpi-var muted">${d}</p></article>`).join('')}</div>
       <p class="muted small">Indicadores calculados sobre a lista completa (${items.length} itens), antes de filtros.</p>`;
@@ -181,7 +182,7 @@ export function fornecimentos(main, ctx) {
     tableEl.innerHTML = tableWrap('Tabela de fornecimentos', `<table><caption class="sr-only">Fornecimentos (página ${pg.page} de ${pg.pages})</caption>
       <thead><tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Origem</th><th scope="col" class="num">Disponível</th><th scope="col" class="num">Preço unitário</th><th scope="col">Atualizado em</th><th scope="col">Ações</th></tr></thead>
       <tbody>${pg.items.map((it) => `<tr data-id="${esc(it.id)}"><th scope="row">${esc(it.produto)}${it.id.startsWith('DEMO') ? ' <span class="tag tag-demo">Novo (demo)</span>' : ''}</th><td>${esc(catLabel(it.categoria))}</td><td>${esc(L.origemTexto(it.origem))}</td>
-        <td class="num">${L.formatQty(it.qtd_milesimos)} ${esc(un(it.unidade))}${it.qtd_milesimos === 0 ? ` ${statusTag('Zerada', 'neutral')}` : ''}</td><td class="num">${L.formatBRL(it.preco_centavos)}/${esc(un(it.unidade))}</td>
+        <td class="num">${L.formatQty(it.qtd_milesimos)} ${esc(un(it.unidade))}${it.qtd_milesimos === 0 ? ` ${statusTag('Zerada', 'neutral')}` : ''}</td><td class="num">${L.formatBRL(it.preco_centavos)}/${esc(un(it.unidade))}${it.preco_centavos === 0 && it.qtd_milesimos > 0 ? ` ${statusTag('Fora da vitrine', 'warn')}` : ''}</td>
         <td>${L.formatDate(it.atualizado_em)}</td>
         <td><button type="button" class="btn-link" data-acoes="${esc(it.id)}" aria-label="Alterar ou encerrar ${esc(it.produto)} (${esc(it.id)})">Alterar</button></td></tr>`).join('')}</tbody></table>`);
     pagEl.innerHTML = `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${pg.hasPrev ? '' : 'disabled'}>Anterior</button>
