@@ -156,14 +156,15 @@ export function fornecimentoFromApi(f, produtos) {
 }
 export const origemTexto = (o) => `${o.cidade}/${o.uf}`;
 // Estoque em toneladas só soma produtos em TON e KG; UN, CX e L não convertem para peso aqui.
+// Na vitrine = disponível e preço maiores que zero (mesma regra do Mercado); preço 0 com estoque conta em semPreco.
 export function fornecimentoKpis(items) {
-  let disponiveis = 0, zeradas = 0, estoque = 0;
+  let disponiveis = 0, semPreco = 0, zeradas = 0, estoque = 0;
   for (const it of items) {
-    if (it.qtd_milesimos > 0) disponiveis++; else zeradas++;
+    if (it.qtd_milesimos <= 0) zeradas++; else if (it.preco_centavos > 0) disponiveis++; else semPreco++;
     if (it.unidade === 'TON') estoque += it.qtd_milesimos;
     if (it.unidade === 'KG') estoque += Math.round(it.qtd_milesimos / 1000);
   }
-  return { disponiveis, zeradas, estoqueMilesimos: estoque };
+  return { disponiveis, semPreco, zeradas, estoqueMilesimos: estoque };
 }
 export function filterFornecimentos(items, { q = '', categoria = '' } = {}) {
   return items.filter((it) =>
