@@ -1958,20 +1958,9 @@ export function mercadoNegociacao(main, ctx) {
         <p class="lead">${nomeProd(n.produtoId)} · ${qtdM(n.quantidadeTotal, n.produtoId)} · valor de referência ${reais(n.valorReferencia)}</p></div>
         <div class="head-actions"><a class="btn btn-secondary" href="/mercado/negociacoes" data-link>Voltar às negociações</a><button type="button" class="btn btn-primary" id="mn-ir">Ir para a negociação</button></div></div>
       ${subnavMercado('negociacoes')}
-      <p id="mn-ir-status" class="inline-status" role="status"></p>
       <div class="card state state-info"><p>Esta é a <strong>formação original</strong> da negociação no Mercado. Reservas recusadas podem mudar o lote depois: lote vigente, propostas, lances e resultado ficam na tela da Negociação.</p></div>
       ${leilao ? leilaoHtml(n) : diretaHtml(n)}`;
-    $('#mn-ir', el).addEventListener('click', () => {
-      const st = $('#mn-ir-status', el);
-      // A Negociação cria a negociação dela de forma assíncrona.
-      if (!state.data.mercadoApi.negociacaoDisponivel(n.negociacaoId)) {
-        st.textContent = 'Em processamento: a Negociação ainda está criando esta negociação. Tente de novo em alguns segundos.';
-        return;
-      }
-      st.textContent = '';
-      notice('Tela da Negociação', `<p>No sistema integrado, este botão abre a negociação …${esc(curto(n.negociacaoId))} na tela da Negociação, onde ficam propostas, lances, reservas e encerramento.</p>
-        <p class="muted">Neste protótipo, a tela da Negociação existe só para a NG-2048 (perfil Comprador), com dados próprios.</p>`);
-    });
+    $('#mn-ir', el).addEventListener('click', () => navigate('/negociacoes/' + n.negociacaoId));
   });
 }
 

@@ -154,7 +154,7 @@ const demandasIniciais = () => [
   demandaId: uuid(36, n), compradorId, produtoId, quantidade, saldo, emNegociacao, precoMaximo, destino: { cidade, uf }, prazo, situacao,
 }));
 
-export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = () => false, vazio = () => false } = {}) {
+export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = () => false, vazio = () => false, aoAbrir = () => {} } = {}) {
   const iso = (ms) => new Date(ms).toISOString();
   const em = (min) => iso(Date.parse(AGORA_REF) + min * 60000);
   const copia = (o) => JSON.parse(JSON.stringify(o));
@@ -168,7 +168,6 @@ export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = ()
 
   // Negociações (forma da API-09). Os IDs uuid(31, n) são os mesmos do pedidos.js.
   const negociacoes = [];
-  const disponivelNaNegociacaoEm = new Map(); // simula a criação assíncrona na Negociação
   function leilao({ id, produtoId, situacao, itens, inicioEm, horas, sugestaoId = null }) {
     const total = soma(itens.map((i) => i.quantidade));
     const its = itens.map((i) => ({ ...i, valorItem: valorDe(i.quantidade, i.precoUnitario), participacao: participacao(i.quantidade, total) }));
@@ -242,7 +241,9 @@ export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = ()
     seqNeg += 1;
     const n = leilao({ id: uuid(31, seqNeg), produtoId: s.produtoId, situacao: 'ABERTA', itens: itens.map((a) => ({ fornecedorId: a.fornecedorId, fornecimentoId: a.fornecimentoId, quantidade: a.quantidade, precoUnitario: oferta(a.fornecimentoId).precoUnitario })), inicioEm: iso(now()), horas: s.duracaoLeilaoHoras, sugestaoId: s.sugestaoId });
     negociacoes.push(n);
-    disponivelNaNegociacaoEm.set(n.negociacaoId, now() + 15000);
+    // ESP-NEG: precoInicial do evento é o total do lote (Σ valorItem); o do Mercado segue por unidade.
+    aoAbrir({ modo: 'LEILAO_DIRETO', negociacaoId: n.negociacaoId, produtoId: n.produtoId, quantidadeTotal: n.quantidadeTotal, precoInicial: n.valorReferencia, incrementoMinimo: Math.max(0.01, Math.round(n.valorReferencia) / 100), incrementoMinimoPercentual: 1,
+      itens: n.itens.map(({ fornecimentoId, fornecedorId, quantidade, precoUnitario, valorItem, participacao }) => ({ fornecimentoId, fornecedorId, quantidade, precoUnitario, valorItem, participacao })), iniciaEm: n.inicioEm, encerraEm: n.fimEm });
     Object.assign(s, { situacao: 'CONVERTIDA', negociacaoId: n.negociacaoId });
   }
   // Recalcula antes de cada requisição: (a) fim da janela; (c) gatilho que deixou de valer.
@@ -410,7 +411,7 @@ export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = ()
       seqNeg += 1;
       const n = direta({ id: uuid(31, seqNeg), demandaId: d.demandaId, fornecimentoId: o.fornecimentoId, quantidade: corpo.quantidade, compraImediata: corpo.compraImediata === true, criadaEm: iso(now()) });
       negociacoes.push(n);
-      disponivelNaNegociacaoEm.set(n.negociacaoId, now() + 15000);
+      aoAbrir({ modo: 'VENDA_DIRETA', negociacaoId: n.negociacaoId, produtoId: n.produtoId, compradorId: n.compradorId, fornecimentoId: n.fornecimentoId, fornecedorId: n.fornecedorId, quantidade: n.quantidadeTotal, precoUnitario: n.precoUnitario, compraImediata: n.compraImediata });
       d.emNegociacao = Math.round((d.emNegociacao + corpo.quantidade) * 100) / 100;
       recalcular(); // a demanda menor pode fazer o gatilho de uma sugestão deixar de valer (RN-21 c)
       return guardar({ status: 201, body: detalhe(n) });
@@ -460,9 +461,8 @@ export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = ()
 
   return {
     request,
-    // Fora do Mercado (stand-ins): a lista de demandas vem do serviço de Demanda; a disponibilidade da tela vem da Negociação.
+    // Fora do Mercado (stand-ins): a lista de demandas vem do serviço de Demanda.
     demandasDoComprador: (empresa) => demandas.filter((d) => d.compradorId === empresa).map(({ demandaId, produtoId, quantidade, prazo, situacao }) => ({ demandaId, produtoId, quantidade, prazo, situacao })),
-    negociacaoDisponivel: (id) => !disponivelNaNegociacaoEm.has(id) || now() >= disponivelNaNegociacaoEm.get(id),
   };
 }
 

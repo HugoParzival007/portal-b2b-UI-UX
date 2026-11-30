@@ -85,7 +85,7 @@ await scenario('UX-GLB-01/B', async () => {
 // ---------- GLB-02: navegação, fora do recorte e 404 ----------
 await scenario('UX-GLB-02', async () => {
   await open('/dashboard', 'comprador');
-  const links = [['/demandas/nova', 'Nova demanda'], ['/negociacoes/NG-2048', 'Negociação #NG-2048'], ['/pedidos', 'Pedidos'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
+  const links = [['/demandas/nova', 'Nova demanda'], ['/pedidos', 'Pedidos'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
   for (const [href, h1] of links) {
     await P.click(`#nav-list a[href="${href}"]`);
     await P.waitFor(`location.pathname === ${JSON.stringify(href)} && document.querySelector('h1').innerText.startsWith(${JSON.stringify(h1)})`);
