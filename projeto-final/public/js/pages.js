@@ -3,6 +3,7 @@ import {
   state, L, esc, $, $$, loadBlock, submitDemo, sendErrorHtml, toast, openDialog, confirmDiscard,
   notice, outOfScope, showErrors, formValues, field, counter, statusTag, scenarioNow, refDay, nextId, delay, latency, isCurrent,
 } from './core.js';
+import { STATUS_NEG } from './negociacao.js';
 import { navigate } from './app.js'; // ciclo intencional: usado só em tempo de execução, depois do boot
 import { STATUS, UFS, MENSAGENS, AGORA_REF, validarDestino, COMPRADOR, FORNECEDOR } from './pedidos.js';
 import { MENSAGENS as MENSAGENS_MERCADO, PRODUTOS, produtoPorId, nomeEmpresa, motivoNaoApta, lerQuantidade, valorDe, MODOS, SITUACOES_NEG, SITUACOES_BALANCO, DURACAO_PADRAO_H } from './mercado.js';
@@ -1219,7 +1220,7 @@ function pedidosApi(method, url, { body, headers = {} } = {}) {
 function problemaHtml(res, retry = true) {
   const pb = res.body || {};
   const msgs = String(pb.instance || '').startsWith('/api/v1/mercado') ? MENSAGENS_MERCADO : MENSAGENS;
-  const msg = msgs[pb.codigo] || 'Não foi possível concluir a operação.';
+  const msg = (String(pb.instance || '').startsWith('/api/v1/negociacoes') && pb.detail) || msgs[pb.codigo] || 'Não foi possível concluir a operação.';
   const extra = pb.codigo === 'CONTEXTO_NAO_SELECIONADO' ? '<p class="muted small">Nesta demonstração não há seleção de empresa real: desligue “Empresa não selecionada” no painel demo.</p>'
     : pb.codigo === 'TOKEN_INVALIDO' ? '<p class="muted small">Nesta demonstração não há login: desligue “Sessão inválida” no painel demo.</p>' : '';
   return `<p><strong>Erro:</strong> ${esc(msg)}</p>${extra}${pb.correlationId ? `<p class="muted small">Código para o suporte: <code>${esc(pb.correlationId)}</code></p>` : ''}
@@ -1457,6 +1458,16 @@ function mercadoApi(method, url, { body, headers = {} } = {}) {
     headers: { Authorization: `Bearer ${tokenDemo()}`, ...headers }, body: body === undefined ? undefined : JSON.stringify(body),
   }));
 }
+
+function negociacaoApi(method, url, { body, headers = {} } = {}) {
+  return delay(latency()).then(() => state.data.negociacaoApi.request(method, `/api/v1/negociacoes${url}`, {
+    headers: { Authorization: `Bearer ${tokenDemo()}`, ...headers }, body: body === undefined ? undefined : JSON.stringify(body),
+  }));
+}
+
+const NEG_TOM = { ABERTO: 'info', AGUARDANDO_RESERVAS: 'info', ENCERRADO: 'ok', RECUSADO: 'bad' };
+const statusNegTag = (modo, status) => statusTag(STATUS_NEG[modo]?.[status] || status, NEG_TOM[status] || 'neutral');
+const MODO_NEG = { LEILAO_DIRETO: 'Leilão', VENDA_DIRETA: 'Venda direta' };
 
 // Mesma Idempotency-Key enquanto o corpo não muda: repetir após falha de comunicação não duplica.
 function chaveIdempotente() {
@@ -1919,6 +1930,43 @@ export function mercadoNegociacoes(main) {
   load();
 }
 
+// ---------- Negociação (issue #8): lista ----------
+export function negociacoes(main) {
+  const ui = { modo: '', status: '', page: 1 };
+  const SIT = { AGUARDANDO_RESERVAS: 'Aguardando reservas', ABERTO: 'Aberto', ENCERRADO: 'Encerrado', DESERTO: 'Deserto', RECUSADO: 'Recusado', EXPIRADO: 'Expirado' };
+  const opcoes = (o) => Object.entries(o).map(([k, t]) => `<option value="${k}">${t}</option>`).join('');
+  main.innerHTML = `
+    ${head('Negociações', 'Leilões abertos a todos os compradores e fornecedores, e as vendas diretas da sua empresa.')}
+    <section class="card" aria-labelledby="ng-t"><h2 id="ng-t">Lista</h2>
+      <form class="filters" id="ng-filtros" role="search" aria-label="Filtros das negociações">
+        <div class="field"><label for="ng-modo">Modo</label><select id="ng-modo"><option value="">Todos os modos</option>${opcoes(MODO_NEG)}</select></div>
+        <div class="field"><label for="ng-sit">Situação</label><select id="ng-sit"><option value="">Todas as situações</option>${opcoes(SIT)}</select></div>
+      </form>
+      <p id="ng-count" class="muted" aria-live="polite"></p><div id="ng-table"></div><nav id="ng-pag" aria-label="Paginação das negociações"></nav></section>`;
+
+  function load() {
+    const q = new URLSearchParams({ page: ui.page, size: 10 });
+    if (ui.modo) q.set('modo', ui.modo);
+    if (ui.status) q.set('status', ui.status);
+    apiBlock($('#ng-table', main), 'negociações', () => negociacaoApi('GET', `?${q}`), (el, r) => {
+      contagem($('#ng-count', main), r, 'negociações');
+      paginador($('#ng-pag', main), r, (n) => { ui.page = n; load(); });
+      if (!r.total) {
+        el.innerHTML = `<div class="state state-empty"><p>${ui.modo || ui.status ? 'Nenhuma negociação corresponde ao filtro.' : 'Nenhuma negociação visível para a sua empresa.'}</p></div>`;
+        return;
+      }
+      el.innerHTML = tableWrap('Tabela de negociações', `<table><caption class="sr-only">Negociações (página ${r.page})</caption>
+        <thead><tr><th scope="col">Negociação</th><th scope="col">Modo</th><th scope="col">Situação</th><th scope="col">Produto</th><th scope="col">Prazo</th><th scope="col">Criada em</th></tr></thead>
+        <tbody>${r.items.map((n) => `<tr><th scope="row"><a href="/negociacoes/${esc(n.negociacaoId)}" data-link>${MODO_NEG[n.modo]} …${esc(curto(n.negociacaoId))}</a></th>
+          <td>${tagDe(MODO_TAG, n.modo)}</td><td>${statusNegTag(n.modo, n.status)}</td><td>${nomeProd(n.produtoId)}</td>
+          <td>${n.dataFim || n.expiraEm ? L.formatDateTime(n.dataFim ?? n.expiraEm) : '—'}</td><td>${L.formatDateTime(n.criadoEm)}</td></tr>`).join('')}</tbody></table>`);
+    });
+  }
+  $('#ng-modo', main).addEventListener('change', (e) => { ui.modo = e.target.value; ui.page = 1; load(); });
+  $('#ng-sit', main).addEventListener('change', (e) => { ui.status = e.target.value; ui.page = 1; load(); });
+  load();
+}
+
 const diretaHtml = (n) => `<div class="grid-2">
   <section class="card" aria-labelledby="nd-of-t"><h2 id="nd-of-t">Oferta e valores</h2><dl class="summary money">
     <div><dt>Fornecedor</dt><dd>${empresa(n.fornecedorId)}</dd></div>
@@ -1964,5 +2012,5 @@ export function mercadoNegociacao(main, ctx) {
   });
 }
 
-export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao };
+export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes };
 export { outOfScope };

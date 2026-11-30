@@ -85,7 +85,7 @@ await scenario('UX-GLB-01/B', async () => {
 // ---------- GLB-02: navegação, fora do recorte e 404 ----------
 await scenario('UX-GLB-02', async () => {
   await open('/dashboard', 'comprador');
-  const links = [['/demandas/nova', 'Nova demanda'], ['/pedidos', 'Pedidos'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
+  const links = [['/demandas/nova', 'Nova demanda'], ['/pedidos', 'Pedidos'], ['/negociacoes', 'Negociações'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
   for (const [href, h1] of links) {
     await P.click(`#nav-list a[href="${href}"]`);
     await P.waitFor(`location.pathname === ${JSON.stringify(href)} && document.querySelector('h1').innerText.startsWith(${JSON.stringify(h1)})`);
@@ -834,6 +834,29 @@ await scenario('MRC-ISSUE-5', async () => {
   check('MRC-ISSUE-5', 'janela B: aceite que fecha o lote mostra "Leilão criado"', true);
   await open('/mercado/negociacoes', 'transportadora');
   check('MRC-ISSUE-5', 'transportadora não abre o Mercado (troca de perfil)', /troca de perfil/.test(await P.text('h1')));
+});
+
+// ---------- Negociação (issue #8): lista ----------
+await scenario('NEG-ISSUE-8', async () => {
+  for (const [w, h] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
+    await P.viewport(w, h);
+    for (const perfil of ['comprador', 'fornecedor']) {
+      await open('/negociacoes', perfil);
+      const s = await shell();
+      check('NEG-ISSUE-8', `${w}x${h} ${perfil}: 1 H1, menu Negociações ativo e sem scroll horizontal`, s.h1.length === 1 && s.h1[0] === 'Negociações' && s.active === 'Negociações' && s.overflow <= 0, JSON.stringify(s));
+    }
+  }
+  await P.viewport(1440, 900);
+  const sufixos = async () => (await P.eval('[...document.querySelectorAll("#ng-table tbody tr th a")].map((a) => a.getAttribute("href").slice(-2))')).sort().join(',');
+  await open('/negociacoes', 'comprador');
+  check('NEG-ISSUE-8', 'comprador vê 9 linhas (leilões 01, 08, 09, 14, 15; diretas 03, 11, 12, 13), sem a 10', await sufixos() === '01,03,08,09,11,12,13,14,15' || [...(await sufixos()).split(',')].sort().join(',') === '01,03,08,09,11,12,13,14,15', await sufixos());
+  await P.eval('(() => { const m = document.querySelector("#ng-modo"); m.value = "VENDA_DIRETA"; m.dispatchEvent(new Event("change", { bubbles: true })); })()');
+  await P.waitFor('document.querySelectorAll("#ng-table tbody tr").length === 4');
+  check('NEG-ISSUE-8', 'filtro Venda direta deixa só diretas', await P.eval('[...document.querySelectorAll("#ng-table tbody tr")].every((r) => /^Venda direta/.test(r.querySelector("th").innerText))'));
+  await open('/negociacoes', 'fornecedor');
+  check('NEG-ISSUE-8', 'fornecedor vê 7 linhas', await sufixos() === '01,03,08,09,13,14,15', await sufixos());
+  await open('/negociacoes', 'transportadora');
+  check('NEG-ISSUE-8', 'transportadora não abre negociações (troca de perfil)', /troca de perfil/.test(await P.text('h1')));
 });
 
 check('CONSOLE', 'sem erros de JavaScript no console durante o E2E', page.consoleErrors.length === 0, page.consoleErrors.join(' | '));
