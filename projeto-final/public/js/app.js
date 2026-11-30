@@ -17,6 +17,12 @@ const MENU = [
 ];
 
 let currentPath = null;
+// Login demonstrativo (P-02 aberta): senha conferida só no navegador, não é segurança.
+// Sessão = perfil salvo em sessionStorage; para integrar, troque a conferência por fetch ao serviço de autenticação.
+const SESSAO = 'portal-demo-perfil';
+const SENHA_DEMO = 'demo123';
+const CONTAS = { 'comprador@demo.com.br': 'comprador', 'fornecedor@demo.com.br': 'fornecedor', 'transportadora@demo.com.br': 'transportadora', 'admin@demo.com.br': 'admin', 'suporte@demo.com.br': 'suporte' };
+let logado = false;
 let cleanups = [];
 const ctxFor = (params = []) => ({
   params,
@@ -54,7 +60,7 @@ function blockedPage(main, route, path) {
   const owner = PROFILES[perfis[0]];
   main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(route.title)}: troca de perfil necessária</h1>
     <p class="lead">Esta tela pertence ao perfil demonstrativo <strong>${perfis.map((p) => esc(PROFILES[p].label)).join('</strong> ou <strong>')}</strong>. O perfil demo atual é <strong>${esc(PROFILES[state.perfil].label)}</strong>.</p></div></div>
-    <div class="card state state-info"><p>Para continuar, troque explicitamente o contexto da demonstração. Isto não é controle de acesso nem autorização de servidor: o seletor de perfil é apenas demonstrativo, sem login.</p>
+    <div class="card state state-info"><p>Para continuar, troque explicitamente o contexto da demonstração. Isto não é controle de acesso nem autorização de servidor: o login e o seletor de perfil são apenas demonstrativos.</p>
     <div class="row-actions"><button type="button" class="btn btn-primary" id="btn-switch">Trocar para perfil ${esc(owner.label)} (demo)</button>
     <a class="btn btn-secondary" href="${PROFILES[state.perfil].home}" data-link>Ir para a tela inicial do perfil ${esc(PROFILES[state.perfil].label)}</a></div></div>`;
   $('#btn-switch', main).addEventListener('click', () => switchProfile(perfis[0], { skipGuard: true }));
@@ -66,14 +72,64 @@ function notFoundPage(main, path) {
     <div class="card state state-info"><p>As telas disponíveis estão no menu lateral.</p><a class="btn btn-primary" href="/dashboard" data-link>Voltar ao dashboard</a></div>`;
 }
 
+function loginPage(main, next) {
+  main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">Entrar no Portal B2B</h1>
+    <p class="lead">Login demonstrativo: as contas são fictícias e a senha é conferida só no navegador.</p></div></div>
+    <section class="card login-card" aria-label="Formulário de login">
+      <form id="login-form" novalidate>
+        <div id="login-erro"></div>
+        <div class="field"><label for="login-email">E-mail</label><input id="login-email" name="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="login-senha">Senha</label><input id="login-senha" name="senha" type="password" autocomplete="current-password" required></div>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+    </section>
+    <section class="card login-card" aria-labelledby="contas-t"><h2 id="contas-t">Contas de demonstração (senha <code>${SENHA_DEMO}</code>)</h2>
+      <ul>${Object.entries(CONTAS).map(([email, p]) => `<li><code>${email}</code>: ${esc(PROFILES[p].label)}</li>`).join('')}</ul>
+    </section>`;
+  $('#login-form', main).addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = $('#login-email', main);
+    const senha = $('#login-senha', main);
+    const perfil = CONTAS[email.value.trim().toLowerCase()];
+    if (!perfil || senha.value !== SENHA_DEMO) {
+      $('#login-erro', main).innerHTML = '<p class="form-summary" role="alert">E-mail ou senha inválidos. Use uma das contas de demonstração abaixo.</p>';
+      email.setAttribute('aria-invalid', 'true');
+      senha.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    state.perfil = perfil;
+    logado = true;
+    try { sessionStorage.setItem(SESSAO, perfil); } catch { /* sem storage: sessão só em memória */ }
+    toast(`Login demonstrativo como ${PROFILES[perfil].label}.`, 'info');
+    // Só caminhos internos: evita redirecionar para outro site via ?next=
+    navigate(next && next.startsWith('/') && !next.startsWith('//') ? next : PROFILES[perfil].home, { replace: true });
+  });
+}
+
+async function sair() {
+  if (!(await guardOk())) return;
+  state.guard = null;
+  logado = false;
+  try { sessionStorage.removeItem(SESSAO); } catch { /* ignora */ }
+  await navigate('/login');
+  toast('Sessão demonstrativa encerrada.', 'info');
+}
+
 function render(path, { focus = true } = {}) {
   cleanups.forEach((fn) => fn());
   cleanups = [];
   state.guard = null;
   state.renderToken += 1;
   let [pathname, query] = path.split('?');
-  pathname = normPath(pathname);
-  if (pathname === '/' || pathname === '') {
+  pathname = normPath(pathname) || '/';
+  if ((pathname === '/login') === logado) {
+    const dest = logado ? PROFILES[state.perfil].home : pathname === '/' ? '/login' : `/login?next=${encodeURIComponent(path)}`;
+    history.replaceState({}, '', dest);
+    return render(dest, { focus });
+  }
+  document.body.classList.toggle('sem-sessao', !logado);
+  if (pathname === '/') {
     pathname = PROFILES[state.perfil].home;
     query = undefined;
     history.replaceState({}, '', pathname);
@@ -82,7 +138,10 @@ function render(path, { focus = true } = {}) {
   currentPath = query ? `${pathname}?${query}` : pathname;
   const main = $('#main-content');
   const route = matchRoute(pathname);
-  if (!route) {
+  if (pathname === '/login') {
+    loginPage(main, new URLSearchParams(query).get('next'));
+    document.title = 'Entrar · Portal B2B (demo)';
+  } else if (!route) {
     renderNav(null);
     notFoundPage(main, path);
     document.title = 'Página não encontrada · Portal B2B (demo)';
@@ -116,7 +175,7 @@ async function switchProfile(perfil, { skipGuard = false } = {}) {
   if (perfil === state.perfil) return;
   if (!skipGuard && !(await guardOk())) { renderUser(); return; }
   state.perfil = perfil;
-  try { sessionStorage.setItem('portal-demo-perfil', perfil); } catch { /* sem storage: perfil só em memória */ }
+  try { sessionStorage.setItem(SESSAO, perfil); } catch { /* sem storage: perfil só em memória */ }
   const route = matchRoute(currentPath.split('?')[0]);
   const p = PROFILES[perfil];
   toast(`Perfil demonstrativo alterado para ${p.label}. Nenhuma autenticação foi realizada.`, 'info');
@@ -207,7 +266,7 @@ async function boot() {
     $('#main-content').innerHTML = '<div class="state state-error" role="alert"><p><strong>Erro:</strong> não foi possível carregar as fixtures locais do demo.</p><button type="button" class="btn btn-secondary" onclick="location.reload()">Tentar novamente</button></div>';
     return;
   }
-  try { const p = sessionStorage.getItem('portal-demo-perfil'); if (PROFILES[p]) state.perfil = p; } catch { /* ignora */ }
+  try { const p = sessionStorage.getItem(SESSAO); if (PROFILES[p]) { state.perfil = p; logado = true; } } catch { /* ignora */ }
   buildData();
 
   document.addEventListener('click', (e) => {
@@ -242,8 +301,9 @@ async function boot() {
     notice('Busca global demonstrativa', '<p>A busca global é apenas ilustrativa: não há busca remota nesta demonstração e nenhuma tela foi alterada. Use os campos de busca locais das listas de Fornecimentos e Fretes.</p>');
   });
   $('#btn-bell').addEventListener('click', () => notice('Notificações (demonstração)', '<p>Não há central de notificações real nesta demonstração.</p>'));
-  $('#btn-account').addEventListener('click', () => notice('Conta (demonstração)', '<p>Usuário fictício “João Silva”. Não há login, senha nem conta real: o perfil é escolhido no seletor “Perfil demo”.</p>'));
+  $('#btn-account').addEventListener('click', () => notice('Conta (demonstração)', '<p>Usuário fictício “João Silva”. O login é demonstrativo e não há conta real. Use “Sair” para voltar à tela de login.</p>'));
   $('#btn-demo').addEventListener('click', (e) => openDemoPanel(e.currentTarget));
+  $('#btn-sair').addEventListener('click', sair);
 
   // Gancho de teste: permite que automações acionem os mocks sem depender da interface.
   window.portalDemo = {

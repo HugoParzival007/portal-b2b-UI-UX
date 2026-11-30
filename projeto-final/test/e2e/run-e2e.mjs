@@ -30,7 +30,8 @@ const ROUTES = [
 
 async function open(path, perfil) {
   await P.goto(BASE + '/dashboard');
-  if (perfil) await P.eval(`window.portalDemo.switchProfile(${JSON.stringify(perfil)})`);
+  // Sem sessão o app manda ao /login; gravar o perfil abre a sessão demo na próxima carga.
+  await P.eval(`sessionStorage.setItem('portal-demo-perfil', ${JSON.stringify(perfil || 'comprador')})`);
   await P.goto(BASE + path);
   await P.waitFor('!document.querySelector("[aria-busy=true]")', 4000).catch(() => {});
 }
@@ -655,7 +656,7 @@ await scenario('UX-GLB-04..08', async () => {
     check('UX-GLB-04/A', `${path}: indicação visível de demonstração`, /DEMONSTRAÇÃO/.test(await P.text('.demo-banner')));
   }
   await open('/fretes/entregas/FR-1084', 'comprador');
-  check('UX-GLB-04/B', 'seletor de perfil identificado como demo sem login', /Perfil demo \(sem login\)/.test(await P.text('.profile-switch')));
+  check('UX-GLB-04/B', 'seletor de perfil identificado como demo sem login', /Perfil demo \(troca sem senha\)/.test(await P.text('.profile-switch')));
   // Loading 800 ms
   let allLoading = true;
   for (const [path, perfil] of ROUTES.map((r) => [r[0], r[1]])) {
@@ -1040,6 +1041,26 @@ await scenario('NEG-ISSUE-8', async () => {
   await P.eval('window.portalDemo.advanceClock(21000)');
   await P.waitFor('/Venda fechada/.test(document.querySelector("h1")?.innerText || "")', 8000);
   check('NEG-ISSUE-8', 'reserva confirmada: o polling mostra "Venda fechada"', /Pedidos desta negociação/.test(await P.text('#neg-acoes')));
+});
+
+// ---------- Login demonstrativo ----------
+await scenario('LOGIN', async () => {
+  await P.eval('sessionStorage.clear()');
+  await P.goto(BASE + '/pedidos');
+  check('LOGIN', 'sem sessão: /pedidos leva ao /login com next e sem menu', (await P.eval('location.pathname + location.search')) === '/login?next=%2Fpedidos' && !(await P.eval('!!document.querySelector("#nav-list").offsetParent')));
+  await P.fill('#login-email', 'fornecedor@demo.com.br');
+  await P.fill('#login-senha', 'errada');
+  await P.click('#login-form [type=submit]');
+  check('LOGIN', 'senha errada: erro e continua no /login', /inválidos/.test(await P.text('#login-erro')) && (await P.eval('location.pathname')) === '/login');
+  await P.fill('#login-senha', 'demo123');
+  await P.click('#login-form [type=submit]');
+  await P.waitFor('location.pathname === "/pedidos"');
+  check('LOGIN', 'login certo: abre o next com o perfil da conta', (await P.eval('document.querySelector("#perfil-select").value')) === 'fornecedor');
+  await P.goto(BASE + '/login?next=//exemplo.com');
+  check('LOGIN', 'com sessão: /login volta à tela inicial do perfil', (await P.eval('location.pathname')) === '/fornecimentos');
+  await P.click('#btn-sair');
+  await P.waitFor('location.pathname === "/login"');
+  check('LOGIN', 'Sair encerra a sessão', (await P.eval('sessionStorage.getItem("portal-demo-perfil")')) === null);
 });
 
 check('CONSOLE', 'sem erros de JavaScript no console durante o E2E', page.consoleErrors.length === 0, page.consoleErrors.join(' | '));
