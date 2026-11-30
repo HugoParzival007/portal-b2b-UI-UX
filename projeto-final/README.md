@@ -75,7 +75,7 @@ As telas do Mercado chamam `public/js/mercado.js`, um **mock em memória** do `m
 As telas de negociação chamam `public/js/negociacao.js`, um **mock em memória** do `negociacao-service` no mesmo formato `{ status, body }` do `mercado.js`. Ele segue as API-04 a API-11. Para integrar, troque `request()` por `fetch` ao gateway (`/api/v1/negociacoes`).
 - Lista `/negociacoes` com filtros Modo e Situação.
 - Detalhe do leilão: lances com sigilo (outro comprador aparece como “Outro comprador (oculto)”), ofertas do lote, demanda atendida. O lance é o valor total do lote.
-- Detalhe da venda direta: propostas, contraproposta (no máximo o preço da oferta), aceitar e recusar. A compra imediata só vem depois da reserva.
+- Detalhe da venda direta: propostas, contraproposta (no máximo o preço da oferta), aceitar e recusar. A compra imediata fecha sozinha quando a reserva do estoque é confirmada.
 - Os botões vêm só de `acoesPermitidas`. A contagem regressiva parte do `agora` da resposta. A tela consulta a cada 5 s e mostra “em processamento” no 404.
 
 Decisões:
@@ -91,7 +91,7 @@ Pendências:
 - A API devolve só IDs. Os nomes são fictícios e fixos por ID, como na issue #5.
 - Endereço do gateway, CORS e emissão do token (as mesmas da issue #1).
 
-Limitações: se a consulta periódica falha, a tela mantém os últimos dados sem avisar. Lances e propostas são lidos como uma página de até 100. Não há aviso ao sair da tela com um lance digitado e não enviado.
+Limitações: se a consulta periódica falha, a tela mantém os últimos dados sem avisar. Lances e propostas são lidos como uma página de até 100. Não há aviso ao sair da tela com um lance digitado e não enviado. Todo 404 no detalhe mostra cerca de 30 s de “Em processamento” antes do erro, inclusive IDs que não existem e diretas que o usuário não pode ver.
 
 `/` vai à tela inicial do perfil atual. Rota desconhecida: servidor responde 404 e o app mostra página local de erro com retorno ao dashboard.
 

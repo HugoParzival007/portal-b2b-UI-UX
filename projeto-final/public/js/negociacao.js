@@ -98,7 +98,7 @@ export function createNegociacaoApi({ now = () => REF, falha = () => false, vazi
       melhorLanceId: null, totalLances: 0, compradorId: null, compraImediata: false, criadoEm: ev.criadoEm ?? iso(t), encerradoEm: null, lances: [], disponivelEm: ev.disponivelEm ?? t,
       ofertas: ev.itens.map((i) => ({
         negociacaoId: ev.negociacaoId, fornecimentoId: i.fornecimentoId, fornecedorId: i.fornecedorId, quantidade: i.quantidade, precoUnitario: i.precoUnitario, valorItem: i.valorItem,
-        participacao: i.participacao, situacao: 'PENDENTE', reservaEm: ev.reservaEm ?? t + RESERVA_MS, reservaResultado: i.reservaResultado ?? ev.reservaResultado ?? 'CONFIRMADA',
+        participacao: i.participacao, situacao: 'PENDENTE', reservaEm: ev.reservaEm ?? (ev.disponivelEm ?? t) + RESERVA_MS, reservaResultado: i.reservaResultado ?? ev.reservaResultado ?? 'CONFIRMADA',
       })),
     };
     negociacoes.push(n);
@@ -129,7 +129,7 @@ export function createNegociacaoApi({ now = () => REF, falha = () => false, vazi
     const n = {
       negociacaoId: ev.negociacaoId, modo: 'VENDA_DIRETA', status: 'ABERTO', produtoId: ev.produtoId, fornecimentoId: ev.fornecimentoId, fornecedorId: ev.fornecedorId, compradorId: ev.compradorId,
       quantidade: ev.quantidade, precoOferta: ev.precoUnitario, precoAtual: ev.precoUnitario, vez: 'BUYER', compraImediata: ev.compraImediata === true, expiraEm: null, reservaSituacao: 'PENDENTE',
-      totalPropostas: 0, criadoEm: iso(criado), encerradoEm: null, propostas: [], disponivelEm: ev.disponivelEm ?? t, reservaEm: ev.reservaEm ?? t + RESERVA_MS, reservaResultado: ev.reservaResultado ?? 'CONFIRMADA',
+      totalPropostas: 0, criadoEm: iso(criado), encerradoEm: null, propostas: [], disponivelEm: ev.disponivelEm ?? t, reservaEm: ev.reservaEm ?? (ev.disponivelEm ?? t) + RESERVA_MS, reservaResultado: ev.reservaResultado ?? 'CONFIRMADA',
     };
     propor(n, 'SUPPLIER', ev.precoUnitario, criado);
     negociacoes.push(n);

@@ -25,7 +25,7 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
     const nf = await fetch(base + '/rota/inexistente');
     assert.equal(nf.status, 404);
     assert.match(await nf.text(), /\/js\/app\.js/);
-    for (const a of ['/js/app.js', '/js/core.js', '/js/pages.js', '/js/logic.js', '/js/pedidos.js', '/js/mercado.js', '/css/app.css', '/fixtures.json']) {
+    for (const a of ['/js/app.js', '/js/core.js', '/js/pages.js', '/js/logic.js', '/js/pedidos.js', '/js/mercado.js', '/js/negociacao.js', '/css/app.css', '/fixtures.json']) {
       assert.equal((await fetch(base + a)).status, 200, a);
     }
     assert.equal((await fetch(base + '/js/nao-existe.js')).status, 404);

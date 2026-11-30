@@ -1958,7 +1958,7 @@ export function negociacoes(main) {
       el.innerHTML = tableWrap('Tabela de negociações', `<table><caption class="sr-only">Negociações (página ${r.page})</caption>
         <thead><tr><th scope="col">Negociação</th><th scope="col">Modo</th><th scope="col">Situação</th><th scope="col">Produto</th><th scope="col">Prazo</th><th scope="col">Criada em</th></tr></thead>
         <tbody>${r.items.map((n) => `<tr><th scope="row"><a href="/negociacoes/${esc(n.negociacaoId)}" data-link>${MODO_NEG[n.modo]} …${esc(curto(n.negociacaoId))}</a></th>
-          <td>${tagDe(MODO_TAG, n.modo)}</td><td>${statusNegTag(n.modo, n.status)}</td><td>${nomeProd(n.produtoId)}</td>
+          <td>${esc(MODO_NEG[n.modo])}</td><td>${statusNegTag(n.modo, n.status)}</td><td>${nomeProd(n.produtoId)}</td>
           <td>${n.dataFim || n.expiraEm ? L.formatDateTime(n.dataFim ?? n.expiraEm) : '—'}</td><td>${L.formatDateTime(n.criadoEm)}</td></tr>`).join('')}</tbody></table>`);
     });
   }
@@ -2196,7 +2196,7 @@ export function negociacaoDetalhe(main, ctx) {
       sendErr.hidden = true;
       if (!v.ok) return;
       const corpo = { valor: v.valor, ...(sel.value ? { demandaId: sel.value } : {}) };
-      const res = await ocupado($('[data-lance]', f), 'Enviando…', () => negociacaoApi('POST', `/${id}/lances`, { body: corpo, headers: { 'Idempotency-Key': chave(corpo) } }));
+      const res = await ocupado($('[data-lance]', f), 'Enviando…', () => negociacaoApi('POST', `/${id}/lances`, { body: corpo, headers: { 'Idempotency-Key': chave({ ...corpo, apos: n.totalLances }) } }));
       if (!res || !f.isConnected) return;
       if (res.status === 201) {
         f.elements.valor.value = '';

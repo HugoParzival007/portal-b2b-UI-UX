@@ -893,7 +893,7 @@ await scenario('NEG-ISSUE-8', async () => {
   check('NEG-ISSUE-8', 'lance abaixo do mínimo: LANCE_INSUFICIENTE com "Recarregar valores"', /Recarregar valores/.test(await P.text('#lance-form .send-error')));
   await P.click('#lance-form [data-reload]');
   await P.waitFor('document.querySelector("#lance-form .send-error").hidden');
-  check('NEG-ISSUE-8', '"Recarregar valores" com sucesso esconde o erro de envio e limpa o campo', !(await P.eval('!!document.querySelector("#lance-form [aria-invalid]")')));
+  check('NEG-ISSUE-8', '"Recarregar valores" com sucesso esconde o erro de envio e o marcador de erro do campo', !(await P.eval('!!document.querySelector("#lance-form [aria-invalid]")')));
   await P.fill('#lance-form [name=valor]', '7.000,00');
   const g0 = await P.eval('window.__gets');
   await P.eval('window.portalDemo.advanceClock(6000)');
@@ -910,7 +910,20 @@ await scenario('NEG-ISSUE-8', async () => {
   await P.waitFor(`window.__gets > ${g2}`, 8000);
   await sleep(300);
   check('NEG-ISSUE-8', 'polling sem mudança mantém o foco na tabela de lances', await P.eval('document.activeElement === document.querySelector("#neg-lances .table-scroll")'));
-  await P.eval('window.portalDemo.advanceClock(23 * 3600000)');
+  // Review Focus 4: o refetch vem da contagem (c.expired), não do poll de 5 s.
+  // Logo depois de um poll, avança o relógio até 7 s antes do fim; o poll seguinte (+5 s) renova a base
+  // com ~2 s restantes e a contagem expira antes do poll depois dele (+10 s). Com 3 s o poll cairia depois do fim.
+  const gP = await P.eval('window.__gets');
+  await P.waitFor(`window.__gets > ${gP}`, 8000);
+  const ag = await P.eval(`(() => { const d = window.portalDemo.state.data.negociacaoApi.request('GET', '/api/v1/negociacoes/31000000-0000-4000-8000-000000000009', { headers: { Authorization: 'Bearer demo-comprador' } }).body; return Date.parse(d.dataFim) - Date.parse(d.agora); })()`);
+  await P.eval(`window.portalDemo.advanceClock(${ag - 7000})`);
+  const gB = await P.eval('window.__gets');
+  await P.waitFor(`window.__gets > ${gB}`, 8000);
+  await sleep(200);
+  const gE = await P.eval('window.__gets');
+  await P.waitFor(`window.__gets > ${gE}`, 4000);
+  check('NEG-ISSUE-8', 'fim do prazo: a contagem refaz a consulta antes do próximo poll e some o "Dar lance"',
+    !(await P.eval('!!document.querySelector("#lance-form")')) && /Encerrado com venda/.test(await P.text('h1')));
   await P.waitFor('/Encerrado com venda/.test(document.querySelector("h1")?.innerText || "")', 9000);
   check('NEG-ISSUE-8', 'após o prazo: "Encerrado com venda", link de pedidos, vencedor e sem "Dar lance"',
     await P.eval(`!!document.querySelector('a[href="/pedidos?negociacaoId=31000000-0000-4000-8000-000000000009"]') && !document.querySelector('#lance-form') && /Vencedor/.test(document.querySelector('#neg-dados').innerText) && /Encerrada em/.test(document.querySelector('#neg-prazo').innerText)`));

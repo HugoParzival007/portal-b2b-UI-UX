@@ -264,6 +264,16 @@ test('abertura assíncrona: 404 antes de disponivelEm e id repetido ignorado', (
   assert.equal(get(api.request, 'comprador', `/${N(3)}`).body.modo, 'VENDA_DIRETA');
 });
 
+test('a reserva conta a partir de disponivelEm (Mercado abre com 15 s)', () => {
+  const r = relogio();
+  const api = createNegociacaoApi({ now: r.now });
+  api.abrirDireta(evDireta(N(72), { disponivelEm: T0 + 15000 }));
+  r.t = T0 + 16000;
+  assert.equal(get(api.request, 'comprador', `/${N(72)}`).body.reservaSituacao, 'PENDENTE');
+  r.t = T0 + 25000;
+  assert.equal(get(api.request, 'comprador', `/${N(72)}`).body.reservaSituacao, 'CONFIRMADA');
+});
+
 test('RN-18 idempotência', () => {
   const req = novo();
   const h = { 'Idempotency-Key': 'K1' };
