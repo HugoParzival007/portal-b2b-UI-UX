@@ -14,9 +14,9 @@ const ID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA
 const ROTA_COM_ID = new RegExp(`^/(pedidos/${ID}|negociacoes/${ID}|mercado/produtos/${ID}/ofertas|mercado/negociacoes/${ID})$`);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 
-export function createServer({ authBase = process.env.AUTH_MODE === 'identity' ? process.env.IDENTITY_BASE_URL || 'https://identity.matheus-alves.dev' : null } = {}) {
+export function createServer() {
   // Identidade real só com AUTH_MODE=identity; sem isso o servidor segue como demo estático.
-  const auth = authBase ? createAuthProxy({ base: authBase }) : null;
+  const auth = process.env.AUTH_MODE === 'identity' ? createAuthProxy() : null;
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://local');
     if (url.pathname === '/api/auth/mode') {

@@ -7,7 +7,7 @@ import { perfilOf } from '../public/js/auth.js';
 // Identity-Service falso: mesmo formato observado na instância real (login, switch-context, me, refresh, logout).
 function fakeIdentity({ expireFirstAccess = false } = {}) {
   const calls = [];
-  let access = 'tmp-1', expired = expireFirstAccess;
+  let access = 'tmp-1', expired = expireFirstAccess, revoked = false;
   const fetchFn = async (url, { method, headers, body }) => {
     const p = new URL(url).pathname, b = body && JSON.parse(body);
     calls.push({ p, method, auth: headers.Authorization, body: b });
@@ -16,11 +16,11 @@ function fakeIdentity({ expireFirstAccess = false } = {}) {
       if (b.password !== 'ok') return json(422, { code: 'ERR-VAL-003', detail: 'Política violada' });
       return json(200, { access_token: access, refresh_token: 'rt-1', refresh_expires_in: 604800, user: { id: 'u1' }, available_contexts: [{ tenant_id: 't1', available_scopes: ['BUYER'] }, { tenant_id: 't2', available_scopes: ['BUYER'] }] });
     }
-    if (p === '/api/v1/auth/refresh') { access = 'tmp-2'; expired = false; return json(200, { access_token: access, refresh_token: 'rt-2' }); }
-    if (headers.Authorization !== `Bearer ${access}` || expired) return json(401, { code: 'ERR-AUTH-002' });
+    if (p === '/api/v1/auth/refresh') { if (revoked) return json(401, { code: 'ERR-AUTH-002' }); access = 'tmp-2'; expired = false; return json(200, { access_token: access, refresh_token: 'rt-2' }); }
+    if (headers.Authorization !== `Bearer ${access}` || expired || revoked) return json(401, { code: 'ERR-AUTH-002' });
     if (p === '/api/v1/auth/switch-context') { access = 'ctx-1'; return json(200, { access_token: 'ctx-1', context: { tenant_id: b.target_tenant_id, active_scope: b.target_scope } }); }
     if (p === '/api/v1/auth/me') return json(200, { active_scope: 'BUYER', tenant_id: 't2' });
-    if (p === '/api/v1/auth/logout') return { status: 204, text: async () => '' };
+    if (p === '/api/v1/auth/logout') { revoked = true; return { status: 204, text: async () => '' }; }
     return json(404, {});
   };
   return { fetchFn, calls };
@@ -41,10 +41,11 @@ test('login define cookie httpOnly e não expõe token ao navegador', () => with
   const r = await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' });
   assert.equal(r.status, 200);
   const sc = r.headers.get('set-cookie');
-  assert.match(sc, /^sid=[0-9a-f]{64};/); assert.match(sc, /HttpOnly/); assert.match(sc, /SameSite=Strict/);
+  assert.match(sc, /^s=[A-Za-z0-9_-]{40,};/); assert.match(sc, /HttpOnly/); assert.match(sc, /SameSite=Strict/);
   const body = await r.json();
   assert.equal(body.contexts.length, 2);
   assert.ok(!JSON.stringify(body).includes('tmp-1') && !JSON.stringify(body).includes('rt-1'));
+  assert.ok(!sc.includes('tmp-1'), 'cookie não carrega o token em texto claro');
 }));
 
 test('login com senha inválida repassa o erro do Identity e não cria sessão', () => withProxy({}, async base => {
@@ -65,8 +66,9 @@ test('context, me e logout exigem sessão', () => withProxy({}, async base => {
 }));
 
 test('fluxo login -> context -> me -> logout usa o token certo e encerra a sessão', () => withProxy({}, async (base, id) => {
-  const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
-  const ctx = await post(base, '/api/auth/context', { tenant_id: 't2', scope: 'BUYER' }, cookie);
+  const login = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+  const ctx = await post(base, '/api/auth/context', { tenant_id: 't2', scope: 'BUYER' }, login);
+  const cookie = sidFrom(ctx); // o cookie novo carrega o token já contextualizado
   assert.deepEqual((await ctx.json()).context, { tenant_id: 't2', active_scope: 'BUYER' });
   const meRes = await fetch(base + '/api/auth/me', { headers: { Cookie: cookie } });
   assert.equal(meRes.status, 200); assert.equal((await meRes.json()).user.id, 'u1');
@@ -81,6 +83,20 @@ test('access token expirado é renovado uma vez com o refresh token', () => with
   const r = await fetch(base + '/api/auth/me', { headers: { Cookie: cookie } });
   assert.equal(r.status, 200);
   assert.deepEqual(id.calls.map(c => c.p).slice(1), ['/api/v1/auth/me', '/api/v1/auth/refresh', '/api/v1/auth/me']);
+  assert.match(r.headers.get('set-cookie'), /^s=/, 'tokens renovados voltam no cookie');
+}));
+
+test('cookie adulterado ou de outro segredo é recusado; sem SESSION_SECRET responde ERR-CONFIG', () => withProxy({}, async base => {
+  const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+  const bad = cookie.slice(0, -4) + 'AAAA';
+  assert.equal((await fetch(base + '/api/auth/me', { headers: { Cookie: bad } })).status, 401);
+  const handle = createAuthProxy({ base: 'http://x', fetchFn: async () => { throw Error('nunca chamado'); }, secret: '' });
+  const srv = http.createServer((req, res) => handle(req, res, new URL(req.url, 'http://x').pathname));
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  try {
+    const r = await post(`http://127.0.0.1:${srv.address().port}`, '/api/auth/login', { email: 'a', password: 'b' });
+    assert.equal(r.status, 500); assert.equal((await r.json()).code, 'ERR-CONFIG');
+  } finally { srv.close(); }
 }));
 
 test('Identity fora do ar vira 502 sem derrubar o servidor', async () => {

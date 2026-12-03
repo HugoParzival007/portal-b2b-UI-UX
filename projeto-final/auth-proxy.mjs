@@ -1,14 +1,29 @@
-import { randomBytes } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 
 // Proxy de autenticação para o Identity-Service da outra equipe. Só ativo com AUTH_MODE=identity.
-// Fica fora de src/ e public/ de propósito: o servidor estático só serve esses dois diretórios.
-// Tokens ficam em memória no servidor; o navegador recebe apenas o cookie httpOnly `sid`.
-// shortcut: sessões em Map (somem ao reiniciar, sem expurgo), ok para demo local; trocar por store externo em produção.
+// Fica fora de public/ de propósito: o servidor estático só serve esse diretório.
+// Sem estado no servidor (funciona em função serverless): a sessão vai num cookie httpOnly cifrado com
+// AES-256-GCM. O navegador não consegue ler nem alterar os tokens; o JavaScript da página nunca os vê.
+// shortcut: o logout revoga os tokens no Identity, mas não dá para invalidar um cookie copiado antes disso
+// pelo lado deste servidor; o access token vale 15 min e o refresh é revogado no Identity.
 const MAX_BODY = 8 * 1024;
 const TIMEOUT_MS = 10_000;
+const DEFAULT_BASE = 'https://identity.matheus-alves.dev';
 
-export function createAuthProxy({ base, fetchFn = fetch }) {
-  const sessions = new Map(); // sid -> { access, refresh, user }
+export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL ? '' : randomBytes(32).toString('hex')) } = {}) {
+  const key = secret && createHash('sha256').update(secret).digest();
+  const seal = (o) => {
+    const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
+    const enc = Buffer.concat([c.update(JSON.stringify(o)), c.final()]);
+    return Buffer.concat([iv, c.getAuthTag(), enc]).toString('base64url');
+  };
+  const unseal = (s) => {
+    try {
+      const b = Buffer.from(s, 'base64url'), d = createDecipheriv('aes-256-gcm', key, b.subarray(0, 12));
+      d.setAuthTag(b.subarray(12, 28));
+      return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8'));
+    } catch { return null; } // cookie adulterado, de outro segredo ou malformado
+  };
 
   const send = (res, status, body, headers = {}) => {
     res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers });
@@ -35,7 +50,7 @@ export function createAuthProxy({ base, fetchFn = fetch }) {
 
   // Chama o upstream com o token da sessão; em 401 renova uma vez com o refresh token e repete.
   async function authed(session, path, opts = {}) {
-    let r = await upstream(path, { ...opts, token: session.access });
+    const r = await upstream(path, { ...opts, token: session.access });
     if (r.status !== 401 || !session.refresh) return r;
     const rf = await upstream('/api/v1/auth/refresh', { method: 'POST', body: { refresh_token: session.refresh } });
     if (rf.status !== 200 || !rf.data?.access_token) return r;
@@ -43,14 +58,21 @@ export function createAuthProxy({ base, fetchFn = fetch }) {
     return upstream(path, { ...opts, token: session.access });
   }
 
-  const sidOf = req => /(?:^|;\s*)sid=([0-9a-f]{64})/.exec(req.headers.cookie || '')?.[1];
-  const cookie = (sid, maxAge) => `sid=${sid}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}`;
+  const secure = (req) => (req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '');
+  const cookie = (req, value, maxAge) => `s=${value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}${secure(req)}`;
+  const sessionOf = (req) => { const v = /(?:^|;\s*)s=([A-Za-z0-9_-]+)/.exec(req.headers.cookie || '')?.[1]; return v && unseal(v); };
   const relay = (res, r) => send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: 'Resposta inválida do Identity-Service' });
+  // O refresh pode ter trocado os tokens no meio da chamada: regrava o cookie para a próxima requisição.
+  const persist = (req, res, session, before) => {
+    if (session.access !== before.access || session.refresh !== before.refresh) res.setHeader('Set-Cookie', cookie(req, seal(session), 604800));
+  };
 
   // Devolve true quando tratou a requisição.
   return async function handle(req, res, pathname) {
     try {
       const route = `${req.method} ${pathname}`;
+      if (!['POST /api/auth/login', 'POST /api/auth/context', 'GET /api/auth/me', 'POST /api/auth/logout'].includes(route)) return false;
+      if (!key) { problem(res, 500, 'ERR-CONFIG', 'SESSION_SECRET não configurado no servidor'); return true; }
       if (route === 'POST /api/auth/login') {
         const b = await readJson(req);
         if (!b || typeof b.email !== 'string' || typeof b.password !== 'string') { problem(res, 400, 'ERR-BAD-REQUEST', 'Envie JSON com email e password'); return true; }
@@ -58,26 +80,25 @@ export function createAuthProxy({ base, fetchFn = fetch }) {
         if (b.target_tenant_id && b.target_scope) { body.target_tenant_id = b.target_tenant_id; body.target_scope = b.target_scope; } else body.auto_context = true;
         const r = await upstream('/api/v1/auth/login', { method: 'POST', body });
         if (r.status !== 200 || !r.data?.access_token) { relay(res, r); return true; }
-        const sid = randomBytes(32).toString('hex');
-        sessions.set(sid, { access: r.data.access_token, refresh: r.data.refresh_token, user: r.data.user });
-        send(res, 200, { user: r.data.user, contexts: r.data.available_contexts, context: r.data.context ?? null }, { 'Set-Cookie': cookie(sid, r.data.refresh_expires_in ?? 900) });
+        const { id, email, name } = r.data.user ?? {};
+        const session = { access: r.data.access_token, refresh: r.data.refresh_token, user: { id, email, name } };
+        send(res, 200, { user: session.user, contexts: r.data.available_contexts, context: r.data.context ?? null }, { 'Set-Cookie': cookie(req, seal(session), r.data.refresh_expires_in ?? 900) });
         return true;
       }
-      const sid = sidOf(req), session = sid && sessions.get(sid);
-      if (!['POST /api/auth/context', 'GET /api/auth/me', 'POST /api/auth/logout'].includes(route)) return false;
+      const session = sessionOf(req);
       if (!session) { problem(res, 401, 'ERR-AUTH-002', 'Sem sessão'); return true; }
+      const before = { access: session.access, refresh: session.refresh };
       if (route === 'POST /api/auth/context') {
         const b = await readJson(req);
         if (!b || !b.tenant_id || !b.scope) { problem(res, 400, 'ERR-BAD-REQUEST', 'Envie JSON com tenant_id e scope'); return true; }
         const r = await authed(session, '/api/v1/auth/switch-context', { method: 'POST', body: { view_mode: 'SINGLE', target_scope: b.scope, target_tenant_id: b.tenant_id } });
-        if (r.status === 200 && r.data?.access_token) { session.access = r.data.access_token; send(res, 200, { context: r.data.context }); } else relay(res, r);
+        if (r.status === 200 && r.data?.access_token) { session.access = r.data.access_token; persist(req, res, session, before); send(res, 200, { context: r.data.context }); } else relay(res, r);
       } else if (route === 'GET /api/auth/me') {
         const r = await authed(session, '/api/v1/auth/me');
-        if (r.status === 200 && r.data) send(res, 200, { ...r.data, user: session.user }); else relay(res, r);
+        if (r.status === 200 && r.data) { persist(req, res, session, before); send(res, 200, { ...r.data, user: session.user }); } else relay(res, r);
       } else {
-        await authed(session, '/api/v1/auth/logout', { method: 'POST' }).catch(() => {}); // sessão local cai mesmo se o upstream falhar
-        sessions.delete(sid);
-        send(res, 204, null, { 'Set-Cookie': cookie('', 0) });
+        await authed(session, '/api/v1/auth/logout', { method: 'POST' }).catch(() => {}); // o cookie cai mesmo se o upstream falhar
+        send(res, 204, null, { 'Set-Cookie': cookie(req, '', 0) });
       }
       return true;
     } catch {
