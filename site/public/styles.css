@@ -15,13 +15,3 @@ main:focus,main:focus-visible{outline:none}.proposal-values .featured-note{margi
 /* R3: fluxo (3-5 etapas) empilhado em telas estreitas; em 320 CSS px os títulos se sobrepunham. */
 @media(max-width:480px){.flow .steps{flex-direction:column;gap:14px}.flow .steps li{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:start;padding:0}.flow .steps li:not(:last-child):after{display:none}.flow .steps li>:not(.step-circle){grid-column:2}.flow .steps .step-circle{grid-row:1/span 4;margin:0}.flow .steps small{max-width:none}.flow .steps .badge{justify-self:start}}
 .link-button{background:none;border:0;color:inherit;text-decoration:underline;padding:12px 16px;min-height:44px;text-align:left;font:inherit;cursor:pointer}
-/* Tela de acesso (modo identity): mesmo vocabulário visual do app — fundo, card, campos, botão primário e marca. */
-.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg)}
-.auth-screen .auth-card{width:100%;max-width:420px;margin:0;padding:32px 28px}
-.auth-card .brand{justify-content:center;margin-bottom:24px}
-.auth-card h1{font-size:22px;margin:0 0 4px;text-align:center}
-.auth-sub{text-align:center;color:var(--muted);margin:0 0 24px}
-.auth-card .actions{flex-direction:column}
-.auth-card .actions button,.auth-card form>.primary{width:100%;min-height:44px;font-weight:700}
-.auth-card form>.primary{margin-top:4px}
-.auth-foot{margin:20px 0 0;text-align:center;font-size:12px;color:var(--muted)}

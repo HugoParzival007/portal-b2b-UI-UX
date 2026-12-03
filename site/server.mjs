@@ -2,7 +2,6 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { createAuthProxy } from './auth-proxy.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 4178);
@@ -15,11 +14,7 @@ function resolveFile(pathname) {
   const allowed = [path.join(root, 'src') + path.sep, path.join(root, 'public') + path.sep];
   return allowed.some(a => file.startsWith(a)) ? file : path.join(root, 'public', 'index.html');
 }
-// Autenticação real só com AUTH_MODE=identity; sem isso o servidor continua somente leitura (modo demonstração).
-const auth = process.env.AUTH_MODE === 'identity'
-  ? createAuthProxy({ base: process.env.IDENTITY_BASE_URL || 'https://identity.matheus-alves.dev' }) : null;
 http.createServer(async (req, res) => {
-  if (auth && req.url.startsWith('/api/auth/') && await auth(req, res, new URL(req.url, 'http://localhost').pathname)) return;
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); res.end('Somente leitura local'); return; }
   try {
     const url = new URL(req.url, 'http://localhost');

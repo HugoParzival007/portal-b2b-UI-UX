@@ -1,8 +1,7 @@
 import { normalize, money, quantity, decimal, lineTotal, orderTotals, civilDay, dateLabel, relative, stockMetrics, filterSupplies, filterLoads, validateSupply, validateDemand, validateQuote, validateCounter, validateIncident, isExpired } from './domain/domain.mjs';
-import { PROFILES, ROUTE_ROLE as roles, LANDING, SCOPE_TO_PROFILE, canAccess } from './domain/perfis.mjs';
+import { PROFILES, ROUTE_ROLE as roles, LANDING, canAccess } from './domain/perfis.mjs';
 import { paths, titles, scenarios } from './routes.mjs';
 import { loadFixtures } from './services/fixtures.mjs';
-import * as auth from './services/auth.mjs';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -18,7 +17,6 @@ const state = {
   selectedProposal: null, supplier: null, counters: [], incidents: [], sort: 'asc',
   mock: { delay: false, readError: false, sendError: false, empty: false, mapError: false, expired: false }, offset: {},
   loading: false, readFailed: false, sending: new Set(), id: 0, menu: false, tools: false,
-  auth: null, // null = modo demonstração; { user, contexts } = servidor com AUTH_MODE=identity (contexts preenchido só entre o login e a escolha do contexto)
 };
 let modal = null, modalTrigger = null, readToken = 0;
 let toastTimer;
@@ -69,12 +67,11 @@ function summaryList(entries, css = '') { return `<dl class="summary-list ${css}
 function table(headers, rows, caption) { return `<div class="table-wrap" role="region" aria-label="${esc(caption)} — tabela com rolagem horizontal" tabindex="0"><table><caption class="sr-only">${esc(caption)}</caption><thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`; }
 function emptyHTML(text = 'Nenhum registro encontrado.', extra = '') { return `<div class="empty" role="status"><strong>${text}</strong><p>Altere os filtros ou restaure os dados da demonstração.</p>${extra}</div>`; }
 function shell() {
-  if (state.auth && key() === 'entry') return `<div class="auth-screen"><main id="main" class="card auth-card" tabindex="-1">${renderMain()}</main></div>`;
   const active = key();
   const nav = [ ['⌂', 'Visão geral', paths.dashboard, 'dashboard'], ['◇', 'Produtos', null], ['▣', 'Fornecimentos', paths.supplies, 'supplies'], ['▤', 'Demandas', paths.demand, 'demand'], ['⇄', 'Negociações', paths.negotiation, 'negotiation'], ['▧', 'Pedidos', paths.order, 'order'], ['♧', 'Fretes', state.profile === 'Transportadora' ? paths.freight : paths.tracking, active === 'freight' ? 'freight' : 'tracking'], ['▦', 'Empresas', null] ];
-  return `<aside class="sidebar ${state.menu ? 'open' : ''}" id="sidebar" aria-label="Navegação principal">${button('×', 'close-menu', 'sidebar-close', 'aria-label="Fechar menu"')}<a class="brand" href="/dashboard" data-nav="/dashboard"><span class="brand-mark" aria-hidden="true"></span>Portal B2B</a><nav class="navlinks">${nav.map(([icon, text, route, navKey]) => route ? `<a href="${route}" data-nav="${route}" ${navKey === active ? 'aria-current="page"' : ''} class="${navKey === active ? 'active' : ''}"><span class="nav-icon" aria-hidden="true">${icon}</span>${text}</a>` : `<button type="button" aria-disabled="true" data-action="outside"><span class="nav-icon" aria-hidden="true">${icon}</span>${text}<span class="sr-only"> — fora do recorte</span></button><span class="nav-note">Fora do recorte demonstrativo</span>`).join('')}</nav>${button(state.auth ? 'Sair' : 'Sair da demonstração', 'logout', 'link-button')}<div class="sidebar-foot">Portal B2B UX • demonstração<br>Dados sintéticos • sessão local</div></aside><div class="mobile-nav-backdrop" data-action="close-menu"></div>
-  <header class="topbar">${button('☰ Menu', 'toggle-menu', 'menu-toggle', `aria-controls="sidebar" aria-expanded="${state.menu}"`)}<div class="global-search"><label class="sr-only" for="global-search">Busca global demonstrativa</label><input id="global-search" placeholder="Buscar produtos, empresas, demandas… (demo)" aria-describedby="global-search-help"><span id="global-search-help" class="sr-only">A busca global é demonstrativa e não consulta dados remotos. Use os filtros da tela.</span></div><div class="account">${button('♧', 'notifications', 'icon-button', 'aria-label="Notificações demonstrativas"')}<span class="avatar" aria-hidden="true">${esc(initials(who()))}</span><div><strong class="user-name">${esc(who())}</strong><div class="profile"><label for="profile">${state.auth ? 'Perfil • definido pelo Identity-Service' : 'Perfil demonstrativo • sem autenticação'}</label><select id="profile" ${state.auth ? 'disabled' : ''}>${PROFILES.map(p => `<option ${state.profile === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div></div>${button('⌄', 'account', 'icon-button', 'aria-label="Conta demonstrativa"')}</div></header>
-  <section class="demo-bar" aria-label="Aviso de demonstração"><span>${state.auth ? '<strong>SITE (Sprint 1)</strong> • Identidade real via Identity-Service. Dados de negócio fictícios, somente em memória. Sem transações nem GPS reais.' : '<strong>DEMONSTRAÇÃO SITE (Sprint 1)</strong> • Dados fictícios, somente em memória. Sem transações, GPS ou autenticação reais.'}</span>${button('Resetar demo', 'reset')}</section>
+  return `<aside class="sidebar ${state.menu ? 'open' : ''}" id="sidebar" aria-label="Navegação principal">${button('×', 'close-menu', 'sidebar-close', 'aria-label="Fechar menu"')}<a class="brand" href="/dashboard" data-nav="/dashboard"><span class="brand-mark" aria-hidden="true"></span>Portal B2B</a><nav class="navlinks">${nav.map(([icon, text, route, navKey]) => route ? `<a href="${route}" data-nav="${route}" ${navKey === active ? 'aria-current="page"' : ''} class="${navKey === active ? 'active' : ''}"><span class="nav-icon" aria-hidden="true">${icon}</span>${text}</a>` : `<button type="button" aria-disabled="true" data-action="outside"><span class="nav-icon" aria-hidden="true">${icon}</span>${text}<span class="sr-only"> — fora do recorte</span></button><span class="nav-note">Fora do recorte demonstrativo</span>`).join('')}</nav>${button('Sair da demonstração', 'logout', 'link-button')}<div class="sidebar-foot">Portal B2B UX • demonstração<br>Dados sintéticos • sessão local</div></aside><div class="mobile-nav-backdrop" data-action="close-menu"></div>
+  <header class="topbar">${button('☰ Menu', 'toggle-menu', 'menu-toggle', `aria-controls="sidebar" aria-expanded="${state.menu}"`)}<div class="global-search"><label class="sr-only" for="global-search">Busca global demonstrativa</label><input id="global-search" placeholder="Buscar produtos, empresas, demandas… (demo)" aria-describedby="global-search-help"><span id="global-search-help" class="sr-only">A busca global é demonstrativa e não consulta dados remotos. Use os filtros da tela.</span></div><div class="account">${button('♧', 'notifications', 'icon-button', 'aria-label="Notificações demonstrativas"')}<span class="avatar" aria-hidden="true">JS</span><div><strong class="user-name">João Silva</strong><div class="profile"><label for="profile">Perfil demonstrativo • sem autenticação</label><select id="profile">${PROFILES.map(p => `<option ${state.profile === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div></div>${button('⌄', 'account', 'icon-button', 'aria-label="Conta demonstrativa"')}</div></header>
+  <section class="demo-bar" aria-label="Aviso de demonstração"><span><strong>DEMONSTRAÇÃO SITE (Sprint 1)</strong> • Dados fictícios, somente em memória. Sem transações, GPS ou autenticação reais.</span>${button('Resetar demo', 'reset')}</section>
   <details class="demo-tools" ${state.tools ? 'open' : ''}><summary>Controles de demonstração e cenários</summary><div class="tool-grid">${[['delay', 'Atraso de 800 ms'], ['readError', 'Erro de leitura'], ['sendError', 'Erro de envio'], ['empty', 'Listas vazias'], ['mapError', 'Mapa indisponível'], ['expired', 'PROP-1 vencida']].map(([name, label]) => `<label><input type="checkbox" data-mock="${name}" ${state.mock[name] ? 'checked' : ''}>${label}</label>`).join('')}<label for="supply-fixture">Fornecimentos <select id="supply-fixture"><option ${state.supplyFixture === 'FOR-A' ? 'selected' : ''}>FOR-A</option><option ${state.supplyFixture === 'FOR-PAG' ? 'selected' : ''}>FOR-PAG</option></select></label>${button('Recarregar bloco', 'reload-block')}${button('Avançar 1 minuto', 'advance-minute')}${button('Avançar 1 dia', 'advance-day')}${button('Encerrar negociação', 'expire-negotiation')}</div><span class="clock" id="scenario-clock">${active ? `Cenário ${scenarios[active]} • relógio ${dateLabel(now(), true)} • America/Sao_Paulo • avanço somente pelos controles` : 'Rota sem cenário'}</span></details>
   <main id="main" tabindex="-1">${renderMain()}</main>`;
 }
@@ -82,7 +79,7 @@ function renderMain() {
   const page = key();
   if (page === 'entry') return entry();
   if (!page) return `<section class="card context-gate"><h1>Página não encontrada</h1><p>A URL não faz parte das sete telas desta demonstração.</p>${link('Voltar à visão geral', paths.dashboard)}</section>`;
-  if (state.profile !== roles[page]) return `<section class="card context-gate"><h1>Trocar contexto demonstrativo</h1><p>A tela <strong>${titles[page]}</strong> pertence ao perfil <strong>${roles[page]}</strong>. Seu perfil atual é ${state.profile}.</p><p>${state.auth ? 'Seu papel vem do Identity-Service. Saia e entre com outro contexto para acessar esta tela.' : 'Esta escolha é somente uma simulação de perfil, sem autorização de servidor.'}</p><div class="actions">${state.auth ? '' : button(`Usar perfil ${roles[page]}`, 'accept-profile', 'primary')}${link('Voltar à visão geral', paths.dashboard)}</div></section>`;
+  if (state.profile !== roles[page]) return `<section class="card context-gate"><h1>Trocar contexto demonstrativo</h1><p>A tela <strong>${titles[page]}</strong> pertence ao perfil <strong>${roles[page]}</strong>. Seu perfil atual é ${state.profile}.</p><p>Esta escolha é somente uma simulação de perfil, sem autorização de servidor.</p><div class="actions">${button(`Usar perfil ${roles[page]}`, 'accept-profile', 'primary')}${link('Voltar à visão geral', paths.dashboard)}</div></section>`;
   if (state.loading) return `<div class="read-state" aria-busy="true">${loadingHTML}</div>`;
   if (state.readFailed) return `<section class="card"><h1>${titles[page]}</h1><div class="error-box" role="alert">Falha ao carregar os dados simulados. Nenhuma alteração foi realizada.<br>${button('Tentar novamente', 'retry-read')}</div></section>`;
   return ({ dashboard, supplies, demand, negotiation, order, freight, tracking })[page]();
@@ -101,40 +98,9 @@ function keepFocus(rerender) {
   if (k && document.activeElement === document.body) { const el = $(k); if (el && !el.disabled) el.focus({ preventScroll: true }); else $('#main')?.focus({ preventScroll: true }); }
 }
 function focusHeading(selector = '#main h1') { const h = $(selector) || $('#main'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } // título já está no topo; sem salto de rolagem
-function render() { keepFocus(() => { $('#app').innerHTML = shell(); document.title = `${state.auth && key() === 'entry' ? 'Entrar' : titles[key()] || 'Página não encontrada'} — Portal B2B`; bind(); }); }
+function render() { keepFocus(() => { $('#app').innerHTML = shell(); document.title = `${titles[key()] || 'Página não encontrada'} — Portal B2B`; bind(); }); }
 function renderContent() { keepFocus(() => { $('#main').innerHTML = renderMain(); bindContent(); }); }
-const who = () => state.auth ? (state.auth.user?.name || 'Usuário autenticado') : 'João Silva';
-const initials = name => name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
-// Tela de acesso própria do portal (sem sidebar/topbar): login e, se a conta tiver mais de um vínculo, escolha de contexto.
-function identityEntry() {
-  const contexts = state.auth.contexts;
-  const brand = '<div class="brand"><span class="brand-mark" aria-hidden="true"></span>Portal B2B</div>';
-  if (contexts) { // login feito; falta escolher empresa e papel
-    const options = contexts.flatMap(c => c.available_scopes.filter(s => SCOPE_TO_PROFILE[s]).map(s => [c, s]));
-    return `${brand}<h1>Escolha o contexto</h1><p class="auth-sub">Selecione a empresa e o papel desta sessão.</p><div class="actions">${options.map(([c, s]) => button(`${esc(c.legal_name)} — ${SCOPE_TO_PROFILE[s]}`, 'pick-context', 'primary', `data-id="${esc(c.tenant_id)}|${s}"`)).join('') || '<p class="auth-sub">Nenhum papel desta conta tem tela no portal.</p>'}</div><p class="auth-foot">${button('Entrar com outra conta', 'logout', 'link-button')}</p>`;
-  }
-  return `${brand}<h1>Entrar</h1><p class="auth-sub">Acesse o portal com a sua conta.</p><form id="login-form" novalidate><div class="field"><label for="login-email">E-mail</label><input id="login-email" type="email" autocomplete="username" required></div><div class="field"><label for="login-password">Senha</label><input id="login-password" type="password" autocomplete="current-password" required></div>${formStatus}<button type="submit" class="primary">Entrar</button></form><p class="auth-foot">Acesso protegido pelo Identity-Service.</p>`;
-}
-// Escolhido o contexto, o papel do Identity define o perfil do portal; papel sem tela (ex.: TENANT_ADMIN) encerra a sessão.
-function enterContext(context) {
-  const profile = auth.profileOf(context);
-  if (!profile) { auth.logout().catch(() => {}); state.auth = { user: null, contexts: null }; render(); toast(`O papel ${context.active_scope} não tem tela neste portal.`); return; }
-  state.auth.contexts = null; state.profile = profile; navigate(paths[LANDING[profile]]);
-}
-async function submitLogin(form) {
-  const status = $('.form-status', form), submit = $('button[type="submit"]', form);
-  submit.disabled = true; status.className = 'form-status'; status.textContent = '';
-  try {
-    const r = await auth.login($('#login-email').value.trim(), $('#login-password').value);
-    state.auth = { user: r.user, contexts: r.context ? null : r.contexts };
-    if (r.context) enterContext(r.context); else render();
-  } catch (error) {
-    status.className = 'form-status error-box'; status.textContent = error.status === 502 ? 'Identity-Service indisponível. Tente novamente.' : error.message;
-    submit.disabled = false;
-  }
-}
 function entry() {
-  if (state.auth) return identityEntry();
   return `<section class="card context-gate"><h1>Entrada demonstrativa</h1><p>Escolha o perfil para explorar o portal. <strong>Isto não é login:</strong> não há senha, conta, sessão ou servidor, e a escolha não prova identidade nem concede permissões reais.</p><div class="actions">${PROFILES.map(p => button(`Entrar como ${p}`, 'enter-profile', 'primary', `data-id="${p}"`)).join('')}</div></section>`;
 }
 function pageHead(title, subtitle, actions = '') { return `<div class="page-head"><div><h1>${title}</h1><p>${subtitle}</p></div>${actions}</div>`; }
@@ -284,7 +250,6 @@ function selectProfile(profile) {
 }
 function bind() {
   bindActions($('#app')); bindContent();
-  if (state.auth && key() === 'entry') return; // tela de acesso não tem topbar, seletor de perfil nem controles de demo
   $('#profile').onchange = e => {
     const profile = e.target.value;
     if (state.sending.size) { e.target.value = state.profile; announce('Aguarde a conclusão do envio demonstrativo antes de trocar de perfil.'); return; }
@@ -305,8 +270,6 @@ function bind() {
 }
 function bindContent() {
   bindActions($('#main'));
-  const loginForm = $('#login-form');
-  if (loginForm) loginForm.onsubmit = e => { e.preventDefault(); submitLogin(loginForm); };
   const supplyFilters = $('#supply-filters');
   if (supplyFilters) {
     supplyFilters.onsubmit = e => e.preventDefault();
@@ -421,11 +384,8 @@ function action(name, el) {
     case 'toggle-menu': state.menu = !state.menu; render(); if (state.menu) $('.sidebar-close').focus(); break;
     case 'close-menu': state.menu = false; render(); $('.menu-toggle').focus(); break;
     case 'enter-profile': if (PROFILES.includes(el.dataset.id)) { state.profile = el.dataset.id; navigate(paths[LANDING[state.profile]]); } break;
-    case 'logout':
-      if (!state.auth) { navigate(paths.entry); break; }
-      auth.logout().catch(() => {}).finally(() => { state.auth = { user: null, contexts: null }; navigate(paths.entry); }); break;
-    case 'pick-context': { const [tenant, scope] = el.dataset.id.split('|'); auth.switchContext(tenant, scope).then(r => enterContext(r.context)).catch(error => toast(error.message)); break; }
-    case 'accept-profile': if (state.auth) break; state.profile = roles[key()]; loadPage(true); break;
+    case 'logout': navigate(paths.entry); break;
+    case 'accept-profile': state.profile = roles[key()]; loadPage(true); break;
     case 'reset': {
       if (state.sending.size) { announce('Aguarde a conclusão do envio demonstrativo antes de resetar.'); return; }
       const run = () => { closeModal(true); resetData(); render(); toast(`Demo resetado. Fixture ${state.supplyFixture}, registros e contador restaurados.`); };
@@ -508,12 +468,5 @@ window.addEventListener('popstate', () => {
 try {
   fixtures = await loadFixtures(); resetData();
   if (location.pathname === '/') { state.route = paths.dashboard; history.replaceState({}, '', paths.dashboard); }
-  const det = await auth.detect(); // undefined = servidor sem AUTH_MODE: segue o modo demonstração
-  if (det) {
-    state.auth = { user: null, contexts: null };
-    const profile = det.me?.view_mode === 'SINGLE' && auth.profileOf(det.me);
-    if (profile) { state.profile = profile; if (key() && !canAccess(profile, key())) { state.route = paths[LANDING[profile]]; history.replaceState({}, '', state.route); } }
-    else { if (det.me) await auth.logout().catch(() => {}); state.route = paths.entry; history.replaceState({}, '', paths.entry); }
-  }
   render(); setInterval(updateClock, 1000);
 } catch { $('#app').innerHTML = '<main><h1>Falha ao iniciar demonstração</h1><p>Não foi possível carregar as fixtures locais. Recarregue a página ou verifique o servidor.</p><button id="startup-retry">Tentar novamente</button></main>'; $('#startup-retry').onclick = () => location.reload(); }
