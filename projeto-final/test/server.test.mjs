@@ -29,6 +29,10 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
       assert.equal((await fetch(base + a)).status, 200, a);
     }
     assert.equal((await fetch(base + '/js/nao-existe.js')).status, 404);
+    // Modo de autenticação: sem AUTH_MODE o servidor segue como demo (200 JSON, sem erro no console do navegador).
+    const mode = await fetch(base + '/api/auth/mode');
+    assert.equal(mode.status, 200);
+    assert.deepEqual(await mode.json(), { mode: process.env.AUTH_MODE === 'identity' ? 'identity' : 'demo' });
   } finally {
     srv.close();
   }
