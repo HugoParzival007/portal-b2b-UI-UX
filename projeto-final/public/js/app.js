@@ -2,6 +2,7 @@
 import { state, PROFILES, matchRoute, routePerfis, MOCK_LABELS, buildData, esc, $, $$, toast, openDialog, confirmDiscard, notice, outOfScope, L } from './core.js';
 import { PAGES } from './pages.js';
 import { PRODUTOS } from './mercado.js';
+import * as auth from './auth.js';
 
 const MENU = [
   { key: 'dashboard', label: 'Visão geral', href: () => '/dashboard', icon: '⌂' },
@@ -17,6 +18,7 @@ const MENU = [
 ];
 
 let currentPath = null;
+let identity = null; // null = demonstração; { user } = servidor com AUTH_MODE=identity (perfil vem do Identity-Service)
 let cleanups = [];
 const ctxFor = (params = []) => ({
   params,
@@ -44,8 +46,24 @@ function renderNav(activeKey) {
 }
 
 function renderUser() {
-  $('#user-role').textContent = `${PROFILES[state.perfil].label} (perfil demo)`;
+  if (identity) {
+    const name = identity.user?.name || 'Usuário autenticado';
+    $('#user-role').textContent = PROFILES[state.perfil].label;
+    $('.user-name').textContent = name;
+    $('.avatar').textContent = name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+    $('#btn-account').setAttribute('aria-label', `Conta de ${name}`);
+  } else $('#user-role').textContent = `${PROFILES[state.perfil].label} (perfil demo)`;
   $('#perfil-select').value = state.perfil;
+}
+
+// Com identidade real o perfil vem do token: seletor travado, aviso e botão Sair ajustados.
+function setupIdentityShell() {
+  $('#perfil-select').disabled = true;
+  $('label[for="perfil-select"]').innerHTML = 'Perfil <span class="muted">(Identity-Service)</span>';
+  $('.demo-banner').innerHTML = '<strong>PORTAL B2B</strong> — identidade real via Identity-Service. Dados de negócio fictícios, guardados só na memória desta aba. Nenhuma transação, envio ou GPS real.';
+  const out = $('#btn-logout');
+  out.hidden = false;
+  out.addEventListener('click', async () => { if (!(await guardOk())) return; await auth.logout().catch(() => {}); location.assign('/'); });
 }
 
 // ---------- Rotas ----------
@@ -53,11 +71,11 @@ function blockedPage(main, route, path) {
   const perfis = routePerfis(route);
   const owner = PROFILES[perfis[0]];
   main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(route.title)}: troca de perfil necessária</h1>
-    <p class="lead">Esta tela pertence ao perfil demonstrativo <strong>${perfis.map((p) => esc(PROFILES[p].label)).join('</strong> ou <strong>')}</strong>. O perfil demo atual é <strong>${esc(PROFILES[state.perfil].label)}</strong>.</p></div></div>
-    <div class="card state state-info"><p>Para continuar, troque explicitamente o contexto da demonstração. Isto não é controle de acesso nem autorização de servidor: o seletor de perfil é apenas demonstrativo, sem login.</p>
-    <div class="row-actions"><button type="button" class="btn btn-primary" id="btn-switch">Trocar para perfil ${esc(owner.label)} (demo)</button>
+    <p class="lead">Esta tela pertence ao perfil ${identity ? '' : 'demonstrativo '}<strong>${perfis.map((p) => esc(PROFILES[p].label)).join('</strong> ou <strong>')}</strong>. O perfil ${identity ? '' : 'demo '}atual é <strong>${esc(PROFILES[state.perfil].label)}</strong>.</p></div></div>
+    <div class="card state state-info"><p>${identity ? 'Seu papel vem do Identity-Service. Saia e entre com outro contexto para acessar esta tela.' : 'Para continuar, troque explicitamente o contexto da demonstração. Isto não é controle de acesso nem autorização de servidor: o seletor de perfil é apenas demonstrativo, sem login.'}</p>
+    <div class="row-actions">${identity ? '' : `<button type="button" class="btn btn-primary" id="btn-switch">Trocar para perfil ${esc(owner.label)} (demo)</button>`}
     <a class="btn btn-secondary" href="${PROFILES[state.perfil].home}" data-link>Ir para a tela inicial do perfil ${esc(PROFILES[state.perfil].label)}</a></div></div>`;
-  $('#btn-switch', main).addEventListener('click', () => switchProfile(perfis[0], { skipGuard: true }));
+  $('#btn-switch', main)?.addEventListener('click', () => switchProfile(perfis[0], { skipGuard: true }));
 }
 
 function notFoundPage(main, path) {
@@ -210,6 +228,20 @@ async function boot() {
   try { const p = sessionStorage.getItem('portal-demo-perfil'); if (PROFILES[p]) state.perfil = p; } catch { /* ignora */ }
   buildData();
 
+  const det = await auth.detect(); // undefined = servidor sem AUTH_MODE: segue o modo demonstração
+  if (det) {
+    identity = { user: det.me?.user };
+    let perfil = det.me?.view_mode === 'SINGLE' && auth.perfilOf(det.me);
+    if (!perfil) { // sem sessão (ou sessão sem contexto): tela de acesso antes de qualquer tela do portal
+      if (det.me) await auth.logout().catch(() => {});
+      const r = await auth.showLogin({ labels: PROFILES });
+      perfil = r.perfil; identity.user = r.user;
+      history.replaceState({}, '', PROFILES[perfil].home);
+    }
+    state.perfil = perfil;
+    setupIdentityShell();
+  }
+
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-link]');
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
@@ -242,7 +274,9 @@ async function boot() {
     notice('Busca global demonstrativa', '<p>A busca global é apenas ilustrativa: não há busca remota nesta demonstração e nenhuma tela foi alterada. Use os campos de busca locais das listas de Fornecimentos e Fretes.</p>');
   });
   $('#btn-bell').addEventListener('click', () => notice('Notificações (demonstração)', '<p>Não há central de notificações real nesta demonstração.</p>'));
-  $('#btn-account').addEventListener('click', () => notice('Conta (demonstração)', '<p>Usuário fictício “João Silva”. Não há login, senha nem conta real: o perfil é escolhido no seletor “Perfil demo”.</p>'));
+  $('#btn-account').addEventListener('click', () => (identity
+    ? notice('Conta', `<p>Sessão de <strong>${esc(identity.user?.name || 'usuário autenticado')}</strong> no Identity-Service. Use “Sair” para encerrar.</p>`)
+    : notice('Conta (demonstração)', '<p>Usuário fictício “João Silva”. Não há login, senha nem conta real: o perfil é escolhido no seletor “Perfil demo”.</p>')));
   $('#btn-demo').addEventListener('click', (e) => openDemoPanel(e.currentTarget));
 
   // Gancho de teste: permite que automações acionem os mocks sem depender da interface.

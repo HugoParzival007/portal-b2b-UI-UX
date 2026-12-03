@@ -5,6 +5,7 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createAuthProxy } from './auth-proxy.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 export const ROUTES = ['/', '/dashboard', '/fornecimentos', '/demandas/nova', '/negociacoes/NG-2048',
@@ -13,9 +14,16 @@ const ID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA
 const ROTA_COM_ID = new RegExp(`^/(pedidos/${ID}|negociacoes/${ID}|mercado/produtos/${ID}/ofertas|mercado/negociacoes/${ID})$`);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 
-export function createServer() {
+export function createServer({ authBase = process.env.AUTH_MODE === 'identity' ? process.env.IDENTITY_BASE_URL || 'https://identity.matheus-alves.dev' : null } = {}) {
+  // Identidade real só com AUTH_MODE=identity; sem isso o servidor segue como demo estático.
+  const auth = authBase ? createAuthProxy({ base: authBase }) : null;
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://local');
+    if (url.pathname === '/api/auth/mode') {
+      res.writeHead(200, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
+      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo' }));
+    }
+    if (auth && url.pathname.startsWith('/api/auth/') && await auth(req, res, url.pathname)) return;
     let p = decodeURIComponent(url.pathname);
     if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
     const ext = path.extname(p);
