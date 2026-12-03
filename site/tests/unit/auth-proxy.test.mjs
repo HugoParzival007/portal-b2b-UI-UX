@@ -1,0 +1,98 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { createAuthProxy } from '../../auth-proxy.mjs';
+import { profileOf } from '../../src/services/auth.mjs';
+
+// Identity-Service falso: mesmo formato observado na instância real (login, switch-context, me, refresh, logout).
+function fakeIdentity({ expireFirstAccess = false } = {}) {
+  const calls = [];
+  let access = 'tmp-1', expired = expireFirstAccess;
+  const fetchFn = async (url, { method, headers, body }) => {
+    const p = new URL(url).pathname, b = body && JSON.parse(body);
+    calls.push({ p, method, auth: headers.Authorization, body: b });
+    const json = (status, data) => ({ status, text: async () => JSON.stringify(data) });
+    if (p === '/api/v1/auth/login') {
+      if (b.password !== 'ok') return json(422, { code: 'ERR-VAL-003', detail: 'Política violada' });
+      return json(200, { access_token: access, refresh_token: 'rt-1', refresh_expires_in: 604800, user: { id: 'u1' }, available_contexts: [{ tenant_id: 't1', available_scopes: ['BUYER'] }, { tenant_id: 't2', available_scopes: ['BUYER'] }] });
+    }
+    if (p === '/api/v1/auth/refresh') { access = 'tmp-2'; expired = false; return json(200, { access_token: access, refresh_token: 'rt-2' }); }
+    if (headers.Authorization !== `Bearer ${access}` || expired) return json(401, { code: 'ERR-AUTH-002' });
+    if (p === '/api/v1/auth/switch-context') { access = 'ctx-1'; return json(200, { access_token: 'ctx-1', context: { tenant_id: b.target_tenant_id, active_scope: b.target_scope } }); }
+    if (p === '/api/v1/auth/me') return json(200, { active_scope: 'BUYER', tenant_id: 't2' });
+    if (p === '/api/v1/auth/logout') return { status: 204, text: async () => '' };
+    return json(404, {});
+  };
+  return { fetchFn, calls };
+}
+
+async function withProxy(opts, fn) {
+  const id = fakeIdentity(opts);
+  const handle = createAuthProxy({ base: 'http://identity.test', fetchFn: id.fetchFn });
+  const srv = http.createServer(async (req, res) => { if (!(await handle(req, res, new URL(req.url, 'http://x').pathname))) { res.writeHead(404); res.end(); } });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try { await fn(base, id); } finally { srv.close(); }
+}
+const post = (base, path, body, cookie) => fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(cookie && { Cookie: cookie }) }, body: JSON.stringify(body) });
+const sidFrom = r => r.headers.get('set-cookie').split(';')[0];
+
+test('login define cookie httpOnly e não expõe token ao navegador', () => withProxy({}, async base => {
+  const r = await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' });
+  assert.equal(r.status, 200);
+  const sc = r.headers.get('set-cookie');
+  assert.match(sc, /^sid=[0-9a-f]{64};/); assert.match(sc, /HttpOnly/); assert.match(sc, /SameSite=Strict/);
+  const body = await r.json();
+  assert.equal(body.contexts.length, 2);
+  assert.ok(!JSON.stringify(body).includes('tmp-1') && !JSON.stringify(body).includes('rt-1'));
+}));
+
+test('login com senha inválida repassa o erro do Identity e não cria sessão', () => withProxy({}, async base => {
+  const r = await post(base, '/api/auth/login', { email: 'a@b.c', password: 'x' });
+  assert.equal(r.status, 422); assert.equal((await r.json()).code, 'ERR-VAL-003');
+  assert.equal(r.headers.get('set-cookie'), null);
+}));
+
+test('login sem JSON válido responde 400', () => withProxy({}, async base => {
+  const r = await fetch(base + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: 'x' });
+  assert.equal(r.status, 400);
+}));
+
+test('context, me e logout exigem sessão', () => withProxy({}, async base => {
+  assert.equal((await post(base, '/api/auth/context', { tenant_id: 't1', scope: 'BUYER' })).status, 401);
+  assert.equal((await fetch(base + '/api/auth/me')).status, 401);
+  assert.equal((await post(base, '/api/auth/logout', {})).status, 401);
+}));
+
+test('fluxo login -> context -> me -> logout usa o token certo e encerra a sessão', () => withProxy({}, async (base, id) => {
+  const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+  const ctx = await post(base, '/api/auth/context', { tenant_id: 't2', scope: 'BUYER' }, cookie);
+  assert.deepEqual((await ctx.json()).context, { tenant_id: 't2', active_scope: 'BUYER' });
+  assert.equal((await fetch(base + '/api/auth/me', { headers: { Cookie: cookie } })).status, 200);
+  assert.equal(id.calls.at(-1).auth, 'Bearer ctx-1');
+  const out = await post(base, '/api/auth/logout', {}, cookie);
+  assert.equal(out.status, 204); assert.match(out.headers.get('set-cookie'), /Max-Age=0/);
+  assert.equal((await fetch(base + '/api/auth/me', { headers: { Cookie: cookie } })).status, 401);
+}));
+
+test('access token expirado é renovado uma vez com o refresh token', () => withProxy({ expireFirstAccess: true }, async (base, id) => {
+  const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+  const r = await fetch(base + '/api/auth/me', { headers: { Cookie: cookie } });
+  assert.equal(r.status, 200);
+  assert.deepEqual(id.calls.map(c => c.p).slice(1), ['/api/v1/auth/me', '/api/v1/auth/refresh', '/api/v1/auth/me']);
+}));
+
+test('Identity fora do ar vira 502 sem derrubar o servidor', async () => {
+  const handle = createAuthProxy({ base: 'http://x', fetchFn: async () => { throw Error('down'); } });
+  const srv = http.createServer((req, res) => handle(req, res, new URL(req.url, 'http://x').pathname));
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  try { assert.equal((await post(`http://127.0.0.1:${srv.address().port}`, '/api/auth/login', { email: 'a', password: 'b' })).status, 502); } finally { srv.close(); }
+});
+
+test('escopos do Identity viram perfis do portal; TENANT_ADMIN não tem perfil', () => {
+  assert.equal(profileOf({ active_scope: 'BUYER' }), 'Comprador');
+  assert.equal(profileOf({ active_scope: 'SUPPLIER' }), 'Fornecedor');
+  assert.equal(profileOf({ active_scope: 'CARRIER' }), 'Transportadora');
+  assert.equal(profileOf({ active_scope: 'TENANT_ADMIN' }), undefined);
+  assert.equal(profileOf(null), undefined);
+});
