@@ -30,6 +30,7 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 |---|---|---|
 | Dashboard | `/dashboard` | Comprador |
 | Fornecimentos | `/fornecimentos` | Fornecedor ou Administrador da empresa |
+| Minhas demandas (RF-13) | `/demandas` e `/demanda` | Comprador |
 | Nova demanda | `/demandas/nova` | Comprador |
 | Negociação (histórico NEG-A, fora do menu) | `/negociacoes/NG-2048` | Comprador |
 | Negociações, lista (issue #8) | `/negociacoes` | Comprador ou Fornecedor |
@@ -64,6 +65,38 @@ O inventário em `entrega-academica/.../03_EXPERIMENTO/01_INVENTARIO_CRITERIOS.c
 | UX-FOR-05 | Produto, quantidade, preço e origem (cidade e UF) são obrigatórios e têm labels visíveis. A unidade vem do produto e aparece junto do preço. Quantidade e preço aceitam até 2 casas decimais. | A API aceita 2 casas decimais, não 3. |
 
 `L.validateFornecimento` e `L.validateAlteracao` (`public/js/logic.js`) devolvem o `corpo` exato do `POST` e do `PATCH`. A tela ainda grava só na aba. Para integrar, envie esse `corpo` com `fetch` e converta a resposta com `L.fornecimentoFromApi`. Os erros 401, 403 e 422 por campo ainda não têm tratamento próprio. A falha simulada de envio cobre o caso 503 (tentar de novo).
+
+### Demandas (grupo Compra e Demanda, demanda-service)
+
+As telas chamam `public/js/demandas.js`, um **mock em memória** no mesmo contrato do `demanda-service`
+([README seção 6 e ESP-01](https://github.com/LuccaStuart/portal-b2b-compra-demanda)), no formato do `pedidos.js`:
+`POST`, `GET` (lista com `page`, `size` até 100 e `sort=campo,asc|desc`), `GET /{id}` e `DELETE /{id}` (cancela, 204 idempotente),
+erros `problem+json` com `errors: [{campo, mensagem}]` na validação, 401 antes de 403, e 404 para demanda de outra empresa.
+O comprador vem do token (`tenant_id`); `compradorId` no corpo é recusado.
+
+- **`/demandas` e `/demanda`** (subcaminho oficial do RF-13): lista as demandas da empresa com ordenação, paginação e
+  "Cancelar" (com confirmação). Item "Demandas" do menu aponta para a lista.
+- **`/demandas/nova`**: mesmo fluxo de 3 etapas, com rascunho e resumo, alinhado ao contrato. Produto do catálogo
+  (`GET /api/v1/produtos`), unidade vinda do produto, quantidade inteira, preço máximo opcional (até 2 casas),
+  destino `{cidade, uf}` com as 27 UFs, prazo e tipo. Recorrência: Diária, Semanal, Quinzenal ou Mensal, sem data
+  final (as ocorrências seguem até a demanda ser cancelada). Publicar faz `POST /api/v1/demandas`.
+- `validarFormulario` e `corpoDoFormulario` devolvem o corpo exato do `POST`. Para a API real, troque
+  `state.data.demandasApi` por `createHttpDemandasApi({ token })` (mesmo retorno `{ status, body, headers }`). Para
+  isso, o token do Identity precisa chegar às chamadas `/api/v1/*`.
+
+#### Critérios de Demandas revisados (contrato da API)
+
+Como nos critérios de Fornecimentos, estes substituem os do inventário congelado para avaliar o `projeto-final`:
+
+| ID | Resultado esperado revisado | Motivo |
+|---|---|---|
+| UX-DEM-02 | Produto, quantidade, cidade, UF e prazo são obrigatórios. Quantidade fracionada, preço com mais de 2 casas e prazo anterior ao relógio são recusados. | A API grava quantidade inteira, aceita 2 casas no preço e exige destino `{cidade, uf}`. |
+| UX-DEM-04 | Recorrente exige só a frequência; não há data final. | A API não tem data final: a recorrência para no cancelamento. |
+| UX-DEM-05 | Removido (data final). | Idem. |
+| UX-DEM-06 | O resumo mostra produto com unidade, quantidade, preço máximo ("Sem teto" se vazio), destino, prazo, tipo e frequência. | Campos do contrato. |
+| UX-DEM-08 | Publicar faz `POST /api/v1/demandas`; a falha 503 mantém os dados e oferece "Tentar novamente". | Integração com a API. |
+| UX-DEM-09 (novo) | O produto vem do catálogo e a unidade, do produto. | A API recusa unidade diferente da do produto. |
+| DEM-LISTA (novo) | `/demanda` lista as demandas (RF-13), ordena, cancela com confirmação e trata lista vazia e 401. | RF-13 e RFI-05. |
 
 ### Pedidos (issue #1, ESP-PED-001 v2.2)
 

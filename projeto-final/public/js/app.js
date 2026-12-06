@@ -8,7 +8,7 @@ const MENU = [
   { key: 'dashboard', label: 'Visão geral', href: () => '/dashboard', icon: '⌂' },
   { key: 'produtos', label: 'Produtos', out: true, icon: '◇' },
   { key: 'fornecimentos', label: 'Fornecimentos', href: () => '/fornecimentos', icon: '▣' },
-  { key: 'demandas', label: 'Demandas', href: () => '/demandas/nova', icon: '▤' },
+  { key: 'demandas', label: 'Demandas', href: () => '/demandas', icon: '▤' },
   // Mercado (issue #5): fica entre a Demanda e a Negociação. Comprador entra pela vitrine; fornecedor, pelo próprio mercado.
   { key: 'mercado', label: 'Mercado', href: () => (state.perfil === 'fornecedor' ? '/mercado/fornecedor' : state.perfil === 'comprador' ? `/mercado/produtos/${PRODUTOS[0].produtoId}/ofertas` : '/mercado/negociacoes'), icon: '◈' },
   { key: 'negociacoes', label: 'Negociações', href: () => '/negociacoes', icon: '⇄' },

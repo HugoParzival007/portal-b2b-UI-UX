@@ -5,6 +5,7 @@ import * as L from './logic.js';
 import { createPedidosApi, AGORA_REF } from './pedidos.js';
 import { createMercadoApi } from './mercado.js';
 import { createNegociacaoApi } from './negociacao.js';
+import { createDemandasApi } from './demandas.js';
 
 export const PROFILES = {
   comprador: { label: 'Comprador', home: '/dashboard' },
@@ -18,6 +19,9 @@ export const PROFILES = {
 export const ROUTES = {
   '/dashboard': { page: 'dashboard', perfil: 'comprador', menu: 'dashboard', title: 'Visão geral' },
   '/fornecimentos': { page: 'fornecimentos', perfis: ['fornecedor', 'admin'], menu: 'fornecimentos', title: 'Fornecimentos' },
+  // Demandas (grupo Compra e Demanda): /demanda é o subcaminho oficial do RF-13 (listar e criar).
+  '/demandas': { page: 'demandas', perfil: 'comprador', menu: 'demandas', title: 'Minhas demandas' },
+  '/demanda': { page: 'demandas', perfil: 'comprador', menu: 'demandas', title: 'Minhas demandas' },
   '/demandas/nova': { page: 'demanda', perfil: 'comprador', menu: 'demandas', title: 'Nova demanda' },
   '/negociacoes/NG-2048': { page: 'negociacao', perfil: 'comprador', menu: 'negociacoes', title: 'Negociação #NG-2048' },
   '/pedidos/PD-4578': { page: 'pedido', perfil: 'comprador', menu: 'pedidos', title: 'Pedido #4578' },
@@ -98,6 +102,13 @@ export function buildData() {
       vazio: () => state.mocks.listasVazias,
     }),
     negociacaoApi,
+    // Demandas: mock no contrato do demanda-service (grupo Compra e Demanda), relógio do cenário DEM-A.
+    demandasApi: createDemandasApi({
+      now: () => scenarioNow('DEM-A'),
+      falha,
+      vazio,
+      produtos: () => state.data.produtos,
+    }),
     mercadoApi: createMercadoApi({
       now,
       falha,

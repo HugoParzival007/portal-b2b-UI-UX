@@ -21,6 +21,7 @@ const P = page;
 const ROUTES = [
   ['/dashboard', 'comprador', 'Visão geral', 'Visão geral'],
   ['/fornecimentos', 'fornecedor', 'Fornecimentos', 'Fornecimentos'],
+  ['/demandas', 'comprador', 'Minhas demandas', 'Demandas'],
   ['/demandas/nova', 'comprador', 'Nova demanda', 'Demandas'],
   ['/negociacoes/NG-2048', 'comprador', 'Negociação #NG-2048', 'Negociações'],
   ['/pedidos/PD-4578', 'comprador', 'Pedido #4578', 'Pedidos'],
@@ -85,7 +86,7 @@ await scenario('UX-GLB-01/B', async () => {
 // ---------- GLB-02: navegação, fora do recorte e 404 ----------
 await scenario('UX-GLB-02', async () => {
   await open('/dashboard', 'comprador');
-  const links = [['/demandas/nova', 'Nova demanda'], ['/pedidos', 'Pedidos'], ['/negociacoes', 'Negociações'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
+  const links = [['/demandas', 'Minhas demandas'], ['/pedidos', 'Pedidos'], ['/negociacoes', 'Negociações'], ['/fretes/entregas/FR-1084', 'Entrega #FR-1084'], ['/dashboard', 'Visão geral']];
   for (const [href, h1] of links) {
     await P.click(`#nav-list a[href="${href}"]`);
     await P.waitFor(`location.pathname === ${JSON.stringify(href)} && document.querySelector('h1').innerText.startsWith(${JSON.stringify(h1)})`);
@@ -182,13 +183,13 @@ await scenario('UX-DASH', async () => {
   await P.click('.page-head a[href="/demandas/nova"]');
   await P.waitFor('location.pathname === "/demandas/nova"');
   check('UX-DASH-07/A', 'Nova demanda abre etapa Informações sem submissão', /Informações da demanda/.test(await P.text('main')) && await P.eval('!document.querySelector(".field-error:not([hidden])")'));
-  await P.fill('#dem-form [name="produto"]', 'Milho');
-  await P.click('.page-head a[href="/dashboard"]');
+  await P.fill('#dem-form [name="cidade"]', 'Goiânia');
+  await P.click('.page-head a[href="/demandas"]');
   await P.waitFor('!!document.querySelector("dialog.dialog-confirm")');
   check('UX-DASH-07/B', 'voltar com alteração não salva pede Descartar/Continuar', true);
   await P.click('dialog.dialog-confirm [data-discard]');
-  await P.waitFor('location.pathname === "/dashboard"');
-  check('UX-DASH-07/B', 'Descartar volta ao dashboard', true);
+  await P.waitFor('location.pathname === "/demandas"');
+  check('UX-DASH-07/B', 'Descartar sai para Minhas demandas', true);
 });
 
 // ---------- Fornecimentos ----------
@@ -320,29 +321,36 @@ await scenario('UX-FOR-08', async () => {
   check('UX-FOR-08/B', 'reset explícito com FOR-A: 8 itens e não avança', /1–8 de 8/.test(await P.text('#for-count')) && await P.eval('document.querySelector("[data-page=next]").disabled'));
 });
 
-// ---------- Nova demanda ----------
+// ---------- Demandas (grupo Compra e Demanda): contrato do demanda-service ----------
+// Critérios UX-DEM revisados para o contrato da API (como os de Fornecimentos): produto do catálogo,
+// unidade do produto, quantidade inteira, preço máximo opcional, destino {cidade, uf} e frequência sem data final.
+const totalDemandas = 'window.portalDemo.state.data.demandasApi.request("GET", "/api/v1/demandas?size=100", { headers: { Authorization: "Bearer demo-comprador" } }).body.total';
 await scenario('UX-DEM', async () => {
   await open('/demandas/nova', 'comprador');
+  const antes = await P.eval(totalDemandas);
   const steps = await P.eval('[...document.querySelectorAll(".stepper li")].map((l) => l.innerText.split("\\n")[1])');
   check('UX-DEM-01/A', 'stepper Informações, Recorrência, Revisão', steps.join() === 'Informações,Recorrência,Revisão', steps);
-  check('UX-DEM-01/A', 'frequência/data final não estão na etapa 1', await P.eval('!document.querySelector("#dem-form [name=frequencia]") && !document.querySelector("#dem-form [name=fim]")'));
+  check('UX-DEM-01/A', 'frequência não está na etapa 1', await P.eval('!document.querySelector("#dem-form [name=frequencia]")'));
+  const opcoes = await P.eval('[...document.querySelectorAll("#dem-form [name=produtoId] option")].map((o) => o.value).filter(Boolean).length');
+  check('UX-DEM-09/A', 'produto escolhido do catálogo (GET /api/v1/produtos)', opcoes === (await P.eval('window.portalDemo.state.data.produtos.length')), opcoes);
   await P.eval('document.querySelector("#dem-form").requestSubmit()');
-  const errs = await P.eval('[...document.querySelectorAll("#dem-form .field-error:not([hidden])")].length');
-  check('UX-DEM-02/A', 'cinco campos obrigatórios bloqueiam continuar', errs === 5 && /Informações da demanda/.test(await P.text('#dem-body')), `erros=${errs}`);
-  check('UX-DEM-06/A', 'resumo usa "Não informado"', /Não informado/.test(await P.text('#dem-summary')));
-  await P.fill('#dem-form [name="produto"]', 'Soja em grão');
-  await P.fill('#dem-form [name="quantidade"]', '0');
-  await P.fill('#dem-form [name="unidade"]', 'kg');
-  await P.fill('#dem-form [name="local"]', 'Goiânia-GO');
+  const errs = await P.eval('[...document.querySelectorAll("#dem-form .field-error:not([hidden])")].map((e) => e.dataset.errorFor).sort().join()');
+  check('UX-DEM-02/A', 'cinco campos obrigatórios bloqueiam continuar (produto, quantidade, cidade, UF, prazo)', errs === 'cidade,data,produtoId,quantidade,uf' && /Informações da demanda/.test(await P.text('#dem-body')), errs);
+  check('UX-DEM-06/A', 'resumo usa "Não informado" e preço sem teto', /Não informado/.test(await P.text('#dem-summary')) && /Sem teto/.test(await P.text('#dem-summary')));
+  await P.fill('#dem-form [name="produtoId"]', 'PROD-01');
+  await P.fill('#dem-form [name="quantidade"]', '10,5');
+  await P.fill('#dem-form [name="precoMaximo"]', '4,801');
+  await P.fill('#dem-form [name="cidade"]', 'Goiânia');
+  await P.fill('#dem-form [name="uf"]', 'GO');
   await P.fill('#dem-form [name="data"]', '2025-04-13');
   await P.eval('document.querySelector("#dem-form").requestSubmit()');
   const t = await P.text('#dem-form');
-  check('UX-DEM-02/A', 'quantidade 0 e data anterior ao relógio bloqueadas', /positiva/.test(t) && /anterior a 14\/04\/2025/.test(t) && (await P.eval('window.portalDemo.state.data.demandas.length')) === 0, t);
-  check('UX-DEM-02/B', 'erro acessível (aria-invalid) e unidade kg preservada', await P.eval('document.querySelector("#dem-form [name=quantidade]").getAttribute("aria-invalid") === "true" && document.querySelector("#dem-form [name=unidade]").value === "kg"'));
+  check('UX-DEM-02/A', 'quantidade fracionada, preço com 3 casas e prazo anterior ao relógio bloqueados', /inteiro/.test(t) && /2 casas/.test(t) && /passado/.test(t) && (await P.eval(totalDemandas)) === antes, t);
+  check('UX-DEM-02/B', 'erro acessível (aria-invalid) e produto preservado', await P.eval('document.querySelector("#dem-form [name=quantidade]").getAttribute("aria-invalid") === "true" && document.querySelector("#dem-form [name=produtoId]").value === "PROD-01"'));
+  check('UX-DEM-09/B', 'unidade vem do produto (t) no resumo', /Soja em grão.*\(t\)/.test(await P.text('#dem-summary')));
   await P.fill('#dem-form [name="quantidade"]', '500');
-  await P.fill('#dem-form [name="unidade"]', 't');
+  await P.fill('#dem-form [name="precoMaximo"]', '2350,50');
   await P.fill('#dem-form [name="data"]', '2025-04-20');
-  // Teclado: alternar tipo por setas
   await P.eval('document.querySelector("#dem-form [name=tipo][value=unica]").focus()');
   await P.key('ArrowDown');
   const tipo = await P.eval('[...document.querySelectorAll("#dem-form [name=tipo]")].filter((r) => r.checked).map((r) => r.value)');
@@ -352,38 +360,29 @@ await scenario('UX-DEM', async () => {
   await P.eval('document.querySelector("#dem-form").requestSubmit()');
   await P.waitFor('!!document.querySelector("#dem-form [name=frequencia]")');
   await P.eval('document.querySelector("#dem-form").requestSubmit()');
-  check('UX-DEM-04/A', 'frequência e data final obrigatórias', (await P.eval('document.querySelectorAll("#dem-form .field-error:not([hidden])").length')) === 2);
-  await P.fill('#dem-form [name="frequencia"]', 'semanal');
-  await P.fill('#dem-form [name="fim"]', '2025-04-19');
-  await P.eval('document.querySelector("#dem-form").requestSubmit()');
-  check('UX-DEM-05/A', 'fim 19/04 < início 20/04 bloqueia com a mensagem exigida', /Data final não pode anteceder a primeira entrega\./.test(await P.text('#dem-form')) && await P.eval('!!document.querySelector("#dem-form [name=fim]")'));
-  await P.fill('#dem-form [name="fim"]', '2025-04-20');
-  await P.eval('document.querySelector("#dem-form").requestSubmit()');
-  await P.waitFor('/Revisão/.test(document.querySelector("#dem-step-t")?.innerText || "")');
-  check('UX-DEM-05/B', 'fim 20/04 (igual) aceito', true);
-  await P.click('#dem-form [data-back]');
-  await P.fill('#dem-form [name="fim"]', '2025-04-21');
+  check('UX-DEM-04/A', 'frequência obrigatória (sem data final: as ocorrências seguem até cancelar)', (await P.eval('document.querySelectorAll("#dem-form .field-error:not([hidden])").length')) === 1 && await P.eval('!document.querySelector("#dem-form [name=fim]")'));
+  await P.fill('#dem-form [name="frequencia"]', 'SEMANAL');
   await P.eval('document.querySelector("#dem-form").requestSubmit()');
   await P.waitFor('/Revisão/.test(document.querySelector("#dem-step-t")?.innerText || "")');
   const rev = await P.text('#dem-body');
-  check('UX-DEM-05/B', 'fim 21/04 aceito; datas exibidas sem deslocamento de fuso', /21\/04\/2025/.test(rev) && /20\/04\/2025/.test(rev), rev);
-  check('UX-DEM-06/B', 'revisão com formatação de quantidade/unidade e datas', /500 t/.test(rev) && /Semanal/.test(rev));
+  check('UX-DEM-06/B', 'revisão com quantidade, unidade, preço, destino, prazo e frequência', /500 t/.test(rev) && /R\$ 2350,50\/t/.test(rev) && /Goiânia-GO/.test(rev) && /20\/04\/2025/.test(rev) && /Semanal/.test(rev), rev);
   await P.eval('window.portalDemo.setMock("falhaEnvio", true)');
   await P.eval('document.querySelector("#dem-form").requestSubmit()');
   await P.waitFor('!document.querySelector("#dem-form .send-error").hidden');
-  check('UX-DEM-08/B', 'falha injetada: sem ID, conteúdo preservado, Tentar novamente', (await P.eval('window.portalDemo.state.data.demandas.length')) === 0 && /Tentar novamente/.test(await P.text('#dem-form')) && /Soja em grão/.test(await P.text('#dem-body')) && !/Sucesso/.test(await P.text('#toasts')));
+  check('UX-DEM-08/B', 'falha (503): nada criado, conteúdo preservado, Tentar novamente', (await P.eval(totalDemandas)) === antes && /Tentar novamente/.test(await P.text('#dem-form')) && /indisponível/.test(await P.text('#dem-form')) && /Soja em grão/.test(await P.text('#dem-body')));
   await P.eval('window.portalDemo.setMock("falhaEnvio", false)');
   await P.click('#dem-form [data-retry-submit]');
-  await P.waitFor('/DEMO-DEM-001/.test(document.querySelector("#dem-body").innerText)');
+  await P.waitFor('/Demanda publicada/.test(document.querySelector("#dem-body").innerText)');
   const done = await P.text('#dem-body');
-  check('UX-DEM-08/A', 'Publicar cria uma única demanda demo com ID e confirmação', (await P.eval('window.portalDemo.state.data.demandas.length')) === 1 && /Demanda publicada em demonstração/.test(done), done);
-  check('UX-DEM-08/B', 'retry conclui; sem matching real', /nenhum matching real/i.test(done));
+  check('UX-DEM-08/A', 'Publicar cria uma única demanda (POST /api/v1/demandas) com ID', (await P.eval(totalDemandas)) === antes + 1 && /37000000-0000-4000-8000-/.test(done), done);
+  const criada = await P.eval('window.portalDemo.state.data.demandasApi.request("GET", "/api/v1/demandas?size=1", { headers: { Authorization: "Bearer demo-comprador" } }).body.items[0]');
+  check('UX-DEM-08/A', 'corpo no contrato: RECORRENTE semanal, unidade TON, preço 2350.5, destino', criada.tipo === 'RECORRENTE' && criada.frequencia === 'SEMANAL' && criada.unidade === 'TON' && criada.precoMaximo === 2350.5 && criada.destino.uf === 'GO' && criada.quantidade === 500, JSON.stringify(criada));
   // Única
   await P.click('[data-new]');
-  await P.fill('#dem-form [name="produto"]', 'Milho');
-  await P.fill('#dem-form [name="quantidade"]', '10,5');
-  await P.fill('#dem-form [name="unidade"]', 'un');
-  await P.fill('#dem-form [name="local"]', 'Santos-SP');
+  await P.fill('#dem-form [name="produtoId"]', 'PROD-02');
+  await P.fill('#dem-form [name="quantidade"]', '10');
+  await P.fill('#dem-form [name="cidade"]', 'Santos');
+  await P.fill('#dem-form [name="uf"]', 'SP');
   await P.fill('#dem-form [name="data"]', '2025-04-14');
   await P.click('#dem-form [name="tipo"][value="unica"]');
   check('UX-DEM-01/B', 'demanda única marca Recorrência como Não aplicável', /Não aplicável/.test(await P.text('#dem-stepper')));
@@ -392,33 +391,67 @@ await scenario('UX-DEM', async () => {
   check('UX-DEM-01/B', 'única pula a etapa 2', true);
   check('UX-DEM-03/B', 'única não exige recorrência', /Não aplicável/.test(await P.text('#dem-body')));
   await P.click('#dem-form [data-back]');
-  check('UX-DEM-01/B', 'voltar preserva dados', (await P.eval('document.querySelector("#dem-form [name=quantidade]").value')) === '10,5');
+  check('UX-DEM-01/B', 'voltar preserva dados', (await P.eval('document.querySelector("#dem-form [name=quantidade]").value')) === '10');
   await P.click('#dem-form [name="tipo"][value="recorrente"]');
   await P.eval('document.querySelector("#dem-form").requestSubmit()');
   await P.waitFor('!!document.querySelector("#dem-form [name=frequencia]")');
-  await P.fill('#dem-form [name="frequencia"]', 'mensal');
-  await P.fill('#dem-form [name="fim"]', '2025-06-01');
+  await P.fill('#dem-form [name="frequencia"]', 'MENSAL');
   await P.click('#dem-form [data-back]');
   await P.click('#dem-form [name="tipo"][value="unica"]');
   await P.eval('document.querySelector("#dem-form").requestSubmit()');
   await P.waitFor('/Revisão/.test(document.querySelector("#dem-step-t")?.innerText || "")');
   await P.eval('document.querySelector("#dem-form").requestSubmit()');
-  await P.waitFor('/DEMO-DEM-002/.test(document.querySelector("#dem-body").innerText)');
-  const payload = await P.eval('window.portalDemo.state.data.demandas[1]');
-  check('UX-DEM-04/B', 'voltar e escolher única remove recorrência do payload', !('recorrencia' in payload) && payload.unidade === 'un', JSON.stringify(payload));
+  await P.waitFor('/Demanda publicada/.test(document.querySelector("#dem-body").innerText)');
+  const unica = await P.eval('window.portalDemo.state.data.demandasApi.request("GET", "/api/v1/demandas?size=1", { headers: { Authorization: "Bearer demo-comprador" } }).body.items[0]');
+  check('UX-DEM-04/B', 'voltar e escolher única remove a frequência do corpo', unica.tipo === 'UNICA' && unica.frequencia === null && unica.produtoId === 'PROD-02', JSON.stringify(unica));
   // Rascunho
   await P.click('[data-new]');
   check('UX-DEM-07/B', 'aviso de limitação antes de salvar rascunho', /recarregar a página ou resetar o demo apaga/.test(await P.text('#dem-form')));
-  await P.fill('#dem-form [name="produto"]', 'Rascunho de trigo');
+  await P.fill('#dem-form [name="cidade"]', 'Rascunho de Anápolis');
   await P.fill('#dem-form [name="quantidade"]', '7');
   await P.click('#dem-form [data-draft]');
   await P.click('#nav-list a[href="/dashboard"]');
   await P.waitFor('location.pathname === "/dashboard"');
-  await P.click('#nav-list a[href="/demandas/nova"]');
+  await P.goto(BASE + '/dashboard');
+  await P.click('.page-head a[href="/demandas/nova"]');
   await P.waitFor('!!document.querySelector("#dem-form")');
-  check('UX-DEM-07/A', 'rascunho reaberto sem perda', (await P.eval('document.querySelector("#dem-form [name=produto]").value')) === 'Rascunho de trigo' && (await P.eval('document.querySelector("#dem-form [name=quantidade]").value')) === '7');
-  await P.goto(BASE + '/demandas/nova');
-  check('UX-DEM-07/B', 'recarregar limpa o rascunho', (await P.eval('document.querySelector("#dem-form [name=produto]").value')) === '');
+  check('UX-DEM-07/B', 'recarregar limpa o rascunho', (await P.eval('document.querySelector("#dem-form [name=cidade]").value')) === '');
+  await P.fill('#dem-form [name="cidade"]', 'Rascunho de Anápolis');
+  await P.click('#dem-form [data-draft]');
+  await P.click('#nav-list a[href="/demandas"]');
+  await P.waitFor('location.pathname === "/demandas"');
+  await P.click('.page-head a[href="/demandas/nova"]');
+  await P.waitFor('!!document.querySelector("#dem-form")');
+  check('UX-DEM-07/A', 'rascunho reaberto sem perda', (await P.eval('document.querySelector("#dem-form [name=cidade]").value')) === 'Rascunho de Anápolis');
+});
+
+// ---------- Lista de demandas (RF-13: /demanda lista e cria) ----------
+await scenario('DEM-LISTA', async () => {
+  await open('/demanda', 'comprador');
+  await P.waitFor('!!document.querySelector("#dem-table table")');
+  check('DEM-LISTA', '/demanda (subcaminho do RF-13) carrega a listagem', /Minhas demandas/.test(await P.text('h1')) && (await P.eval('document.querySelectorAll("#dem-table tbody tr").length')) === 3);
+  const linhas = await P.eval('[...document.querySelectorAll("#dem-table tbody tr")].map((r) => r.innerText)');
+  check('DEM-LISTA', 'colunas: produto, quantidade com unidade, preço, destino, tipo e status', /Soja em grão/.test(linhas[0]) && /500 t/.test(linhas[0]) && /Goiânia-GO/.test(linhas[0]) && /Recorrente · Semanal/.test(linhas[1]) && /Sem teto/.test(linhas[1]) && /Cancelada/.test(linhas[2]), JSON.stringify(linhas));
+  check('DEM-LISTA', 'demanda cancelada não tem botão Cancelar', (await P.eval('document.querySelectorAll("#dem-table [data-cancelar]").length')) === 2);
+  await P.fill('#dem-sort', 'quantidade,desc');
+  await P.waitFor('/40 t/.test(document.querySelector("#dem-table tbody tr:last-child")?.innerText || "")');
+  check('DEM-LISTA', 'ordenação por quantidade (sort=quantidade,desc)', true);
+  await P.click('#dem-table [data-cancelar]');
+  await P.waitFor('!!document.querySelector("dialog[open]")');
+  check('DEM-LISTA', 'cancelar pede confirmação', /Cancelar demanda\?/.test(await P.text('dialog[open]')));
+  await P.eval('[...document.querySelectorAll("dialog[open] button")].find((b) => b.innerText.trim() === "Cancelar demanda").click()');
+  await P.waitFor('(document.querySelectorAll("#dem-table [data-cancelar]").length === 1)');
+  check('DEM-LISTA', 'DELETE cancela e a lista mostra a demanda como cancelada', (await P.eval('[...document.querySelectorAll("#dem-table tbody tr")].filter((r) => /Cancelada/.test(r.innerText)).length')) === 2);
+  await P.eval('window.portalDemo.setMock("listasVazias", true)');
+  await P.eval('window.portalDemo.rerender()');
+  await P.waitFor('!!document.querySelector("#dem-table .state-empty")');
+  check('DEM-LISTA', 'lista vazia leva para Nova demanda', !!(await P.eval('document.querySelector("#dem-table .state-empty a[href=\\"/demandas/nova\\"]")')));
+  await P.eval('window.portalDemo.setMock("listasVazias", false)');
+  await P.eval('window.portalDemo.setMock("sessaoInvalida", true)');
+  await P.eval('window.portalDemo.rerender()');
+  await P.waitFor('!!document.querySelector("#dem-table .state-error")');
+  check('DEM-LISTA', '401: mensagem de sessão e Tentar novamente', /sessão não é válida/.test(await P.text('#dem-table')) && /Tentar novamente/.test(await P.text('#dem-table')));
+  await P.eval('window.portalDemo.setMock("sessaoInvalida", false)');
 });
 
 // ---------- Negociação ----------
