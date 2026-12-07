@@ -16,13 +16,13 @@ export const login = (email, password) => call('/api/auth/login', 'POST', { emai
 export const switchContext = (tenant_id, scope) => call('/api/auth/context', 'POST', { tenant_id, scope });
 export const logout = () => call('/api/auth/logout', 'POST');
 
-// undefined = modo demonstração. Senão { me }, com me = null quando não há sessão.
+// undefined = modo demonstração. Senão { me, logistica }, com me = null quando não há sessão e logistica = rastreamento real ligado.
 // /api/auth/mode responde JSON em qualquer servidor deste projeto; num deploy estático (Vercel) cai no index.html e vira "demo".
 export async function detect() {
   const mode = await fetch('/api/auth/mode').then((r) => ((r.headers.get('content-type') || '').includes('json') ? r.json() : null)).catch(() => null);
   if (mode?.mode !== 'identity') return undefined;
   const r = await fetch('/api/auth/me');
-  return { me: r.ok ? await r.json() : null };
+  return { me: r.ok ? await r.json() : null, logistica: !!mode.logistica };
 }
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

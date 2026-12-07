@@ -114,3 +114,52 @@ test('escopos do Identity viram perfis do portal (inclui administrador da empres
   assert.equal(perfilOf({ active_scope: 'SUPPORT' }), undefined);
   assert.equal(perfilOf(null), undefined);
 });
+
+// Proxy de leitura do módulo de Logística (grupo 5): mesmo cookie de sessão, origem LOGISTICA_BASE_URL.
+async function withLogistica(logFetch, fn) {
+  const id = fakeIdentity();
+  const fetchFn = (url, opts) => (url.startsWith('http://log.test') ? logFetch(url, opts) : id.fetchFn(url, opts));
+  const handle = createAuthProxy({ base: 'http://identity.test', logisticaBase: 'http://log.test', fetchFn });
+  const srv = http.createServer(async (req, res) => { if (!(await handle(req, res, new URL(req.url, 'http://x').pathname))) { res.writeHead(404); res.end(); } });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try { await fn(base, handle); } finally { srv.close(); }
+}
+const ENTREGA = '/api/logistica/entregas/e7a41c22-6b0d-4f3e-8a5c-1d9b2e7f4a63';
+
+test('logística: repassa só as leituras permitidas, com o token da sessão, sem expor o token', async () => {
+  const calls = [];
+  await withLogistica(async (url, { headers }) => { calls.push({ url, auth: headers.Authorization }); return { status: 200, text: async () => '{"items":[]}' }; }, async (base, handle) => {
+    assert.equal(handle.logistica, true);
+    assert.equal((await fetch(base + '/api/logistica/relogio')).status, 401, 'sem sessão');
+    const login = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const sid = sidFrom(await post(base, '/api/auth/context', { tenant_id: 't1', scope: 'BUYER' }, login)); // cookie regravado com o token de contexto
+    const get = (p, method = 'GET') => fetch(base + p, { method, headers: { Cookie: sid } });
+    const r = await get('/api/logistica/entregas?page=1&size=20&x=<script>');
+    assert.equal(r.status, 200); assert.deepEqual(await r.json(), { items: [] });
+    assert.equal((await get(`${ENTREGA}/rastreio`)).status, 200);
+    assert.equal((await get(ENTREGA)).status, 200);
+    for (const p of ['/api/logistica/admin/relogio', '/api/logistica/entregas/x/rastreio', `${ENTREGA}/documentos/cte`]) assert.equal((await get(p)).status, 404, p);
+    assert.equal((await get('/api/logistica/relogio', 'POST')).status, 404);
+    assert.deepEqual(calls.map(c => c.url), [
+      'http://log.test/api/v1/logistica/entregas?page=1&size=20',
+      `http://log.test/api/v1/logistica/entregas/e7a41c22-6b0d-4f3e-8a5c-1d9b2e7f4a63/rastreio`,
+      'http://log.test/api/v1/logistica/entregas/e7a41c22-6b0d-4f3e-8a5c-1d9b2e7f4a63',
+    ]);
+    assert.ok(calls.every(c => c.auth === 'Bearer ctx-1'), 'usa o token com contexto');
+  });
+});
+
+test('logística: erro do grupo 5 é repassado; fora do ar vira 502; sem LOGISTICA_BASE_URL a rota não existe', async () => {
+  let down = false;
+  await withLogistica(async () => { if (down) throw Error('down'); return { status: 403, text: async () => '{"codigo":"CONTEXTO_NAO_SELECIONADO"}' }; }, async base => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const r = await fetch(base + '/api/logistica/relogio', { headers: { Cookie: sid } });
+    assert.equal(r.status, 403); assert.equal((await r.json()).codigo, 'CONTEXTO_NAO_SELECIONADO');
+    down = true;
+    assert.equal((await fetch(base + '/api/logistica/relogio', { headers: { Cookie: sid } })).status, 502);
+  });
+  const handle = createAuthProxy({ base: 'http://identity.test', logisticaBase: '', fetchFn: async () => { throw Error('não deve chamar'); } });
+  assert.equal(handle.logistica, false);
+  assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/logistica/relogio' }, null, '/api/logistica/relogio'), false);
+});

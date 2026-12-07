@@ -9,8 +9,12 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:
 const MAX_BODY = 8 * 1024;
 const TIMEOUT_MS = 10_000;
 const DEFAULT_BASE = 'https://identity.matheus-alves.dev';
+// Leituras do módulo de Logística (grupo 5) que a tela de rastreamento usa: relógio, lista, detalhe e rastreio.
+const LOGISTICA_ROTA = /^\/(relogio|entregas|entregas\/[0-9a-fA-F-]{36}(\/rastreio)?)$/;
 
-export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL ? '' : randomBytes(32).toString('hex')) } = {}) {
+// logisticaBase (LOGISTICA_BASE_URL): origem da API do grupo 5, sem /api/v1/logistica. Sem ela, a tela de rastreamento fica no modo simulado.
+// O fetch do Node verifica o certificado TLS; nunca desligar isso para alcançar um host com certificado inválido.
+export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL ? '' : randomBytes(32).toString('hex')) } = {}) {
   const key = secret && createHash('sha256').update(secret).digest();
   const seal = (o) => {
     const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
@@ -38,11 +42,11 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { return undefined; }
   }
 
-  async function upstream(path, { method = 'GET', token, body } = {}) {
+  async function upstream(path, { method = 'GET', token, body, origin = base } = {}) {
     const headers = { Accept: 'application/json' };
     if (token) headers.Authorization = `Bearer ${token}`;
     if (body) headers['Content-Type'] = 'application/json';
-    const r = await fetchFn(base + path, { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const r = await fetchFn(origin + path, { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(TIMEOUT_MS) });
     const text = await r.text();
     let data = null; try { data = text ? JSON.parse(text) : null; } catch { /* corpo não-JSON do upstream */ }
     return { status: r.status, data };
@@ -67,8 +71,30 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     if (session.access !== before.access || session.refresh !== before.refresh) res.setHeader('Set-Cookie', cookie(req, seal(session), 604800));
   };
 
+  // GET /api/logistica/<rota> -> <logisticaBase>/api/v1/logistica/<rota>, com o token da sessão (o navegador nunca o vê).
+  async function logistica(req, res, rota) {
+    if (!key) return problem(res, 500, 'ERR-CONFIG', 'SESSION_SECRET não configurado no servidor');
+    const session = sessionOf(req);
+    if (!session) return problem(res, 401, 'ERR-AUTH-002', 'Sem sessão');
+    const before = { access: session.access, refresh: session.refresh };
+    const q = new URLSearchParams([...new URL(req.url, 'http://local').searchParams].filter(([k]) => ['page', 'size', 'status'].includes(k)));
+    try {
+      const r = await authed(session, `/api/v1/logistica${rota}${q.size ? `?${q}` : ''}`, { origin: logisticaBase });
+      persist(req, res, session, before);
+      send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: 'Resposta inválida do módulo de Logística' });
+    } catch {
+      problem(res, 502, 'ERR-UPSTREAM', 'Módulo de Logística indisponível');
+    }
+  }
+
   // Devolve true quando tratou a requisição.
-  return async function handle(req, res, pathname) {
+  async function handle(req, res, pathname) {
+    if (logisticaBase && pathname.startsWith('/api/logistica/')) {
+      const rota = pathname.slice('/api/logistica'.length);
+      if (req.method !== 'GET' || !LOGISTICA_ROTA.test(rota)) return false;
+      await logistica(req, res, rota);
+      return true;
+    }
     try {
       const route = `${req.method} ${pathname}`;
       if (!['POST /api/auth/login', 'POST /api/auth/context', 'GET /api/auth/me', 'POST /api/auth/logout'].includes(route)) return false;
@@ -104,5 +130,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     } catch {
       problem(res, 502, 'ERR-UPSTREAM', 'Identity-Service indisponível'); return true;
     }
-  };
+  }
+  handle.logistica = !!logisticaBase;
+  return handle;
 }
