@@ -21,9 +21,9 @@ export function createServer() {
     const url = new URL(req.url, 'http://local');
     if (url.pathname === '/api/auth/mode') {
       res.writeHead(200, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
-      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica }));
+      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica, demandas: !!auth?.demandas }));
     }
-    if (auth && /^\/api\/(auth|logistica)\//.test(url.pathname) && await auth(req, res, url.pathname)) return;
+    if (auth && /^\/api\/(auth\/|logistica\/|demandas(\/|$))/.test(url.pathname) && await auth(req, res, url.pathname)) return;
     let p = decodeURIComponent(url.pathname);
     if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
     const ext = path.extname(p);

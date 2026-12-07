@@ -59,6 +59,19 @@ $env:AUTH_MODE='identity'; $env:IDENTITY_BASE_URL='http://localhost:8088'; $env:
 
 Entre como `comprador@demo.grupo5` (senha de demonstração do grupo 5). Para ter uma entrega em trânsito, crie um pedido de teste como admin e acelere o relógio (`POST /api/v1/logistica/admin/relogio` com `{"fator": 360}`). O Identity falso do grupo 5 não tem `/api/v1/auth/me`, então recarregar a página pede login de novo.
 
+### Repasse de Demandas (demanda-service, issue #14)
+
+Só com login real e `DEMANDA_BASE_URL` (a origem do demanda-service, sem `/api/v1/demandas`). O servidor repassa, com o token da sessão, só estas rotas:
+
+| Navegador | demanda-service |
+|---|---|
+| `GET /api/demandas?page&size&sort` | `GET /api/v1/demandas` (outros parâmetros são descartados) |
+| `POST /api/demandas` (JSON, até 8 KB) | `POST /api/v1/demandas`; o `Location` volta como `/api/demandas/{id}` |
+| `GET /api/demandas/{uuid}` | `GET /api/v1/demandas/{uuid}` |
+| `DELETE /api/demandas/{uuid}` | `DELETE /api/v1/demandas/{uuid}` |
+
+Qualquer outro método ou caminho não é repassado. Status e corpo do serviço (incluindo `problem+json`) passam como vieram; sem sessão, 401 `ERR-AUTH-002`; serviço fora do ar, 502 `ERR-UPSTREAM`. `/api/auth/mode` informa `demandas: true` quando o repasse está ligado.
+
 ### Fornecimentos (ESP-FRN-001 e ESP-PRD-001, issue #22 do grupo de Fornecimento)
 
 As fixtures `PRD-A`, `FOR-A` e `FOR-PAG` seguem o formato das APIs. `PRD-A` imita o `GET /api/v1/produtos`. `FOR-A` e `FOR-PAG` imitam o `GET /api/v1/fornecimentos`. A tela segue o contrato destas formas:
