@@ -19,12 +19,19 @@ export function createServer() {
   const auth = process.env.AUTH_MODE === 'identity' ? createAuthProxy() : null;
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://local');
+    // Saúde para o ALB e o rolling update da Infra (RFI-15).
+    if (/^\/health(\/live|\/ready)?$/.test(url.pathname)) {
+      res.writeHead(200, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
+      return res.end('{"status":"UP"}');
+    }
     if (url.pathname === '/api/auth/mode') {
       res.writeHead(200, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
       return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica, demandas: !!auth?.demandas }));
     }
     if (auth && /^\/api\/(auth\/|logistica\/|demandas(\/|$))/.test(url.pathname) && await auth(req, res, url.pathname)) return;
-    let p = decodeURIComponent(url.pathname);
+    let p;
+    // URL malformada (ex.: /%E0) lançaria dentro do handler async e derrubaria o processo.
+    try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('URL inválida'); }
     if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
     const ext = path.extname(p);
     if (ext && !p.includes('..')) {
@@ -45,7 +52,8 @@ export function createServer() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 4178;
-  createServer().listen(port, '127.0.0.1', () => {
-    console.log(`Portal B2B UX demo (R5) em http://127.0.0.1:${port}/dashboard`);
+  const host = process.env.HOST || '127.0.0.1'; // no container: HOST=0.0.0.0 (Dockerfile)
+  createServer().listen(port, host, () => {
+    console.log(`Portal B2B UX demo (R5) em http://${host}:${port}/dashboard`);
   });
 }

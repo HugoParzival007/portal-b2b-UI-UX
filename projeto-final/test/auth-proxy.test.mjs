@@ -90,7 +90,13 @@ test('cookie adulterado ou de outro segredo é recusado; sem SESSION_SECRET resp
   const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
   const bad = cookie.slice(0, -4) + 'AAAA';
   assert.equal((await fetch(base + '/api/auth/me', { headers: { Cookie: bad } })).status, 401);
-  const handle = createAuthProxy({ base: 'http://x', fetchFn: async () => { throw Error('nunca chamado'); }, secret: '' });
+  // Em produção (AWS: NODE_ENV=production) sem SESSION_SECRET não há segredo aleatório por instância.
+  const { NODE_ENV, SESSION_SECRET } = process.env;
+  process.env.NODE_ENV = 'production'; delete process.env.SESSION_SECRET;
+  const handle = createAuthProxy({ base: 'http://x', fetchFn: async () => { throw Error('nunca chamado'); } });
+  Object.assign(process.env, { NODE_ENV, SESSION_SECRET });
+  if (NODE_ENV === undefined) delete process.env.NODE_ENV;
+  if (SESSION_SECRET === undefined) delete process.env.SESSION_SECRET;
   const srv = http.createServer((req, res) => handle(req, res, new URL(req.url, 'http://x').pathname));
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   try {

@@ -31,6 +31,9 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
       assert.equal((await fetch(base + a)).status, 200, a);
     }
     assert.equal((await fetch(base + '/js/nao-existe.js')).status, 404);
+    for (const h of ['/health', '/health/live', '/health/ready']) assert.deepEqual(await (await fetch(base + h)).json(), { status: 'UP' }, h);
+    assert.equal((await fetch(base + '/%E0')).status, 400); // URL malformada não derruba o servidor
+    assert.equal((await fetch(base + '/dashboard')).status, 200);
     // Modo de autenticação: sem AUTH_MODE o servidor segue como demo (200 JSON, sem erro no console do navegador).
     const mode = await fetch(base + '/api/auth/mode');
     assert.equal(mode.status, 200);

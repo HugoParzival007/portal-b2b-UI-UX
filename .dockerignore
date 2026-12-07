@@ -1,4 +1,6 @@
 # Só o que a imagem usa: o repositório inteiro tem ~300 MB.
 *
-!nginx.conf
+!projeto-final/package.json
+!projeto-final/server.js
+!projeto-final/auth-proxy.mjs
 !projeto-final/public/
