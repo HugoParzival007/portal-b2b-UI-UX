@@ -1,0 +1,4 @@
+# Só o que a imagem usa: o repositório inteiro tem ~300 MB.
+*
+!nginx.conf
+!projeto-final/public/
