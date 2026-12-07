@@ -10,7 +10,9 @@ const MAX_BODY = 8 * 1024;
 const TIMEOUT_MS = 10_000;
 const DEFAULT_BASE = 'https://identity.matheus-alves.dev';
 
-export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL ? '' : randomBytes(32).toString('hex')) } = {}) {
+// Segredo aleatório só no uso local. Na Vercel e na AWS (NODE_ENV=production) cada instância teria o seu e o cookie
+// de uma não abriria na outra (app1/app2 atrás do ALB); sem SESSION_SECRET, o login responde ERR-CONFIG.
+export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
   const key = secret && createHash('sha256').update(secret).digest();
   const seal = (o) => {
     const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
