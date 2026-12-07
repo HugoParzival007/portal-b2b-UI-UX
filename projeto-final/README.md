@@ -42,6 +42,22 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Negociações do Mercado, lista e detalhe (issue #5) | `/mercado/negociacoes` e `/mercado/negociacoes/{negociacaoId}` | Comprador ou Fornecedor |
 | Solicitações de frete | `/fretes/solicitacoes` | Transportadora |
 | Rastreamento | `/fretes/entregas/FR-1084` | Comprador |
+| Entregas reais, lista e rastreamento (grupo 5) | `/fretes/entregas` e `/fretes/entregas/{entregaId}` | Comprador |
+
+### Rastreamento real (módulo de Logística do grupo 5)
+
+Só com login real: o servidor sobe com `AUTH_MODE=identity` e `LOGISTICA_BASE_URL` (a origem da API, sem `/api/v1/logistica`). O servidor repassa `GET /api/logistica/{relogio, entregas, entregas/{id}, entregas/{id}/rastreio}` com o token da sessão; o navegador não vê o token. Sem `LOGISTICA_BASE_URL`, o menu Fretes leva à entrega simulada FR-1084, como antes.
+
+- A tela consulta a cada 5 s (2 s com o relógio do módulo acelerado). Entre as consultas, o caminhão anda pela estimativa do grupo 5. A tela só mostra 100% com o status `ENTREGUE`. Num status final, a consulta para.
+- Se a API cair no meio, a tela mantém a última leitura com um aviso e tenta de novo. Se falhar na primeira leitura, a tela mostra o erro e um link para a entrega simulada.
+- AWS: o certificado HTTPS do ALB não vale para o endereço `*.elb.amazonaws.com`, e a AWS desliga das 00:00 às 10:00. O servidor **não** desliga a verificação de certificado. Na Vercel, a tela fica simulada até haver HTTPS válido.
+- Desenvolvimento: suba o ambiente local do grupo 5 (`docker compose up -d --build` no repositório deles) e rode este servidor apontando os dois serviços para o gateway local:
+
+```powershell
+$env:AUTH_MODE='identity'; $env:IDENTITY_BASE_URL='http://localhost:8088'; $env:LOGISTICA_BASE_URL='http://localhost:8088'; npm start
+```
+
+Entre como `comprador@demo.grupo5` (senha de demonstração do grupo 5). Para ter uma entrega em trânsito, crie um pedido de teste como admin e acelere o relógio (`POST /api/v1/logistica/admin/relogio` com `{"fator": 360}`). O Identity falso do grupo 5 não tem `/api/v1/auth/me`, então recarregar a página pede login de novo.
 
 ### Fornecimentos (ESP-FRN-001 e ESP-PRD-001, issue #22 do grupo de Fornecimento)
 
@@ -146,6 +162,7 @@ produto/
   public/js/pedidos.js     mock do pedidos-service (issue #1/#2)
   public/js/mercado.js     mock do mercado-service (issue #5)
   public/js/negociacao.js  mock do negociacao-service (issue #8)
+  public/js/logistica.js   leituras reais do módulo de Logística (grupo 5) e progresso estimado
   public/fixtures.json     cópia byte a byte de entrada/07_FIXTURES_DEMO.json
   test/                    testes unitários, de servidor e E2E
 ```
@@ -155,7 +172,7 @@ produto/
 1. **Diálogos duplicados ao revisitar telas (defeito conhecido, não corrigido)**: os tratadores de clique delegados do dashboard (“Ver todas”, ações indisponíveis) e do rastreamento (documentos) são registrados no elemento `#main-content`, que persiste entre renderizações. Depois de a mesma tela ser renderizada mais de uma vez na sessão (navegar de volta a ela ou usar “Recarregar tela”), um clique abre um aviso por renderização. Fechar os avisos funciona. Uma recarga da página zera o problema.
 2. **Foco em campos de data**: no Chrome 158 headless, `input[type=date]` (Data necessária, Data final, Data de coleta, datas da cotação) reportou `outline: none` ao receber foco por Tab. O indicador de foco desses campos não foi comprovado.
 3. Persistência só em memória da aba: recarregar ou resetar apaga demandas, rascunhos, cotações, contrapropostas e ocorrências (DEC-UX-04).
-4. Mapa: SVG estático ilustrativo, sem zoom, GPS nem atualização automática.
+4. Mapa da entrega simulada FR-1084: rota fixa da fixture, sem GPS nem atualização automática. A entrega real (grupo 5) atualiza sozinha.
 5. Produto da carga do rastreamento (“Soja”) e status “Em transporte” vêm do texto da especificação: a fixture RAS-A não tem esses campos.
 6. Rota opcional `/entrada` não implementada.
 7. Tablet usa o mesmo menu em gaveta do celular (menu recolhível).

@@ -9,9 +9,9 @@ import { createAuthProxy } from './auth-proxy.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 export const ROUTES = ['/', '/dashboard', '/fornecimentos', '/demandas/nova', '/negociacoes/NG-2048',
-  '/pedidos/PD-4578', '/fretes/solicitacoes', '/fretes/entregas/FR-1084', '/pedidos', '/mercado/fornecedor', '/mercado/negociacoes', '/negociacoes'];
+  '/pedidos/PD-4578', '/fretes/solicitacoes', '/fretes/entregas', '/fretes/entregas/FR-1084', '/pedidos', '/mercado/fornecedor', '/mercado/negociacoes', '/negociacoes'];
 const ID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
-const ROTA_COM_ID = new RegExp(`^/(pedidos/${ID}|negociacoes/${ID}|mercado/produtos/${ID}/ofertas|mercado/negociacoes/${ID})$`);
+const ROTA_COM_ID = new RegExp(`^/(pedidos/${ID}|negociacoes/${ID}|mercado/produtos/${ID}/ofertas|mercado/negociacoes/${ID}|fretes/entregas/${ID})$`);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 
 export function createServer() {
@@ -21,9 +21,9 @@ export function createServer() {
     const url = new URL(req.url, 'http://local');
     if (url.pathname === '/api/auth/mode') {
       res.writeHead(200, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
-      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo' }));
+      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica }));
     }
-    if (auth && url.pathname.startsWith('/api/auth/') && await auth(req, res, url.pathname)) return;
+    if (auth && /^\/api\/(auth|logistica)\//.test(url.pathname) && await auth(req, res, url.pathname)) return;
     let p = decodeURIComponent(url.pathname);
     if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
     const ext = path.extname(p);

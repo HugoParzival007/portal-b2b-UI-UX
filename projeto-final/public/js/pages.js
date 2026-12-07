@@ -6,6 +6,7 @@ import {
 import { STATUS_NEG, FINAIS, lerValor } from './negociacao.js';
 import { navigate } from './app.js'; // ciclo intencional: usado só em tempo de execução, depois do boot
 import { STATUS, UFS, MENSAGENS, AGORA_REF, validarDestino, COMPRADOR, FORNECEDOR } from './pedidos.js';
+import * as LOG from './logistica.js';
 import { MENSAGENS as MENSAGENS_MERCADO, PRODUTOS, produtoPorId, nomeEmpresa, motivoNaoApta, lerQuantidade, valorDe, MODOS, SITUACOES_NEG, SITUACOES_BALANCO, DURACAO_PADRAO_H } from './mercado.js';
 
 const head = (title, lead, actions = '') => `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(title)}</h1>
@@ -973,6 +974,174 @@ export function fretes(main, ctx) {
 }
 
 // =====================================================================
+// Entregas reais (/fretes/entregas e /fretes/entregas/{id}) - Comprador, módulo de Logística do grupo 5
+// Só com o servidor em AUTH_MODE=identity e LOGISTICA_BASE_URL; sem isso, a lista aponta para a entrega simulada FR-1084.
+// =====================================================================
+const OCR_TIPO = { ATRASO: 'Atraso', AVARIA: 'Avaria na carga', DESVIO_ROTA: 'Desvio de rota', OUTRO: 'Outro' };
+const lugar = (cidade, uf) => (cidade ? `${cidade}/${uf}` : '—');
+const carregando = (label) => `<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando ${esc(label)}…</div>`;
+const erroLogistica = (msg, retry = true) => `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(msg)}</p>
+  <div class="row-actions">${retry ? '<button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>' : ''}
+  <a class="btn btn-ghost" href="/fretes/entregas/FR-1084" data-link>Ver a entrega simulada #FR-1084</a></div></div>`;
+
+export function entregas(main) {
+  main.innerHTML = `${head('Entregas', state.logistica
+    ? 'Entregas dos seus pedidos, lidas do módulo de Logística (grupo 5).'
+    : 'O módulo de Logística não está ligado neste servidor: só a entrega simulada está disponível.')}
+    <section class="card" aria-labelledby="ent-t"><h2 id="ent-t">Suas entregas</h2><div id="ent-list"></div>
+      <p class="small"><a href="/fretes/entregas/FR-1084" data-link>Ver a entrega simulada #FR-1084</a> (dados fictícios).</p></section>`;
+  const el = $('#ent-list', main);
+  if (!state.logistica) { el.innerHTML = '<p class="state state-empty">Sem dados reais de entrega nesta demonstração.</p>'; return; }
+  const token = state.renderToken;
+  const carregar = () => {
+    el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando('as entregas');
+    LOG.listarEntregas().then((r) => {
+      if (!isCurrent(token)) return;
+      el.removeAttribute('aria-busy');
+      if (!r.items.length) { el.innerHTML = '<p class="state state-empty">Nenhuma entrega para a sua empresa ainda.</p>'; return; }
+      el.innerHTML = tableWrap('Entregas', `<table><caption class="sr-only">${r.total} entregas</caption>
+        <thead><tr><th scope="col">Pedido</th><th scope="col">Rota</th><th scope="col">Transportadora</th><th scope="col">Status</th><th scope="col" class="num">Progresso</th><th scope="col">Previsão de chegada</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+        <tbody>${r.items.map((e) => {
+          const [txt, tom] = LOG.STATUS_ENTREGA[e.status] || [e.status, 'neutral'];
+          return `<tr><td>${esc(e.pedido_id)}</td><td>${esc(lugar(e.origem_cidade, e.origem_uf))} → ${esc(lugar(e.destino_cidade, e.destino_uf))}</td>
+            <td>${esc(e.transportadora_nome || '—')}</td><td>${statusTag(txt, tom)}</td><td class="num">${LOG.percentual(LOG.progressoEstimado(e, 0))}%</td>
+            <td>${e.previsao_chegada ? L.formatDateTime(e.previsao_chegada) : '—'}</td>
+            <td><a href="/fretes/entregas/${esc(e.id)}" data-link>Acompanhar<span class="sr-only"> a entrega do pedido ${esc(e.pedido_id)}</span></a></td></tr>`;
+        }).join('')}</tbody></table>`);
+    }).catch((e) => {
+      if (!isCurrent(token)) return;
+      el.removeAttribute('aria-busy'); el.innerHTML = erroLogistica(LOG.mensagemErro(e));
+      $('[data-retry]', el)?.addEventListener('click', carregar);
+    });
+  };
+  carregar();
+}
+
+// Lê relógio, rastreio e detalhe; repete a cada 5 s (2 s com o relógio acelerado). Entre as leituras,
+// o caminhão anda pela estimativa do grupo 5, a cada segundo. Status final (entregue, recusada, cancelada) para a consulta.
+function rastreamentoReal(main, id, ctx) {
+  const token = state.renderToken;
+  const vivo = () => isCurrent(token) && main.isConnected;
+  let relogio = null, ent = null, ras = null, mover = null, timer = null, ticker = null, leituras = 0;
+  main.innerHTML = `<p><a href="/fretes/entregas" data-link><span aria-hidden="true">←</span> Voltar às entregas</a></p>
+    ${head('Rastreamento da entrega', '<span id="ras-lead">Dados reais do módulo de Logística (grupo 5).</span>')}
+    <div id="ras-real" aria-busy="true">${carregando('a entrega')}</div>`;
+  const box = $('#ras-real', main);
+  const parar = () => { clearTimeout(timer); clearInterval(ticker); };
+  ctx.onCleanup(parar);
+
+  const atualizarProgresso = () => {
+    if (!vivo()) return parar();
+    const prog = LOG.progressoEstimado(ras, LOG.horaDoModulo(relogio));
+    const pct = LOG.percentual(prog);
+    $('#ras-pct', main).textContent = `${pct}%`;
+    const bar = $('#ras-bar', main); bar.value = pct; bar.setAttribute('aria-label', `Progresso da rota: ${pct}%`);
+    mover?.(prog, `Veículo ${ent.veiculo_placa || ''} · ${pct}% da rota`);
+  };
+
+  function montar() {
+    box.removeAttribute('aria-busy');
+    box.innerHTML = `<div id="ras-aviso"></div><div id="ras-ind"></div>
+      <div class="grid-main-aside">
+        <section class="card" aria-labelledby="map-t"><h2 id="map-t">Mapa da viagem</h2><div id="ras-map"></div></section>
+        <section class="card" aria-labelledby="tl-t"><h2 id="tl-t">Linha do tempo</h2><div id="ras-tl"></div></section>
+      </div>
+      <div class="grid-3">
+        <section class="card" aria-labelledby="carga-t"><h2 id="carga-t">Dados da carga</h2><div id="ras-carga"></div></section>
+        <section class="card" aria-labelledby="mot-t"><h2 id="mot-t">Motorista e veículo</h2><div id="ras-mot"></div></section>
+        <section class="card" aria-labelledby="ocr-t"><h2 id="ocr-t">Ocorrências</h2><div id="ras-ocr"></div></section>
+      </div>`;
+    ticker = setInterval(atualizarProgresso, 1000);
+  }
+
+  function pintar() {
+    const agora = LOG.horaDoModulo(relogio);
+    const [txt, tom] = LOG.STATUS_ENTREGA[ras.status] || [ras.status, 'neutral'];
+    const origem = lugar(ent.origem_cidade, ent.origem_uf), destino = lugar(ent.destino_cidade, ent.destino_uf);
+    $('#ras-lead', main).innerHTML = `Pedido <strong>${esc(ras.pedidoId)}</strong>. Dados reais do módulo de Logística (grupo 5), consultados a cada ${LOG.intervaloPolling(relogio.fator) / 1000} s.
+      Datas na hora do módulo${relogio.fator !== 1 ? ` (relógio acelerado ${relogio.fator}×)` : ''}.`;
+    $('#ras-ind', main).innerHTML = `<div class="kpi-grid kpi-grid-6">
+      <article class="kpi"><h3>Status da entrega</h3><p class="kpi-value small-value">${statusTag(txt, tom)}</p></article>
+      <article class="kpi"><h3>Progresso da rota</h3><p class="kpi-value" id="ras-pct"></p><progress max="100" id="ras-bar"></progress><p class="muted small">Estimado entre as leituras; 100% só na entrega</p></article>
+      <article class="kpi"><h3>Eventos concluídos</h3><p class="kpi-value">${LOG.etapasConcluidas(ras.eventos)} de ${LOG.ETAPAS.length}</p><p class="muted small">Indicador separado do progresso da rota</p></article>
+      <article class="kpi"><h3>${ent.entregue_em ? 'Entregue em' : 'Previsão de chegada'}</h3><p class="kpi-value small-value">${(ent.entregue_em || ras.previsaoChegada) ? L.formatDateTime(ent.entregue_em || ras.previsaoChegada) : '—'}</p>
+        <p class="muted small">${ent.entregue_em ? '' : ras.previsaoChegada ? `${L.relativeTime(Date.parse(ras.previsaoChegada), agora)} (hora do módulo)` : 'Sem previsão antes da primeira posição'}</p></article>
+      <article class="kpi"><h3>Transportadora</h3><p class="kpi-value small-value">${esc(ent.transportadora_nome || '—')}</p></article>
+      <article class="kpi"><h3>Veículo</h3><p class="kpi-value small-value">${esc(ent.veiculo_placa || '—')}</p></article></div>`;
+
+    const mapa = $('#ras-map', main), Leaflet = window.L; // neste arquivo, `L` é o logic.js
+    if (!mover) {
+      const temRota = Array.isArray(ras.rota) && ras.rota.length >= 2;
+      if (Leaflet && temRota) {
+        mapa.innerHTML = `<figure class="map"><div class="map-canvas" id="ras-leaflet" role="img"
+            aria-label="Mapa: rota de ${esc(origem)} a ${esc(destino)} pelas estradas, com a posição do veículo informada pelo módulo de Logística."></div>
+          <figcaption>Rota pelas estradas e posição do módulo de Logística. Linha contínua: trecho percorrido; tracejada: trecho restante.</figcaption></figure><div id="ras-map-txt"></div>`;
+        mover = desenharMapaReal(Leaflet, $('#ras-leaflet', mapa), { rota: ras.rota, fracao: LOG.progressoEstimado(ras, agora), origem, destino, rotulo: `Veículo ${ent.veiculo_placa || ''}` });
+      } else {
+        mapa.innerHTML = `<div class="state ${temRota ? 'state-error" role="alert' : 'state-info'}"><p>${temRota ? '<strong>Mapa indisponível.</strong> As informações da viagem continuam em texto:' : 'A rota aparece quando a transportadora alocar o veículo.'}</p></div><div id="ras-map-txt"></div>`;
+      }
+    }
+    $('#ras-map-txt', mapa).innerHTML = `<ul class="plain small"><li>Origem: <strong>${esc(origem)}</strong></li><li>Destino: <strong>${esc(destino)}</strong></li>
+      <li>Última posição: ${ras.posicaoEm ? `${L.formatDateTime(ras.posicaoEm)} (${L.relativeTime(Date.parse(ras.posicaoEm), agora)})` : 'ainda não recebida'}</li></ul>`;
+
+    const evs = ras.eventos.filter((e) => e.tipo !== 'POSICAO'), posicoes = ras.eventos.length - evs.length;
+    $('#ras-tl', main).innerHTML = (evs.length
+      ? `<ol class="timeline">${evs.map((e) => `<li class="is-done"><span class="dot" aria-hidden="true">✓</span>
+          <div><strong>${esc(LOG.EVENTO_LABEL[e.tipo] || e.tipo)}</strong><br><time datetime="${esc(e.ocorrido_em)}">${L.formatDateTime(e.ocorrido_em)}</time>${e.descricao ? `<p class="small">${esc(e.descricao)}</p>` : ''}</div></li>`).join('')}</ol>`
+      : '<p class="state state-empty">Nenhum evento ainda: a viagem começa quando a transportadora alocar o veículo.</p>')
+      + `<p class="note">${posicoes} ${posicoes === 1 ? 'posição recebida' : 'posições recebidas'} pelo módulo de Logística.</p>`;
+
+    const coleta = ent.coletada_em || ent.coleta_prevista;
+    $('#ras-carga', main).innerHTML = `<dl class="summary">
+      <div><dt>Produto</dt><dd>${esc(ent.produto_nome || '—')}</dd></div>
+      <div><dt>Quantidade</dt><dd>${ent.peso_kg != null ? `${L.formatQty(Math.round(ent.peso_kg))} t (${L.formatInt(ent.peso_kg)} kg)` : '—'}</dd></div>
+      <div><dt>Valor da carga</dt><dd>${ent.valor_carga != null ? L.formatBRL(Math.round(ent.valor_carga * 100)) : '—'}</dd></div>
+      <div><dt>Origem</dt><dd>${esc(origem)}</dd></div><div><dt>Destino</dt><dd>${esc(destino)}</dd></div>
+      <div><dt>${ent.coletada_em ? 'Coleta' : 'Coleta prevista'}</dt><dd>${coleta ? L.formatDateTime(coleta) : '—'}</dd></div>
+      <div><dt>Prazo prometido</dt><dd>${ent.prazo_prometido ? L.formatDate(ent.prazo_prometido) : '—'}</dd></div></dl>`;
+
+    // Telefone e CNH do motorista vêm null para o comprador (RN-37 do grupo 5): só aparecem se vierem.
+    const opcional = (label, v) => (v ? `<div><dt>${label}</dt><dd>${esc(v)}</dd></div>` : '');
+    $('#ras-mot', main).innerHTML = `<dl class="summary">
+      <div><dt>Motorista</dt><dd>${esc(ent.motorista_nome || 'Ainda não alocado')}</dd></div>
+      <div><dt>Placa do veículo</dt><dd>${esc(ent.veiculo_placa || '—')}</dd></div>
+      <div><dt>Transportadora</dt><dd>${esc(ent.transportadora_nome || '—')}</dd></div>
+      ${opcional('Telefone da transportadora', ent.transportadora_telefone)}${opcional('Telefone do motorista', ent.motorista_telefone)}${opcional('CNH', ent.motorista_cnh_mascarada)}</dl>`;
+
+    $('#ras-ocr', main).innerHTML = ras.ocorrencias.length
+      ? `<ul class="plain">${ras.ocorrencias.map((o) => `<li><strong>${esc(OCR_TIPO[o.tipo] || o.tipo)}</strong> — ${esc(o.descricao)} <span class="muted small">(${L.formatDateTime(o.ocorrida_em)}, ${esc(o.autor_papel)})</span></li>`).join('')}</ul>`
+      : '<p class="muted">Nenhuma ocorrência registrada nesta entrega.</p>';
+    atualizarProgresso();
+  }
+
+  async function ler() {
+    try {
+      // O fator do relógio só muda quando o admin ajusta: relê a cada 10 consultas. O detalhe, quando o status muda.
+      if (!relogio || leituras % 10 === 0) relogio = await LOG.lerRelogio();
+      const r = await LOG.lerRastreio(id);
+      if (!ent || ent.status !== r.status || leituras % 10 === 0) ent = await LOG.lerEntrega(id);
+      if (!vivo()) return;
+      ras = r; leituras += 1;
+      if (leituras === 1) montar();
+      $('#ras-aviso', main).innerHTML = '';
+      pintar();
+      if (['ENTREGUE', 'RECUSADA', 'CANCELADA'].includes(ras.status)) return parar();
+    } catch (e) {
+      if (!vivo()) return;
+      if (!ras) { // primeira leitura: sem dados reais para mostrar
+        box.removeAttribute('aria-busy'); box.innerHTML = erroLogistica(LOG.mensagemErro(e), e.status !== 401);
+        $('[data-retry]', box)?.addEventListener('click', () => { box.setAttribute('aria-busy', 'true'); box.innerHTML = carregando('a entrega'); ler(); });
+        return;
+      }
+      $('#ras-aviso', main).innerHTML = `<div class="state state-error" role="alert"><p><strong>Atualização falhou:</strong> ${esc(LOG.mensagemErro(e))} Os dados abaixo são da última leitura${e.status === 401 ? '.' : '; nova tentativa em instantes.'}</p></div>`;
+      if (e.status === 401) return parar();
+    }
+    timer = setTimeout(ler, LOG.intervaloPolling(relogio?.fator ?? 1));
+  }
+  ler();
+}
+
+// =====================================================================
 // Rastreamento (/fretes/entregas/FR-1084) - Comprador, cenário RAS-A
 // =====================================================================
 const DOC_TIPO = { 'DOC-1': 'CT-e', 'DOC-2': 'Romaneio de carga', 'DOC-3': 'Nota fiscal', 'DOC-4': 'Comprovante de coleta' };
@@ -1003,29 +1172,36 @@ function dividirRota(rota, fracao) {
   return { percorrida: rota, restante: [rota[rota.length - 1]], ponto: rota[rota.length - 1] };
 }
 
-function desenharMapaReal(Leaflet, alvo, r) {
+// Desenha a rota e devolve uma função que move o caminhão: (fracao, rotulo) => void.
+function desenharMapaReal(Leaflet, alvo, { rota, fracao, origem, destino, rotulo }) {
   const mapa = Leaflet.map(alvo, { scrollWheelZoom: false });
   // Créditos em texto, sem link: a tela não pode ter links externos ativos (UX-RAS-06/B).
   mapa.attributionControl.setPrefix('Leaflet');
   Leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18, attribution: '&copy; colaboradores do OpenStreetMap (ODbL)',
   }).addTo(mapa);
-  const { percorrida, restante, ponto } = dividirRota(r.rota, r.rota_percentual / 100);
-  Leaflet.polyline(restante, { color: '#98A2B3', weight: 4, dashArray: '8 8' }).addTo(mapa);
-  Leaflet.polyline(percorrida, { color: '#0E703C', weight: 5, lineCap: 'round' }).addTo(mapa);
+  const { percorrida, restante, ponto } = dividirRota(rota, fracao);
+  const linhaRestante = Leaflet.polyline(restante, { color: '#98A2B3', weight: 4, dashArray: '8 8' }).addTo(mapa);
+  const linhaPercorrida = Leaflet.polyline(percorrida, { color: '#0E703C', weight: 5, lineCap: 'round' }).addTo(mapa);
   const pino = (classe) => Leaflet.divIcon({ className: '', html: `<div class="map-pin ${classe}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
   const aoLado = { permanent: true, direction: 'right', offset: [10, 0] };
-  Leaflet.marker(r.rota[0], { icon: pino(''), keyboard: false }).addTo(mapa).bindTooltip(`Origem: ${esc(r.origem)}`, aoLado);
-  Leaflet.marker(r.rota[r.rota.length - 1], { icon: pino('is-dest'), keyboard: false }).addTo(mapa)
-    .bindTooltip(`Destino: ${esc(r.destino)}`, { ...aoLado, direction: 'left', offset: [-10, 0] });
-  Leaflet.marker(ponto, {
+  Leaflet.marker(rota[0], { icon: pino(''), keyboard: false }).addTo(mapa).bindTooltip(`Origem: ${esc(origem)}`, aoLado);
+  Leaflet.marker(rota[rota.length - 1], { icon: pino('is-dest'), keyboard: false }).addTo(mapa)
+    .bindTooltip(`Destino: ${esc(destino)}`, { ...aoLado, direction: 'left', offset: [-10, 0] });
+  const caminhao = Leaflet.marker(ponto, {
     icon: Leaflet.divIcon({ className: '', html: '<div class="map-truck">▶</div>', iconSize: [34, 34], iconAnchor: [17, 17] }),
     keyboard: false, zIndexOffset: 1000,
-  }).addTo(mapa).bindTooltip(`Veículo ${esc(r.veiculo)} · ${r.rota_percentual}% da rota`, { permanent: true, direction: 'top', offset: [0, -18] });
-  mapa.fitBounds(Leaflet.latLngBounds(r.rota), { padding: [30, 30] });
+  }).addTo(mapa).bindTooltip(esc(rotulo), { permanent: true, direction: 'top', offset: [0, -18] });
+  mapa.fitBounds(Leaflet.latLngBounds(rota), { padding: [30, 30] });
+  return (novaFracao, novoRotulo) => {
+    const d = dividirRota(rota, novaFracao);
+    linhaPercorrida.setLatLngs(d.percorrida); linhaRestante.setLatLngs(d.restante);
+    caminhao.setLatLng(d.ponto).setTooltipContent(esc(novoRotulo));
+  };
 }
 
-export function rastreamento(main) {
+export function rastreamento(main, ctx) {
+  if (ctx?.params?.[0]) return rastreamentoReal(main, ctx.params[0], ctx);
   const r = state.fixtures['RAS-A'];
   const now = () => scenarioNow('RAS-A');
   const events = [...r.eventos].sort((a, b) => L.parseISO(a.data) - L.parseISO(b.data));
@@ -1088,7 +1264,9 @@ export function rastreamento(main) {
       el.innerHTML = `<figure class="map"><div class="map-canvas" id="ras-leaflet" role="img"
           aria-label="Mapa demonstrativo: rota de ${esc(r.origem)} a ${esc(r.destino)} pelas estradas, veículo ${esc(r.veiculo)} em trânsito (${r.rota_percentual}% da rota). Dados simulados."></div>
         <figcaption><span class="tag tag-demo">Dados simulados</span> Rota pelas estradas, sem GPS real nem atualização automática. Linha contínua: trecho percorrido; tracejada: trecho restante.</figcaption></figure>${textual}`;
-      desenharMapaReal(Leaflet, $('#ras-leaflet', el), r);
+      desenharMapaReal(Leaflet, $('#ras-leaflet', el), {
+        rota: r.rota, fracao: r.rota_percentual / 100, origem: r.origem, destino: r.destino, rotulo: `Veículo ${r.veiculo} · ${r.rota_percentual}% da rota`,
+      });
     },
   });
 
@@ -2328,5 +2506,5 @@ export function mercadoNegociacao(main, ctx) {
   });
 }
 
-export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
+export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
 export { outOfScope };
