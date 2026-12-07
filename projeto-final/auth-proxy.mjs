@@ -11,10 +11,14 @@ const TIMEOUT_MS = 10_000;
 const DEFAULT_BASE = 'https://identity.matheus-alves.dev';
 // Leituras do módulo de Logística (grupo 5) que a tela de rastreamento usa: relógio, lista, detalhe e rastreio.
 const LOGISTICA_ROTA = /^\/(relogio|entregas|entregas\/[0-9a-fA-F-]{36}(\/rastreio)?)$/;
+// Demandas (grupo Compra e Demanda, issue #14): só o que a tela usa. Lista fechada, nunca um repasse genérico de /api/v1/*.
+const UUID = /^\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+const DEMANDAS_METODOS = { '': ['GET', 'POST'], id: ['GET', 'DELETE'] };
 
 // logisticaBase (LOGISTICA_BASE_URL): origem da API do grupo 5, sem /api/v1/logistica. Sem ela, a tela de rastreamento fica no modo simulado.
+// demandaBase (DEMANDA_BASE_URL): origem do demanda-service, sem /api/v1/demandas. Sem ela, /api/demandas/* não existe.
 // O fetch do Node verifica o certificado TLS; nunca desligar isso para alcançar um host com certificado inválido.
-export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL ? '' : randomBytes(32).toString('hex')) } = {}) {
+export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL ? '' : randomBytes(32).toString('hex')) } = {}) {
   const key = secret && createHash('sha256').update(secret).digest();
   const seal = (o) => {
     const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
@@ -49,7 +53,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     const r = await fetchFn(origin + path, { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(TIMEOUT_MS) });
     const text = await r.text();
     let data = null; try { data = text ? JSON.parse(text) : null; } catch { /* corpo não-JSON do upstream */ }
-    return { status: r.status, data };
+    return { status: r.status, data, location: r.headers?.get('location') };
   }
 
   // Chama o upstream com o token da sessão; em 401 renova uma vez com o refresh token e repete.
@@ -71,28 +75,44 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     if (session.access !== before.access || session.refresh !== before.refresh) res.setHeader('Set-Cookie', cookie(req, seal(session), 604800));
   };
 
-  // GET /api/logistica/<rota> -> <logisticaBase>/api/v1/logistica/<rota>, com o token da sessão (o navegador nunca o vê).
-  async function logistica(req, res, rota) {
+  // Repassa <path> ao módulo em <origin> com o token da sessão (o navegador nunca o vê). Status e corpo do módulo passam como vieram.
+  // Só os parâmetros de `query` seguem; em POST, o corpo JSON (até MAX_BODY). `local` reescreve o Location para o caminho do proxy.
+  async function repasse(req, res, { origin, path, query, nome, local }) {
     if (!key) return problem(res, 500, 'ERR-CONFIG', 'SESSION_SECRET não configurado no servidor');
     const session = sessionOf(req);
     if (!session) return problem(res, 401, 'ERR-AUTH-002', 'Sem sessão');
+    let body;
+    if (req.method === 'POST' && (body = await readJson(req)) === undefined) return problem(res, 400, 'ERR-BAD-REQUEST', 'Envie um corpo JSON');
     const before = { access: session.access, refresh: session.refresh };
-    const q = new URLSearchParams([...new URL(req.url, 'http://local').searchParams].filter(([k]) => ['page', 'size', 'status'].includes(k)));
+    const q = new URLSearchParams([...new URL(req.url, 'http://local').searchParams].filter(([k]) => query.includes(k)));
     try {
-      const r = await authed(session, `/api/v1/logistica${rota}${q.size ? `?${q}` : ''}`, { origin: logisticaBase });
+      const r = await authed(session, `${path}${q.size ? `?${q}` : ''}`, { origin, method: req.method, body });
       persist(req, res, session, before);
-      send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: 'Resposta inválida do módulo de Logística' });
+      const loc = r.location && local?.(r.location);
+      send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: `Resposta inválida do ${nome}` }, loc ? { Location: loc } : {});
     } catch {
-      problem(res, 502, 'ERR-UPSTREAM', 'Módulo de Logística indisponível');
+      problem(res, 502, 'ERR-UPSTREAM', `${nome} indisponível`);
     }
   }
 
   // Devolve true quando tratou a requisição.
   async function handle(req, res, pathname) {
+    // GET /api/logistica/<rota> -> <logisticaBase>/api/v1/logistica/<rota>
     if (logisticaBase && pathname.startsWith('/api/logistica/')) {
       const rota = pathname.slice('/api/logistica'.length);
       if (req.method !== 'GET' || !LOGISTICA_ROTA.test(rota)) return false;
-      await logistica(req, res, rota);
+      await repasse(req, res, { origin: logisticaBase, path: `/api/v1/logistica${rota}`, query: ['page', 'size', 'status'], nome: 'Módulo de Logística' });
+      return true;
+    }
+    // GET|POST /api/demandas e GET|DELETE /api/demandas/{id} -> <demandaBase>/api/v1/demandas[/{id}]
+    if (demandaBase && /^\/api\/demandas(\/|$)/.test(pathname)) {
+      const id = pathname.slice('/api/demandas'.length);
+      const metodos = id === '' ? DEMANDAS_METODOS[''] : UUID.test(id) ? DEMANDAS_METODOS.id : [];
+      if (!metodos.includes(req.method)) return false;
+      await repasse(req, res, {
+        origin: demandaBase, path: `/api/v1/demandas${id}`, query: ['page', 'size', 'sort'], nome: 'serviço de Demandas',
+        local: (l) => { const m = /\/api\/v1\/demandas(\/[^/?#]+)$/.exec(l); return m && `/api/demandas${m[1]}`; },
+      });
       return true;
     }
     try {
@@ -132,5 +152,6 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     }
   }
   handle.logistica = !!logisticaBase;
+  handle.demandas = !!demandaBase;
   return handle;
 }
