@@ -9,9 +9,9 @@ import { createAuthProxy } from './auth-proxy.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 export const ROUTES = ['/', '/dashboard', '/fornecimentos', '/demandas/nova', '/negociacoes/NG-2048',
-  '/pedidos/PD-4578', '/fretes/solicitacoes', '/fretes/entregas/FR-1084', '/pedidos', '/mercado/fornecedor', '/mercado/negociacoes', '/negociacoes'];
+  '/pedidos/PD-4578', '/fretes/solicitacoes', '/fretes/entregas', '/fretes/entregas/FR-1084', '/pedidos', '/mercado/fornecedor', '/mercado/negociacoes', '/negociacoes'];
 const ID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
-const ROTA_COM_ID = new RegExp(`^/(pedidos/${ID}|negociacoes/${ID}|mercado/produtos/${ID}/ofertas|mercado/negociacoes/${ID})$`);
+const ROTA_COM_ID = new RegExp(`^/(pedidos/${ID}|negociacoes/${ID}|mercado/produtos/${ID}/ofertas|mercado/negociacoes/${ID}|fretes/entregas/${ID})$`);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 
 export function createServer() {
@@ -26,9 +26,9 @@ export function createServer() {
     }
     if (url.pathname === '/api/auth/mode') {
       res.writeHead(200, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
-      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo' }));
+      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica, demandas: !!auth?.demandas }));
     }
-    if (auth && url.pathname.startsWith('/api/auth/') && await auth(req, res, url.pathname)) return;
+    if (auth && /^\/api\/(auth\/|logistica\/|demandas(\/|$))/.test(url.pathname) && await auth(req, res, url.pathname)) return;
     let p;
     // URL malformada (ex.: /%E0) lançaria dentro do handler async e derrubaria o processo.
     try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('URL inválida'); }

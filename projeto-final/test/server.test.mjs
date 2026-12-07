@@ -22,10 +22,12 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
     assert.equal((await fetch(base + '/negociacoes/31000000-0000-4000-8000-000000000009')).status, 200);
     assert.equal((await fetch(base + '/negociacoes/abc')).status, 404);
     assert.equal((await fetch(base + '/negociacoes/NG-2048')).status, 200);
+    assert.equal((await fetch(base + '/fretes/entregas/e7a41c22-6b0d-4f3e-8a5c-1d9b2e7f4a63')).status, 200);
+    assert.equal((await fetch(base + '/fretes/entregas/FR-9999')).status, 404);
     const nf = await fetch(base + '/rota/inexistente');
     assert.equal(nf.status, 404);
     assert.match(await nf.text(), /\/js\/app\.js/);
-    for (const a of ['/js/app.js', '/js/core.js', '/js/pages.js', '/js/logic.js', '/js/pedidos.js', '/js/mercado.js', '/js/negociacao.js', '/css/app.css', '/fixtures.json']) {
+    for (const a of ['/js/app.js', '/js/core.js', '/js/pages.js', '/js/logic.js', '/js/pedidos.js', '/js/mercado.js', '/js/negociacao.js', '/js/logistica.js', '/css/app.css', '/fixtures.json']) {
       assert.equal((await fetch(base + a)).status, 200, a);
     }
     assert.equal((await fetch(base + '/js/nao-existe.js')).status, 404);
@@ -35,7 +37,7 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
     // Modo de autenticação: sem AUTH_MODE o servidor segue como demo (200 JSON, sem erro no console do navegador).
     const mode = await fetch(base + '/api/auth/mode');
     assert.equal(mode.status, 200);
-    assert.deepEqual(await mode.json(), { mode: process.env.AUTH_MODE === 'identity' ? 'identity' : 'demo' });
+    assert.deepEqual(await mode.json(), { mode: process.env.AUTH_MODE === 'identity' ? 'identity' : 'demo', logistica: process.env.AUTH_MODE === 'identity' && !!process.env.LOGISTICA_BASE_URL, demandas: process.env.AUTH_MODE === 'identity' && !!process.env.DEMANDA_BASE_URL });
   } finally {
     srv.close();
   }

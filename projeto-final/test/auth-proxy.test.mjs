@@ -120,3 +120,135 @@ test('escopos do Identity viram perfis do portal (inclui administrador da empres
   assert.equal(perfilOf({ active_scope: 'SUPPORT' }), undefined);
   assert.equal(perfilOf(null), undefined);
 });
+
+// Proxy de leitura do módulo de Logística (grupo 5): mesmo cookie de sessão, origem LOGISTICA_BASE_URL.
+async function withLogistica(logFetch, fn) {
+  const id = fakeIdentity();
+  const fetchFn = (url, opts) => (url.startsWith('http://log.test') ? logFetch(url, opts) : id.fetchFn(url, opts));
+  const handle = createAuthProxy({ base: 'http://identity.test', logisticaBase: 'http://log.test', fetchFn });
+  const srv = http.createServer(async (req, res) => { if (!(await handle(req, res, new URL(req.url, 'http://x').pathname))) { res.writeHead(404); res.end(); } });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try { await fn(base, handle); } finally { srv.close(); }
+}
+const ENTREGA = '/api/logistica/entregas/e7a41c22-6b0d-4f3e-8a5c-1d9b2e7f4a63';
+
+test('logística: repassa só as leituras permitidas, com o token da sessão, sem expor o token', async () => {
+  const calls = [];
+  await withLogistica(async (url, { headers }) => { calls.push({ url, auth: headers.Authorization }); return { status: 200, text: async () => '{"items":[]}' }; }, async (base, handle) => {
+    assert.equal(handle.logistica, true);
+    assert.equal((await fetch(base + '/api/logistica/relogio')).status, 401, 'sem sessão');
+    const login = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const sid = sidFrom(await post(base, '/api/auth/context', { tenant_id: 't1', scope: 'BUYER' }, login)); // cookie regravado com o token de contexto
+    const get = (p, method = 'GET') => fetch(base + p, { method, headers: { Cookie: sid } });
+    const r = await get('/api/logistica/entregas?page=1&size=20&x=<script>');
+    assert.equal(r.status, 200); assert.deepEqual(await r.json(), { items: [] });
+    assert.equal((await get(`${ENTREGA}/rastreio`)).status, 200);
+    assert.equal((await get(ENTREGA)).status, 200);
+    for (const p of ['/api/logistica/admin/relogio', '/api/logistica/entregas/x/rastreio', `${ENTREGA}/documentos/cte`]) assert.equal((await get(p)).status, 404, p);
+    assert.equal((await get('/api/logistica/relogio', 'POST')).status, 404);
+    assert.deepEqual(calls.map(c => c.url), [
+      'http://log.test/api/v1/logistica/entregas?page=1&size=20',
+      `http://log.test/api/v1/logistica/entregas/e7a41c22-6b0d-4f3e-8a5c-1d9b2e7f4a63/rastreio`,
+      'http://log.test/api/v1/logistica/entregas/e7a41c22-6b0d-4f3e-8a5c-1d9b2e7f4a63',
+    ]);
+    assert.ok(calls.every(c => c.auth === 'Bearer ctx-1'), 'usa o token com contexto');
+  });
+});
+
+test('logística: erro do grupo 5 é repassado; fora do ar vira 502; sem LOGISTICA_BASE_URL a rota não existe', async () => {
+  let down = false;
+  await withLogistica(async () => { if (down) throw Error('down'); return { status: 403, text: async () => '{"codigo":"CONTEXTO_NAO_SELECIONADO"}' }; }, async base => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const r = await fetch(base + '/api/logistica/relogio', { headers: { Cookie: sid } });
+    assert.equal(r.status, 403); assert.equal((await r.json()).codigo, 'CONTEXTO_NAO_SELECIONADO');
+    down = true;
+    assert.equal((await fetch(base + '/api/logistica/relogio', { headers: { Cookie: sid } })).status, 502);
+  });
+  const handle = createAuthProxy({ base: 'http://identity.test', logisticaBase: '', fetchFn: async () => { throw Error('não deve chamar'); } });
+  assert.equal(handle.logistica, false);
+  assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/logistica/relogio' }, null, '/api/logistica/relogio'), false);
+});
+
+// Repasse de Demandas (issue #14): lista fechada GET/POST /api/demandas e GET/DELETE /api/demandas/{id}, origem DEMANDA_BASE_URL.
+const DEM_ID = '37000000-0000-4000-8000-000000000101';
+async function withDemandas(demFetch, fn, opts = {}) {
+  const id = fakeIdentity(opts);
+  const fetchFn = (url, o) => (url.startsWith('http://dem.test') ? demFetch(url, o, id) : id.fetchFn(url, o));
+  const handle = createAuthProxy({ base: 'http://identity.test', demandaBase: 'http://dem.test', fetchFn });
+  const srv = http.createServer(async (req, res) => { if (!(await handle(req, res, new URL(req.url, 'http://x').pathname))) { res.writeHead(404); res.end(); } });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try { await fn(base, handle); } finally { srv.close(); }
+}
+
+test('demandas: repassa as 4 rotas com o token da sessão, corpo, query filtrada e Location reescrito', async () => {
+  const calls = [];
+  await withDemandas(async (url, { method, headers, body }) => {
+    calls.push({ url, method, auth: headers.Authorization, body: body && JSON.parse(body) });
+    if (method === 'POST') return { status: 201, headers: new Headers({ Location: `http://dem.test/api/v1/demandas/${DEM_ID}` }), text: async () => JSON.stringify({ demandaId: DEM_ID }) };
+    if (method === 'DELETE') return { status: 204, text: async () => '' };
+    return { status: 200, text: async () => '{"items":[],"page":1,"size":10,"total":0}' };
+  }, async (base, handle) => {
+    assert.equal(handle.demandas, true);
+    assert.equal((await fetch(base + '/api/demandas')).status, 401, 'sem sessão');
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET', body) => fetch(base + p, { method, headers: { Cookie: sid, ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
+    assert.equal((await req('/api/demandas?page=2&size=10&sort=criadoEm,desc&compradorId=x')).status, 200);
+    const criada = await req('/api/demandas', 'POST', { produtoId: 'PROD-01', quantidade: 5 });
+    assert.equal(criada.status, 201);
+    assert.equal(criada.headers.get('location'), `/api/demandas/${DEM_ID}`);
+    assert.deepEqual(await criada.json(), { demandaId: DEM_ID });
+    assert.equal((await req(`/api/demandas/${DEM_ID}`)).status, 200);
+    const cancel = await req(`/api/demandas/${DEM_ID}`, 'DELETE');
+    assert.equal(cancel.status, 204); assert.equal(await cancel.text(), '');
+    assert.deepEqual(calls.map(c => `${c.method} ${c.url}`), [
+      'GET http://dem.test/api/v1/demandas?page=2&size=10&sort=criadoEm%2Cdesc',
+      'POST http://dem.test/api/v1/demandas',
+      `GET http://dem.test/api/v1/demandas/${DEM_ID}`,
+      `DELETE http://dem.test/api/v1/demandas/${DEM_ID}`,
+    ]);
+    assert.deepEqual(calls[1].body, { produtoId: 'PROD-01', quantidade: 5 });
+    assert.ok(calls.every(c => c.auth === 'Bearer tmp-1'), 'usa o token da sessão');
+  });
+});
+
+test('demandas: fora da lista não é tratado; POST sem JSON dá 400; erro do serviço passa; fora do ar vira 502', async () => {
+  let down = false;
+  const calls = [];
+  await withDemandas(async (url, { method }) => {
+    calls.push(`${method} ${url}`);
+    if (down) throw Error('down');
+    return { status: 422, text: async () => JSON.stringify({ status: 422, detail: 'Requisição inválida', errors: [{ campo: 'body.quantidade', mensagem: 'x' }] }) };
+  }, async base => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET') => fetch(base + p, { method, headers: { Cookie: sid } });
+    for (const [p, m] of [['/api/demandas', 'DELETE'], ['/api/demandas', 'PUT'], [`/api/demandas/${DEM_ID}`, 'POST'], [`/api/demandas/${DEM_ID}`, 'PATCH'],
+      ['/api/demandas/abc', 'GET'], [`/api/demandas/${DEM_ID}/itens`, 'GET'], ['/api/demandasx', 'GET'], ['/api/demandas/../pedidos', 'GET']]) {
+      assert.equal((await req(p, m)).status, 404, `${m} ${p}`);
+    }
+    assert.equal((await fetch(base + '/api/demandas', { method: 'POST', headers: { Cookie: sid, 'Content-Type': 'text/plain' }, body: 'x' })).status, 400);
+    assert.equal(calls.length, 0, 'nada fora da lista chega ao serviço');
+    const r = await post(base, '/api/demandas', { quantidade: 0 }, sid);
+    assert.equal(r.status, 422); assert.equal((await r.json()).errors[0].campo, 'body.quantidade');
+    down = true;
+    assert.equal((await req('/api/demandas')).status, 502);
+  });
+  const handle = createAuthProxy({ base: 'http://identity.test', demandaBase: '', fetchFn: async () => { throw Error('não deve chamar'); } });
+  assert.equal(handle.demandas, false);
+  assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/demandas' }, null, '/api/demandas'), false);
+});
+
+test('demandas: token expirado é renovado uma vez e o cookie é regravado', async () => {
+  let tentativas = 0;
+  await withDemandas(async (url, { headers }) => {
+    tentativas++;
+    return headers.Authorization === 'Bearer tmp-2' ? { status: 200, text: async () => '{"items":[]}' } : { status: 401, text: async () => '{"status":401}' };
+  }, async base => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const r = await fetch(base + '/api/demandas', { headers: { Cookie: sid } });
+    assert.equal(r.status, 200);
+    assert.equal(tentativas, 2);
+    assert.match(r.headers.get('set-cookie'), /^s=/, 'tokens renovados voltam no cookie');
+  });
+});

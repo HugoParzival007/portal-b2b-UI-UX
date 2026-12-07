@@ -13,7 +13,7 @@ const MENU = [
   { key: 'mercado', label: 'Mercado', href: () => (state.perfil === 'fornecedor' ? '/mercado/fornecedor' : state.perfil === 'comprador' ? `/mercado/produtos/${PRODUTOS[0].produtoId}/ofertas` : '/mercado/negociacoes'), icon: '◈' },
   { key: 'negociacoes', label: 'Negociações', href: () => '/negociacoes', icon: '⇄' },
   { key: 'pedidos', label: 'Pedidos', href: () => '/pedidos', icon: '☰' },
-  { key: 'fretes', label: 'Fretes', href: () => (state.perfil === 'comprador' ? '/fretes/entregas/FR-1084' : '/fretes/solicitacoes'), icon: '⛟' },
+  { key: 'fretes', label: 'Fretes', href: () => (state.perfil === 'comprador' ? (state.logistica ? '/fretes/entregas' : '/fretes/entregas/FR-1084') : '/fretes/solicitacoes'), icon: '⛟' },
   { key: 'empresas', label: 'Empresas', out: true, icon: '▦' },
 ];
 
@@ -231,6 +231,7 @@ async function boot() {
   const det = await auth.detect(); // undefined = servidor sem AUTH_MODE: segue o modo demonstração
   if (det) {
     identity = { user: det.me?.user };
+    state.logistica = det.logistica;
     let perfil = det.me?.view_mode === 'SINGLE' && auth.perfilOf(det.me);
     if (!perfil) { // sem sessão (ou sessão sem contexto): tela de acesso antes de qualquer tela do portal
       if (det.me) await auth.logout().catch(() => {});
