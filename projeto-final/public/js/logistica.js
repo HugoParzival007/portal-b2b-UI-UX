@@ -229,3 +229,45 @@ export function mensagemDocumento(e) {
 // ---------- Ranking (ESP-TRP-001 API-06, issue #20 item 6) ----------
 // shortcut: lê só as 50 primeiras; o grupo 5 tem 6 transportadoras. Paginar se passar disso.
 export const listarRanking = (tipo) => pedir(`/api/transportadoras/ranking?page=1&size=50${tipo ? `&tipoCarga=${encodeURIComponent(tipo)}` : ''}`);
+
+// ---------- Frota da transportadora (ESP-TRP-001 API-05 e API-10 a API-17, issue #20 item 6) ----------
+const frota = (tid, tipo, id) => `/api/transportadoras/${encodeURIComponent(tid)}/${tipo}${id ? `/${encodeURIComponent(id)}` : ''}`;
+export const minhaTransportadora = () => pedir('/api/transportadoras/minha');
+export const listarFrota = (tid, tipo) => pedir(frota(tid, tipo)); // tipo: 'motoristas' ou 'veiculos'
+export const salvarFrota = (tid, tipo, id, corpo) => pedir(frota(tid, tipo, id), { method: id ? 'PUT' : 'POST', body: corpo });
+export const desativarFrota = (tid, tipo, id) => pedir(frota(tid, tipo, id), { method: 'DELETE' });
+export const CATEGORIAS_CNH = ['B', 'C', 'D', 'E'];
+
+// Regras da §5 da ESP-TRP-001 (Motorista e Veiculo); o módulo valida de novo e responde 422.
+export function validarMotorista(f) {
+  const errors = {}, nome = String(f.nome ?? '').trim(), tel = String(f.telefone ?? '').trim(), cnh = String(f.cnhNumero ?? '').trim();
+  if (nome.length < 3 || nome.length > 200) errors.nome = 'Informe o nome (3 a 200 caracteres).';
+  if (tel.length > 30) errors.telefone = 'O telefone tem no máximo 30 caracteres.';
+  if (!/^\d{11}$/.test(cnh)) errors.cnhNumero = 'A CNH tem 11 dígitos, só números.';
+  if (!CATEGORIAS_CNH.includes(f.cnhCategoria)) errors.cnhCategoria = 'Escolha a categoria da CNH (B, C, D ou E).';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.cnhValidade || '')) errors.cnhValidade = 'Informe a validade da CNH.';
+  const valid = !Object.keys(errors).length;
+  return { errors, valid, corpo: valid ? { nome, telefone: tel || null, cnhNumero: cnh, cnhCategoria: f.cnhCategoria, cnhValidade: f.cnhValidade } : null };
+}
+export function validarVeiculo(f) {
+  const errors = {}, placa = String(f.placa ?? '').trim().toUpperCase().replace('-', ''), tipo = String(f.tipo ?? '').trim();
+  const c = parseDecimal(f.capacidadeKg, 3), cap = c.ok ? c.value / 1000 : NaN, tiposCarga = Object.keys(TIPO_CARGA).filter((t) => f[`carga_${t}`]);
+  if (!/^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(placa)) errors.placa = 'Placa no padrão ABC1D23 ou ABC1234.';
+  if (tipo.length < 2 || tipo.length > 30) errors.tipo = 'Informe o tipo do veículo (2 a 30 caracteres).';
+  if (!(cap > 0 && cap <= 80000)) errors.capacidadeKg = 'Capacidade maior que zero e até 80.000 kg.';
+  if (!tiposCarga.length) errors.tiposCarga = 'Marque ao menos um tipo de carga.';
+  if (!CATEGORIAS_CNH.includes(f.categoriaCnhExigida)) errors.categoriaCnhExigida = 'Escolha a categoria de CNH exigida.';
+  const valid = !Object.keys(errors).length;
+  return { errors, valid, corpo: valid ? { placa, tipo, capacidadeKg: cap, tiposCarga, categoriaCnhExigida: f.categoriaCnhExigida } : null };
+}
+const ERROS_FROTA = {
+  MOTORISTA_DUPLICADO: 'Já existe um motorista com esta CNH na sua transportadora (contando os desativados).',
+  PLACA_DUPLICADA: 'Esta placa já está cadastrada no módulo (contando veículos desativados e de outras transportadoras).',
+  MOTORISTA_EM_VIAGEM: 'Este motorista está em viagem: desative depois da entrega.',
+  VEICULO_EM_VIAGEM: 'Este veículo está em viagem: desative depois da entrega.',
+  OUTRA_TRANSPORTADORA: 'Esta frota é de outra transportadora.',
+  MOTORISTA_NAO_ENCONTRADO: 'Motorista não encontrado. Atualize a lista.',
+  VEICULO_NAO_ENCONTRADO: 'Veículo não encontrado. Atualize a lista.',
+  DADOS_INVALIDOS: 'O módulo recusou os dados. Confira os campos.',
+};
+export const mensagemFrota = (e) => ERROS_FROTA[e.codigo] || mensagemTransportadora(e);

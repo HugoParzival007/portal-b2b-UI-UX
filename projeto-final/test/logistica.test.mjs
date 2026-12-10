@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica, validarCotacao, diaSeguinte, mensagemCotacao, mensagemTransportadora, textoDesempenho, mensagemEscolha, mensagemFrete, temSinoReal, rotuloSino, contadorSino, situacaoEntregaPedido, mensagemOcorrencia, mensagemDocumento } from '../public/js/logistica.js';
+import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica, validarCotacao, diaSeguinte, mensagemCotacao, mensagemTransportadora, textoDesempenho, mensagemEscolha, mensagemFrete, temSinoReal, rotuloSino, contadorSino, situacaoEntregaPedido, mensagemOcorrencia, mensagemDocumento, validarMotorista, validarVeiculo, mensagemFrota } from '../public/js/logistica.js';
 
 const T = (iso) => Date.parse(iso);
 const emTransito = { status: 'EM_TRANSITO', progresso: 0.5, posicaoEm: '2026-12-07T10:00:00Z', previsaoChegada: '2026-12-07T20:00:00Z' };
@@ -116,4 +116,16 @@ test('ocorrência e documento: códigos do módulo viram mensagens próprias; o 
   assert.match(mensagemOcorrencia({ status: 404 }), /Entrega não encontrada/);
   assert.match(mensagemDocumento({ status: 409, codigo: 'DOCUMENTO_INDISPONIVEL' }), /depois que a carga é coletada/);
   assert.match(mensagemDocumento({ status: 0 }), /não respondeu/);
+});
+
+// Frota (ESP-TRP-001 API-11, API-12, API-15 e API-16), issue #20 item 6.
+test('frota: motorista e veículo válidos viram o corpo do módulo; inválidos dão erro por campo', () => {
+  const m = validarMotorista({ nome: '  Roberto Nunes ', telefone: '', cnhNumero: '12345678901', cnhCategoria: 'E', cnhValidade: '2030-01-31' });
+  assert.deepEqual(m.corpo, { nome: 'Roberto Nunes', telefone: null, cnhNumero: '12345678901', cnhCategoria: 'E', cnhValidade: '2030-01-31' });
+  assert.deepEqual(Object.keys(validarMotorista({ nome: 'Jo', cnhNumero: '123', cnhCategoria: 'A', cnhValidade: '' }).errors), ['nome', 'cnhNumero', 'cnhCategoria', 'cnhValidade']);
+  const v = validarVeiculo({ placa: 'pas-6j78', tipo: 'CARRETA_SIDER', capacidadeKg: '28.000', carga_GRANEL: true, carga_CARGA_SECA: false, categoriaCnhExigida: 'E' });
+  assert.deepEqual(v.corpo, { placa: 'PAS6J78', tipo: 'CARRETA_SIDER', capacidadeKg: 28000, tiposCarga: ['GRANEL'], categoriaCnhExigida: 'E' });
+  assert.deepEqual(Object.keys(validarVeiculo({ placa: 'AB1234', tipo: 'X', capacidadeKg: '80001', categoriaCnhExigida: 'A' }).errors), ['placa', 'tipo', 'capacidadeKg', 'tiposCarga', 'categoriaCnhExigida']);
+  assert.match(mensagemFrota({ status: 409, codigo: 'PLACA_DUPLICADA' }), /placa já está cadastrada/);
+  assert.match(mensagemFrota({ status: 503 }), /não respondeu/);
 });

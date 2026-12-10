@@ -217,10 +217,14 @@ test('fretes: escolha, notificações e cotação seguem com método, corpo, que
     await ok(await req('/api/transportadoras/solicitacoes?todas=true&status=X'));
     await ok(await req(`/api/transportadoras/solicitacoes/${SOL}/cotacoes`, 'POST', { valor: 5000, dataEntregaPrevista: '2026-11-17', validaAte: '2026-11-10' }));
     await ok(await req('/api/transportadoras/ranking?tipoCarga=GRANEL&size=50&x=1'));
+    await ok(await req('/api/transportadoras/minha'));
+    await ok(await req('/api/transportadoras/transp-rodovia/veiculos'));
+    await ok(await req(`/api/transportadoras/transp-rodovia/motoristas/${SOL}`, 'PUT', { nome: 'Roberto' }));
+    await ok(await req(`/api/transportadoras/transp-rodovia/veiculos/${SOL}`, 'DELETE'));
     const n = calls.length;
     assert.equal((await req('/api/logistica/notificacoes/marcar-todas-lidas', 'POST')).status, 400, 'POST sem JSON');
     for (const [p, m] of [[`/api/logistica/solicitacoes/${SOL}/selecionar-frete`, 'GET'], [`/api/logistica/notificacoes/${SOL}`, 'DELETE'], ['/api/logistica/notificacoes/x', 'PATCH'],
-      ['/api/logistica/pedidos/a%2F..%2Fadmin/entrega', 'GET'], ['/api/transportadoras/transp-1', 'GET'], ['/api/transportadoras/solicitacoes/x/cotacoes', 'POST'], [`/api/transportadoras/solicitacoes/${SOL}/cotacoes`, 'PUT']]) {
+      ['/api/logistica/pedidos/a%2F..%2Fadmin/entrega', 'GET'], ['/api/transportadoras/transp-1', 'GET'], ['/api/transportadoras/transp-1/motoristas/x', 'PUT'], ['/api/transportadoras/transp-1/frota', 'GET'], ['/api/transportadoras/transp-1/motoristas', 'DELETE'], ['/api/transportadoras/solicitacoes/x/cotacoes', 'POST'], [`/api/transportadoras/solicitacoes/${SOL}/cotacoes`, 'PUT']]) {
       assert.equal((await req(p, m, m === 'GET' || m === 'DELETE' ? undefined : {})).status, 404, `${m} ${p}`);
     }
     assert.equal(calls.length, n, 'nada fora da lista chega ao grupo 5');
@@ -237,6 +241,10 @@ test('fretes: escolha, notificações e cotação seguem com método, corpo, que
       ['GET', `${T}/solicitacoes?todas=true`, null, null],
       ['POST', `${T}/solicitacoes/${SOL}/cotacoes`, null, '{"valor":5000,"dataEntregaPrevista":"2026-11-17","validaAte":"2026-11-10"}'],
       ['GET', `${T}/ranking?tipoCarga=GRANEL&size=50`, null, null],
+      ['GET', `${T}/minha`, null, null],
+      ['GET', `${T}/transp-rodovia/veiculos`, null, null],
+      ['PUT', `${T}/transp-rodovia/motoristas/${SOL}`, null, '{"nome":"Roberto"}'],
+      ['DELETE', `${T}/transp-rodovia/veiculos/${SOL}`, null, null],
     ]);
     assert.ok(calls.every(c => c.auth === 'Bearer tmp-1'), 'usa o token da sessão');
   });

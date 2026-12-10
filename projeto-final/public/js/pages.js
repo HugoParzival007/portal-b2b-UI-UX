@@ -990,7 +990,7 @@ const erroLogistica = (msg, retry = true) => `<div class="state state-error" rol
 // A lista traz horaDoModulo: as datas da cotação seguem o relógio do módulo, não o do computador.
 function fretesReal(main, ctx) {
   main.innerHTML = `${head('Solicitações de frete', 'Cargas compatíveis com a sua transportadora, lidas do módulo de Transportadoras (grupo 5). A cotação enviada aqui é real e vai para o comprador.',
-    '<a class="btn btn-ghost" href="/fretes/ranking" data-link>Ranking de transportadoras</a>')}
+    '<a class="btn btn-secondary" href="/fretes/frota" data-link>Minha frota</a><a class="btn btn-ghost" href="/fretes/ranking" data-link>Ranking de transportadoras</a>')}
     <div class="grid-main-aside">
       <section class="card" aria-labelledby="cargas-t">
         <div class="card-head"><h2 id="cargas-t">Cargas</h2><button type="button" class="btn btn-secondary btn-sm" id="frt-reload">Atualizar</button></div>
@@ -1109,6 +1109,129 @@ function fretesReal(main, ctx) {
 // Cotações de frete do comprador (/fretes/cotacoes e /fretes/cotacoes/{id}): ESP-LOG-001 API-04, API-07 e API-06, issue #20.
 const semModulo = (el) => { el.innerHTML = '<p class="state state-empty">O módulo de Logística não está ligado neste servidor: não há cotações reais de frete.</p>'; };
 const precoTKm = (v) => (v == null ? '—' : `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`);
+
+// Frota (/fretes/frota) - Transportadora, ESP-TRP-001 API-05 e API-10 a API-17 (issue #20, item 6)
+const situacaoFrota = (x) => (x.em_viagem ? statusTag('Em viagem', 'info') : x.ativo ? statusTag('Ativo', 'ok') : statusTag('Desativado', 'neutral'));
+const CNH_OPCOES = [['', 'Selecione…'], ...LOG.CATEGORIAS_CNH.map((c) => [c, c])];
+const FROTA = {
+  motoristas: {
+    titulo: 'Motoristas', um: 'motorista', novo: 'Cadastrar motorista', validar: LOG.validarMotorista, nome: (m) => m.nome, rotulo: (m) => m.nome,
+    cabecalho: '<th scope="col">Nome</th><th scope="col">CNH</th><th scope="col">Validade da CNH</th><th scope="col">Telefone</th>',
+    linha: (m) => `<th scope="row">${esc(m.nome)}</th><td>${esc(m.cnh_numero)} · categoria ${esc(m.cnh_categoria)}</td><td>${L.formatDate(m.cnh_validade)}</td><td>${esc(m.telefone || '—')}</td>`,
+    campos: (m = {}) => `${field({ name: 'nome', label: 'Nome', value: m.nome || '', attrs: 'maxlength="200" autocomplete="off"' })}
+      ${field({ name: 'telefone', label: 'Telefone', required: false, value: m.telefone || '', attrs: 'maxlength="30" inputmode="tel" autocomplete="off"' })}
+      ${field({ name: 'cnhNumero', label: 'Número da CNH', hint: '11 dígitos, só números. Única na sua transportadora.', value: m.cnh_numero || '', attrs: 'maxlength="11" inputmode="numeric" autocomplete="off"' })}
+      ${field({ name: 'cnhCategoria', label: 'Categoria da CNH', options: CNH_OPCOES, value: m.cnh_categoria || '' })}
+      ${field({ name: 'cnhValidade', label: 'Validade da CNH', type: 'date', hint: 'CNH vencida impede a escala do motorista.', value: m.cnh_validade || '' })}`,
+  },
+  veiculos: {
+    titulo: 'Veículos', um: 'veículo', novo: 'Cadastrar veículo', validar: LOG.validarVeiculo, nome: (v) => `o veículo ${v.placa}`, rotulo: (v) => v.placa,
+    cabecalho: '<th scope="col">Placa</th><th scope="col">Tipo</th><th scope="col" class="num">Capacidade</th><th scope="col">Tipos de carga</th><th scope="col">CNH exigida</th>',
+    linha: (v) => `<th scope="row">${esc(v.placa)}</th><td>${esc(v.tipo)}</td><td class="num">${L.formatInt(v.capacidade_kg)} kg</td>
+      <td>${v.tipos_carga.map((c) => esc(LOG.TIPO_CARGA[c] || c)).join(', ')}</td><td>${esc(v.categoria_cnh_exigida)}</td>`,
+    campos: (v = {}) => `${field({ name: 'placa', label: 'Placa', hint: 'Padrão Mercosul (ABC1D23) ou antigo (ABC1234). Única no módulo.', value: v.placa || '', attrs: 'maxlength="8" autocomplete="off" style="text-transform:uppercase"' })}
+      ${field({ name: 'tipo', label: 'Tipo do veículo', hint: 'Ex.: CARRETA_GRANELEIRA.', value: v.tipo || '', attrs: 'maxlength="30" autocomplete="off"' })}
+      ${field({ name: 'capacidadeKg', label: 'Capacidade (kg)', hint: 'Maior que zero e até 80.000 kg.', value: v.capacidade_kg != null ? String(v.capacidade_kg) : '', attrs: 'inputmode="decimal" autocomplete="off"' })}
+      <fieldset class="field" data-field="tiposCarga"><legend>Tipos de carga <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></legend>
+        ${Object.entries(LOG.TIPO_CARGA).map(([c, t]) => `<label class="check"><input type="checkbox" name="carga_${c}" ${(v.tipos_carga || []).includes(c) ? 'checked' : ''}> ${t}</label>`).join('')}
+        <p class="field-error" data-error-for="tiposCarga" hidden></p></fieldset>
+      ${field({ name: 'categoriaCnhExigida', label: 'Categoria de CNH exigida', options: CNH_OPCOES, value: v.categoria_cnh_exigida || 'E' })}`,
+  },
+};
+
+export function frotaTransportadora(main) {
+  main.innerHTML = `${head('Minha frota', 'Motoristas e veículos da sua transportadora no módulo de Transportadoras (grupo 5). O módulo escala a viagem com eles quando o comprador escolhe o seu frete.',
+    '<a class="btn btn-secondary" href="/fretes/solicitacoes" data-link>Solicitações de frete</a>')}<div id="frota" aria-busy="true">${carregando('a sua frota')}</div>`;
+  const box = $('#frota', main), token = state.renderToken;
+  if (!state.logistica) { box.removeAttribute('aria-busy'); semModulo(box); return; }
+  let tid = null;
+  const erroHtml = (e, retry = true) => `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrota(e))}</p>${retry && e.status !== 401 ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>' : ''}</div>`;
+
+  function iniciar() {
+    box.setAttribute('aria-busy', 'true'); box.innerHTML = carregando('a sua frota');
+    LOG.minhaTransportadora().then((t) => {
+      if (!isCurrent(token)) return;
+      tid = t.id;
+      box.removeAttribute('aria-busy');
+      box.innerHTML = `<p class="muted">${esc(t.nome)}${t.ativa ? '' : ' · transportadora inativa'}. Item desativado continua na lista e no histórico, mas não é mais escalado.</p>
+        ${Object.entries(FROTA).map(([tipo, c]) => `<section class="card" aria-labelledby="fr-${tipo}-t"><div class="card-head"><h2 id="fr-${tipo}-t">${c.titulo}</h2>
+          <button type="button" class="btn btn-primary btn-sm" data-novo="${tipo}">${c.novo}</button></div><div data-erro="${tipo}"></div><div data-lista="${tipo}"></div></section>`).join('')}`;
+      box.querySelectorAll('[data-novo]').forEach((b) => b.addEventListener('click', () => abrir(b.dataset.novo, null, b)));
+      Object.keys(FROTA).forEach(listar);
+    }).catch((e) => {
+      if (!isCurrent(token)) return;
+      box.removeAttribute('aria-busy'); box.innerHTML = erroHtml(e);
+      $('[data-retry]', box)?.addEventListener('click', iniciar);
+    });
+  }
+
+  function listar(tipo) {
+    const c = FROTA[tipo], el = $(`[data-lista="${tipo}"]`, box);
+    el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando(`os ${c.titulo.toLowerCase()}`);
+    LOG.listarFrota(tid, tipo).then((r) => {
+      if (!isCurrent(token)) return;
+      const itens = Array.isArray(r) ? r : r.items || [];
+      el.removeAttribute('aria-busy');
+      if (!itens.length) { el.innerHTML = `<p class="state state-empty">Nenhum ${c.um} cadastrado.</p>`; return; }
+      el.innerHTML = tableWrap(c.titulo, `<table><caption class="sr-only">${itens.length} ${c.titulo.toLowerCase()}</caption>
+        <thead><tr>${c.cabecalho}<th scope="col">Situação</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
+        <tbody>${itens.map((x, i) => `<tr>${c.linha(x)}<td>${situacaoFrota(x)}</td><td><div class="row-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-editar="${i}">Alterar<span class="sr-only"> ${esc(c.nome(x))}</span></button>
+          ${x.ativo ? `<button type="button" class="btn btn-ghost btn-sm" data-desativar="${i}">Desativar<span class="sr-only"> ${esc(c.nome(x))}</span></button>` : ''}</div></td></tr>`).join('')}</tbody></table>`);
+      el.querySelectorAll('[data-editar]').forEach((b) => b.addEventListener('click', () => abrir(tipo, itens[b.dataset.editar], b)));
+      el.querySelectorAll('[data-desativar]').forEach((b) => b.addEventListener('click', () => desativar(tipo, itens[b.dataset.desativar])));
+    }).catch((e) => {
+      if (!isCurrent(token)) return;
+      el.removeAttribute('aria-busy'); el.innerHTML = erroHtml(e);
+      $('[data-retry]', el)?.addEventListener('click', () => listar(tipo));
+    });
+  }
+
+  async function desativar(tipo, x) {
+    const c = FROTA[tipo], erro = $(`[data-erro="${tipo}"]`, box);
+    const ok = await confirmDiscard({ title: `Desativar ${c.um}?`, message: `${c.nome(x)} deixa de ser escalado em novas viagens. O histórico é mantido, mas esta tela não reativa o cadastro.`, discardLabel: 'Desativar', keepLabel: 'Manter ativo' });
+    if (!ok || !isCurrent(token)) return;
+    erro.innerHTML = '';
+    try {
+      await LOG.desativarFrota(tid, tipo, x.id);
+      toast(`${c.um[0].toUpperCase()}${c.um.slice(1)} desativado: ${c.rotulo(x)}.`, 'success', false);
+      listar(tipo);
+    } catch (e) { if (isCurrent(token)) { erro.innerHTML = erroHtml(e, false); $(`#fr-${tipo}-t`, box).scrollIntoView({ block: 'nearest' }); } }
+  }
+
+  function abrir(tipo, x, gatilho) {
+    const c = FROTA[tipo];
+    let sujo = false;
+    openDialog({
+      title: x ? `Alterar ${c.um}` : c.novo, returnFocus: gatilho, isDirty: () => sujo,
+      build(body, api) {
+        body.innerHTML = `<form novalidate id="frota-form"><div class="form-summary" role="alert" hidden></div>${c.campos(x || {})}
+          <div class="send-error state state-error" role="alert" hidden></div>
+          <div class="row-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button><button type="submit" class="btn btn-primary" data-submit>${x ? 'Salvar alterações' : 'Cadastrar'}</button></div></form>`;
+        const form = $('#frota-form', body);
+        form.addEventListener('input', () => { sujo = true; });
+        $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const r = c.validar(formValues(form)), btn = $('[data-submit]', form), sendErr = $('.send-error', form);
+          showErrors(form, r.errors, $('.form-summary', form));
+          if (!r.valid || btn.disabled) return;
+          sendErr.hidden = true; btn.disabled = true;
+          try {
+            await LOG.salvarFrota(tid, tipo, x?.id, r.corpo);
+            sujo = false; api.close();
+            toast(x ? `Cadastro alterado: ${c.rotulo(r.corpo)}.` : `${c.um[0].toUpperCase()}${c.um.slice(1)} cadastrado: ${c.rotulo(r.corpo)}.`, 'success', false);
+            listar(tipo);
+          } catch (e) {
+            sendErr.hidden = false; sendErr.innerHTML = `<p><strong>Não foi possível salvar:</strong> ${esc(LOG.mensagemFrota(e))}</p>`;
+            btn.disabled = false;
+          }
+        });
+      },
+    });
+  }
+  iniciar();
+}
 
 // Ranking (/fretes/ranking) - ESP-TRP-001 API-06 (issue #20, item 6). Ordem e posição vêm do módulo (RN-17).
 export function rankingFrete(main) {
@@ -2853,5 +2976,5 @@ export function mercadoNegociacao(main, ctx) {
   });
 }
 
-export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, rankingFrete, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
+export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, rankingFrete, frotaTransportadora, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
 export { outOfScope };

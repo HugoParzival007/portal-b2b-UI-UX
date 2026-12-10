@@ -24,7 +24,13 @@ const GRUPO5 = {
   },
   '/api/transportadoras': {
     nome: 'Módulo de Transportadoras', query: ['page', 'size', 'todas', 'tipoCarga'],
-    rotas: { GET: /^\/(solicitacoes|ranking)$/, POST: new RegExp(`^/solicitacoes/${U}/cotacoes$`) },
+    // Frota (API-10 a API-17): o id da transportadora vem da API-05 (/minha); motorista e veículo são UUID.
+    rotas: {
+      GET: /^\/(solicitacoes|ranking|minha|[A-Za-z0-9-]{1,64}\/(motoristas|veiculos))$/,
+      POST: new RegExp(`^/(solicitacoes/${U}/cotacoes|[A-Za-z0-9-]{1,64}/(motoristas|veiculos))$`),
+      PUT: new RegExp(`^/[A-Za-z0-9-]{1,64}/(motoristas|veiculos)/${U}$`),
+      DELETE: new RegExp(`^/[A-Za-z0-9-]{1,64}/(motoristas|veiculos)/${U}$`),
+    },
   },
 };
 // Idempotency-Key da escolha do frete (API-06, até 100 caracteres): o navegador gera, o proxy só repassa.
@@ -108,7 +114,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     const session = sessionOf(req);
     if (!session) return problem(res, 401, 'ERR-AUTH-002', 'Sem sessão');
     let body;
-    if ((req.method === 'POST' || req.method === 'PATCH') && (body = await readJson(req)) === undefined) return problem(res, 400, 'ERR-BAD-REQUEST', 'Envie um corpo JSON');
+    if (['POST', 'PATCH', 'PUT'].includes(req.method) && (body = await readJson(req)) === undefined) return problem(res, 400, 'ERR-BAD-REQUEST', 'Envie um corpo JSON');
     const before = { access: session.access, refresh: session.refresh };
     const q = new URLSearchParams([...new URL(req.url, 'http://local').searchParams].filter(([k]) => query.includes(k)));
     const idem = IDEMPOTENCY_KEY.test(req.headers['idempotency-key'] || '') ? req.headers['idempotency-key'] : undefined;
