@@ -1172,7 +1172,7 @@ export function frotaTransportadora(main) {
     el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando(`os ${c.titulo.toLowerCase()}`);
     LOG.listarFrota(tid, tipo).then((r) => {
       if (!atual()) return;
-      const itens = Array.isArray(r) ? r : r.items || [];
+      const itens = r.items;
       el.removeAttribute('aria-busy');
       if (!itens.length) { el.innerHTML = `<p class="state state-empty">Nenhum ${c.um} cadastrado.</p>`; return; }
       el.innerHTML = tableWrap(c.titulo, `<table><caption class="sr-only">${itens.length} ${c.titulo.toLowerCase()}</caption>
