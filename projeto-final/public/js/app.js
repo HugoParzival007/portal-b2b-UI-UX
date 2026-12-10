@@ -3,6 +3,7 @@ import { state, PROFILES, matchRoute, routePerfis, MOCK_LABELS, buildData, esc, 
 import { PAGES } from './pages.js';
 import { PRODUTOS } from './mercado.js';
 import * as auth from './auth.js';
+import * as LOG from './logistica.js';
 
 const MENU = [
   { key: 'dashboard', label: 'Visão geral', href: () => '/dashboard', icon: '⌂' },
@@ -64,6 +65,54 @@ function setupIdentityShell() {
   const out = $('#btn-logout');
   out.hidden = false;
   out.addEventListener('click', async () => { if (!(await guardOk())) return; await auth.logout().catch(() => {}); location.assign('/'); });
+}
+
+// ---------- Sino (issue #20) ----------
+// Notificações reais do módulo de Logística (ESP-LOG-001 API-17 a API-19) para comprador e fornecedor com o módulo ligado;
+// nos demais casos o sino segue com o aviso de demonstração.
+const sinoReal = () => state.logistica && LOG.temSinoReal(state.perfil);
+function mostrarContador(naoLidas) {
+  const b = $('#btn-bell');
+  b.setAttribute('aria-label', LOG.rotuloSino(naoLidas));
+  let c = b.querySelector('.bell-count');
+  if (!c) { c = document.createElement('span'); c.className = 'bell-count'; c.setAttribute('aria-hidden', 'true'); b.append(c); }
+  c.textContent = LOG.contadorSino(naoLidas);
+  c.hidden = !naoLidas;
+}
+const atualizarSino = () => LOG.listarNotificacoes().then((r) => { mostrarContador(r.naoLidas); return r; });
+
+function abrirNotificacoes() {
+  openDialog({
+    title: 'Notificações', className: 'dialog-notif',
+    build(body, api) {
+      const titulo = api.el.querySelector('h2');
+      const carregar = (foco = false) => {
+        body.innerHTML = '<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando as notificações…</div>';
+        atualizarSino().then((r) => { if (api.el.isConnected) render(r, foco); }).catch((e) => {
+          if (!api.el.isConnected) return;
+          body.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrete(e))}</p>${e.status === 401 ? '' : '<button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>'}</div>`;
+          body.querySelector('[data-retry]')?.addEventListener('click', () => carregar());
+        });
+      };
+      const render = (r, foco) => {
+        body.innerHTML = `<div class="notif-head"><p class="muted small">${r.naoLidas ? `${r.naoLidas} não ${r.naoLidas === 1 ? 'lida' : 'lidas'}` : 'Nenhuma notificação não lida.'}</p>
+            ${r.naoLidas ? '<button type="button" class="btn btn-secondary btn-sm" data-todas>Marcar todas como lidas</button>' : ''}</div>
+          ${r.items.length ? `<ul class="notif-list">${r.items.map((n) => `<li class="notif${n.lida ? '' : ' is-unread'}">
+            <p><strong>${esc(n.titulo)}</strong>${n.lida ? '' : ' <span class="tag tag-info">Nova</span>'} <span class="muted small">${L.formatDateTime(n.criada_em)}</span></p>
+            <p>${esc(n.mensagem)}</p>
+            <div class="row-actions">${state.perfil === 'comprador' && n.solicitacao_id ? `<a class="btn-link" href="/fretes/cotacoes/${esc(n.solicitacao_id)}" data-link>Ver o frete<span class="sr-only"> de ${esc(n.titulo)}</span></a>` : ''}
+              ${n.lida ? '' : `<button type="button" class="btn btn-ghost btn-sm" data-lida="${esc(n.id)}">Marcar como lida<span class="sr-only">: ${esc(n.titulo)}</span></button>`}</div></li>`).join('')}</ul>`
+            : '<p class="state state-empty">Nenhuma notificação.</p>'}
+          <div class="state state-error" role="alert" data-err hidden></div>`;
+        if (foco) titulo.focus(); // o botão clicado sumiu com a nova lista: o foco volta ao título do diálogo
+        const falhou = (e) => { const el = body.querySelector('[data-err]'); if (el) { el.textContent = `Não foi possível marcar: ${LOG.mensagemFrete(e)}`; el.hidden = false; } };
+        body.querySelector('[data-todas]')?.addEventListener('click', () => LOG.marcarTodasLidas().then(() => carregar(true), falhou));
+        body.querySelectorAll('[data-lida]').forEach((b) => b.addEventListener('click', () => LOG.marcarNotificacao(b.dataset.lida).then(() => carregar(true), falhou)));
+        body.querySelectorAll('a[data-link]').forEach((a) => a.addEventListener('click', () => api.close()));
+      };
+      carregar();
+    },
+  });
 }
 
 // ---------- Rotas ----------
@@ -241,6 +290,10 @@ async function boot() {
     }
     state.perfil = perfil;
     setupIdentityShell();
+    if (sinoReal()) { // contador do sino: na entrada e a cada minuto com a aba visível
+      atualizarSino().catch(() => {});
+      setInterval(() => { if (!document.hidden) atualizarSino().catch(() => {}); }, 60_000);
+    }
   }
 
   document.addEventListener('click', (e) => {
@@ -274,7 +327,8 @@ async function boot() {
     e.preventDefault();
     notice('Busca global demonstrativa', '<p>A busca global é apenas ilustrativa: não há busca remota nesta demonstração e nenhuma tela foi alterada. Use os campos de busca locais das listas de Fornecimentos e Fretes.</p>');
   });
-  $('#btn-bell').addEventListener('click', () => notice('Notificações (demonstração)', '<p>Não há central de notificações real nesta demonstração.</p>'));
+  $('#btn-bell').addEventListener('click', () => (sinoReal() ? abrirNotificacoes()
+    : notice('Notificações (demonstração)', '<p>Não há central de notificações real nesta demonstração.</p>')));
   $('#btn-account').addEventListener('click', () => (identity
     ? notice('Conta', `<p>Sessão de <strong>${esc(identity.user?.name || 'usuário autenticado')}</strong> no Identity-Service. Use “Sair” para encerrar.</p>`)
     : notice('Conta (demonstração)', '<p>Usuário fictício “João Silva”. Não há login, senha nem conta real: o perfil é escolhido no seletor “Perfil demo”.</p>')));

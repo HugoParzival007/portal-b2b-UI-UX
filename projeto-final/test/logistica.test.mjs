@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica, validarCotacao, diaSeguinte, mensagemCotacao, mensagemTransportadora, textoDesempenho, mensagemEscolha, mensagemFrete } from '../public/js/logistica.js';
+import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica, validarCotacao, diaSeguinte, mensagemCotacao, mensagemTransportadora, textoDesempenho, mensagemEscolha, mensagemFrete, temSinoReal, rotuloSino, contadorSino } from '../public/js/logistica.js';
 
 const T = (iso) => Date.parse(iso);
 const emTransito = { status: 'EM_TRANSITO', progresso: 0.5, posicaoEm: '2026-12-07T10:00:00Z', previsaoChegada: '2026-12-07T20:00:00Z' };
@@ -92,4 +92,12 @@ test('mensagens da escolha do frete por código do módulo de Logística', () =>
   assert.match(mensagemEscolha(new ErroLogistica(404, { codigo: 'SOLICITACAO_NAO_ENCONTRADA' })), /não encontrada/);
   assert.match(mensagemFrete(new ErroLogistica(403, { codigo: 'PERFIL_NAO_PERMITIDO' })), /perfil/);
   assert.match(mensagemFrete(new ErroLogistica(0, null)), /não respondeu/);
+});
+
+// Sino (ESP-LOG-001 API-17 a API-19), issue #20.
+test('sino: real só para comprador e fornecedor; rótulo acessível e contador', () => {
+  assert.equal(temSinoReal('comprador'), true); assert.equal(temSinoReal('fornecedor'), true);
+  assert.equal(temSinoReal('transportadora'), false); assert.equal(temSinoReal('admin'), false);
+  assert.equal(rotuloSino(0), 'Notificações'); assert.equal(rotuloSino(1), 'Notificações, 1 não lida'); assert.equal(rotuloSino(3), 'Notificações, 3 não lidas');
+  assert.equal(contadorSino(0), ''); assert.equal(contadorSino(7), '7'); assert.equal(contadorSino(120), '99+');
 });

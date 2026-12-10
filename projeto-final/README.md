@@ -44,6 +44,7 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Rastreamento | `/fretes/entregas/FR-1084` | Comprador |
 | Entregas reais, lista e rastreamento (grupo 5) | `/fretes/entregas` e `/fretes/entregas/{entregaId}` | Comprador |
 | Cotações de frete reais: lista, comparação e escolha (grupo 5) | `/fretes/cotacoes` e `/fretes/cotacoes/{solicitacaoId}` | Comprador |
+| Sino de notificações reais (grupo 5) | ícone 🔔 no topo | Comprador e fornecedor |
 
 ### Rastreamento real (módulo de Logística do grupo 5)
 

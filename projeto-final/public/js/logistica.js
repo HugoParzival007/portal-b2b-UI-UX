@@ -187,3 +187,14 @@ export function mensagemFrete(e) {
   return 'O módulo de Logística não respondeu. Os dados reais estão indisponíveis agora.';
 }
 export const mensagemEscolha = (e) => ERROS_ESCOLHA[e.codigo] || mensagemFrete(e);
+
+// ---------- Sino de notificações (ESP-LOG-001 API-17 a API-19, issue #20) ----------
+// Só comprador e fornecedor têm notificações no módulo; a transportadora e o admin ficam com o sino de demonstração.
+export const temSinoReal = (perfil) => perfil === 'comprador' || perfil === 'fornecedor';
+// shortcut: lê só as 20 mais recentes; paginar se a central precisar mostrar o histórico inteiro.
+export const listarNotificacoes = () => get('/notificacoes?page=1&size=20');
+export const marcarNotificacao = (id, lida = true) => pedir(`/api/logistica/notificacoes/${encodeURIComponent(id)}`, { method: 'PATCH', body: { lida } });
+// O módulo ignora o corpo; o repasse só aceita POST com JSON, então vai {}.
+export const marcarTodasLidas = () => pedir('/api/logistica/notificacoes/marcar-todas-lidas', { method: 'POST', body: {} });
+export const rotuloSino = (naoLidas) => (naoLidas > 0 ? `Notificações, ${naoLidas} não ${naoLidas === 1 ? 'lida' : 'lidas'}` : 'Notificações');
+export const contadorSino = (naoLidas) => (naoLidas > 99 ? '99+' : naoLidas > 0 ? String(naoLidas) : '');
