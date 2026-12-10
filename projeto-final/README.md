@@ -40,7 +40,7 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Mercado: vitrine do produto (issue #5) | `/mercado/produtos/{produtoId}/ofertas` (opcional `?demandaId=`) | Comprador ou Fornecedor |
 | Mercado do fornecedor (issue #5) | `/mercado/fornecedor` | Fornecedor |
 | Negociações do Mercado, lista e detalhe (issue #5) | `/mercado/negociacoes` e `/mercado/negociacoes/{negociacaoId}` | Comprador ou Fornecedor |
-| Solicitações de frete | `/fretes/solicitacoes` | Transportadora |
+| Solicitações de frete (reais com `LOGISTICA_BASE_URL`: cargas e cotação do módulo de Transportadoras) | `/fretes/solicitacoes` | Transportadora |
 | Rastreamento | `/fretes/entregas/FR-1084` | Comprador |
 | Entregas reais, lista e rastreamento (grupo 5) | `/fretes/entregas` e `/fretes/entregas/{entregaId}` | Comprador |
 

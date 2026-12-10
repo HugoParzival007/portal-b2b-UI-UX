@@ -186,13 +186,14 @@ export function sendErrorHtml(what) {
 }
 
 // ---------- Avisos ----------
-export function toast(message, kind = 'success') {
+// demo = false em ações reais (ex.: cotação enviada ao grupo 5): sem o "(demo)" no rótulo.
+export function toast(message, kind = 'success', demo = true) {
   const region = document.getElementById(kind === 'error' ? 'alerts' : 'toasts');
   const div = document.createElement('div');
   div.className = `toast toast-${kind}`;
   const icon = kind === 'error' ? '✕' : kind === 'info' ? 'ℹ' : '✓';
   const prefix = kind === 'error' ? 'Erro' : kind === 'info' ? 'Aviso' : 'Sucesso';
-  div.innerHTML = `<span class="toast-icon" aria-hidden="true">${icon}</span><p><strong>${prefix} (demo):</strong> ${esc(message)}</p><button type="button" class="btn-icon" aria-label="Fechar aviso">✕</button>`;
+  div.innerHTML = `<span class="toast-icon" aria-hidden="true">${icon}</span><p><strong>${prefix}${demo ? ' (demo)' : ''}:</strong> ${esc(message)}</p><button type="button" class="btn-icon" aria-label="Fechar aviso">✕</button>`;
   div.querySelector('button').addEventListener('click', () => div.remove());
   region.append(div);
   while (region.children.length > 3) region.firstElementChild.remove();

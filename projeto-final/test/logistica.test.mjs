@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica } from '../public/js/logistica.js';
+import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica, validarCotacao, diaSeguinte, mensagemCotacao, mensagemTransportadora } from '../public/js/logistica.js';
 
 const T = (iso) => Date.parse(iso);
 const emTransito = { status: 'EM_TRANSITO', progresso: 0.5, posicaoEm: '2026-12-07T10:00:00Z', previsaoChegada: '2026-12-07T20:00:00Z' };
@@ -38,4 +38,42 @@ test('mensagens de erro por status e código do grupo 5', () => {
   assert.match(mensagemErro(new ErroLogistica(404, { codigo: 'ENTREGA_NAO_ENCONTRADA' })), /não encontrada/);
   assert.match(mensagemErro(new ErroLogistica(0, null)), /não respondeu/);
   assert.match(mensagemErro(new ErroLogistica(502, { code: 'ERR-UPSTREAM' })), /não respondeu/);
+});
+
+// Cotação digitada da transportadora (ESP-TRP-001 API-08, RN-08), issue #20.
+const CARGA = { data_coleta_prevista: '2026-11-11', data_entrega_desejada: '2026-11-20' };
+const ok = { valor: '5.800,00', entrega: '2026-11-17', validade: '2026-11-10', observacoes: '  Coleta pela manhã  ' };
+
+test('cotação válida vira o corpo da API-08: reais com 2 casas, datas como vieram, observações aparadas', () => {
+  const r = validarCotacao(ok, CARGA, '2026-11-10');
+  assert.equal(r.valid, true); assert.equal(r.aposDesejada, false);
+  assert.deepEqual(r.corpo, { valor: 5800, dataEntregaPrevista: '2026-11-17', validaAte: '2026-11-10', observacoes: 'Coleta pela manhã' });
+  assert.deepEqual(validarCotacao({ ...ok, valor: '0,01', observacoes: '   ' }, CARGA, '2026-11-10').corpo, { valor: 0.01, dataEntregaPrevista: '2026-11-17', validaAte: '2026-11-10' });
+  assert.equal(validarCotacao({ ...ok, entrega: '2026-11-21' }, CARGA, '2026-11-10').aposDesejada, true, 'depois da data desejada: aceita, com confirmação');
+  assert.equal(validarCotacao({ ...ok, entrega: '2026-11-21' }, { ...CARGA, data_entrega_desejada: null }, '2026-11-10').aposDesejada, false);
+});
+
+test('cotação inválida: valor fora da faixa, entrega até a coleta, validade antes da hora do módulo, observações acima de 255', () => {
+  const erros = (f) => Object.keys(validarCotacao({ ...ok, ...f }, CARGA, '2026-11-10').errors);
+  assert.deepEqual(erros({ valor: '' }), ['valor']);
+  assert.deepEqual(erros({ valor: '0' }), ['valor']);
+  assert.deepEqual(erros({ valor: '1,234' }), ['valor']);
+  assert.deepEqual(erros({ valor: '10.000.000,01' }), ['valor']);
+  assert.deepEqual(erros({ valor: '10.000.000,00' }), []);
+  assert.deepEqual(erros({ entrega: '2026-11-11' }), ['entrega'], 'no dia da coleta: 0 dias úteis');
+  assert.deepEqual(erros({ entrega: '2026-11-12' }), []);
+  assert.deepEqual(erros({ validade: '2026-11-09' }), ['validade']);
+  assert.deepEqual(erros({ observacoes: 'x'.repeat(256) }), ['observacoes']);
+  assert.deepEqual(erros({ observacoes: 'x'.repeat(255) }), []);
+  assert.equal(validarCotacao({ ...ok, valor: '' }, CARGA, '2026-11-10').corpo, null);
+  assert.equal(diaSeguinte('2026-12-31'), '2027-01-01');
+});
+
+test('mensagens da cotação e da lista por código do módulo de Transportadoras', () => {
+  assert.match(mensagemCotacao(new ErroLogistica(409, { codigo: 'COTACAO_JA_ENVIADA' })), /já cotou/);
+  assert.match(mensagemCotacao(new ErroLogistica(422, { codigo: 'SEM_FROTA_LIVRE' })), /veículo livre/);
+  assert.equal(mensagemCotacao(new ErroLogistica(422, { codigo: 'DADOS_INVALIDOS', detail: 'valor: deve ser > 0' })), 'valor: deve ser > 0');
+  assert.match(mensagemCotacao(new ErroLogistica(403, { codigo: 'SEM_TRANSPORTADORA' })), /não tem transportadora/);
+  assert.match(mensagemTransportadora(new ErroLogistica(401, {})), /sessão expirou/);
+  assert.match(mensagemTransportadora(new ErroLogistica(0, null)), /não respondeu/);
 });

@@ -835,8 +835,10 @@ export function pedido(main) {
 
 // =====================================================================
 // Solicitações de frete (/fretes/solicitacoes) - Transportadora, cenário FRT-A
+// Com o módulo do grupo 5 ligado (state.logistica), a tela lê e cota de verdade: fretesReal.
 // =====================================================================
 export function fretes(main, ctx) {
+  if (state.logistica) return fretesReal(main, ctx);
   const today = refDay('FRT-A');
   const applied = { origem: '', destino: '', carga: '', data: '' };
   let selected = null;
@@ -983,6 +985,125 @@ const carregando = (label) => `<div class="state state-loading" role="status"><s
 const erroLogistica = (msg, retry = true) => `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(msg)}</p>
   <div class="row-actions">${retry ? '<button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>' : ''}
   <a class="btn btn-ghost" href="/fretes/entregas/FR-1084" data-link>Ver a entrega simulada #FR-1084</a></div></div>`;
+
+// Solicitações de frete reais (transportadora): ESP-TRP-001 API-07 (lista) e API-08 (cotação digitada), issue #20.
+// A lista traz horaDoModulo: as datas da cotação seguem o relógio do módulo, não o do computador.
+function fretesReal(main, ctx) {
+  main.innerHTML = `${head('Solicitações de frete', 'Cargas compatíveis com a sua transportadora, lidas do módulo de Transportadoras (grupo 5). A cotação enviada aqui é real e vai para o comprador.')}
+    <div class="grid-main-aside">
+      <section class="card" aria-labelledby="cargas-t">
+        <div class="card-head"><h2 id="cargas-t">Cargas</h2><button type="button" class="btn btn-secondary btn-sm" id="frt-reload">Atualizar</button></div>
+        <p class="muted small" id="frt-hora" aria-live="polite"></p>
+        <div id="frt-table"></div>
+      </section>
+      <aside class="card quote-panel" aria-labelledby="quote-t"><h2 id="quote-t">Enviar cotação</h2><div id="quote-panel"></div></aside>
+    </div>`;
+  const tableEl = $('#frt-table', main), panel = $('#quote-panel', main), token = state.renderToken;
+  let cargas = [], hoje = '', selected = null, qform = null;
+  const dirty = () => !!qform && Object.values(formValues(qform)).some((v) => String(v).trim() !== '');
+  ctx.setGuard({ isDirty: dirty, message: 'A cotação em edição não foi enviada.' });
+  const descartar = (titulo) => !dirty() || confirmDiscard({ title: titulo, message: 'A cotação em edição não foi enviada. Descartar os dados digitados?', discardLabel: 'Descartar', keepLabel: 'Continuar editando' });
+
+  function carregar() {
+    tableEl.setAttribute('aria-busy', 'true'); tableEl.innerHTML = carregando('as cargas');
+    LOG.listarCargas().then((r) => {
+      if (!isCurrent(token)) return;
+      tableEl.removeAttribute('aria-busy');
+      cargas = r.items; hoje = L.spDay(Date.parse(r.horaDoModulo));
+      $('#frt-hora', main).textContent = `Hora do módulo: ${L.formatDateTime(r.horaDoModulo)}. ${r.total > cargas.length ? `Mostrando ${cargas.length} de ${r.total} cargas.` : `${r.total} ${r.total === 1 ? 'carga' : 'cargas'}.`}`;
+      if (!cargas.some((c) => c.id === selected)) selected = null;
+      renderTable(); renderPanel();
+    }).catch((e) => {
+      if (!isCurrent(token)) return;
+      tableEl.removeAttribute('aria-busy');
+      tableEl.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemTransportadora(e))}</p>
+        ${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', tableEl)?.addEventListener('click', carregar);
+    });
+  }
+
+  function renderTable() {
+    if (!cargas.length) { tableEl.innerHTML = '<p class="state state-empty">Nenhuma carga aberta compatível com a sua transportadora agora. Use Atualizar para ver novas cargas.</p>'; return; }
+    tableEl.innerHTML = tableWrap('Tabela de cargas', `<table><caption class="sr-only">Cargas compatíveis com a sua transportadora</caption>
+      <thead><tr><th scope="col">Produto</th><th scope="col">Rota</th><th scope="col" class="num">Peso</th><th scope="col">Coleta prevista</th><th scope="col">Cotar até</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead>
+      <tbody>${cargas.map((c) => {
+        const [txt, tom] = LOG.SITUACAO_CARGA[c.situacao] || [c.situacao, 'neutral'];
+        const sel = selected === c.id;
+        return `<tr class="${sel ? 'is-selected' : ''}"><th scope="row">${esc(c.produto_nome)}<br><span class="muted small">${esc(LOG.TIPO_CARGA[c.tipo_carga] || c.tipo_carga)} · pedido ${esc(curto(c.pedido_id))}</span></th>
+          <td>${esc(lugar(c.origem_cidade, c.origem_uf))} <span aria-hidden="true">→</span><span class="sr-only"> para </span> ${esc(lugar(c.destino_cidade, c.destino_uf))}</td>
+          <td class="num">${L.formatQty(Math.round(c.peso_kg))} t</td><td>${L.formatDate(c.data_coleta_prevista)}</td><td>${L.formatDateTime(c.prazo_decisao_em)}</td><td>${statusTag(txt, tom)}</td>
+          <td><button type="button" class="btn ${sel ? 'btn-primary' : 'btn-secondary'} btn-sm" data-sel="${esc(c.id)}" aria-pressed="${sel}">${sel ? 'Selecionada' : 'Selecionar'}<span class="sr-only"> carga de ${esc(c.produto_nome)}, pedido ${esc(curto(c.pedido_id))}</span></button></td></tr>`;
+      }).join('')}</tbody></table>`);
+  }
+
+  function renderPanel(focus = false) {
+    qform = null;
+    const c = cargas.find((x) => x.id === selected);
+    if (!c) { panel.innerHTML = '<p class="state state-empty">Nenhuma carga selecionada. Selecione uma carga na lista para ver os dados e cotar.</p>'; return; }
+    const [, , motivo] = LOG.SITUACAO_CARGA[c.situacao] || [];
+    panel.innerHTML = `<h3 id="quote-cargo" tabindex="-1">${esc(c.produto_nome)} · pedido ${esc(curto(c.pedido_id))}</h3>
+      <dl class="summary compact"><div><dt>Origem</dt><dd>${esc(lugar(c.origem_cidade, c.origem_uf))}</dd></div><div><dt>Destino</dt><dd>${esc(lugar(c.destino_cidade, c.destino_uf))}</dd></div>
+        <div><dt>Tipo de carga</dt><dd>${esc(LOG.TIPO_CARGA[c.tipo_carga] || c.tipo_carga)}</dd></div><div><dt>Peso</dt><dd>${L.formatQty(Math.round(c.peso_kg))} t</dd></div>
+        <div><dt>Distância</dt><dd>${L.formatInt(Math.round(c.distancia_km))} km</dd></div><div><dt>Coleta prevista</dt><dd>${L.formatDate(c.data_coleta_prevista)}</dd></div>
+        <div><dt>Entrega desejada</dt><dd>${c.data_entrega_desejada ? L.formatDate(c.data_entrega_desejada) : '<span class="ni">Não informada</span>'}</dd></div>
+        <div><dt>Cotar até</dt><dd>${L.formatDateTime(c.prazo_decisao_em)}</dd></div></dl>
+      ${c.minha_cotacao_id ? `<div class="sent"><h3>Sua cotação</h3><dl class="summary compact"><div><dt>Valor</dt><dd>${reais(c.minha_cotacao_preco)}</dd></div>
+        <div><dt>Prazo</dt><dd>${esc(c.minha_cotacao_prazo)} dias úteis</dd></div><div><dt>Entrega prevista</dt><dd>${c.minha_cotacao_entrega ? L.formatDate(c.minha_cotacao_entrega) : '—'}</dd></div>
+        <div><dt>Origem</dt><dd>${c.minha_cotacao_origem === 'DIGITADA' ? 'Digitada' : 'Automática'}</dd></div></dl></div>` : ''}
+      ${c.pode_cotar ? `<form novalidate id="quote-form"><div class="form-summary" role="alert" hidden></div>
+        ${field({ name: 'valor', label: 'Valor do frete (R$)', hint: 'De R$ 0,01 a R$ 10.000.000,00; até 2 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off"' })}
+        ${field({ name: 'entrega', label: 'Data prevista de entrega', type: 'date', hint: `Pelo menos 1 dia útil depois da coleta (${L.formatDate(c.data_coleta_prevista)}).${c.data_entrega_desejada ? ` O comprador deseja receber até ${L.formatDate(c.data_entrega_desejada)}.` : ''}`, attrs: `min="${LOG.diaSeguinte(c.data_coleta_prevista)}"` })}
+        ${field({ name: 'validade', label: 'Validade da proposta (último dia)', type: 'date', hint: `A partir de ${L.formatDate(hoje)} (hora do módulo).`, attrs: `min="${hoje}"` })}
+        ${field({ name: 'observacoes', label: 'Observações', type: 'textarea', required: false, hint: `Até ${LOG.OBS_MAX} caracteres.` })}
+        <p class="char-count" aria-live="polite" data-count></p>
+        <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block" data-submit>Enviar cotação</button></form>` : `<p class="muted">${esc(motivo || 'Esta carga não aceita cotação agora.')}</p>`}`;
+    if (focus) $('#quote-cargo', panel).focus();
+    if (!c.pode_cotar) return;
+    qform = $('#quote-form', panel);
+    counter(qform.querySelector('[name="observacoes"]'), $('[data-count]', qform), LOG.OBS_MAX);
+    qform.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.currentTarget, btn = $('[data-submit]', f), sendErr = $('.send-error', f);
+      if (btn.dataset.busy === '1') return;
+      const r = LOG.validarCotacao(formValues(f), c, hoje);
+      showErrors(f, r.errors, $('.form-summary', f));
+      sendErr.hidden = true;
+      if (!r.valid) return;
+      if (r.aposDesejada && !(await confirmDiscard({
+        title: 'Entregar depois da data desejada?', discardClass: 'btn-primary', discardLabel: 'Enviar mesmo assim', keepLabel: 'Revisar a data',
+        message: `A entrega prevista (${L.formatDate(r.corpo.dataEntregaPrevista)}) passa da data desejada pelo comprador (${L.formatDate(c.data_entrega_desejada)}). O comprador decide ao comparar as cotações.`,
+      }))) return;
+      btn.dataset.busy = '1'; btn.setAttribute('aria-disabled', 'true');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Enviando…';
+      try {
+        const res = await LOG.enviarCotacao(c.id, r.corpo);
+        if (!isCurrent(token)) return;
+        qform = null; // enviada: sair da tela não pede mais confirmação
+        toast(`Cotação de ${reais(res.preco)} enviada para ${c.produto_nome}, pedido ${curto(c.pedido_id)} (${res.prazoDias} dias úteis).`, 'success', false);
+        carregar();
+      } catch (err) {
+        if (!f.isConnected) return;
+        btn.dataset.busy = '0'; btn.removeAttribute('aria-disabled'); btn.innerHTML = original;
+        sendErr.innerHTML = `<p><strong>Cotação não enviada:</strong> ${esc(LOG.mensagemCotacao(err))}</p>${err.status === 409 || err.status === 404
+          ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-reload>Atualizar cargas</button></div>' : ''}`;
+        sendErr.hidden = false;
+        $('[data-reload]', sendErr)?.addEventListener('click', carregar);
+        sendErr.focus();
+      }
+    });
+  }
+
+  tableEl.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-sel]');
+    if (!b || b.dataset.sel === selected || !(await descartar('Trocar de carga?'))) return;
+    selected = b.dataset.sel;
+    renderTable(); renderPanel(true);
+  });
+  $('#frt-reload', main).addEventListener('click', async () => { if (await descartar('Atualizar as cargas?')) carregar(); });
+  carregar();
+}
 
 export function entregas(main) {
   main.innerHTML = `${head('Entregas', state.logistica
