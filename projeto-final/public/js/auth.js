@@ -18,9 +18,10 @@ export const logout = () => call('/api/auth/logout', 'POST');
 export const changePassword = (email, current_password, new_password) => call('/api/auth/change-password', 'POST', { email, current_password, new_password });
 
 // Política do Identity para a senha nova (o servidor é quem decide; aqui só evita uma ida e volta). '' = ok.
+// Classes Unicode como o char.IsUpper/IsLower/IsDigit/!IsLetterOrDigit do Identity: letra acentuada conta como letra.
 export const POLITICA_SENHA = 'De 12 a 128 caracteres, com letra maiúscula, letra minúscula, número e caractere especial.';
 export function problemaSenha(nova, atual) {
-  if (nova.length < 12 || nova.length > 128 || !/[A-Z]/.test(nova) || !/[a-z]/.test(nova) || !/\d/.test(nova) || !/[^A-Za-z0-9]/.test(nova)) return `A senha nova não atende à política. ${POLITICA_SENHA}`;
+  if (nova.length < 12 || nova.length > 128 || !/\p{Lu}/u.test(nova) || !/\p{Ll}/u.test(nova) || !/\p{Nd}/u.test(nova) || !/[^\p{L}\p{Nd}]/u.test(nova)) return `A senha nova não atende à política. ${POLITICA_SENHA}`;
   if (nova === atual) return 'A senha nova precisa ser diferente da senha temporária.';
   return '';
 }
@@ -107,9 +108,9 @@ export function showLogin({ labels }) {
       root.innerHTML = `<main class="card auth-card" id="auth-main">${BRAND}<h1>Defina sua nova senha</h1><p class="auth-sub">É o seu primeiro acesso: troque a senha temporária para continuar.</p>
         <form id="auth-form" novalidate>
           <div class="field"><label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="username" value="${esc(email)}" readonly></div>
-          <div class="field"><label for="auth-new">Nova senha</label><input id="auth-new" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="auth-policy">
+          <div class="field"><label for="auth-new">Nova senha</label><input id="auth-new" type="password" autocomplete="new-password" required aria-describedby="auth-policy">
             <p class="hint" id="auth-policy">${POLITICA_SENHA}</p></div>
-          <div class="field"><label for="auth-new2">Confirme a nova senha</label><input id="auth-new2" type="password" autocomplete="new-password" maxlength="128" required></div>
+          <div class="field"><label for="auth-new2">Confirme a nova senha</label><input id="auth-new2" type="password" autocomplete="new-password" required></div>
           <div class="state state-error" role="alert" id="auth-err" hidden></div>
           <button type="submit" class="btn btn-primary btn-block">Salvar e entrar</button>
         </form><p class="auth-foot"><button type="button" class="btn-link" id="auth-other">Voltar ao login</button></p></main>`;

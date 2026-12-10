@@ -82,11 +82,12 @@ test('change-password: anônima, só as 3 chaves, 204 sem cookie; erros do Ident
 
 test('política da senha nova no navegador espelha a do Identity', () => {
   assert.equal(problemaSenha('Nova#Senha2026', 'Temporaria#123'), '');
-  for (const s of ['Curta#1a', 'semmaiuscula#2026', 'SEMMINUSCULA#2026', 'SemNumero#Aqui', 'SemEspecial2026', 'A1#' + 'a'.repeat(126)]) assert.match(problemaSenha(s, 'x'), /política/, s);
+  assert.equal(problemaSenha('Ção#senha2026', 'x'), '', 'maiúscula acentuada vale, como no char.IsUpper do Identity');
+  for (const s of ['Senhaé2026abc', 'Curta#1a', 'semmaiuscula#2026', 'SEMMINUSCULA#2026', 'SemNumero#Aqui', 'SemEspecial2026', 'A1#' + 'a'.repeat(126)]) assert.match(problemaSenha(s, 'x'), /política/, s);
   assert.match(problemaSenha('Nova#Senha2026', 'Nova#Senha2026'), /diferente/);
 });
 
-test('login sem JSON válido responde 400',() => withProxy({}, async base => {
+test('login sem JSON válido responde 400', () => withProxy({}, async base => {
   const r = await fetch(base + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: 'x' });
   assert.equal(r.status, 400);
 }));
