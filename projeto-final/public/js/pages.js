@@ -1105,10 +1105,128 @@ function fretesReal(main, ctx) {
   carregar();
 }
 
+// Cotações de frete do comprador (/fretes/cotacoes e /fretes/cotacoes/{id}): ESP-LOG-001 API-04, API-07 e API-06, issue #20.
+const semModulo = (el) => { el.innerHTML = '<p class="state state-empty">O módulo de Logística não está ligado neste servidor: não há cotações reais de frete.</p>'; };
+const precoTKm = (v) => (v == null ? '—' : `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`);
+
+export function cotacoesFrete(main) {
+  main.innerHTML = `${head('Cotações de frete', 'Solicitações de frete dos seus pedidos, lidas do módulo de Logística (grupo 5). Compare as cotações das transportadoras e escolha o frete.',
+    '<a class="btn btn-secondary" href="/fretes/entregas" data-link>Ver entregas</a>')}
+    <section class="card" aria-labelledby="sol-t"><div class="card-head"><h2 id="sol-t">Solicitações de frete</h2><button type="button" class="btn btn-secondary btn-sm" id="sol-reload">Atualizar</button></div><div id="sol-list"></div></section>`;
+  const el = $('#sol-list', main), token = state.renderToken;
+  if (!state.logistica) { semModulo(el); $('#sol-reload', main).hidden = true; return; }
+  const carregar = () => {
+    el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando('as solicitações de frete');
+    LOG.listarSolicitacoes().then((r) => {
+      if (!isCurrent(token)) return;
+      el.removeAttribute('aria-busy');
+      if (!r.items.length) { el.innerHTML = '<p class="state state-empty">Nenhuma solicitação de frete ainda. Ela aparece quando um pedido seu recebe o destino da entrega.</p>'; return; }
+      el.innerHTML = tableWrap('Solicitações de frete', `<table><caption class="sr-only">${r.total} solicitações de frete</caption>
+        <thead><tr><th scope="col">Produto</th><th scope="col">Rota</th><th scope="col" class="num">Peso</th><th scope="col">Coleta prevista</th><th scope="col">Escolher até</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+        <tbody>${r.items.map((s) => {
+          const [txt, tom] = LOG.STATUS_SOLICITACAO[s.status] || [s.status, 'neutral'];
+          return `<tr><th scope="row">${esc(s.produto_nome)}<br><span class="muted small">pedido ${esc(curto(s.pedido_id))}</span></th>
+            <td>${esc(lugar(s.origem_cidade, s.origem_uf))} <span aria-hidden="true">→</span><span class="sr-only"> para </span> ${esc(lugar(s.destino_cidade, s.destino_uf))}</td>
+            <td class="num">${L.formatQty(Math.round(s.peso_kg))} t</td><td>${L.formatDate(s.data_coleta_prevista)}</td><td>${L.formatDateTime(s.prazo_decisao_em)}</td><td>${statusTag(txt, tom)}</td>
+            <td><a href="/fretes/cotacoes/${esc(s.id)}" data-link>${s.status === 'COTADA' ? 'Comparar e escolher' : 'Ver cotações'}<span class="sr-only"> do pedido ${esc(curto(s.pedido_id))}</span></a></td></tr>`;
+        }).join('')}</tbody></table>`);
+    }).catch((e) => {
+      if (!isCurrent(token)) return;
+      el.removeAttribute('aria-busy');
+      el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrete(e))}</p>${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', el)?.addEventListener('click', carregar);
+    });
+  };
+  $('#sol-reload', main).addEventListener('click', carregar);
+  carregar();
+}
+
+export function comparacaoFrete(main, ctx) {
+  const id = ctx.params[0], token = state.renderToken;
+  main.innerHTML = `<p><a href="/fretes/cotacoes" data-link><span aria-hidden="true">←</span> Voltar às cotações de frete</a></p>
+    ${head('Comparação de cotações', 'Cotações das transportadoras para o frete deste pedido, lidas do módulo de Logística (grupo 5).')}
+    <div id="cmp" aria-busy="true">${carregando('as cotações')}</div>`;
+  const box = $('#cmp', main);
+  if (!state.logistica) { box.removeAttribute('aria-busy'); semModulo(box); return; }
+  const chaves = {}; // uma Idempotency-Key por escolha: repetir a mesma escolha reaproveita a chave (RN-15)
+
+  function ler() {
+    LOG.lerComparacao(id).then((r) => { if (isCurrent(token)) render(r); }).catch((e) => {
+      if (!isCurrent(token)) return;
+      box.removeAttribute('aria-busy');
+      box.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrete(e))}</p>${e.status === 401 || e.status === 404 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', box)?.addEventListener('click', () => { box.setAttribute('aria-busy', 'true'); box.innerHTML = carregando('as cotações'); ler(); });
+    });
+  }
+
+  function render(r) {
+    const s = r.solicitacao, [txt, tom, explica] = LOG.STATUS_SOLICITACAO[s.status] || [s.status, 'neutral', ''];
+    const escolhida = r.cotacoes.find((c) => c.escolhida);
+    box.removeAttribute('aria-busy');
+    box.innerHTML = `<section class="card" aria-labelledby="cmp-sol-t"><div class="card-head"><h2 id="cmp-sol-t">${esc(s.produto_nome)} · pedido ${esc(curto(s.pedido_id))}</h2>${statusTag(txt, tom)}</div>
+        <dl class="summary compact"><div><dt>Rota</dt><dd>${esc(lugar(s.origem_cidade, s.origem_uf))} → ${esc(lugar(s.destino_cidade, s.destino_uf))} (${L.formatInt(Math.round(s.distancia_km))} km)</dd></div>
+          <div><dt>Carga</dt><dd>${esc(LOG.TIPO_CARGA[s.tipo_carga] || s.tipo_carga)}, ${L.formatQty(Math.round(s.peso_kg))} t</dd></div>
+          <div><dt>Coleta prevista</dt><dd>${L.formatDate(s.data_coleta_prevista)}</dd></div>
+          <div><dt>Entrega desejada</dt><dd>${s.data_entrega_desejada ? L.formatDate(s.data_entrega_desejada) : '<span class="ni">Não informada</span>'}</dd></div>
+          <div><dt>Escolher até</dt><dd>${L.formatDateTime(s.prazo_decisao_em)} <span class="muted small">(hora do módulo: ${L.formatDateTime(r.horaDoModulo)})</span></dd></div></dl>
+        ${explica ? `<p class="muted">${esc(explica)}</p>` : ''}
+        ${escolhida ? `<p class="inline-ok" role="status"><span aria-hidden="true">✓</span> Frete ${esc(LOG.CRITERIO[s.criterio] || 'escolhido')}: <strong>${esc(escolhida.transportadora_nome || 'transportadora')}</strong>, ${reais(escolhida.preco)}, ${esc(escolhida.prazo_dias)} dias úteis.</p>` : ''}
+        <div class="row-actions">${r.entregaId ? `<a class="btn btn-primary" href="/fretes/entregas/${esc(r.entregaId)}" data-link>Acompanhar a entrega</a>` : ''}
+          ${r.podeEscolher ? '<button type="button" class="btn btn-secondary" data-auto>Escolher pela regra automática</button>' : ''}
+          <button type="button" class="btn btn-ghost" data-reload>Atualizar</button></div>
+        ${r.podeEscolher ? '<p class="muted small">A regra automática escolhe o menor preço; no empate, o menor prazo e depois a transportadora mais pontual. Se você não escolher até o prazo, o módulo escolhe por ela.</p>' : ''}
+        <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div></section>
+      <section class="card" aria-labelledby="cmp-cot-t"><h2 id="cmp-cot-t">Cotações (${r.cotacoes.length})</h2>
+        ${r.cotacoes.length ? tableWrap('Cotações', `<table><caption class="sr-only">Cotações lado a lado, da mais barata para a mais cara</caption>
+          <thead><tr><th scope="col">Transportadora</th><th scope="col" class="num">Preço</th><th scope="col" class="num">R$/t·km</th><th scope="col" class="num">Prazo</th><th scope="col">Entrega prevista</th><th scope="col">Pontualidade</th><th scope="col">Destaques</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+          <tbody>${r.cotacoes.map((c) => {
+            const nome = c.transportadora_nome || 'Transportadora';
+            const acao = c.escolhida ? statusTag('Escolhida', 'ok')
+              : c.status !== 'VALIDA' ? statusTag(LOG.COTACAO_INVALIDA[c.status] || c.status, 'neutral')
+              : r.podeEscolher ? `<button type="button" class="btn btn-primary btn-sm" data-cot="${esc(c.id)}">Escolher<span class="sr-only"> ${esc(nome)}, ${reais(c.preco)}</span></button>` : '';
+            return `<tr class="${c.escolhida ? 'is-selected' : ''}"><th scope="row">${esc(nome)}${c.origem_cotacao === 'DIGITADA' ? '<br><span class="muted small">cotação digitada</span>' : ''}${c.observacoes ? `<br><span class="muted small">${esc(c.observacoes)}</span>` : ''}</th>
+              <td class="num">${reais(c.preco)}</td><td class="num">${precoTKm(c.preco_t_km)}</td><td class="num">${esc(c.prazo_dias)} dias úteis</td>
+              <td>${c.data_entrega_prevista ? L.formatDate(c.data_entrega_prevista) : '—'}</td><td>${esc(LOG.textoDesempenho(c.desempenho))}</td>
+              <td>${(c.selos || []).map((x) => `<span class="tag tag-highlight">${esc(LOG.SELO[x] || x)}</span>`).join(' ') || '—'}</td><td>${acao}</td></tr>`;
+          }).join('')}</tbody></table>`) : '<p class="state state-empty">Nenhuma cotação recebida.</p>'}</section>`;
+    $('[data-reload]', box).addEventListener('click', ler);
+    $('[data-auto]', box)?.addEventListener('click', (e) => escolher(e.currentTarget, { modo: 'AUTOMATICO' },
+      'Escolher pela regra automática?', 'O módulo escolhe a cotação recomendada pela regra (menor preço, depois menor prazo e maior pontualidade). A escolha não pode ser desfeita.'));
+    box.querySelectorAll('[data-cot]').forEach((b) => b.addEventListener('click', () => {
+      const c = r.cotacoes.find((x) => x.id === b.dataset.cot);
+      escolher(b, { cotacaoId: c.id }, 'Escolher este frete?', `${c.transportadora_nome || 'Transportadora'}: ${reais(c.preco)}, ${c.prazo_dias} dias úteis${c.data_entrega_prevista ? `, entrega prevista em ${L.formatDate(c.data_entrega_prevista)}` : ''}. A escolha não pode ser desfeita.`);
+    }));
+  }
+
+  async function escolher(btn, escolha, title, message) {
+    if (btn.dataset.busy === '1' || !(await confirmDiscard({ title, message, discardLabel: 'Escolher frete', keepLabel: 'Voltar', discardClass: 'btn-primary' }))) return;
+    const sendErr = $('.send-error', box), k = JSON.stringify(escolha);
+    sendErr.hidden = true;
+    btn.dataset.busy = '1'; btn.setAttribute('aria-disabled', 'true');
+    const original = btn.innerHTML;
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Escolhendo…';
+    chaves[k] ||= globalThis.crypto.randomUUID();
+    try {
+      const res = await LOG.escolherFrete(id, escolha, chaves[k]);
+      if (!isCurrent(token)) return;
+      toast(`Frete escolhido: ${res.transportadoraNome || 'transportadora'}, ${reais(res.preco)}, ${res.prazoDias} dias úteis.`, 'success', false);
+      ler();
+    } catch (err) {
+      if (!btn.isConnected) return;
+      btn.dataset.busy = '0'; btn.removeAttribute('aria-disabled'); btn.innerHTML = original;
+      sendErr.innerHTML = `<p><strong>Frete não escolhido:</strong> ${esc(LOG.mensagemEscolha(err))}</p>`;
+      sendErr.hidden = false; sendErr.focus();
+      if (err.status === 409) delete chaves[k]; // a situação mudou: uma nova tentativa é uma nova escolha
+    }
+  }
+  ler();
+}
+
 export function entregas(main) {
   main.innerHTML = `${head('Entregas', state.logistica
     ? 'Entregas dos seus pedidos, lidas do módulo de Logística (grupo 5).'
-    : 'O módulo de Logística não está ligado neste servidor: só a entrega simulada está disponível.')}
+    : 'O módulo de Logística não está ligado neste servidor: só a entrega simulada está disponível.',
+  state.logistica ? '<a class="btn btn-secondary" href="/fretes/cotacoes" data-link>Cotações de frete</a>' : '')}
     <section class="card" aria-labelledby="ent-t"><h2 id="ent-t">Suas entregas</h2><div id="ent-list"></div>
       <p class="small"><a href="/fretes/entregas/FR-1084" data-link>Ver a entrega simulada #FR-1084</a> (dados fictícios).</p></section>`;
   const el = $('#ent-list', main);
@@ -2627,5 +2745,5 @@ export function mercadoNegociacao(main, ctx) {
   });
 }
 
-export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
+export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
 export { outOfScope };

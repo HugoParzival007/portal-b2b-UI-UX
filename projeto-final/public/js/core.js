@@ -25,6 +25,8 @@ export const ROUTES = {
   '/fretes/entregas/FR-1084': { page: 'rastreamento', perfil: 'comprador', menu: 'fretes', title: 'Entrega #FR-1084' },
   // Entregas reais do módulo de Logística (grupo 5); sem ele, a lista só aponta para a FR-1084.
   '/fretes/entregas': { page: 'entregas', perfil: 'comprador', menu: 'fretes', title: 'Entregas' },
+  // Cotações de frete reais (issue #20): lista das solicitações e comparação/escolha em /fretes/cotacoes/{id}.
+  '/fretes/cotacoes': { page: 'cotacoesFrete', perfil: 'comprador', menu: 'fretes', title: 'Cotações de frete' },
   '/pedidos': { page: 'pedidos', perfis: ['comprador', 'fornecedor', 'admin', 'suporte'], menu: 'pedidos', title: 'Pedidos' },
   // Mercado (issue #5): página 2 e lista da página 3.
   '/mercado/fornecedor': { page: 'mercadoFornecedor', perfil: 'fornecedor', menu: 'mercado', title: 'Mercado do fornecedor' },
@@ -41,6 +43,7 @@ const ROTAS_PARAM = [
   [new RegExp(`^/mercado/negociacoes/${UUID_RE}$`), { page: 'mercadoNegociacao', perfis: ['comprador', 'fornecedor'], menu: 'mercado', title: 'Negociação do Mercado' }],
   [new RegExp(`^/negociacoes/${UUID_RE}$`), { page: 'negociacaoDetalhe', perfis: ['comprador', 'fornecedor'], menu: 'negociacoes', title: 'Negociação' }],
   [new RegExp(`^/fretes/entregas/${UUID_RE}$`), { page: 'rastreamento', perfil: 'comprador', menu: 'fretes', title: 'Rastreamento da entrega' }],
+  [new RegExp(`^/fretes/cotacoes/${UUID_RE}$`), { page: 'comparacaoFrete', perfil: 'comprador', menu: 'fretes', title: 'Comparação de cotações' }],
 ];
 
 export function matchRoute(path) {

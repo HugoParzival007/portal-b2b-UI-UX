@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica, validarCotacao, diaSeguinte, mensagemCotacao, mensagemTransportadora } from '../public/js/logistica.js';
+import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica, validarCotacao, diaSeguinte, mensagemCotacao, mensagemTransportadora, textoDesempenho, mensagemEscolha, mensagemFrete } from '../public/js/logistica.js';
 
 const T = (iso) => Date.parse(iso);
 const emTransito = { status: 'EM_TRANSITO', progresso: 0.5, posicaoEm: '2026-12-07T10:00:00Z', previsaoChegada: '2026-12-07T20:00:00Z' };
@@ -76,4 +76,20 @@ test('mensagens da cotação e da lista por código do módulo de Transportadora
   assert.match(mensagemCotacao(new ErroLogistica(403, { codigo: 'SEM_TRANSPORTADORA' })), /não tem transportadora/);
   assert.match(mensagemTransportadora(new ErroLogistica(401, {})), /sessão expirou/);
   assert.match(mensagemTransportadora(new ErroLogistica(0, null)), /não respondeu/);
+});
+
+// Comparação e escolha do frete pelo comprador (ESP-LOG-001 API-06/API-07, RN-26), issue #20.
+test('pontualidade: sem histórico, com percentual e com atraso médio', () => {
+  assert.equal(textoDesempenho({ entregas: 0, pct_no_prazo: null, atraso_medio_horas: null }), 'Sem histórico');
+  assert.equal(textoDesempenho(undefined), 'Sem histórico');
+  assert.equal(textoDesempenho({ entregas: 1, pct_no_prazo: 1, atraso_medio_horas: 0 }), '100% no prazo em 1 entrega');
+  assert.equal(textoDesempenho({ entregas: 3, pct_no_prazo: 0.6667, atraso_medio_horas: 2.5 }), '67% no prazo em 3 entregas; atraso médio de 2,5 h');
+});
+
+test('mensagens da escolha do frete por código do módulo de Logística', () => {
+  assert.match(mensagemEscolha(new ErroLogistica(409, { codigo: 'FRETE_JA_ESCOLHIDO' })), /já foi escolhido/);
+  assert.match(mensagemEscolha(new ErroLogistica(409, { codigo: 'PRAZO_DE_ESCOLHA_ENCERRADO' })), /prazo/);
+  assert.match(mensagemEscolha(new ErroLogistica(404, { codigo: 'SOLICITACAO_NAO_ENCONTRADA' })), /não encontrada/);
+  assert.match(mensagemFrete(new ErroLogistica(403, { codigo: 'PERFIL_NAO_PERMITIDO' })), /perfil/);
+  assert.match(mensagemFrete(new ErroLogistica(0, null)), /não respondeu/);
 });

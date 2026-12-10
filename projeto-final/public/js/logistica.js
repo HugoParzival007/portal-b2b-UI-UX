@@ -51,10 +51,10 @@ export class ErroLogistica extends Error {
   }
 }
 
-async function pedir(path, { method = 'GET', body } = {}) {
+async function pedir(path, { method = 'GET', body, headers } = {}) {
   let r;
   try {
-    r = await fetch(path, { method, headers: { Accept: 'application/json', ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body), cache: 'no-store' });
+    r = await fetch(path, { method, headers: { Accept: 'application/json', ...(body && { 'Content-Type': 'application/json' }), ...headers }, body: body && JSON.stringify(body), cache: 'no-store' });
   } catch { throw new ErroLogistica(0, null); }
   const data = await r.json().catch(() => null);
   if (!r.ok) throw new ErroLogistica(r.status, data);
@@ -139,3 +139,51 @@ export function mensagemTransportadora(e) {
   return 'O módulo de Transportadoras não respondeu. Os dados reais estão indisponíveis agora.';
 }
 export const mensagemCotacao = (e) => ERROS_COTACAO[e.codigo] || (e.codigo === 'DADOS_INVALIDOS' && e.message) || mensagemTransportadora(e);
+
+// ---------- Frete do comprador: solicitações, comparação e escolha (ESP-LOG-001 API-04, API-06 e API-07, issue #20) ----------
+// shortcut: lê só a primeira página (50 solicitações); paginar quando um comprador tiver mais que isso.
+export const listarSolicitacoes = () => get('/solicitacoes?page=1&size=50');
+export const lerComparacao = (id) => get(`/solicitacoes/${encodeURIComponent(id)}/comparacao`);
+// `escolha`: { cotacaoId } ou { modo: 'AUTOMATICO' }. A chave de idempotência (RN-15) é da tentativa: repetir a mesma
+// escolha depois de uma falha de rede usa a mesma chave, e o módulo devolve a resposta memorizada em vez de escolher de novo.
+export const escolherFrete = (id, escolha, chave) => pedir(`/api/logistica/solicitacoes/${encodeURIComponent(id)}/selecionar-frete`,
+  { method: 'POST', body: escolha, headers: { 'Idempotency-Key': chave } });
+
+// Status da solicitação (§6.2): [texto, tom, explicação para o comprador].
+export const STATUS_SOLICITACAO = {
+  ABERTA: ['Aguardando cotações', 'info', 'As transportadoras estão cotando este frete. Atualize em alguns segundos.'],
+  COTADA: ['Escolha o frete', 'warn', ''],
+  SEM_COTACAO: ['Sem cotação', 'neutral', 'Nenhuma transportadora cotou este frete até agora.'],
+  SELECIONADA: ['Frete escolhido', 'ok', ''],
+  INDISPONIVEL: ['Frete indisponível', 'bad', 'Não houve transportadora para este frete. O módulo abre uma nova rodada de cotação.'],
+  CANCELADA: ['Cancelada', 'bad', 'O pedido foi cancelado.'],
+};
+export const SELO = { MAIS_BARATA: 'Mais barata', MAIS_RAPIDA: 'Mais rápida', MAIS_PONTUAL: 'Mais pontual', RECOMENDADA_PELA_REGRA: 'Recomendada pela regra' };
+// Cotação fora do status VALIDA aparece na comparação, mas não pode ser escolhida.
+export const COTACAO_INVALIDA = { RECUSADA_TARDE: 'Chegou depois do prazo', VIAGEM_RECUSADA: 'A transportadora recusou a viagem' };
+export const CRITERIO = { ESCOLHA_COMPRADOR: 'escolhida por você', AUTOMATICO_MENOR_PRECO: 'escolhida pela regra automática' };
+
+// Pontualidade da transportadora (RN-26): sem entregas concluídas, sem histórico.
+export function textoDesempenho(d) {
+  if (!d?.entregas) return 'Sem histórico';
+  const pct = d.pct_no_prazo == null ? '' : `${Math.round(d.pct_no_prazo * 100)}% no prazo em `;
+  const atraso = d.atraso_medio_horas ? `; atraso médio de ${String(d.atraso_medio_horas).replace('.', ',')} h` : '';
+  return `${pct}${d.entregas} ${d.entregas === 1 ? 'entrega' : 'entregas'}${atraso}`;
+}
+
+// Mensagens da lista, da comparação e da escolha (§7.1 e RN-12, RN-14, RN-15 e RN-16).
+const ERROS_ESCOLHA = {
+  FRETE_JA_ESCOLHIDO: 'O frete deste pedido já foi escolhido.',
+  SEM_COTACAO_PARA_ESCOLHER: 'Ainda não há cotação para escolher.',
+  SOLICITACAO_ENCERRADA: 'Esta solicitação de frete foi encerrada.',
+  PRAZO_DE_ESCOLHA_ENCERRADO: 'O prazo para escolher terminou. O módulo escolhe pela regra automática.',
+  COTACAO_NAO_ENCONTRADA: 'Esta cotação não existe mais. Atualize as cotações.',
+};
+export function mensagemFrete(e) {
+  if (e.status === 401) return 'Sua sessão expirou. Saia e entre de novo.';
+  if (e.codigo === 'CONTEXTO_NAO_SELECIONADO') return 'Nenhuma empresa selecionada nesta sessão. Saia e entre escolhendo a empresa.';
+  if (e.status === 403) return 'Seu perfil não pode ver nem escolher fretes.';
+  if (e.status === 404) return 'Solicitação de frete não encontrada para a sua empresa.';
+  return 'O módulo de Logística não respondeu. Os dados reais estão indisponíveis agora.';
+}
+export const mensagemEscolha = (e) => ERROS_ESCOLHA[e.codigo] || mensagemFrete(e);
