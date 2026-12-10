@@ -168,6 +168,49 @@ test('logística: erro do grupo 5 é repassado; fora do ar vira 502; sem LOGISTI
   const handle = createAuthProxy({ base: 'http://identity.test', logisticaBase: '', fetchFn: async () => { throw Error('não deve chamar'); } });
   assert.equal(handle.logistica, false);
   assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/logistica/relogio' }, null, '/api/logistica/relogio'), false);
+  assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/transportadoras/solicitacoes' }, null, '/api/transportadoras/solicitacoes'), false);
+});
+
+// Issue #20: telas de Fretes. Escritas (POST/PATCH) com corpo e Idempotency-Key, e /api/transportadoras/* na mesma origem.
+const SOL = 'e4914b16-7f69-5c4b-ada6-0250677f823a';
+test('fretes: escolha, notificações e cotação seguem com método, corpo, query filtrada e Idempotency-Key', async () => {
+  const calls = [];
+  await withLogistica(async (url, { method, headers, body }) => { calls.push({ url, method, idem: headers['Idempotency-Key'], body, auth: headers.Authorization }); return { status: 200, text: async () => '{"ok":true}' }; }, async base => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET', body, headers = {}) => fetch(base + p, { method, headers: { Cookie: sid, ...(body && { 'Content-Type': 'application/json' }), ...headers }, body: body && JSON.stringify(body) });
+    const ok = async (r) => { assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true }); };
+    await ok(await req(`/api/logistica/solicitacoes/${SOL}/selecionar-frete`, 'POST', { modo: 'AUTOMATICO' }, { 'Idempotency-Key': 'k-1' }));
+    await ok(await req(`/api/logistica/solicitacoes/${SOL}/selecionar-frete`, 'POST', { modo: 'AUTOMATICO' }, { 'Idempotency-Key': 'x'.repeat(101) }));
+    await ok(await req('/api/logistica/solicitacoes?status=COTADA&pedido_id=PED-1&x=1'));
+    await ok(await req(`/api/logistica/solicitacoes/${SOL}/comparacao`));
+    await ok(await req('/api/logistica/pedidos/PED-1001/entrega'));
+    await ok(await req('/api/logistica/notificacoes?lida=false&page=1'));
+    await ok(await req(`/api/logistica/notificacoes/${SOL}`, 'PATCH', { lida: true }));
+    await ok(await req('/api/logistica/notificacoes/marcar-todas-lidas', 'POST', {}));
+    await ok(await req('/api/transportadoras/solicitacoes?todas=true&status=X'));
+    await ok(await req(`/api/transportadoras/solicitacoes/${SOL}/cotacoes`, 'POST', { valor: 5000, dataEntregaPrevista: '2026-11-17', validaAte: '2026-11-10' }));
+    const n = calls.length;
+    assert.equal((await req('/api/logistica/notificacoes/marcar-todas-lidas', 'POST')).status, 400, 'POST sem JSON');
+    for (const [p, m] of [[`/api/logistica/solicitacoes/${SOL}/selecionar-frete`, 'GET'], [`/api/logistica/notificacoes/${SOL}`, 'DELETE'], ['/api/logistica/notificacoes/x', 'PATCH'],
+      ['/api/logistica/pedidos/a%2F..%2Fadmin/entrega', 'GET'], ['/api/transportadoras/ranking', 'GET'], ['/api/transportadoras/solicitacoes/x/cotacoes', 'POST'], [`/api/transportadoras/solicitacoes/${SOL}/cotacoes`, 'PUT']]) {
+      assert.equal((await req(p, m, m === 'GET' || m === 'DELETE' ? undefined : {})).status, 404, `${m} ${p}`);
+    }
+    assert.equal(calls.length, n, 'nada fora da lista chega ao grupo 5');
+    const L = 'http://log.test/api/v1/logistica', T = 'http://log.test/api/v1/transportadoras';
+    assert.deepEqual(calls.map(c => [c.method, c.url, c.idem ?? null, c.body ?? null]), [
+      ['POST', `${L}/solicitacoes/${SOL}/selecionar-frete`, 'k-1', '{"modo":"AUTOMATICO"}'],
+      ['POST', `${L}/solicitacoes/${SOL}/selecionar-frete`, null, '{"modo":"AUTOMATICO"}'],
+      ['GET', `${L}/solicitacoes?status=COTADA&pedido_id=PED-1`, null, null],
+      ['GET', `${L}/solicitacoes/${SOL}/comparacao`, null, null],
+      ['GET', `${L}/pedidos/PED-1001/entrega`, null, null],
+      ['GET', `${L}/notificacoes?lida=false&page=1`, null, null],
+      ['PATCH', `${L}/notificacoes/${SOL}`, null, '{"lida":true}'],
+      ['POST', `${L}/notificacoes/marcar-todas-lidas`, null, '{}'],
+      ['GET', `${T}/solicitacoes?todas=true`, null, null],
+      ['POST', `${T}/solicitacoes/${SOL}/cotacoes`, null, '{"valor":5000,"dataEntregaPrevista":"2026-11-17","validaAte":"2026-11-10"}'],
+    ]);
+    assert.ok(calls.every(c => c.auth === 'Bearer tmp-1'), 'usa o token da sessão');
+  });
 });
 
 // Repasse de Demandas (issue #14): lista fechada GET/POST /api/demandas e GET/DELETE /api/demandas/{id}, origem DEMANDA_BASE_URL.

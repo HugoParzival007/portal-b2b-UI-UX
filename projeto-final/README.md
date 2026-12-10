@@ -46,7 +46,14 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 
 ### Rastreamento real (módulo de Logística do grupo 5)
 
-Só com login real: o servidor sobe com `AUTH_MODE=identity` e `LOGISTICA_BASE_URL` (a origem da API, sem `/api/v1/logistica`). O servidor repassa `GET /api/logistica/{relogio, entregas, entregas/{id}, entregas/{id}/rastreio}` com o token da sessão; o navegador não vê o token. Sem `LOGISTICA_BASE_URL`, o menu Fretes leva à entrega simulada FR-1084, como antes.
+Só com login real: o servidor sobe com `AUTH_MODE=identity` e `LOGISTICA_BASE_URL` (a origem da API, sem `/api/v1/logistica`). O servidor repassa ao grupo 5, com o token da sessão (o navegador não vê o token), só estas rotas (issue #20):
+
+| Proxy | Métodos e rotas |
+|---|---|
+| `/api/logistica/*` → `/api/v1/logistica/*` | `GET` `relogio`, `entregas`, `entregas/{id}`, `entregas/{id}/rastreio`, `solicitacoes`, `solicitacoes/{id}/comparacao`, `pedidos/{pedidoId}/entrega`, `notificacoes`; `POST` `solicitacoes/{id}/selecionar-frete`, `notificacoes/marcar-todas-lidas` (corpo `{}`); `PATCH` `notificacoes/{id}` |
+| `/api/transportadoras/*` → `/api/v1/transportadoras/*` | `GET` `solicitacoes`; `POST` `solicitacoes/{id}/cotacoes` |
+
+`POST` e `PATCH` exigem corpo JSON. O cabeçalho `Idempotency-Key` (obrigatório na escolha do frete) segue para o grupo 5. Os dois módulos usam o mesmo `LOGISTICA_BASE_URL`. Sem ela, o menu Fretes leva à entrega simulada FR-1084, como antes.
 
 - A tela consulta a cada 5 s (2 s com o relógio do módulo acelerado). Entre as consultas, o caminhão anda pela estimativa do grupo 5. A tela só mostra 100% com o status `ENTREGUE`. Num status final, a consulta para.
 - Se a API cair no meio, a tela mantém a última leitura com um aviso e tenta de novo. Se falhar na primeira leitura, a tela mostra o erro e um link para a entrega simulada.
