@@ -10,7 +10,7 @@ const MAX_BODY = 8 * 1024;
 const TIMEOUT_MS = 10_000;
 const DEFAULT_BASE = 'https://identity.matheus-alves.dev';
 const U = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
-// Módulos do grupo 5 (ESP-LOG-001 e ESP-TRP-001, issue #20), no mesmo LOGISTICA_BASE_URL: só as rotas que as telas de Fretes
+// Módulos do grupo 5 (ESP-LOG-001 e ESP-TRP-001, issue #20), cada um na sua origem: só as rotas que as telas de Fretes
 // usam, por método. Lista fechada, nunca um repasse genérico de /api/v1/*.
 const GRUPO5 = {
   '/api/logistica': {
@@ -47,13 +47,15 @@ const PEDIDOS = [
   ['PUT', new RegExp(`^/${U}/destino$`), []],
 ];
 
-// logisticaBase (LOGISTICA_BASE_URL): origem da API do grupo 5 (logística e transportadoras), sem /api/v1/... Sem ela, Fretes fica no modo simulado.
+// logisticaBase (LOGISTICA_BASE_URL): origem do logistica-service, sem /api/v1/logistica. Sem ela, Fretes fica no modo simulado.
+// transportadorasBase (TRANSPORTADORAS_BASE_URL): origem do transportadoras-service, sem /api/v1/transportadoras. Na AWS é outro
+// serviço; sem ela, usa logisticaBase (no ambiente local do grupo 5, o portal deles responde os dois).
 // demandaBase (DEMANDA_BASE_URL): origem do demanda-service, sem /api/v1/demandas. Sem ela, /api/demandas/* não existe.
 // pedidosBase (PEDIDOS_BASE_URL): origem do pedidos-service, sem /api/v1/pedidos. Sem ela, Pedidos fica no mock da aba.
 // O fetch do Node verifica o certificado TLS; nunca desligar isso para alcançar um host com certificado inválido.
 // Segredo aleatório só no uso local. Na Vercel e na AWS (NODE_ENV=production) cada instância teria o seu e o cookie
 // de uma não abriria na outra (app1/app2 atrás do ALB); sem SESSION_SECRET, o login responde ERR-CONFIG.
-export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', pedidosBase = process.env.PEDIDOS_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
+export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', transportadorasBase = process.env.TRANSPORTADORAS_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', pedidosBase = process.env.PEDIDOS_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
   const key = secret && createHash('sha256').update(secret).digest();
   const seal = (o) => {
     const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
@@ -144,13 +146,14 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
 
   // Devolve true quando tratou a requisição.
   async function handle(req, res, pathname) {
-    // /api/logistica/<rota> e /api/transportadoras/<rota> -> <logisticaBase>/api/v1/{logistica,transportadoras}/<rota>
+    // /api/logistica/<rota> -> <logisticaBase>/api/v1/logistica/<rota>; /api/transportadoras/<rota> -> <transportadorasBase>/api/v1/transportadoras/<rota>
     const modulo = logisticaBase && Object.keys(GRUPO5).find((p) => pathname.startsWith(`${p}/`));
     if (modulo) {
       const { nome, query, rotas } = GRUPO5[modulo];
       const rota = pathname.slice(modulo.length);
       if (!Object.hasOwn(rotas, req.method) || !rotas[req.method].test(rota)) return false;
-      await repasse(req, res, { origin: logisticaBase, path: `/api/v1${modulo.slice('/api'.length)}${rota}`, query, nome });
+      const origin = modulo === '/api/transportadoras' ? transportadorasBase || logisticaBase : logisticaBase;
+      await repasse(req, res, { origin, path: `/api/v1${modulo.slice('/api'.length)}${rota}`, query, nome });
       return true;
     }
     // GET|POST /api/demandas e GET|DELETE /api/demandas/{id} -> <demandaBase>/api/v1/demandas[/{id}]

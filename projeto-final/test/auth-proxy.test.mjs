@@ -205,6 +205,21 @@ test('logística: erro do grupo 5 é repassado; fora do ar vira 502; sem LOGISTI
   assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/transportadoras/solicitacoes' }, null, '/api/transportadoras/solicitacoes'), false);
 });
 
+// Na AWS o transportadoras-service tem outro endereço (TRANSPORTADORAS_BASE_URL); a logística segue no seu.
+test('transportadoras: com transportadorasBase, só /api/transportadoras/* vai para lá', async () => {
+  const id = fakeIdentity(), urls = [];
+  const fetchFn = (url, opts) => (url.startsWith('http://identity.test') ? id.fetchFn(url, opts) : (urls.push(url), { status: 200, text: async () => '{}' }));
+  const handle = createAuthProxy({ base: 'http://identity.test', logisticaBase: 'http://log.test', transportadorasBase: 'http://trp.test', fetchFn });
+  const srv = http.createServer(async (req, res) => { if (!(await handle(req, res, new URL(req.url, 'http://x').pathname))) { res.writeHead(404); res.end(); } });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    const Cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    for (const p of ['/api/transportadoras/ranking', '/api/logistica/relogio']) assert.equal((await fetch(base + p, { headers: { Cookie } })).status, 200);
+    assert.deepEqual(urls, ['http://trp.test/api/v1/transportadoras/ranking', 'http://log.test/api/v1/logistica/relogio']);
+  } finally { srv.close(); }
+});
+
 // Issue #20, item 6: ocorrência (POST com corpo) e documento em PDF passado como bytes, sem virar JSON.
 test('logística: ocorrência segue com corpo; PDF passa como bytes com nome saneado; erro do PDF continua JSON', async () => {
   const calls = [];

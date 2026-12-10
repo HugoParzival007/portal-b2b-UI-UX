@@ -233,7 +233,9 @@ export const listarRanking = (tipo) => pedir(`/api/transportadoras/ranking?page=
 // ---------- Frota da transportadora (ESP-TRP-001 API-05 e API-10 a API-17, issue #20 item 6) ----------
 const frota = (tid, tipo, id) => `/api/transportadoras/${encodeURIComponent(tid)}/${tipo}${id ? `/${encodeURIComponent(id)}` : ''}`;
 export const minhaTransportadora = () => pedir('/api/transportadoras/minha');
-export const listarFrota = (tid, tipo) => pedir(frota(tid, tipo)); // tipo: 'motoristas' ou 'veiculos'
+// tipo: 'motoristas' ou 'veiculos'. Lista paginada (ESP-TRP-001 1.11), padrão 10 por página.
+// shortcut: lê só a primeira página de 100 (o máximo); paginar quando uma frota passar disso.
+export const listarFrota = (tid, tipo) => pedir(`${frota(tid, tipo)}?page=1&size=100`);
 export const salvarFrota = (tid, tipo, id, corpo) => pedir(frota(tid, tipo, id), { method: id ? 'PUT' : 'POST', body: corpo });
 export const desativarFrota = (tid, tipo, id) => pedir(frota(tid, tipo, id), { method: 'DELETE' });
 export const CATEGORIAS_CNH = ['B', 'C', 'D', 'E'];
