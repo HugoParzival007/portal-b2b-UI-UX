@@ -198,3 +198,10 @@ export const marcarNotificacao = (id, lida = true) => pedir(`/api/logistica/noti
 export const marcarTodasLidas = () => pedir('/api/logistica/notificacoes/marcar-todas-lidas', { method: 'POST', body: {} });
 export const rotuloSino = (naoLidas) => (naoLidas > 0 ? `Notificações, ${naoLidas} não ${naoLidas === 1 ? 'lida' : 'lidas'}` : 'Notificações');
 export const contadorSino = (naoLidas) => (naoLidas > 99 ? '99+' : naoLidas > 0 ? String(naoLidas) : '');
+
+// ---------- Pedido → entrega (ESP-LOG-001 API-11, issue #20) ----------
+export const lerEntregaDoPedido = (pedidoId) => get(`/pedidos/${encodeURIComponent(pedidoId)}/entrega`);
+export function situacaoEntregaPedido(e) {
+  if (e.codigo === 'ENTREGA_NAO_ENCONTRADA' || e.status === 404) return 'Ainda não há entrega deste pedido no módulo de Logística: o frete não foi escolhido.';
+  return mensagemFrete(e);
+}

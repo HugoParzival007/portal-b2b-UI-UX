@@ -1745,6 +1745,8 @@ export function pedidoDetalhe(main, ctx) {
 
   function render(el, { p, hist }) {
     const podeDestino = state.perfil === 'comprador' && p.status === 'VENDA_CONCLUIDA';
+    // O rastreio real só abre para o comprador; pedido temporário ou cancelado não tem entrega.
+    const entregaReal = state.logistica && state.perfil === 'comprador' && !['CRIADO', 'CANCELADO'].includes(p.status);
     const f = p.frete;
     const un = esc(UNIDADE[p.unidade] || p.unidade);
     el.innerHTML = `
@@ -1795,7 +1797,8 @@ export function pedidoDetalhe(main, ctx) {
             ${f ? `<div><dt>Transportadora</dt><dd>${idCurto(f.transportadoraId, 'transportadora')}</dd></div>
               <div><dt>Previsão de entrega</dt><dd>${f.dataEntregaPrevista ? L.formatDate(f.dataEntregaPrevista) : '<span class="ni">Sem previsão</span>'}</dd></div>` : ''}
             <div><dt>Entregue em</dt><dd>${p.entregueEm ? L.formatDateTime(p.entregueEm) : '<span class="ni">—</span>'}</dd></div></dl>
-            ${p.ocorrenciaFrete ? `<p class="note"><strong>Frete indisponível</strong> em ${L.formatDateTime(p.ocorrenciaFrete.ocorridoEm)}: ${esc(OCORRENCIA[p.ocorrenciaFrete.motivo] || p.ocorrenciaFrete.motivo)}. A logística reabre a cotação.</p>` : ''}</section>
+            ${p.ocorrenciaFrete ? `<p class="note"><strong>Frete indisponível</strong> em ${L.formatDateTime(p.ocorrenciaFrete.ocorridoEm)}: ${esc(OCORRENCIA[p.ocorrenciaFrete.motivo] || p.ocorrenciaFrete.motivo)}. A logística reabre a cotação.</p>` : ''}
+            ${entregaReal ? '<div data-entrega-g5 aria-live="polite"><p class="muted small">Consultando a entrega no módulo de Logística…</p></div>' : ''}</section>
           <section class="card" aria-labelledby="env-t"><h2 id="env-t">Empresas e negociação</h2><dl class="summary">
             <div><dt>Comprador</dt><dd>${p.compradorId ? idCurto(p.compradorId, 'comprador') : `<span class="ni">${p.status === 'CANCELADO' ? 'Nenhum: a negociação fechou sem este pedido' : 'Sem comprador (temporário)'}</span>`}</dd></div>
             <div><dt>Fornecedor</dt><dd>${idCurto(p.fornecedorId, 'fornecedor')}</dd></div>
@@ -1804,6 +1807,17 @@ export function pedidoDetalhe(main, ctx) {
         </aside>
       </div>`;
     if (podeDestino) bindDestino($('#dest-form', el));
+    if (entregaReal) mostrarEntregaReal($('[data-entrega-g5]', el), p.pedidoId);
+  }
+
+  // Item 5 da issue #20: o pedido aponta para o rastreio real (ESP-LOG-001 API-11).
+  function mostrarEntregaReal(slot, id) {
+    LOG.lerEntregaDoPedido(id).then((e) => {
+      if (!slot.isConnected) return;
+      const [txt, tom] = LOG.STATUS_ENTREGA[e.status] || [e.status, 'neutral'];
+      slot.innerHTML = `<p>Entrega no módulo de Logística: ${statusTag(txt, tom)}</p>
+        <a class="btn btn-primary" href="/fretes/entregas/${esc(e.id)}" data-link>Acompanhar a entrega</a>`;
+    }, (err) => { if (slot.isConnected) slot.innerHTML = `<p class="muted small">${esc(LOG.situacaoEntregaPedido(err))}</p>`; });
   }
 
   function bindDestino(f) {
