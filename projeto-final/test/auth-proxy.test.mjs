@@ -505,9 +505,83 @@ test('detect é fail-closed: só {"mode":"demo"} explícito abre o demo', async 
     await assert.rejects(com(() => resp(200, '<!doctype html>', 'text/html')), 'HTML no lugar do JSON');
     await assert.rejects(com(() => resp(200, { mode: 'outro' })), 'modo desconhecido');
     assert.equal(await com(() => resp(200, { mode: 'demo' })), undefined);
-    assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true, pedidos: false });
+    assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true, pedidos: false, produtos: false, fornecimentos: false });
     assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', pedidos: true }) : resp(401, {})))).pedidos, true);
+    assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', produtos: true, fornecimentos: true }) : resp(401, {})))).produtos, true);
   } finally { globalThis.fetch = real; }
+});
+
+// Repasse de Produtos e Fornecimentos (issue #30): /api/produtos/* (GET, POST, PUT, DELETE) e /api/fornecimentos/* (GET, POST, PATCH).
+const PRD_ID = '35000000-0000-4000-8000-000000000001';
+const FOR_ID = '34000000-0000-4000-8000-000000000001';
+async function withProdutosFornecimentos(upFetch, fn, { produtosBase = 'http://prd.test', fornecimentosBase = 'http://for.test' } = {}) {
+  const id = fakeIdentity();
+  const fetchFn = (url, o) => (url.startsWith('http://prd.test') || url.startsWith('http://for.test') ? upFetch(url, o) : id.fetchFn(url, o));
+  const srv = createServer({ auth: createAuthProxy({ base: 'http://identity.test', produtosBase, fornecimentosBase, fetchFn }) }).listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try { await fn(base); } finally { srv.close(); }
+}
+
+test('produtos e fornecimentos: repassa métodos permitidos com token da sessão, Location reescrito e erros RFC 7807', async () => {
+  const calls = [];
+  await withProdutosFornecimentos(async (url, { method, headers, body }) => {
+    calls.push({ url, method, auth: headers.Authorization, body: body && JSON.parse(body) });
+    if (url.includes('/produtos') && method === 'POST') return { status: 201, headers: new Headers({ Location: `http://prd.test/api/v1/produtos/${PRD_ID}` }), text: async () => JSON.stringify({ produto_id: PRD_ID }) };
+    if (url.includes('/produtos') && method === 'DELETE') return { status: 409, text: async () => JSON.stringify({ status: 409, codigo: 'PRODUTO_COM_MOVIMENTACAO', detail: 'Produto em uso' }) };
+    if (url.includes('/fornecimentos') && method === 'POST') return { status: 422, text: async () => JSON.stringify({ status: 422, codigo: 'EMPRESA_SEM_ENDERECO' }) };
+    return { status: 200, text: async () => '{"itens":[]}' };
+  }, async (base) => {
+    const mode = await (await fetch(base + '/api/auth/mode')).json();
+    assert.equal(mode.produtos, true);
+    assert.equal(mode.fornecimentos, true);
+    assert.equal((await fetch(base + '/api/produtos', { redirect: 'manual' })).status, 401);
+    assert.equal((await fetch(base + '/api/fornecimentos', { redirect: 'manual' })).status, 401);
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET', body) => fetch(base + p, { method, headers: { Cookie: sid, ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
+    assert.equal((await req('/api/produtos?page=1&size=100&x=1')).status, 200);
+    const prdPost = await req('/api/produtos', 'POST', { nome: 'Soja', categoria: 'GRAOS', unidade: 'TON', tipo_transporte: 'GRANEL', peso_unitario_kg: null });
+    assert.equal(prdPost.status, 201);
+    assert.equal(prdPost.headers.get('location'), `/api/produtos/${PRD_ID}`);
+    assert.equal((await req(`/api/produtos/${PRD_ID}`, 'PUT', { nome: 'Soja 2', categoria: 'GRAOS', unidade: 'TON', tipo_transporte: 'GRANEL', peso_unitario_kg: null })).status, 200);
+    const prdDel = await req(`/api/produtos/${PRD_ID}`, 'DELETE');
+    assert.equal(prdDel.status, 409);
+    assert.equal((await prdDel.json()).codigo, 'PRODUTO_COM_MOVIMENTACAO');
+    assert.equal((await req('/api/fornecimentos?page=1&size=100&x=1')).status, 200);
+    const forPost = await req('/api/fornecimentos', 'POST', { produto_id: PRD_ID, preco: 100, quantidade_disponivel: 0 });
+    assert.equal(forPost.status, 422);
+    assert.equal((await forPost.json()).codigo, 'EMPRESA_SEM_ENDERECO');
+    assert.equal((await req(`/api/fornecimentos/${FOR_ID}`, 'PATCH', { repor: 10 })).status, 200);
+    // Métodos e caminhos fora da lista não chegam aos serviços.
+    const n = calls.length;
+    for (const [p, m] of [['/api/produtos', 'DELETE'], [`/api/produtos/${PRD_ID}`, 'PATCH'], ['/api/fornecimentos', 'PATCH'], [`/api/fornecimentos/${FOR_ID}`, 'DELETE'], [`/api/fornecimentos/${FOR_ID}`, 'PUT'], ['/api/produtos/a/b', 'GET']]) {
+      assert.notEqual((await req(p, m, m === 'GET' || m === 'DELETE' ? undefined : {})).status, 200, `${m} ${p}`);
+    }
+    assert.equal(calls.length, n);
+    assert.deepEqual(calls.map((c) => `${c.method} ${c.url}`), [
+      'GET http://prd.test/api/v1/produtos?page=1&size=100',
+      'POST http://prd.test/api/v1/produtos',
+      `PUT http://prd.test/api/v1/produtos/${PRD_ID}`,
+      `DELETE http://prd.test/api/v1/produtos/${PRD_ID}`,
+      'GET http://for.test/api/v1/fornecimentos?page=1&size=100',
+      'POST http://for.test/api/v1/fornecimentos',
+      `PATCH http://for.test/api/v1/fornecimentos/${FOR_ID}`,
+    ]);
+    assert.ok(calls.every((c) => c.auth === 'Bearer tmp-1'));
+  });
+});
+
+test('produtos e fornecimentos: sem base URLs ficam desligados e fora do ar vira 502', async () => {
+  await withProdutosFornecimentos(async () => { throw Error('down'); }, async (base) => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    assert.equal((await fetch(base + '/api/produtos', { headers: { Cookie: sid } })).status, 502);
+    assert.equal((await fetch(base + '/api/fornecimentos', { headers: { Cookie: sid } })).status, 502);
+  });
+  await withProdutosFornecimentos(async () => { throw Error('não deve chamar'); }, async (base) => {
+    const mode = await (await fetch(base + '/api/auth/mode')).json();
+    assert.equal(mode.produtos, false);
+    assert.equal(mode.fornecimentos, false);
+  }, { produtosBase: '', fornecimentosBase: '' });
 });
 
 test('loginUrl e destinoSeguro: volta só para caminho do próprio portal', () => {

@@ -142,19 +142,22 @@ export function sortByDateDesc(list, key = 'data') {
 // ---------- Fornecimentos (ESP-FRN-001 API-04/06/07; catálogo da ESP-PRD-001 API-06) ----------
 export const CATEGORIA_LABEL = { GRAOS: 'Grãos', INSUMOS: 'Insumos', SUBPRODUTOS: 'Subprodutos', LATICINIOS: 'Laticínios', CARNES: 'Carnes', HORTIFRUTI: 'Hortifrúti', BEBIDAS: 'Bebidas', OUTROS: 'Outros' };
 export const UNIDADE_LABEL = { KG: 'kg', TON: 't', UN: 'un', CX: 'cx', L: 'L' };
+export const TIPO_TRANSPORTE_LABEL = { GRANEL: 'Granel', REFRIGERADO: 'Refrigerado', CARGA_SECA: 'Carga seca', PERIGOSO: 'Perigoso' };
 export const UFS_IBGE = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
 const MAX_DECIMAL_CENT = 999999999999; // 9999999999.99 da API, em centésimos
+export const MAX_INT32 = 2147483647;
 
 // Item da API (resposta da API-04/05/06) -> item da tela (centavos, milésimos e dados do produto do catálogo).
 export function fornecimentoFromApi(f, produtos) {
-  const p = produtos.find((x) => x.produto_id === f.produto_id);
+  const pid = f.produto_id;
+  const p = produtos.find((x) => (x.produto_id ?? x.id) === pid);
   return {
-    id: f.fornecimento_id, produto_id: f.produto_id, produto: p ? p.nome : f.produto_id, categoria: p ? p.categoria : '',
-    unidade: f.unidade, preco_centavos: Math.round(f.preco * 100), qtd_milesimos: Math.round(f.quantidade_disponivel * 1000),
-    origem: { cidade: f.origem.cidade, uf: f.origem.uf }, atualizado_em: f.atualizado_em,
+    id: f.fornecimento_id ?? f.id, produto_id: pid, produto: p ? p.nome : (f.produto_nome || pid), categoria: p ? p.categoria : (f.categoria || ''),
+    unidade: f.unidade ?? p?.unidade ?? '', preco_centavos: Math.round(Number(f.preco ?? 0) * 100), qtd_milesimos: Math.round(Number(f.quantidade_disponivel ?? 0) * 1000),
+    origem: { cidade: f.origem?.cidade || '', uf: f.origem?.uf || '' }, atualizado_em: f.atualizado_em,
   };
 }
-export const origemTexto = (o) => `${o.cidade}/${o.uf}`;
+export const origemTexto = (o) => (o?.cidade && o?.uf ? `${o.cidade}/${o.uf}` : '—');
 // Estoque em toneladas só soma produtos em TON e KG; UN, CX e L não convertem para peso aqui.
 // Na vitrine = disponível e preço maiores que zero (mesma regra do Mercado); preço 0 com estoque conta em semPreco.
 export function fornecimentoKpis(items) {
@@ -191,28 +194,69 @@ function decimalApi(input, nome, { min = 0, vazio } = {}) {
   return { cent: r.value };
 }
 
-// Formulário de novo fornecimento -> { errors, valid, corpo } com o corpo exato da API-04.
-export function validateFornecimento(f, produtos) {
+// Inteiro da API: 0 casas decimais, entre min e max (padrão 2147483647). Devolve { value } ou { error }.
+function intApi(input, nome, { min = 0, max = MAX_INT32, vazio } = {}) {
+  const r = parseDecimal(input, 0);
+  if (!r.ok) return { error: r.error === 'vazio' ? vazio : r.error === 'casas' ? `${nome} deve ser um número inteiro (sem casas decimais).` : `${nome} inválido(a). Use apenas números inteiros.` };
+  if (r.value < min) return { error: min >= 1 ? `${nome} deve ser um inteiro maior ou igual a ${min}.` : `${nome} não pode ser negativo(a).` };
+  if (r.value > max) return { error: `${nome} aceita no máximo ${formatInt(max)}.` };
+  return { value: r.value };
+}
+
+// Formulário de produto (ESP-PRD-001 POST/PUT /api/v1/produtos).
+export function validateProduto(f) {
   const errors = {};
-  const produto = produtos.find((p) => p.produto_id === f.produto_id);
+  const nome = String(f.nome ?? '').trim();
+  if (nome.length < 2 || nome.length > 150) errors.nome = 'Informe o nome do produto (2 a 150 caracteres).';
+  if (!Object.hasOwn(CATEGORIA_LABEL, f.categoria)) errors.categoria = 'Selecione a categoria.';
+  if (!Object.hasOwn(UNIDADE_LABEL, f.unidade)) errors.unidade = 'Selecione a unidade.';
+  if (!Object.hasOwn(TIPO_TRANSPORTE_LABEL, f.tipo_transporte)) errors.tipo_transporte = 'Selecione o tipo de transporte.';
+  let peso = null;
+  if (req(f.peso_unitario_kg)) {
+    const p = parseDecimal(f.peso_unitario_kg, 3);
+    if (!p.ok) errors.peso_unitario_kg = p.error === 'casas' ? 'Peso unitário aceita no máximo 3 casas decimais.' : 'Peso unitário inválido. Use números, com vírgula para decimais.';
+    else if (p.value <= 0) errors.peso_unitario_kg = 'Peso unitário deve ser maior que zero.';
+    else peso = p.value / 1000;
+  }
+  const valid = Object.keys(errors).length === 0;
+  return {
+    errors, valid,
+    corpo: valid ? { nome, categoria: f.categoria, unidade: f.unidade, tipo_transporte: f.tipo_transporte, peso_unitario_kg: peso } : null,
+  };
+}
+
+// Formulário de novo fornecimento -> { errors, valid, corpo } com o corpo exato da API-04.
+// Quantidade disponível é inteiro 0..2147483647 (0 é aceito no cadastro; apenas não aparece na vitrine).
+// Cidade aceita 1..100 caracteres. Com origemOpcional=true, origem vazia é omitida (API usa o endereço da empresa ou responde 422 EMPRESA_SEM_ENDERECO).
+export function validateFornecimento(f, produtos, { origemOpcional = false } = {}) {
+  const errors = {};
+  const produto = produtos.find((p) => (p.produto_id ?? p.id) === f.produto_id);
   if (!produto) errors.produto_id = 'Selecione o produto na lista.';
-  // Oferta com zero não aparece para compradores (RN-18); a tela pede quantidade positiva.
-  const q = decimalApi(f.quantidade, 'Quantidade', { min: 1, vazio: 'Informe a quantidade.' });
+  const q = intApi(f.quantidade, 'Quantidade', { min: 0, vazio: 'Informe a quantidade.' });
   if (q.error) errors.quantidade = q.error;
   const p = decimalApi(f.preco, 'Preço', { vazio: 'Informe o preço unitário.' });
   if (p.error) errors.preco = p.error;
   const cidade = String(f.cidade ?? '').trim();
-  if (!cidade) errors.cidade = 'Informe a cidade de origem.';
-  else if (cidade.length > 255) errors.cidade = 'A cidade deve ter até 255 caracteres.';
-  if (!UFS_IBGE.includes(f.uf)) errors.uf = 'Selecione a UF.';
+  const uf = String(f.uf ?? '').trim();
+  const temOrigem = cidade !== '' || uf !== '';
+  if (!origemOpcional || temOrigem) {
+    if (!cidade) errors.cidade = 'Informe a cidade de origem.';
+    else if (cidade.length > 100) errors.cidade = 'A cidade deve ter até 100 caracteres.';
+    if (!UFS_IBGE.includes(uf)) errors.uf = 'Selecione a UF.';
+  }
   const valid = Object.keys(errors).length === 0;
   return {
     errors, valid,
-    corpo: valid ? { produto_id: produto.produto_id, preco: p.cent / 100, quantidade_disponivel: q.cent / 100, origem: { cidade, uf: f.uf } } : null,
+    corpo: valid ? {
+      produto_id: produto.produto_id ?? produto.id,
+      preco: p.cent / 100,
+      quantidade_disponivel: q.value,
+      ...(temOrigem ? { origem: { cidade, uf } } : {}),
+    } : null,
   };
 }
 
-// Alteração da oferta (API-07): novo preço e/ou reposição. Encerrar vai sozinho como { encerrar: true }.
+// Alteração da oferta (API-07): novo preço e/ou reposição (inteiro 1..2147483647). Encerrar vai sozinho como { encerrar: true }.
 export function validateAlteracao(f, item) {
   const errors = {};
   const corpo = {};
@@ -221,10 +265,10 @@ export function validateAlteracao(f, item) {
     if (p.error) errors.preco = p.error; else corpo.preco = p.cent / 100;
   }
   if (req(f.repor)) {
-    const r = decimalApi(f.repor, 'Reposição', { min: 1 });
+    const r = intApi(f.repor, 'Reposição', { min: 1 });
     if (r.error) errors.repor = r.error;
-    else if (item.qtd_milesimos / 10 + r.cent > MAX_DECIMAL_CENT) errors.repor = 'Com a reposição, o disponível passaria de 9.999.999.999,99.';
-    else corpo.repor = r.cent / 100;
+    else if (Math.round((item?.qtd_milesimos || 0) / 1000) + r.value > MAX_INT32) errors.repor = `Com a reposição, o disponível passaria de ${formatInt(MAX_INT32)}.`;
+    else corpo.repor = r.value;
   }
   if (!Object.keys(errors).length && !Object.keys(corpo).length) errors.preco = 'Informe um novo preço ou uma quantidade para repor.';
   const valid = Object.keys(errors).length === 0;
@@ -238,6 +282,45 @@ export function aplicarAlteracao(item, corpo, atualizadoEm) {
   if (corpo.preco != null) n.preco_centavos = Math.round(corpo.preco * 100);
   if (corpo.repor != null) n.qtd_milesimos += Math.round(corpo.repor * 1000);
   return n;
+}
+
+// Extração e mensagens amigáveis para erros RFC 7807 de Produtos e Fornecimentos.
+export function codigoProblema(data) {
+  if (!data || typeof data !== 'object') return '';
+  if (data.codigo) return String(data.codigo);
+  if (data.code) return String(data.code);
+  if (typeof data.type === 'string' && data.type !== 'about:blank') {
+    const seg = data.type.split(/[/:]/).pop();
+    if (seg) return seg;
+  }
+  return '';
+}
+
+const ERROS_RFC7807 = {
+  PRODUTO_COM_MOVIMENTACAO: 'Este produto já possui movimentação ou oferta vinculada e não pode ser excluído ou alterado.',
+  EMPRESA_NAO_CADASTRADA: 'Sua empresa ainda não está cadastrada para esta operação. Conclua o cadastro da empresa antes de continuar.',
+  EMPRESA_SEM_ENDERECO: 'Sua empresa ainda não possui endereço principal cadastrado. Informe a cidade e a UF de origem para esta oferta.',
+  PRODUTO_INEXISTENTE: 'O produto selecionado não existe no catálogo. Atualize a lista e tente novamente.',
+  CONTEXTO_NAO_SELECIONADO: 'Nenhuma empresa selecionada nesta sessão. Saia e entre escolhendo uma empresa.',
+  TOKEN_INVALIDO: 'Sua sessão expirou ou é inválida. Saia e entre novamente para continuar.',
+  'ERR-AUTH-002': 'Sua sessão expirou ou é inválida. Saia e entre novamente para continuar.',
+};
+
+export function mensagemErroApi(status, data, servico = 'o serviço') {
+  const codigo = codigoProblema(data);
+  if (status === 401 || codigo === 'TOKEN_INVALIDO' || codigo === 'ERR-AUTH-002') return ERROS_RFC7807.TOKEN_INVALIDO;
+  if (codigo && ERROS_RFC7807[codigo]) return ERROS_RFC7807[codigo];
+  if (status === 403) return 'Seu perfil ou empresa não tem permissão para executar esta operação.';
+  if (status === 404) return data?.detail || 'Registro não encontrado. Atualize a lista e tente novamente.';
+  if (status === 409) return data?.detail || 'Conflito ao processar a operação. Atualize os dados e tente novamente.';
+  if (status === 422) {
+    if (Array.isArray(data?.errors) && data.errors.length) {
+      return data.errors.map((e) => e.mensagem || e.message || e.detail).filter(Boolean).join(' ') || data?.detail || 'Dados inválidos. Revise os campos e tente novamente.';
+    }
+    return data?.detail || 'Os dados enviados foram recusados pelo serviço. Revise os campos e tente novamente.';
+  }
+  if (status === 503 || status === 502 || status === 0) return `${servico} está temporariamente indisponível. Tente novamente em instantes.`;
+  return data?.detail || `Não foi possível concluir a operação em ${servico}.`;
 }
 
 // ---------- Demanda ----------

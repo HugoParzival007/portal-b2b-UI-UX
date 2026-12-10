@@ -107,42 +107,78 @@ test('UX-FOR-08: paginação 10 por página (FOR-PAG e FOR-A)', () => {
 });
 
 test('UX-FOR-06: validações do fornecimento e corpo da API-04', () => {
-  const ok = { produto_id: 'PROD-01', quantidade: '2.500,5', preco: '150,00', cidade: ' Sorriso ', uf: 'MT' };
+  const ok = { produto_id: 'PROD-01', quantidade: '2.500', preco: '150,00', cidade: ' Sorriso ', uf: 'MT' };
   const r = L.validateFornecimento(ok, PRD);
   assert.equal(r.valid, true);
-  assert.deepEqual(r.corpo, { produto_id: 'PROD-01', preco: 150, quantidade_disponivel: 2500.5, origem: { cidade: 'Sorriso', uf: 'MT' } });
-  const e = (over) => L.validateFornecimento({ ...ok, ...over }, PRD).errors;
+  assert.deepEqual(r.corpo, { produto_id: 'PROD-01', preco: 150, quantidade_disponivel: 2500, origem: { cidade: 'Sorriso', uf: 'MT' } });
+  const e = (over, opts) => L.validateFornecimento({ ...ok, ...over }, PRD, opts).errors;
   assert.ok(e({ produto_id: '' }).produto_id);
   assert.ok(e({ produto_id: 'PROD-X' }).produto_id); // evita 422 PRODUTO_INEXISTENTE
-  assert.ok(e({ quantidade: '0' }).quantidade);
+  assert.equal(e({ quantidade: '0' }).quantidade, undefined); // 0 é aceito no cadastro (fora da vitrine)
+  assert.equal(L.validateFornecimento({ ...ok, quantidade: '0' }, PRD).corpo.quantidade_disponivel, 0);
   assert.ok(e({ quantidade: '-1' }).quantidade);
-  assert.match(e({ quantidade: '1,234' }).quantidade, /2 casas/);
-  assert.ok(e({ quantidade: '10.000.000.000' }).quantidade);
-  assert.equal(e({ quantidade: '9.999.999.999,99' }).quantidade, undefined);
+  assert.match(e({ quantidade: '1,5' }).quantidade, /inteiro/);
+  assert.match(e({ quantidade: '1,234' }).quantidade, /inteiro/);
+  assert.ok(e({ quantidade: '2.147.483.648' }).quantidade);
+  assert.equal(e({ quantidade: '2.147.483.647' }).quantidade, undefined);
   assert.equal(e({ preco: '0' }).preco, undefined); // RN-16: preço zero é permitido
   assert.ok(e({ preco: '1,234' }).preco);
   assert.ok(e({ preco: 'abc' }).preco);
   assert.ok(e({ preco: '-0,01' }).preco);
   assert.ok(e({ cidade: '   ' }).cidade);
-  assert.ok(e({ cidade: 'a'.repeat(256) }).cidade);
+  assert.equal(e({ cidade: 'a'.repeat(100) }).cidade, undefined);
+  assert.ok(e({ cidade: 'a'.repeat(101) }).cidade);
   assert.ok(e({ uf: 'mt' }).uf);
   assert.ok(e({ uf: 'XX' }).uf);
+  // Com origemOpcional=true (modo real quando empresa já pode ter endereço principal): origem vazia é omitida.
+  const semOrigem = L.validateFornecimento({ produto_id: 'PROD-01', quantidade: '10', preco: '50', cidade: '', uf: '' }, PRD, { origemOpcional: true });
+  assert.equal(semOrigem.valid, true);
+  assert.deepEqual(semOrigem.corpo, { produto_id: 'PROD-01', preco: 50, quantidade_disponivel: 10 });
+  // Preencher só cidade ou só UF continua exigindo o par completo.
+  assert.ok(e({ cidade: 'Sorriso', uf: '' }, { origemOpcional: true }).uf);
+  assert.ok(e({ cidade: '', uf: 'MT' }, { origemOpcional: true }).cidade);
 });
 
-test('UX-FOR-09: alterar e encerrar seguem a API-07 (preco, repor, encerrar)', () => {
+test('UX-FOR-09: alterar e encerrar seguem a API-07 (preco, repor inteiro 1..2147483647, encerrar)', () => {
   const it = forA()[0];
-  const v = (f) => L.validateAlteracao({ preco: '', repor: '', ...f }, it);
+  const v = (f, base = it) => L.validateAlteracao({ preco: '', repor: '', ...f }, base);
   assert.deepEqual(v({ preco: '12', repor: '5' }).corpo, { preco: 12, repor: 5 });
   assert.deepEqual(v({ preco: '0' }).corpo, { preco: 0 });
   assert.ok(v({}).errors.preco); // corpo vazio não é aceito
   assert.ok(v({ repor: '0' }).errors.repor);
-  assert.ok(v({ repor: '1,234' }).errors.repor);
-  assert.ok(v({ repor: '9.999.999.999' }).errors.repor); // passaria do máximo com os 2.500 atuais
+  assert.match(v({ repor: '1,5' }).errors.repor, /inteiro/);
+  assert.ok(v({ repor: '2.147.483.648' }).errors.repor);
+  assert.ok(v({ repor: '2.147.483.647' }).errors.repor); // passaria de 2.147.483.647 com os 2.500 atuais
+  assert.deepEqual(v({ repor: '2.147.483.647' }, { qtd_milesimos: 0 }).corpo, { repor: 2147483647 });
   const t = '2025-04-15T12:00:00Z';
-  const alt = L.aplicarAlteracao(it, { preco: 12, repor: 5.25 }, t);
-  assert.deepEqual([alt.preco_centavos, alt.qtd_milesimos, alt.atualizado_em], [1200, 2505250, t]);
+  const alt = L.aplicarAlteracao(it, { preco: 12, repor: 5 }, t);
+  assert.deepEqual([alt.preco_centavos, alt.qtd_milesimos, alt.atualizado_em], [1200, 2505000, t]);
   const enc = L.aplicarAlteracao(it, { encerrar: true }, t);
   assert.deepEqual([enc.qtd_milesimos, enc.preco_centavos, enc.id], [0, it.preco_centavos, it.id]);
+});
+
+test('Produtos: validateProduto e tratamento RFC 7807', () => {
+  const ok = { nome: ' Soja em grão ', categoria: 'GRAOS', unidade: 'TON', tipo_transporte: 'GRANEL', peso_unitario_kg: '' };
+  assert.deepEqual(L.validateProduto(ok), {
+    errors: {}, valid: true,
+    corpo: { nome: 'Soja em grão', categoria: 'GRAOS', unidade: 'TON', tipo_transporte: 'GRANEL', peso_unitario_kg: null },
+  });
+  assert.equal(L.validateProduto({ ...ok, peso_unitario_kg: '1,035' }).corpo.peso_unitario_kg, 1.035);
+  assert.ok(L.validateProduto({ ...ok, nome: 'A' }).errors.nome);
+  assert.ok(L.validateProduto({ ...ok, nome: 'a'.repeat(151) }).errors.nome);
+  assert.ok(L.validateProduto({ ...ok, categoria: 'INVALIDA' }).errors.categoria);
+  assert.ok(L.validateProduto({ ...ok, unidade: 'M3' }).errors.unidade);
+  assert.ok(L.validateProduto({ ...ok, tipo_transporte: 'AEREO' }).errors.tipo_transporte);
+  assert.ok(L.validateProduto({ ...ok, peso_unitario_kg: '0' }).errors.peso_unitario_kg);
+  assert.ok(L.validateProduto({ ...ok, peso_unitario_kg: '1,2345' }).errors.peso_unitario_kg);
+
+  assert.match(L.mensagemErroApi(401, null), /sessão/i);
+  assert.match(L.mensagemErroApi(403, null), /permissão/i);
+  assert.match(L.mensagemErroApi(409, { codigo: 'PRODUTO_COM_MOVIMENTACAO' }), /movimentação|oferta/i);
+  assert.match(L.mensagemErroApi(422, { code: 'EMPRESA_NAO_CADASTRADA' }), /empresa ainda não está cadastrada/i);
+  assert.match(L.mensagemErroApi(422, { type: 'urn:problem:EMPRESA_SEM_ENDERECO' }), /endereço principal/i);
+  assert.match(L.mensagemErroApi(422, { codigo: 'PRODUTO_INEXISTENTE' }), /catálogo/i);
+  assert.match(L.mensagemErroApi(503, null, 'o serviço de Produtos'), /indisponível/i);
 });
 
 test('UX-DEM-02/05: campos obrigatórios e limites de data', () => {

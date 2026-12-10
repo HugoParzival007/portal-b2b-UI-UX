@@ -112,25 +112,324 @@ export function dashboard(main, ctx) {
 }
 
 // =====================================================================
-// Fornecimentos (/fornecimentos) - Fornecedor, cenário FOR-A / FOR-PAG
-// Contrato: ESP-FRN-001 (API-04 cadastrar, API-07 alterar/encerrar) e catálogo da ESP-PRD-001 (API-06).
-// shortcut: grava só na aba; para integrar, enviar o `corpo` validado por fetch ao gateway e usar L.fornecimentoFromApi na resposta.
+// Produtos (/produtos) e Fornecimentos (/fornecimentos)
+// Contrato: ESP-PRD-001 (/api/v1/produtos) e ESP-FRN-001 (/api/v1/fornecimentos).
+// Sem FORNECIMENTOS_BASE_URL / PRODUTOS_BASE_URL, segue com os dados em memória (fixtures PRD-A / FOR-A).
 // =====================================================================
 const catLabel = (c) => L.CATEGORIA_LABEL[c] || c;
 const un = (u) => L.UNIDADE_LABEL[u] || u;
+const transpLabel = (t) => L.TIPO_TRANSPORTE_LABEL[t] || t;
+
+async function apiJson(path, { method = 'GET', body } = {}) {
+  try {
+    const r = await fetch(path, {
+      method, cache: 'no-store',
+      headers: { Accept: 'application/json', ...(body !== undefined && { 'Content-Type': 'application/json' }) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const data = r.status === 204 ? null : await r.json().catch(() => null);
+    return { ok: r.ok, status: r.status, data };
+  } catch {
+    return { ok: false, status: 0, data: null };
+  }
+}
+
+const extrairLista = (d) => (Array.isArray(d) ? d : Array.isArray(d?.itens) ? d.itens : Array.isArray(d?.items) ? d.items : []);
+const normProduto = (p) => (p ? { ...p, produto_id: p.produto_id ?? p.id } : p);
+
+async function submitReal({ button, busyText = 'Enviando…', run }) {
+  if (button.dataset.busy === '1') return false;
+  button.dataset.busy = '1';
+  const original = button.innerHTML;
+  button.setAttribute('aria-disabled', 'true');
+  button.innerHTML = `<span class="spinner" aria-hidden="true"></span> ${esc(busyText)}`;
+  try {
+    return await run();
+  } finally {
+    button.dataset.busy = '0';
+    button.removeAttribute('aria-disabled');
+    if (button.isConnected) button.innerHTML = original;
+  }
+}
+
+function realErrorHtml(msg, retry = true) {
+  return `<p><strong>Erro:</strong> ${esc(msg)}</p>${retry ? '<div class="row-actions"><button type="submit" class="btn btn-secondary" data-retry-submit>Tentar novamente</button></div>' : ''}`;
+}
+
+async function carregarCatalogoProdutos() {
+  const res = await apiJson('/api/produtos?page=1&size=100');
+  if (res.ok) state.data.produtos = extrairLista(res.data).map(normProduto);
+  return res;
+}
+
+function openProdutoDialog({ produto = null, trigger = null, onSaved } = {}) {
+  const isEdit = !!produto;
+  const pid = produto ? (produto.produto_id ?? produto.id) : null;
+  const initial = {
+    nome: produto?.nome || '',
+    categoria: produto?.categoria || '',
+    unidade: produto?.unidade || '',
+    tipo_transporte: produto?.tipo_transporte || '',
+    peso_unitario_kg: produto?.peso_unitario_kg != null ? String(produto.peso_unitario_kg).replace('.', ',') : '',
+  };
+  let form;
+  const dirty = () => form && Object.entries(formValues(form)).some(([k, v]) => v !== initial[k]);
+  return openDialog({
+    title: isEdit ? 'Editar produto' : 'Novo produto', kind: 'drawer', returnFocus: trigger, isDirty: dirty, initialFocus: '[name="nome"]',
+    build(body, api) {
+      body.innerHTML = `${state.produtos ? '<p class="muted">Os dados serão salvos no catálogo real de Produtos.</p>' : '<p class="muted"><span class="tag tag-demo">Demonstração</span> O produto fica apenas na memória desta aba.</p>'}
+        <form novalidate id="prod-form">
+          <div class="form-summary" role="alert" hidden></div>
+          ${field({ name: 'nome', label: 'Nome do produto', value: initial.nome, hint: 'Entre 2 e 150 caracteres.', attrs: 'maxlength="150" autocomplete="off" placeholder="Ex.: Soja em grão"' })}
+          <div class="field-row">
+            ${field({ name: 'categoria', label: 'Categoria', options: [['', 'Selecione…'], ...Object.entries(L.CATEGORIA_LABEL)], value: initial.categoria })}
+            ${field({ name: 'unidade', label: 'Unidade', options: [['', 'Selecione…'], ...Object.entries(L.UNIDADE_LABEL).map(([k, v]) => [k, `${k} (${v})`])], value: initial.unidade })}
+          </div>
+          <div class="field-row">
+            ${field({ name: 'tipo_transporte', label: 'Tipo de transporte', options: [['', 'Selecione…'], ...Object.entries(L.TIPO_TRANSPORTE_LABEL)], value: initial.tipo_transporte })}
+            ${field({ name: 'peso_unitario_kg', label: 'Peso unitário (kg)', required: false, value: initial.peso_unitario_kg, hint: 'Opcional. Maior que zero, até 3 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off" placeholder="Ex.: 60"' })}
+          </div>
+          <div class="send-error state state-error" role="alert" hidden></div>
+          <div class="row-actions sticky-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button>
+            <button type="submit" class="btn btn-primary" data-submit>${isEdit ? 'Salvar alterações' : 'Cadastrar produto'}</button></div>
+        </form>`;
+      form = $('#prod-form', body);
+      $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const sendErr = $('.send-error', form);
+        const r = L.validateProduto(formValues(form));
+        showErrors(form, r.errors, $('.form-summary', form));
+        if (!r.valid) return;
+        sendErr.hidden = true;
+        if (!state.produtos) {
+          await submitDemo({
+            button: $('[data-submit]', form), busyText: isEdit ? 'Salvando…' : 'Cadastrando…',
+            onError() { sendErr.hidden = false; sendErr.innerHTML = sendErrorHtml(isEdit ? 'A edição do produto' : 'O cadastro do produto'); },
+            onSuccess() {
+              const salvo = normProduto(isEdit ? { ...produto, ...r.corpo, produto_id: pid } : { ...r.corpo, produto_id: nextId('PRD') });
+              if (isEdit) {
+                const idx = state.data.produtos.findIndex((x) => (x.produto_id ?? x.id) === pid);
+                if (idx >= 0) state.data.produtos[idx] = salvo;
+              } else state.data.produtos.unshift(salvo);
+              api.close();
+              toast(`Produto "${salvo.nome}" ${isEdit ? 'atualizado' : 'cadastrado'} em demonstração.`);
+              onSaved && onSaved(salvo);
+            },
+          });
+          return;
+        }
+        await submitReal({
+          button: $('[data-submit]', form), busyText: isEdit ? 'Salvando…' : 'Cadastrando…',
+          async run() {
+            const res = await apiJson(isEdit ? `/api/produtos/${encodeURIComponent(pid)}` : '/api/produtos', {
+              method: isEdit ? 'PUT' : 'POST', body: r.corpo,
+            });
+            if (!res.ok) {
+              const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Produtos');
+              sendErr.hidden = false;
+              sendErr.innerHTML = realErrorHtml(msg, res.status !== 401 && res.status !== 403 && res.status !== 409);
+              return false;
+            }
+            const salvo = normProduto(res.data?.produto_id || res.data?.id ? res.data : { ...r.corpo, produto_id: pid });
+            if (isEdit) {
+              const idx = state.data.produtos.findIndex((x) => (x.produto_id ?? x.id) === (salvo.produto_id ?? pid));
+              if (idx >= 0) state.data.produtos[idx] = salvo; else state.data.produtos.unshift(salvo);
+            } else {
+              state.data.produtos.unshift(salvo);
+            }
+            api.close();
+            toast(`Produto "${salvo.nome}" ${isEdit ? 'atualizado' : 'cadastrado'}.`, 'success', false);
+            onSaved && onSaved(salvo);
+            return true;
+          },
+        });
+      });
+    },
+  });
+}
+
+export function produtos(main, ctx) {
+  const ui = { q: '', categoria: '', page: 1, loaded: false };
+  let items = [];
+  const podeOfertar = state.perfil === 'fornecedor' || state.perfil === 'admin';
+  main.innerHTML = `
+    ${head('Produtos', 'Consulte e cadastre os produtos do catálogo para ofertas e negociações.',
+      `${podeOfertar ? '<a class="btn btn-secondary" href="/fornecimentos" data-link>Ir para Fornecimentos</a>' : ''}<button type="button" class="btn btn-primary" id="btn-novo-prod"><span aria-hidden="true">+</span> Novo produto</button>`)}
+    <div id="prod-msg" role="status" class="inline-status"></div>
+    <section class="card" aria-labelledby="prod-list-t">
+      <div class="card-head"><div><h2 id="prod-list-t">Catálogo de produtos <span id="prod-total" class="muted"></span></h2>
+        <p class="muted small">${state.produtos ? 'Produtos cadastrados no serviço de Produtos.' : 'Dados demonstrativos em memória.'}</p></div></div>
+      <form class="filters" id="prod-filters" role="search" aria-label="Filtros do catálogo de produtos">
+        <div class="field"><label for="prod-q">Buscar produto (nome, categoria ou transporte)</label><input id="prod-q" name="q" type="search" autocomplete="off"></div>
+        <div class="field"><label for="prod-cat">Categoria</label><select id="prod-cat" name="categoria"><option value="">Todas as categorias</option>${Object.entries(L.CATEGORIA_LABEL).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>
+        <div class="field field-btn"><button type="button" class="btn btn-secondary" id="prod-clear">Limpar filtros</button></div>
+      </form>
+      <p id="prod-count" class="muted" aria-live="polite"></p>
+      <div id="prod-table"></div>
+      <nav id="prod-pag" aria-label="Paginação de produtos"></nav>
+    </section>`;
+
+  const tableEl = $('#prod-table', main);
+  const filtersForm = $('#prod-filters', main);
+
+  function renderTable() {
+    $('#prod-total', main).textContent = `(${items.length})`;
+    const pagEl = $('#prod-pag', main);
+    const countEl = $('#prod-count', main);
+    if (items.length === 0) {
+      countEl.textContent = '';
+      pagEl.innerHTML = '';
+      tableEl.innerHTML = `<div class="state state-empty"><p>Nenhum produto cadastrado.</p>
+        <button type="button" class="btn btn-primary" data-novo>Novo produto</button></div>`;
+      $('[data-novo]', tableEl).addEventListener('click', (e) => abrirNovo(e.currentTarget));
+      return;
+    }
+    const filtered = items.filter((p) =>
+      (!ui.q || L.matchesText(p.nome, ui.q) || L.matchesText(catLabel(p.categoria), ui.q) || L.matchesText(transpLabel(p.tipo_transporte), ui.q)) &&
+      (!ui.categoria || p.categoria === ui.categoria));
+    const pg = L.paginate(filtered, ui.page, 10);
+    ui.page = pg.page;
+    if (filtered.length === 0) {
+      countEl.textContent = `Nenhum resultado (0 de ${items.length}).`;
+      pagEl.innerHTML = '';
+      tableEl.innerHTML = `<div class="state state-empty"><p>Nenhum produto corresponde aos filtros aplicados.</p>
+        <button type="button" class="btn btn-secondary" data-clear>Limpar filtros</button></div>`;
+      $('[data-clear]', tableEl).addEventListener('click', clearFilters);
+      return;
+    }
+    countEl.textContent = `Mostrando ${pg.start}–${pg.end} de ${pg.total} produtos.`;
+    tableEl.innerHTML = tableWrap('Tabela de produtos', `<table><caption class="sr-only">Produtos (página ${pg.page} de ${pg.pages})</caption>
+      <thead><tr><th scope="col">Nome</th><th scope="col">Categoria</th><th scope="col">Unidade</th><th scope="col">Transporte</th><th scope="col" class="num">Peso unitário</th><th scope="col">Ações</th></tr></thead>
+      <tbody>${pg.items.map((p) => {
+        const id = p.produto_id ?? p.id;
+        const peso = p.peso_unitario_kg != null ? `${L.formatQty(Math.round(Number(p.peso_unitario_kg) * 1000))} kg` : '<span class="muted">—</span>';
+        return `<tr data-id="${esc(id)}"><th scope="row">${esc(p.nome)}</th><td>${esc(catLabel(p.categoria))}</td><td>${esc(p.unidade)} (${esc(un(p.unidade))})</td>
+          <td>${esc(transpLabel(p.tipo_transporte))}</td><td class="num">${peso}</td>
+          <td class="row-actions"><button type="button" class="btn-link" data-edit="${esc(id)}">Editar</button> <button type="button" class="btn-link" data-del="${esc(id)}">Excluir</button></td></tr>`;
+      }).join('')}</tbody></table>`);
+    pagEl.innerHTML = `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${pg.hasPrev ? '' : 'disabled'}>Anterior</button>
+      <span>Página ${pg.page} de ${pg.pages}</span>
+      <button type="button" class="btn btn-secondary" data-page="next" ${pg.hasNext ? '' : 'disabled'}>Próxima</button></div>`;
+    $$('[data-page]', pagEl).forEach((b) => b.addEventListener('click', () => {
+      ui.page += b.dataset.page === 'next' ? 1 : -1;
+      renderTable();
+      const again = $(`[data-page="${b.dataset.page}"]`, pagEl);
+      (again && !again.disabled ? again : $('[data-page]:not([disabled])', pagEl) || $('#prod-count', main)).focus();
+    }));
+  }
+
+  function clearFilters() {
+    filtersForm.reset();
+    Object.assign(ui, { q: '', categoria: '', page: 1 });
+    renderTable();
+    $('#prod-q', main).focus();
+  }
+  filtersForm.addEventListener('input', () => {
+    const v = formValues(filtersForm);
+    Object.assign(ui, { q: v.q, categoria: v.categoria, page: 1 });
+    if (ui.loaded) renderTable();
+  });
+  filtersForm.addEventListener('submit', (e) => e.preventDefault());
+  $('#prod-clear', main).addEventListener('click', clearFilters);
+
+  const abrirNovo = (trigger) => openProdutoDialog({
+    trigger,
+    onSaved(salvo) {
+      items = state.data.produtos;
+      ui.loaded = true;
+      renderTable();
+      $('#prod-msg', main).innerHTML = `<p class="inline-ok"><span aria-hidden="true">✓</span> Produto "${esc(salvo.nome)}" cadastrado.</p>`;
+    },
+  });
+  $('#btn-novo-prod', main).addEventListener('click', (e) => abrirNovo(e.currentTarget));
+
+  tableEl.addEventListener('click', async (e) => {
+    const ed = e.target.closest('[data-edit]');
+    if (ed) {
+      const p = items.find((x) => (x.produto_id ?? x.id) === ed.dataset.edit);
+      if (p) openProdutoDialog({
+        produto: p, trigger: ed,
+        onSaved(salvo) {
+          items = state.data.produtos;
+          renderTable();
+          $('#prod-msg', main).innerHTML = `<p class="inline-ok"><span aria-hidden="true">✓</span> Produto "${esc(salvo.nome)}" atualizado.</p>`;
+        },
+      });
+      return;
+    }
+    const del = e.target.closest('[data-del]');
+    if (!del) return;
+    const id = del.dataset.del;
+    const p = items.find((x) => (x.produto_id ?? x.id) === id);
+    const ok = await confirmDiscard({
+      title: 'Excluir produto?',
+      message: `Excluir "${p ? p.nome : id}" do catálogo? Produtos com oferta ou movimentação vinculada não podem ser excluídos.`,
+      discardLabel: 'Excluir produto', keepLabel: 'Cancelar',
+    });
+    if (!ok) return;
+    if (!state.produtos) {
+      state.data.produtos = state.data.produtos.filter((x) => (x.produto_id ?? x.id) !== id);
+      items = state.data.produtos;
+      renderTable();
+      toast(`Produto "${p?.nome || id}" excluído em demonstração.`);
+      return;
+    }
+    const res = await apiJson(`/api/produtos/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (!res.ok) {
+      const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Produtos');
+      $('#prod-msg', main).innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(msg)}</p></div>`;
+      toast(msg, 'error', false);
+      return;
+    }
+    state.data.produtos = state.data.produtos.filter((x) => (x.produto_id ?? x.id) !== id);
+    items = state.data.produtos;
+    renderTable();
+    $('#prod-msg', main).innerHTML = `<p class="inline-ok"><span aria-hidden="true">✓</span> Produto "${esc(p?.nome || id)}" excluído.</p>`;
+    toast(`Produto "${p?.nome || id}" excluído.`, 'success', false);
+  });
+
+  async function load() {
+    if (!state.produtos) {
+      loadBlock(tableEl, {
+        label: 'catálogo de produtos', load: () => (state.mocks.listasVazias ? [] : state.data.produtos), isEmpty: () => false,
+        render(el, data) { items = data; ui.loaded = true; renderTable(); },
+      });
+      return;
+    }
+    const token = state.renderToken;
+    tableEl.setAttribute('aria-busy', 'true');
+    tableEl.innerHTML = '<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando catálogo de produtos…</div>';
+    const res = await carregarCatalogoProdutos();
+    if (!isCurrent(token) || !tableEl.isConnected) return;
+    tableEl.removeAttribute('aria-busy');
+    if (!res.ok) {
+      const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Produtos');
+      tableEl.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(msg)}</p>
+        ${res.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', tableEl)?.addEventListener('click', load);
+      return;
+    }
+    items = state.data.produtos;
+    ui.loaded = true;
+    renderTable();
+  }
+  load();
+}
 
 export function fornecimentos(main, ctx) {
   const ui = { q: '', categoria: '', page: 1, loaded: false };
   let items = [];
   const produtos = () => state.data.produtos;
+  const real = state.fornecimentos;
   main.innerHTML = `
-    ${head('Fornecimentos', 'Gerencie os produtos disponíveis para negociação. Publicações ficam só na memória desta aba (demonstração).',
-      '<button type="button" class="btn btn-primary" id="btn-novo-for"><span aria-hidden="true">+</span> Novo fornecimento</button>')}
+    ${head('Fornecimentos', real ? 'Gerencie suas ofertas publicadas e o catálogo de produtos.' : 'Gerencie os produtos disponíveis para negociação. Publicações ficam só na memória desta aba (demonstração).',
+      `${state.produtos ? '<button type="button" class="btn btn-secondary" id="btn-novo-prod"><span aria-hidden="true">+</span> Novo produto</button>' : ''}<button type="button" class="btn btn-primary" id="btn-novo-for"><span aria-hidden="true">+</span> Novo fornecimento</button>`)}
     <div id="for-msg" role="status" class="inline-status"></div>
     <section aria-labelledby="for-kpi-t"><h2 id="for-kpi-t" class="sr-only">Indicadores de fornecimento</h2><div id="for-kpis"></div></section>
     <section class="card" aria-labelledby="for-list-t">
       <div class="card-head"><div><h2 id="for-list-t">${state.perfil === 'admin' ? 'Fornecimentos da empresa' : 'Meus fornecimentos'} <span id="for-total" class="muted"></span></h2>
-        <p class="muted small">Dados do cenário ${esc(state.forDataset)} (relógio ${L.formatDate(refDay('FOR-A'))}).</p></div></div>
+        <p class="muted small">${real ? 'Dados reais do serviço de Fornecimentos.' : `Dados do cenário ${esc(state.forDataset)} (relógio ${L.formatDate(refDay('FOR-A'))}).`}</p></div></div>
       <form class="filters" id="for-filters" role="search" aria-label="Filtros da lista de fornecimentos">
         <div class="field"><label for="for-q">Buscar na lista (produto, categoria ou origem)</label><input id="for-q" name="q" type="search" autocomplete="off"></div>
         <div class="field"><label for="for-cat">Categoria</label><select id="for-cat" name="categoria"><option value="">Todas as categorias</option>${Object.entries(L.CATEGORIA_LABEL).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>
@@ -142,6 +441,7 @@ export function fornecimentos(main, ctx) {
     </section>`;
 
   const tableEl = $('#for-table', main);
+  const kpiEl = $('#for-kpis', main);
   const filtersForm = $('#for-filters', main);
 
   function renderKpis(el) {
@@ -163,7 +463,7 @@ export function fornecimentos(main, ctx) {
     if (items.length === 0) {
       countEl.textContent = '';
       pagEl.innerHTML = '';
-      tableEl.innerHTML = `<div class="state state-empty"><p>Nenhum fornecimento cadastrado nesta demonstração.</p>
+      tableEl.innerHTML = `<div class="state state-empty"><p>${real ? 'Nenhum fornecimento cadastrado ainda.' : 'Nenhum fornecimento cadastrado nesta demonstração.'}</p>
         <button type="button" class="btn btn-primary" data-novo>Novo fornecimento</button></div>`;
       $('[data-novo]', tableEl).addEventListener('click', (e) => openNovo(e.currentTarget));
       return;
@@ -184,7 +484,7 @@ export function fornecimentos(main, ctx) {
       <thead><tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Origem</th><th scope="col" class="num">Disponível</th><th scope="col" class="num">Preço unitário</th><th scope="col">Atualizado em</th><th scope="col">Ações</th></tr></thead>
       <tbody>${pg.items.map((it) => `<tr data-id="${esc(it.id)}"><th scope="row">${esc(it.produto)}${it.id.startsWith('DEMO') ? ' <span class="tag tag-demo">Novo (demo)</span>' : ''}</th><td>${esc(catLabel(it.categoria))}</td><td>${esc(L.origemTexto(it.origem))}</td>
         <td class="num">${L.formatQty(it.qtd_milesimos)} ${esc(un(it.unidade))}${it.qtd_milesimos === 0 ? ` ${statusTag('Zerada', 'neutral')}` : ''}</td><td class="num">${L.formatBRL(it.preco_centavos)}/${esc(un(it.unidade))}${it.preco_centavos === 0 && it.qtd_milesimos > 0 ? ` ${statusTag('Fora da vitrine', 'warn')}` : ''}</td>
-        <td>${L.formatDate(it.atualizado_em)}</td>
+        <td>${it.atualizado_em ? L.formatDate(it.atualizado_em) : '—'}</td>
         <td><button type="button" class="btn-link" data-acoes="${esc(it.id)}" aria-label="Alterar ou encerrar ${esc(it.produto)} (${esc(it.id)})">Alterar</button></td></tr>`).join('')}</tbody></table>`);
     pagEl.innerHTML = `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${pg.hasPrev ? '' : 'disabled'}>Anterior</button>
       <span>Página ${pg.page} de ${pg.pages}</span>
@@ -198,15 +498,15 @@ export function fornecimentos(main, ctx) {
   }
 
   // Depois de gravar: atualiza KPIs, tabela e a mensagem da tela.
-  function afterSave(msg) {
-    if (!state.mocks.listasVazias) items = state.data.fornecimentos;
-    renderKpis($('#for-kpis', main));
+  function afterSave(msg, isDemo = !real) {
+    if (real || !state.mocks.listasVazias) items = state.data.fornecimentos;
+    renderKpis(kpiEl);
     ui.loaded = true;
     renderTable();
     $('#for-msg', main).innerHTML = `<p class="inline-ok"><span aria-hidden="true">✓</span> ${esc(msg)}</p>`;
-    toast(msg);
+    toast(msg, 'success', isDemo);
   }
-  function salvar(id, corpo) {
+  function salvarDemo(id, corpo) {
     const i = state.data.fornecimentos.findIndex((x) => x.id === id);
     const novo = L.aplicarAlteracao(state.data.fornecimentos[i], corpo, new Date(scenarioNow('FOR-A')).toISOString());
     state.data.fornecimentos[i] = novo;
@@ -233,17 +533,64 @@ export function fornecimentos(main, ctx) {
   filtersForm.addEventListener('submit', (e) => e.preventDefault());
   $('#for-clear', main).addEventListener('click', clearFilters);
 
-  function load() {
-    loadBlock($('#for-kpis', main), {
-      label: 'indicadores de fornecimento', load: () => (state.mocks.listasVazias ? [] : state.data.fornecimentos), isEmpty: () => false,
-      render(el, data) { items = data; renderKpis(el); },
-    });
-    loadBlock(tableEl, {
-      label: 'lista de fornecimentos', load: () => (state.mocks.listasVazias ? [] : state.data.fornecimentos), isEmpty: () => false,
-      render(el, data) { items = data; ui.loaded = true; renderTable(); },
-    });
+  async function load() {
+    if (!real && !state.produtos) {
+      loadBlock(kpiEl, {
+        label: 'indicadores de fornecimento', load: () => (state.mocks.listasVazias ? [] : state.data.fornecimentos), isEmpty: () => false,
+        render(el, data) { items = data; renderKpis(el); },
+      });
+      loadBlock(tableEl, {
+        label: 'lista de fornecimentos', load: () => (state.mocks.listasVazias ? [] : state.data.fornecimentos), isEmpty: () => false,
+        render(el, data) { items = data; ui.loaded = true; renderTable(); },
+      });
+      return;
+    }
+    const token = state.renderToken;
+    kpiEl.setAttribute('aria-busy', 'true');
+    tableEl.setAttribute('aria-busy', 'true');
+    kpiEl.innerHTML = '<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando indicadores de fornecimento…</div>';
+    tableEl.innerHTML = '<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando lista de fornecimentos…</div>';
+    const [prdRes, forRes] = await Promise.all([
+      state.produtos ? carregarCatalogoProdutos() : Promise.resolve({ ok: true }),
+      real ? apiJson('/api/fornecimentos?page=1&size=100') : Promise.resolve({ ok: true, data: null }),
+    ]);
+    if (!isCurrent(token) || !tableEl.isConnected) return;
+    kpiEl.removeAttribute('aria-busy');
+    tableEl.removeAttribute('aria-busy');
+
+    if (real && !forRes.ok) {
+      const msg = L.mensagemErroApi(forRes.status, forRes.data, 'o serviço de Fornecimentos');
+      kpiEl.innerHTML = '';
+      tableEl.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(msg)}</p>
+        ${forRes.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', tableEl)?.addEventListener('click', load);
+      return;
+    }
+    if (!prdRes.ok) {
+      const msg = L.mensagemErroApi(prdRes.status, prdRes.data, 'o serviço de Produtos');
+      $('#for-msg', main).innerHTML = `<div class="state state-error" role="alert"><p><strong>Aviso:</strong> não foi possível carregar o catálogo de produtos (${esc(msg)}).</p></div>`;
+    }
+    if (real) {
+      state.data.fornecimentos = extrairLista(forRes.data).map((f) => L.fornecimentoFromApi(f, produtos()));
+    } else if (!state.mocks.listasVazias) {
+      state.data.fornecimentos = state.data.fornecimentos.map((it) => {
+        const p = produtos().find((x) => (x.produto_id ?? x.id) === it.produto_id);
+        return p ? { ...it, produto: p.nome, categoria: p.categoria } : it;
+      });
+    }
+    items = !real && state.mocks.listasVazias ? [] : state.data.fornecimentos;
+    renderKpis(kpiEl);
+    ui.loaded = true;
+    renderTable();
   }
   load();
+
+  $('#btn-novo-prod', main)?.addEventListener('click', (e) => openProdutoDialog({
+    trigger: e.currentTarget,
+    onSaved(salvo) {
+      $('#for-msg', main).innerHTML = `<p class="inline-ok"><span aria-hidden="true">✓</span> Produto "${esc(salvo.nome)}" cadastrado no catálogo. Agora você pode publicá-lo em "Novo fornecimento".</p>`;
+    },
+  }));
 
   function openNovo(trigger) {
     const initial = { produto_id: '', quantidade: '', preco: '', cidade: '', uf: '' };
@@ -252,16 +599,19 @@ export function fornecimentos(main, ctx) {
     const dlg = openDialog({
       title: 'Novo fornecimento', kind: 'drawer', returnFocus: trigger, isDirty: dirty, initialFocus: '[name="produto_id"]',
       build(body, api) {
-        body.innerHTML = `<p class="muted">Publique um produto disponível para negociação. <span class="tag tag-demo">Demonstração</span> O registro existe só nesta aba.</p>
+        const prodOptions = () => [['', 'Selecione o produto…'], ...produtos().map((p) => [p.produto_id ?? p.id, p.nome])];
+        body.innerHTML = `<p class="muted">${real ? 'Publique um produto do catálogo para negociação.' : 'Publique um produto disponível para negociação. <span class="tag tag-demo">Demonstração</span> O registro existe só nesta aba.'}</p>
           <form novalidate id="for-form">
             <div class="form-summary" role="alert" hidden></div>
-            ${field({ name: 'produto_id', label: 'Produto', hint: 'Escolha um produto do catálogo. Categoria e unidade vêm do produto.', options: [['', 'Selecione o produto…'], ...produtos().map((p) => [p.produto_id, p.nome])] })}
+            ${field({ name: 'produto_id', label: 'Produto', hint: 'Escolha um produto do catálogo. Categoria e unidade vêm do produto.', options: prodOptions() })}
             <p class="small muted" id="for-prod-info" aria-live="polite">Categoria e unidade: selecione um produto.</p>
-            ${field({ name: 'quantidade', label: 'Quantidade disponível', hint: 'Até 2 casas decimais; use vírgula (ex.: 2,5).', attrs: 'inputmode="decimal" autocomplete="off"' })}
+            ${state.produtos ? '<div class="row-actions"><button type="button" class="btn btn-secondary btn-sm" id="btn-inline-prod">+ Cadastrar novo produto</button></div>' : ''}
+            ${field({ name: 'quantidade', label: 'Quantidade disponível', hint: 'Número inteiro de 0 a 2.147.483.647 (sem casas decimais). Quantidade 0 não aparece na vitrine.', attrs: 'inputmode="numeric" autocomplete="off"' })}
             ${field({ name: 'preco', label: 'Preço unitário (R$ por unidade)', hint: 'Até 2 casas decimais (ex.: 150,00). Preço 0 é aceito, mas a oferta não aparece para compradores.', attrs: 'inputmode="decimal" autocomplete="off"' })}
+            ${real ? '<p class="small muted">Origem: obrigatória apenas na primeira oferta se a empresa ainda não tiver endereço principal; depois disso a API ignora.</p>' : ''}
             <div class="field-row">
-              ${field({ name: 'cidade', label: 'Cidade de origem', attrs: 'autocomplete="off" maxlength="255" placeholder="Ex.: Sorriso"' })}
-              ${field({ name: 'uf', label: 'UF', options: [['', 'Selecione…'], ...L.UFS_IBGE.map((u) => [u, u])] })}
+              ${field({ name: 'cidade', label: 'Cidade de origem', required: !real, attrs: 'autocomplete="off" maxlength="100" placeholder="Ex.: Sorriso"' })}
+              ${field({ name: 'uf', label: 'UF', required: !real, options: [['', 'Selecione…'], ...L.UFS_IBGE.map((u) => [u, u])] })}
             </div>
             <div class="send-error state state-error" role="alert" hidden></div>
             <div class="row-actions sticky-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button>
@@ -269,31 +619,78 @@ export function fornecimentos(main, ctx) {
           </form>`;
         form = $('#for-form', body);
         const sel = form.querySelector('[name="produto_id"]');
-        sel.addEventListener('change', () => {
-          const p = produtos().find((x) => x.produto_id === sel.value);
+        const syncProdInfo = () => {
+          const p = produtos().find((x) => (x.produto_id ?? x.id) === sel.value);
           $('#for-prod-info', form).textContent = p ? `Categoria: ${catLabel(p.categoria)} · Unidade: ${un(p.unidade)}` : 'Categoria e unidade: selecione um produto.';
           form.querySelector('[data-field="preco"] label').firstChild.textContent = `Preço unitário (R$ por ${p ? un(p.unidade) : 'unidade'})`;
+        };
+        sel.addEventListener('change', syncProdInfo);
+        $('#btn-inline-prod', form)?.addEventListener('click', (ev) => {
+          openProdutoDialog({
+            trigger: ev.currentTarget,
+            onSaved(salvo) {
+              const idSalvo = salvo.produto_id ?? salvo.id;
+              sel.innerHTML = prodOptions().map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+              sel.value = idSalvo;
+              syncProdInfo();
+              sel.focus();
+            },
+          });
         });
         $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           const sendErr = $('.send-error', form);
-          const r = L.validateFornecimento(formValues(form), produtos());
+          const r = L.validateFornecimento(formValues(form), produtos(), { origemOpcional: real });
           showErrors(form, r.errors, $('.form-summary', form));
           if (!r.valid) return;
           sendErr.hidden = true;
-          await submitDemo({
+          if (!real) {
+            await submitDemo({
+              button: $('[data-submit]', form), busyText: 'Publicando…',
+              onError() { sendErr.hidden = false; sendErr.innerHTML = sendErrorHtml('A publicação do fornecimento'); },
+              onSuccess() {
+                const id = nextId('FOR');
+                const p = produtos().find((x) => (x.produto_id ?? x.id) === r.corpo.produto_id);
+                const resposta = { ...r.corpo, origem: r.corpo.origem || { cidade: '', uf: '' }, fornecimento_id: id, unidade: p.unidade, quantidade_reservada: 0, atualizado_em: new Date(scenarioNow('FOR-A')).toISOString() };
+                state.data.fornecimentos.unshift(L.fornecimentoFromApi(resposta, produtos()));
+                api.close();
+                if (state.mocks.listasVazias) items = [state.data.fornecimentos[0], ...items.filter((i) => i.id !== id)];
+                afterSave(`Fornecimento publicado em demonstração (ID ${id}). Nenhuma oferta real foi enviada.`, true);
+              },
+            });
+            return;
+          }
+          await submitReal({
             button: $('[data-submit]', form), busyText: 'Publicando…',
-            onError() { sendErr.hidden = false; sendErr.innerHTML = sendErrorHtml('A publicação do fornecimento'); },
-            onSuccess() {
-              const id = nextId('FOR');
-              const p = produtos().find((x) => x.produto_id === r.corpo.produto_id);
-              // Mesmo formato da resposta 201 da API-04.
-              const resposta = { ...r.corpo, fornecimento_id: id, unidade: p.unidade, quantidade_reservada: 0, atualizado_em: new Date(scenarioNow('FOR-A')).toISOString() };
-              state.data.fornecimentos.unshift(L.fornecimentoFromApi(resposta, produtos()));
+            async run() {
+              const res = await apiJson('/api/fornecimentos', { method: 'POST', body: r.corpo });
+              if (!res.ok) {
+                const codigo = L.codigoProblema(res.data);
+                const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Fornecimentos');
+                if (codigo === 'EMPRESA_SEM_ENDERECO') {
+                  showErrors(form, { cidade: msg, uf: 'Selecione a UF de origem.' }, $('.form-summary', form));
+                  return false;
+                }
+                if (codigo === 'PRODUTO_INEXISTENTE') {
+                  showErrors(form, { produto_id: msg }, $('.form-summary', form));
+                  if (state.produtos) carregarCatalogoProdutos();
+                  return false;
+                }
+                sendErr.hidden = false;
+                sendErr.innerHTML = realErrorHtml(msg, res.status !== 401 && res.status !== 403 && codigo !== 'EMPRESA_NAO_CADASTRADA');
+                return false;
+              }
+              const p = produtos().find((x) => (x.produto_id ?? x.id) === r.corpo.produto_id);
+              const payload = res.data?.fornecimento_id || res.data?.id ? res.data : {
+                ...r.corpo, origem: r.corpo.origem || { cidade: '', uf: '' },
+                fornecimento_id: res.data?.id || '', unidade: p?.unidade || '', atualizado_em: new Date().toISOString(),
+              };
+              const novoItem = L.fornecimentoFromApi(payload, produtos());
+              state.data.fornecimentos.unshift(novoItem);
               api.close();
-              if (state.mocks.listasVazias) items = [state.data.fornecimentos[0], ...items.filter((i) => i.id !== id)];
-              afterSave(`Fornecimento publicado em demonstração (ID ${id}). Nenhuma oferta real foi enviada.`);
+              afterSave(`Fornecimento publicado para "${novoItem.produto}".`, false);
+              return true;
             },
           });
         });
@@ -317,7 +714,7 @@ export function fornecimentos(main, ctx) {
           <form novalidate id="alt-form">
             <div class="form-summary" role="alert" hidden></div>
             ${field({ name: 'preco', label: `Novo preço (R$ por ${un(it.unidade)})`, required: false, hint: 'Vale para todo o estoque da oferta. Até 2 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off"' })}
-            ${field({ name: 'repor', label: `Repor quantidade (${un(it.unidade)})`, required: false, hint: 'Somada ao disponível. Até 2 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off"' })}
+            ${field({ name: 'repor', label: `Repor quantidade (${un(it.unidade)})`, required: false, hint: 'Somada ao disponível. Número inteiro de 1 a 2.147.483.647 (sem casas decimais).', attrs: 'inputmode="numeric" autocomplete="off"' })}
             <div class="send-error state state-error" role="alert" hidden></div>
             <div class="row-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button>
               <button type="submit" class="btn btn-primary" data-submit>Salvar alteração</button></div>
@@ -327,21 +724,47 @@ export function fornecimentos(main, ctx) {
         form = $('#alt-form', body);
         const sendErr = $('.send-error', form);
         $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
-        const enviar = (button, corpo, msg) => submitDemo({
-          button, busyText: 'Salvando…',
-          onError() { sendErr.hidden = false; sendErr.innerHTML = sendErrorHtml('A alteração do fornecimento'); },
-          onSuccess() { salvar(id, corpo); api.close(); afterSave(msg); },
-        });
+        const enviar = async (button, corpo, msg) => {
+          if (!real) {
+            return submitDemo({
+              button, busyText: 'Salvando…',
+              onError() { sendErr.hidden = false; sendErr.innerHTML = sendErrorHtml('A alteração do fornecimento'); },
+              onSuccess() { salvarDemo(id, corpo); api.close(); afterSave(msg, true); },
+            });
+          }
+          return submitReal({
+            button, busyText: 'Salvando…',
+            async run() {
+              const res = await apiJson(`/api/fornecimentos/${encodeURIComponent(id)}`, { method: 'PATCH', body: corpo });
+              if (!res.ok) {
+                const errMsg = L.mensagemErroApi(res.status, res.data, 'o serviço de Fornecimentos');
+                sendErr.hidden = false;
+                sendErr.innerHTML = realErrorHtml(errMsg, res.status !== 401 && res.status !== 403);
+                return false;
+              }
+              const idx = state.data.fornecimentos.findIndex((x) => x.id === id);
+              const atualizado = res.data?.fornecimento_id || res.data?.id
+                ? L.fornecimentoFromApi(res.data, produtos())
+                : L.aplicarAlteracao(state.data.fornecimentos[idx], corpo, new Date().toISOString());
+              if (idx >= 0) state.data.fornecimentos[idx] = atualizado;
+              const j = items.findIndex((x) => x.id === id);
+              if (j >= 0) items[j] = atualizado;
+              api.close();
+              afterSave(msg, false);
+              return true;
+            },
+          });
+        };
         form.addEventListener('submit', (e) => {
           e.preventDefault();
           const r = L.validateAlteracao(formValues(form), it);
           showErrors(form, r.errors, $('.form-summary', form));
-          if (r.valid) enviar($('[data-submit]', form), r.corpo, `Fornecimento ${id} alterado em demonstração. Nada foi enviado.`);
+          if (r.valid) enviar($('[data-submit]', form), r.corpo, real ? `Fornecimento de "${it.produto}" atualizado.` : `Fornecimento ${id} alterado em demonstração. Nada foi enviado.`);
         });
         $('[data-encerrar]', body).addEventListener('click', async (e) => {
           const btn = e.currentTarget;
           const ok = await confirmDiscard({ title: 'Encerrar oferta?', message: `O disponível de ${it.produto} (${L.formatQty(it.qtd_milesimos)} ${un(it.unidade)}) vai a zero. O histórico é mantido e a oferta pode ser reposta depois.`, discardLabel: 'Encerrar oferta', keepLabel: 'Voltar' });
-          if (ok) enviar(btn, { encerrar: true }, `Fornecimento ${id} encerrado em demonstração. Nada foi enviado.`);
+          if (ok) enviar(btn, { encerrar: true }, real ? `Oferta de "${it.produto}" encerrada.` : `Fornecimento ${id} encerrado em demonstração. Nada foi enviado.`);
         });
       },
     });
@@ -3006,5 +3429,5 @@ export function mercadoNegociacao(main, ctx) {
   });
 }
 
-export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, rankingFrete, frotaTransportadora, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
+export const PAGES = { dashboard, produtos, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, rankingFrete, frotaTransportadora, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
 export { outOfScope };

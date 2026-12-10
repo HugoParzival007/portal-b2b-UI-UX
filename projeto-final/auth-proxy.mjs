@@ -46,16 +46,35 @@ const PEDIDOS = [
   ['GET', new RegExp(`^/${U}/historico$`), ['page', 'size']],
   ['PUT', new RegExp(`^/${U}/destino$`), []],
 ];
+// Produtos e Fornecimentos (issue #30): segmento único de ID (UUID ou identificador alfanumérico sem barras).
+const ID_SEG = /^\/[A-Za-z0-9_-]{1,64}$/;
+const PRODUTOS_ROTAS = [
+  ['GET', /^$/, ['page', 'size', 'categoria', 'tipo_transporte', 'nome', 'q', 'sort']],
+  ['POST', /^$/, []],
+  ['GET', ID_SEG, []],
+  ['PUT', ID_SEG, []],
+  ['DELETE', ID_SEG, []],
+];
+const FORNECIMENTOS_ROTAS = [
+  ['GET', /^$/, ['page', 'size', 'produto_id', 'categoria', 'sort']],
+  ['POST', /^$/, []],
+  ['GET', ID_SEG, []],
+  ['PATCH', ID_SEG, []],
+];
 
 // logisticaBase (LOGISTICA_BASE_URL): origem do logistica-service, sem /api/v1/logistica. Sem ela, Fretes fica no modo simulado.
 // transportadorasBase (TRANSPORTADORAS_BASE_URL): origem do transportadoras-service, sem /api/v1/transportadoras. Na AWS é outro
 // serviço; sem ela, usa logisticaBase (no ambiente local do grupo 5, o portal deles responde os dois).
 // demandaBase (DEMANDA_BASE_URL): origem do demanda-service, sem /api/v1/demandas. Sem ela, /api/demandas/* não existe.
 // pedidosBase (PEDIDOS_BASE_URL): origem do pedidos-service, sem /api/v1/pedidos. Sem ela, Pedidos fica no mock da aba.
+// produtosBase (PRODUTOS_BASE_URL): origem do produtos-service, sem /api/v1/produtos.
+// fornecimentosBase (FORNECIMENTOS_BASE_URL): origem do fornecimentos-service, sem /api/v1/fornecimentos.
 // O fetch do Node verifica o certificado TLS; nunca desligar isso para alcançar um host com certificado inválido.
 // Segredo aleatório só no uso local. Na Vercel e na AWS (NODE_ENV=production) cada instância teria o seu e o cookie
 // de uma não abriria na outra (app1/app2 atrás do ALB); sem SESSION_SECRET, o login responde ERR-CONFIG.
-export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', transportadorasBase = process.env.TRANSPORTADORAS_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', pedidosBase = process.env.PEDIDOS_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
+export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', transportadorasBase = process.env.TRANSPORTADORAS_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', pedidosBase = process.env.PEDIDOS_BASE_URL || '', produtosBase = process.env.PRODUTOS_BASE_URL || '', fornecimentosBase = process.env.FORNECIMENTOS_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
+  const produtosOrigin = String(produtosBase).replace(/\/+$/, '');
+  const fornecimentosOrigin = String(fornecimentosBase).replace(/\/+$/, '');
   const key = secret && createHash('sha256').update(secret).digest();
   const seal = (o) => {
     const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
@@ -175,6 +194,28 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
       await repasse(req, res, { origin: pedidosBase, path: `/api/v1/pedidos${rota}`, query: r[2], nome: 'serviço de Pedidos' });
       return true;
     }
+    // /api/produtos[/{id}] -> <produtosOrigin>/api/v1/produtos[/{id}] (issue #30)
+    if (produtosOrigin && /^\/api\/produtos(\/|$)/.test(pathname)) {
+      const rota = pathname.slice('/api/produtos'.length);
+      const r = PRODUTOS_ROTAS.find(([m, re]) => m === req.method && re.test(rota));
+      if (!r) return false;
+      await repasse(req, res, {
+        origin: produtosOrigin, path: `/api/v1/produtos${rota}`, query: r[2], nome: 'serviço de Produtos',
+        local: (l) => { const m = /\/api\/v1\/produtos(\/[^/?#]+)$/.exec(l); return m && `/api/produtos${m[1]}`; },
+      });
+      return true;
+    }
+    // /api/fornecimentos[/{id}] -> <fornecimentosOrigin>/api/v1/fornecimentos[/{id}] (issue #30)
+    if (fornecimentosOrigin && /^\/api\/fornecimentos(\/|$)/.test(pathname)) {
+      const rota = pathname.slice('/api/fornecimentos'.length);
+      const r = FORNECIMENTOS_ROTAS.find(([m, re]) => m === req.method && re.test(rota));
+      if (!r) return false;
+      await repasse(req, res, {
+        origin: fornecimentosOrigin, path: `/api/v1/fornecimentos${rota}`, query: r[2], nome: 'serviço de Fornecimentos',
+        local: (l) => { const m = /\/api\/v1\/fornecimentos(\/[^/?#]+)$/.exec(l); return m && `/api/fornecimentos${m[1]}`; },
+      });
+      return true;
+    }
     try {
       const route = `${req.method} ${pathname}`;
       if (!['POST /api/auth/login', 'POST /api/auth/change-password', 'POST /api/auth/context', 'GET /api/auth/me', 'POST /api/auth/logout'].includes(route)) return false;
@@ -223,5 +264,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
   handle.logistica = !!logisticaBase;
   handle.demandas = !!demandaBase;
   handle.pedidos = !!pedidosBase;
+  handle.produtos = !!produtosOrigin;
+  handle.fornecimentos = !!fornecimentosOrigin;
   return handle;
 }

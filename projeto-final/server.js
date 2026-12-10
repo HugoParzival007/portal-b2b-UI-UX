@@ -9,7 +9,7 @@ import { createAuthProxy } from './auth-proxy.mjs';
 import { loginUrl } from './public/js/auth.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
-export const ROUTES = ['/', '/dashboard', '/fornecimentos', '/demandas/nova', '/negociacoes/NG-2048',
+export const ROUTES = ['/', '/dashboard', '/produtos', '/fornecimentos', '/demandas/nova', '/negociacoes/NG-2048',
   '/pedidos/PD-4578', '/fretes/solicitacoes', '/fretes/entregas', '/fretes/entregas/FR-1084', '/fretes/cotacoes', '/fretes/ranking', '/fretes/frota', '/pedidos', '/mercado/fornecedor', '/mercado/negociacoes', '/negociacoes'];
 const ID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
 const ROTA_COM_ID = new RegExp(`^/(pedidos/${ID}|negociacoes/${ID}|mercado/produtos/${ID}/ofertas|mercado/negociacoes/${ID}|fretes/entregas/${ID}|fretes/cotacoes/${ID})$`);
@@ -26,9 +26,9 @@ export function createServer({ auth = process.env.AUTH_MODE === 'identity' ? cre
     }
     if (url.pathname === '/api/auth/mode') {
       res.writeHead(200, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
-      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica, demandas: !!auth?.demandas, pedidos: !!auth?.pedidos }));
+      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica, demandas: !!auth?.demandas, pedidos: !!auth?.pedidos, produtos: !!auth?.produtos, fornecimentos: !!auth?.fornecimentos }));
     }
-    if (auth && /^\/api\/(auth\/|logistica\/|transportadoras\/|demandas(\/|$)|pedidos(\/|$))/.test(url.pathname) && await auth(req, res, url.pathname)) return;
+    if (auth && /^\/api\/(auth\/|logistica\/|transportadoras\/|demandas(\/|$)|pedidos(\/|$)|produtos(\/|$)|fornecimentos(\/|$))/.test(url.pathname) && await auth(req, res, url.pathname)) return;
     let p;
     // URL malformada (ex.: /%E0) lançaria dentro do handler async e derrubaria o processo.
     try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('URL inválida'); }

@@ -17,6 +17,7 @@ export const PROFILES = {
 
 export const ROUTES = {
   '/dashboard': { page: 'dashboard', perfil: 'comprador', menu: 'dashboard', title: 'Visão geral' },
+  '/produtos': { page: 'produtos', perfis: ['comprador', 'fornecedor', 'admin'], menu: 'produtos', title: 'Produtos' },
   '/fornecimentos': { page: 'fornecimentos', perfis: ['fornecedor', 'admin'], menu: 'fornecimentos', title: 'Fornecimentos' },
   '/demandas/nova': { page: 'demanda', perfil: 'comprador', menu: 'demandas', title: 'Nova demanda' },
   '/negociacoes/NG-2048': { page: 'negociacao', perfil: 'comprador', menu: 'negociacoes', title: 'Negociação #NG-2048' },
@@ -76,6 +77,8 @@ export const state = {
   perfil: 'comprador',
   logistica: false, // true quando o servidor repassa /api/logistica/* ao módulo do grupo 5 (identidade real + LOGISTICA_BASE_URL)
   pedidos: false, // true quando o servidor repassa /api/pedidos/* ao pedidos-service (identidade real + PEDIDOS_BASE_URL)
+  produtos: false, // true quando o servidor repassa /api/produtos/* ao produtos-service (identidade real + PRODUTOS_BASE_URL)
+  fornecimentos: false, // true quando o servidor repassa /api/fornecimentos/* ao fornecimentos-service (identidade real + FORNECIMENTOS_BASE_URL)
   forDataset: 'FOR-A',
   data: null,
   counters: null,
@@ -118,7 +121,7 @@ export function buildData() {
       aoAbrir: (e) => (e.modo === 'LEILAO_DIRETO' ? negociacaoApi.abrirLeilao({ ...e, disponivelEm: now() + 15000 }) : negociacaoApi.abrirDireta({ ...e, disponivelEm: now() + 15000 })),
     }),
   };
-  state.counters = { FOR: 0, DEM: 0, CTP: 0, COT: 0, OCR: 0 };
+  state.counters = { FOR: 0, PRD: 0, DEM: 0, CTP: 0, COT: 0, OCR: 0 };
   state.drafts = { demanda: null };
 }
 
