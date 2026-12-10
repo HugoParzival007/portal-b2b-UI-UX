@@ -8,7 +8,7 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:
 // pelo lado deste servidor; o access token vale 15 min e o refresh é revogado no Identity.
 const MAX_BODY = 8 * 1024;
 const TIMEOUT_MS = 10_000;
-const DEFAULT_BASE = 'https://identity.matheus-alves.dev';
+const DEFAULT_BASE = 'https://portal-b2b.printf-pedro.com.br';
 const U = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
 // Módulos do grupo 5 (ESP-LOG-001 e ESP-TRP-001, issue #20), cada um na sua origem: só as rotas que as telas de Fretes
 // usam, por método. Lista fechada, nunca um repasse genérico de /api/v1/*.

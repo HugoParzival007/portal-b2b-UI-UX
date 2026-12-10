@@ -146,6 +146,23 @@ test('Identity fora do ar vira 502 sem derrubar o servidor', async () => {
   try { assert.equal((await post(`http://127.0.0.1:${srv.address().port}`, '/api/auth/login', { email: 'a', password: 'b' })).status, 502); } finally { srv.close(); }
 });
 
+test('sem IDENTITY_BASE_URL, usa o Identity da AWS por padrão (issue #27/#29)', async () => {
+  const { IDENTITY_BASE_URL } = process.env;
+  delete process.env.IDENTITY_BASE_URL;
+  const urls = [];
+  const handle = createAuthProxy({
+    fetchFn: async (url) => { urls.push(url); return { status: 401, text: async () => '{"code":"ERR-AUTH-001"}' }; },
+  });
+  if (IDENTITY_BASE_URL !== undefined) process.env.IDENTITY_BASE_URL = IDENTITY_BASE_URL;
+  const srv = http.createServer((req, res) => handle(req, res, new URL(req.url, 'http://x').pathname));
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  try {
+    const r = await post(`http://127.0.0.1:${srv.address().port}`, '/api/auth/login', { email: 'a@b.c', password: 'x' });
+    assert.equal(r.status, 401);
+    assert.deepEqual(urls, ['https://portal-b2b.printf-pedro.com.br/api/v1/auth/login']);
+  } finally { srv.close(); }
+});
+
 test('escopos do Identity viram perfis do portal (inclui administrador da empresa); papel sem tela fica sem perfil', () => {
   assert.equal(perfilOf({ active_scope: 'BUYER' }), 'comprador');
   assert.equal(perfilOf({ active_scope: 'SUPPLIER' }), 'fornecedor');
