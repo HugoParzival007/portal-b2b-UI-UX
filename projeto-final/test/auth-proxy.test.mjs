@@ -522,8 +522,9 @@ test('detect é fail-closed: só {"mode":"demo"} explícito abre o demo', async 
     await assert.rejects(com(() => resp(200, '<!doctype html>', 'text/html')), 'HTML no lugar do JSON');
     await assert.rejects(com(() => resp(200, { mode: 'outro' })), 'modo desconhecido');
     assert.equal(await com(() => resp(200, { mode: 'demo' })), undefined);
-    assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true, pedidos: false, produtos: false, fornecimentos: false });
+    assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true, demandas: false, pedidos: false, produtos: false, fornecimentos: false });
     assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', pedidos: true }) : resp(401, {})))).pedidos, true);
+    assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', demandas: true }) : resp(401, {})))).demandas, true);
     assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', produtos: true, fornecimentos: true }) : resp(401, {})))).produtos, true);
   } finally { globalThis.fetch = real; }
 });

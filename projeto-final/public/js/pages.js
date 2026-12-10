@@ -27,6 +27,8 @@ const tableWrap = (label, inner) => `<div class="table-scroll" role="region" ari
 // Dashboard (/dashboard) - Comprador, cenário DASH-A
 // =====================================================================
 export function dashboard(main, ctx) {
+  const real = state.demandas || state.pedidos || state.logistica;
+  if (real) return dashboardReal(main);
   const fx = state.fixtures['DASH-A'];
   const labels = ['Demandas ativas', 'Negociações abertas', 'Pedidos em andamento', 'Cotações de frete'];
   main.innerHTML = `
@@ -128,9 +130,10 @@ async function apiJson(path, { method = 'GET', body } = {}) {
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const data = r.status === 204 ? null : await r.json().catch(() => null);
-    return { ok: r.ok, status: r.status, data };
+    const correlationId = data?.correlationId || r.headers?.get('x-correlation-id') || null;
+    return { ok: r.ok, status: r.status, data, correlationId };
   } catch {
-    return { ok: false, status: 0, data: null };
+    return { ok: false, status: 0, data: null, correlationId: null };
   }
 }
 
@@ -152,8 +155,98 @@ async function submitReal({ button, busyText = 'Enviando…', run }) {
   }
 }
 
-function realErrorHtml(msg, retry = true) {
-  return `<p><strong>Erro:</strong> ${esc(msg)}</p>${retry ? '<div class="row-actions"><button type="submit" class="btn btn-secondary" data-retry-submit>Tentar novamente</button></div>' : ''}`;
+function realErrorHtml(msg, retry = true, cid = null) {
+  return `<p><strong>Erro:</strong> ${esc(msg)}</p>${cid ? `<p class="muted small">Código para suporte (correlationId): <code>${esc(cid)}</code></p>` : ''}${retry ? '<div class="row-actions"><button type="submit" class="btn btn-secondary" data-retry-submit>Tentar novamente</button></div>' : ''}`;
+}
+
+function dashboardReal(main) {
+  const token = state.renderToken;
+  main.innerHTML = `
+    ${head('Visão geral', 'Acompanhe suas demandas, pedidos e fretes em tempo real nos serviços integrados.',
+      `${state.demandas ? '<a class="btn btn-secondary" href="/demandas" data-link>Ver demandas</a>' : ''}<a class="btn btn-primary" href="/demandas/nova" data-link><span aria-hidden="true">+</span> Nova demanda</a>`)}
+    <section aria-labelledby="kpi-t"><h2 id="kpi-t" class="sr-only">Indicadores operacionais</h2><div id="kpis"><div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando indicadores…</div></div></section>
+    <div class="grid-2">
+      <section class="card" aria-labelledby="dash-dem-t">
+        <div class="card-head"><h2 id="dash-dem-t">Demandas recentes</h2>${state.demandas ? '<a href="/demandas" data-link class="btn-link">Ver todas</a>' : ''}</div>
+        <div id="dash-dem-block"></div>
+      </section>
+      <div class="stack">
+        <section class="card" aria-labelledby="dash-ped-t">
+          <div class="card-head"><h2 id="dash-ped-t">Pedidos recentes</h2>${state.pedidos ? '<a href="/pedidos" data-link class="btn-link">Ver todos</a>' : ''}</div>
+          <div id="dash-ped-block"></div>
+        </section>
+        <section class="card" aria-labelledby="dash-frt-t">
+          <div class="card-head"><h2 id="dash-frt-t">Solicitações de frete</h2>${state.logistica ? '<a href="/fretes/cotacoes" data-link class="btn-link">Abrir cotações</a>' : ''}</div>
+          <div id="dash-frt-block"></div>
+        </section>
+      </div>
+    </div>`;
+
+  const nomeProd = (id) => state.data.produtos.find((p) => (p.produto_id ?? p.id) === id)?.nome || id;
+
+  (async () => {
+    const [prdRes, demRes, pedRes, frtRes, entRes] = await Promise.all([
+      state.produtos ? carregarCatalogoProdutos() : Promise.resolve({ ok: true }),
+      state.demandas ? apiJson('/api/demandas?page=1&size=100&sort=criadoEm,desc') : Promise.resolve(null),
+      state.pedidos ? apiJson('/api/pedidos?page=1&size=100') : Promise.resolve(null),
+      state.logistica ? apiJson('/api/logistica/solicitacoes?page=1&size=50') : Promise.resolve(null),
+      state.logistica ? apiJson('/api/logistica/entregas?page=1&size=20') : Promise.resolve(null),
+    ]);
+    if (!isCurrent(token) || !main.isConnected) return;
+
+    const demItems = demRes?.ok ? extrairLista(demRes.data) : null;
+    const pedItems = pedRes?.ok ? extrairLista(pedRes.data) : null;
+    const frtItems = frtRes?.ok ? extrairLista(frtRes.data) : null;
+    const entItems = entRes?.ok ? extrairLista(entRes.data) : null;
+
+    const demAtivas = demItems ? demItems.filter((d) => !['CANCELADA', 'ENCERRADA', 'CONCLUIDA'].includes(d.status)).length : null;
+    const pedAndamento = pedItems ? pedItems.filter((p) => !['ENTREGUE', 'CANCELADO'].includes(p.status)).length : null;
+    const kpiCards = [
+      ['Demandas ativas', demAtivas != null ? String(demAtivas) : '—', state.demandas ? (demRes.ok ? `Total retornado: ${demRes.data?.total ?? demItems.length}` : 'Falha ao consultar Demandas') : 'Serviço de Demandas não conectado'],
+      ['Pedidos em andamento', pedAndamento != null ? String(pedAndamento) : '—', state.pedidos ? (pedRes.ok ? `Total: ${pedRes.data?.total ?? pedItems.length}` : 'Falha ao consultar Pedidos') : 'Serviço de Pedidos não conectado'],
+      ['Cotações de frete', frtItems ? String(frtItems.length) : '—', state.logistica ? (frtRes.ok ? 'Solicitações abertas/recentes' : 'Falha ao consultar Logística') : 'Serviço de Logística não conectado'],
+      ['Entregas acompanhadas', entItems ? String(entItems.length) : '—', state.logistica ? (entRes.ok ? 'Entregas registradas' : 'Falha ao consultar Logística') : 'Serviço de Logística não conectado'],
+    ];
+    $('#kpis', main).innerHTML = `<div class="kpi-grid">${kpiCards.map(([t, v, d]) => `<article class="kpi"><h3>${esc(t)}</h3><p class="kpi-value">${esc(v)}</p><p class="kpi-var muted">${esc(d)}</p></article>`).join('')}</div>`;
+
+    const demEl = $('#dash-dem-block', main);
+    if (!state.demandas) {
+      demEl.innerHTML = '<p class="state state-empty">Serviço de Demandas não configurado neste ambiente.</p>';
+    } else if (!demRes.ok) {
+      demEl.innerHTML = `<div class="state state-error" role="alert">${realErrorHtml(L.mensagemErroApi(demRes.status, demRes.data, 'o serviço de Demandas'), false, demRes.correlationId)}</div>`;
+    } else if (!demItems.length) {
+      demEl.innerHTML = '<p class="state state-empty">Nenhuma demanda cadastrada ainda. <a href="/demandas/nova" data-link>Criar primeira demanda</a>.</p>';
+    } else {
+      const top = demItems.slice(0, 5);
+      demEl.innerHTML = tableWrap('Demandas recentes', `<table><thead><tr><th scope="col">Produto</th><th scope="col" class="num">Qtd</th><th scope="col">Destino</th><th scope="col">Status</th></tr></thead>
+        <tbody>${top.map((x) => `<tr><th scope="row">${esc(nomeProd(x.produtoId))}</th><td class="num">${esc(x.quantidade)} ${esc(un(x.unidade))}</td><td>${x.destino ? `${esc(x.destino.cidade)}/${esc(x.destino.uf)}` : '—'}</td><td>${statusTag(x.status || 'ABERTA', x.status === 'CANCELADA' ? 'bad' : 'info')}</td></tr>`).join('')}</tbody></table>`);
+    }
+
+    const pedEl = $('#dash-ped-block', main);
+    if (!state.pedidos) {
+      pedEl.innerHTML = '<p class="state state-empty">Serviço de Pedidos não configurado neste ambiente.</p>';
+    } else if (!pedRes.ok) {
+      pedEl.innerHTML = `<div class="state state-error" role="alert">${realErrorHtml(L.mensagemErroApi(pedRes.status, pedRes.data, 'o serviço de Pedidos'), false, pedRes.correlationId)}</div>`;
+    } else if (!pedItems.length) {
+      pedEl.innerHTML = '<p class="state state-empty">Nenhum pedido encontrado.</p>';
+    } else {
+      pedEl.innerHTML = tableWrap('Pedidos recentes', `<table><thead><tr><th scope="col">Pedido</th><th scope="col" class="num">Total</th><th scope="col">Status</th></tr></thead>
+        <tbody>${pedItems.slice(0, 5).map((p) => `<tr><th scope="row"><a href="/pedidos/${esc(p.pedidoId)}" data-link>Pedido ${esc(String(p.pedidoId).slice(-8))}</a></th><td class="num">${L.formatBRL(Math.round((p.valorTotal || 0) * 100))}</td><td>${statusTag(p.status || 'CRIADO', 'info')}</td></tr>`).join('')}</tbody></table>`);
+    }
+
+    const frtEl = $('#dash-frt-block', main);
+    if (!state.logistica) {
+      frtEl.innerHTML = '<p class="state state-empty">Serviço de Logística não configurado neste ambiente.</p>';
+    } else if (!frtRes.ok) {
+      frtEl.innerHTML = `<div class="state state-error" role="alert">${realErrorHtml(L.mensagemErroApi(frtRes.status, frtRes.data, 'o módulo de Logística'), false, frtRes.correlationId)}</div>`;
+    } else if (!frtItems.length) {
+      frtEl.innerHTML = '<p class="state state-empty">Nenhuma solicitação de frete aberta.</p>';
+    } else {
+      frtEl.innerHTML = tableWrap('Solicitações de frete', `<table><thead><tr><th scope="col">Solicitação</th><th scope="col">Status</th></tr></thead>
+        <tbody>${frtItems.slice(0, 5).map((s) => `<tr><th scope="row"><a href="/fretes/cotacoes/${esc(s.id || s.solicitacaoId)}" data-link>…${esc(String(s.id || s.solicitacaoId).slice(-8))}</a></th><td>${statusTag(s.status || 'ABERTA', 'info')}</td></tr>`).join('')}</tbody></table>`);
+    }
+    void prdRes;
+  })();
 }
 
 async function carregarCatalogoProdutos() {
@@ -774,11 +867,371 @@ export function fornecimentos(main, ctx) {
 // =====================================================================
 // Nova demanda (/demandas/nova) - Comprador, cenário DEM-A
 // =====================================================================
+// =====================================================================
+// Demandas (/demandas e /demandas/nova) - Comprador
+// Com DEMANDA_BASE_URL (state.demandas=true), usa /api/demandas/*; sem ela, segue o demo (DEM-A).
+// =====================================================================
+const DEM_STATUS_TONE = { ABERTA: 'info', ATIVA: 'info', EM_NEGOCIACAO: 'warn', CONCLUIDA: 'ok', ATENDIDA: 'ok', CANCELADA: 'bad', ENCERRADA: 'neutral' };
+const DEM_SORTS = [
+  ['criadoEm,desc', 'Mais recentes primeiro'],
+  ['criadoEm,asc', 'Mais antigas primeiro'],
+  ['prazoDesejado,asc', 'Menor prazo desejado'],
+  ['quantidade,desc', 'Maior quantidade'],
+  ['status,asc', 'Status'],
+  ['tipo,asc', 'Tipo'],
+];
+
+export function demandas(main, ctx) {
+  const ui = { page: 1, sort: 'criadoEm,desc', total: 0, items: [] };
+  const nomeProd = (id) => state.data.produtos.find((p) => (p.produto_id ?? p.id) === id)?.nome || id;
+  main.innerHTML = `
+    ${head('Demandas', 'Acompanhe, consulte detalhes ou cancele suas demandas de compra.',
+      '<a class="btn btn-primary" href="/demandas/nova" data-link><span aria-hidden="true">+</span> Nova demanda</a>')}
+    <div id="dems-msg" role="status" class="inline-status"></div>
+    <section class="card" aria-labelledby="dems-list-t">
+      <div class="card-head"><div><h2 id="dems-list-t">Minhas demandas <span id="dems-total" class="muted"></span></h2>
+        <p class="muted small">${state.demandas ? 'Dados reais do serviço de Demandas.' : 'Modo demonstração.'}</p></div></div>
+      <form class="filters" id="dems-filters" role="search" aria-label="Ordenação de demandas">
+        <div class="field"><label for="dems-sort">Ordenar por</label><select id="dems-sort" name="sort">${DEM_SORTS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>
+      </form>
+      <p id="dems-count" class="muted" aria-live="polite"></p>
+      <div id="dems-table"></div>
+      <nav id="dems-pag" aria-label="Paginação de demandas"></nav>
+    </section>`;
+
+  const tableEl = $('#dems-table', main);
+  const pagEl = $('#dems-pag', main);
+  const countEl = $('#dems-count', main);
+  const SIZE = 10;
+
+  async function load() {
+    if (!state.demandas) {
+      const list = state.data.demandas;
+      render({ items: list, page: 1, total: list.length });
+      return;
+    }
+    const token = state.renderToken;
+    tableEl.setAttribute('aria-busy', 'true');
+    tableEl.innerHTML = '<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando demandas…</div>';
+    const [res] = await Promise.all([
+      apiJson(`/api/demandas?page=${ui.page}&size=${SIZE}&sort=${encodeURIComponent(ui.sort)}`),
+      state.produtos && !state.data.produtos._realLoaded ? carregarCatalogoProdutos().then((r) => { if (r.ok) state.data.produtos._realLoaded = true; }) : Promise.resolve(),
+    ]);
+    if (!isCurrent(token) || !tableEl.isConnected) return;
+    tableEl.removeAttribute('aria-busy');
+    if (!res.ok) {
+      countEl.textContent = '';
+      pagEl.innerHTML = '';
+      tableEl.innerHTML = `<div class="state state-error" role="alert">${realErrorHtml(L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas'), false, res.correlationId)}
+        ${res.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', tableEl)?.addEventListener('click', load);
+      return;
+    }
+    render(res.data || { items: [], page: ui.page, total: 0 });
+  }
+
+  function render(data) {
+    const items = extrairLista(data);
+    const total = Number(data?.total ?? items.length);
+    const page = Number(data?.page ?? ui.page);
+    const pages = Math.max(1, Math.ceil(total / SIZE));
+    ui.items = items;
+    $('#dems-total', main).textContent = `(${total})`;
+    if (!items.length) {
+      countEl.textContent = '';
+      pagEl.innerHTML = '';
+      tableEl.innerHTML = `<div class="state state-empty"><p>Nenhuma demanda cadastrada ainda.</p>
+        <a class="btn btn-primary" href="/demandas/nova" data-link>Nova demanda</a></div>`;
+      return;
+    }
+    countEl.textContent = `Mostrando ${(page - 1) * SIZE + 1}–${(page - 1) * SIZE + items.length} de ${total} demandas.`;
+    tableEl.innerHTML = tableWrap('Tabela de demandas', `<table><caption class="sr-only">Demandas (página ${page} de ${pages})</caption>
+      <thead><tr><th scope="col">Produto</th><th scope="col">Tipo</th><th scope="col" class="num">Quantidade</th><th scope="col" class="num">Preço máximo</th><th scope="col">Destino</th><th scope="col">Prazo desejado</th><th scope="col">Status</th><th scope="col">Criado em</th><th scope="col">Ações</th></tr></thead>
+      <tbody>${items.map((x) => {
+        const id = x.demandaId || x.id;
+        const st = x.status || 'ABERTA';
+        const cancelavel = state.demandas && !['CANCELADA', 'ENCERRADA', 'CONCLUIDA', 'ATENDIDA'].includes(st);
+        return `<tr data-id="${esc(id)}"><th scope="row">${esc(nomeProd(x.produtoId || x.produto))}</th>
+          <td>${esc(x.tipo === 'RECORRENTE' || x.tipo === 'recorrente' ? `Recorrente${x.frequencia ? ` (${L.DEMANDA_FREQ_LABEL[x.frequencia] || x.frequencia})` : x.frequenciaSegundos ? ` (${x.frequenciaSegundos}s)` : ''}` : 'Única')}</td>
+          <td class="num">${esc(x.quantidade ?? L.formatQty(x.quantidade_milesimos || 0))} ${esc(un(x.unidade) || x.unidade)}</td>
+          <td class="num">${x.precoMaximo != null ? L.formatBRL(Math.round(Number(x.precoMaximo) * 100)) : '<span class="muted">—</span>'}</td>
+          <td>${x.destino ? `${esc(x.destino.cidade)}/${esc(x.destino.uf)}` : esc(x.local || '—')}</td>
+          <td>${x.prazoDesejado ? L.formatDate(x.prazoDesejado) : x.data ? L.formatDate(x.data) : '<span class="muted">—</span>'}</td>
+          <td>${statusTag(st, DEM_STATUS_TONE[st] || 'info')}</td>
+          <td>${x.criadoEm ? L.formatDateTime(x.criadoEm) : '—'}</td>
+          <td class="row-actions"><button type="button" class="btn-link" data-det="${esc(id)}">Detalhes</button>${cancelavel ? ` <button type="button" class="btn-link" data-cancel-dem="${esc(id)}">Cancelar</button>` : ''}</td></tr>`;
+      }).join('')}</tbody></table>`);
+    pagEl.innerHTML = pages > 1 ? `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${page > 1 ? '' : 'disabled'}>Anterior</button>
+      <span>Página ${page} de ${pages}</span><button type="button" class="btn btn-secondary" data-page="next" ${page < pages ? '' : 'disabled'}>Próxima</button></div>` : '';
+    $$('[data-page]', pagEl).forEach((b) => b.addEventListener('click', () => { ui.page += b.dataset.page === 'next' ? 1 : -1; load(); }));
+  }
+
+  $('#dems-sort', main).addEventListener('change', (e) => { ui.sort = e.target.value; ui.page = 1; load(); });
+
+  tableEl.addEventListener('click', async (e) => {
+    const det = e.target.closest('[data-det]');
+    if (det) {
+      const id = det.dataset.det;
+      openDialog({
+        title: 'Detalhe da demanda', returnFocus: det,
+        build(body) {
+          body.innerHTML = '<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando demanda…</div>';
+          (state.demandas ? apiJson(`/api/demandas/${encodeURIComponent(id)}`) : Promise.resolve({ ok: true, data: ui.items.find((x) => (x.demandaId || x.id) === id) })).then((res) => {
+            if (!body.isConnected) return;
+            if (!res.ok || !res.data) {
+              body.innerHTML = `<div class="state state-error" role="alert">${realErrorHtml(L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas'), false, res.correlationId)}</div>`;
+              return;
+            }
+            const x = res.data;
+            body.innerHTML = `<dl class="summary">
+              <div><dt>ID</dt><dd><code>${esc(x.demandaId || x.id)}</code></dd></div>
+              <div><dt>Produto</dt><dd>${esc(nomeProd(x.produtoId || x.produto))}</dd></div>
+              <div><dt>Quantidade</dt><dd>${esc(x.quantidade ?? L.formatQty(x.quantidade_milesimos || 0))} ${esc(un(x.unidade) || x.unidade)}</dd></div>
+              <div><dt>Preço máximo</dt><dd>${x.precoMaximo != null ? L.formatBRL(Math.round(Number(x.precoMaximo) * 100)) : 'Não informado'}</dd></div>
+              <div><dt>Destino</dt><dd>${x.destino ? `${esc(x.destino.cidade)}/${esc(x.destino.uf)}` : esc(x.local || '—')}</dd></div>
+              <div><dt>Prazo desejado</dt><dd>${x.prazoDesejado ? L.formatDateTime(x.prazoDesejado) : x.data ? L.formatDate(x.data) : 'Não informado'}</dd></div>
+              <div><dt>Tipo</dt><dd>${esc(x.tipo)}</dd></div>
+              ${x.frequencia || x.frequenciaSegundos ? `<div><dt>Frequência</dt><dd>${esc(x.frequencia ? (L.DEMANDA_FREQ_LABEL[x.frequencia] || x.frequencia) : `${x.frequenciaSegundos} segundos`)}</dd></div>` : ''}
+              <div><dt>Status</dt><dd>${statusTag(x.status || 'ABERTA', DEM_STATUS_TONE[x.status] || 'info')}</dd></div>
+              ${x.criadoEm ? `<div><dt>Criado em</dt><dd>${L.formatDateTime(x.criadoEm)}</dd></div>` : ''}
+            </dl>`;
+          });
+        },
+      });
+      return;
+    }
+    const can = e.target.closest('[data-cancel-dem]');
+    if (!can) return;
+    const id = can.dataset.cancelDem;
+    const ok = await confirmDiscard({
+      title: 'Cancelar demanda?',
+      message: 'Deseja realmente cancelar esta demanda? Ela deixará de aceitar novas ofertas.',
+      discardLabel: 'Cancelar demanda', keepLabel: 'Voltar',
+    });
+    if (!ok) return;
+    const res = await apiJson(`/api/demandas/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (!res.ok) {
+      const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas');
+      $('#dems-msg', main).innerHTML = `<div class="state state-error" role="alert">${realErrorHtml(msg, false, res.correlationId)}</div>`;
+      toast(msg, 'error', false);
+      return;
+    }
+    $('#dems-msg', main).innerHTML = '<p class="inline-ok"><span aria-hidden="true">✓</span> Demanda cancelada com sucesso.</p>';
+    toast('Demanda cancelada.', 'success', false);
+    load();
+  });
+
+  load();
+}
+
 const UNIDADES = [['', 'Selecione…'], ['t', 'Tonelada (t)'], ['kg', 'Quilograma (kg)'], ['un', 'Unidade (un)']];
+const UNIDADES_API = [['', 'Selecione…'], ...Object.entries(L.UNIDADE_LABEL).map(([k, v]) => [k, `${k} (${v})`])];
 const FREQ = [['', 'Selecione…'], ['semanal', 'Semanal'], ['quinzenal', 'Quinzenal'], ['mensal', 'Mensal']];
+const FREQ_API = [['', 'Selecione…'], ...Object.entries(L.DEMANDA_FREQ_LABEL), ['SEGUNDOS', 'Personalizado (segundos)']];
 const EMPTY_DEM = { produto: '', quantidade: '', unidade: '', local: '', data: '', tipo: 'unica', frequencia: '', fim: '' };
+const EMPTY_DEM_REAL = { produtoId: '', quantidade: '', unidade: '', precoMaximo: '', cidade: '', uf: '', prazoDesejado: '', tipo: 'UNICA', frequencia: '', frequenciaSegundos: '' };
+
+function demandaReal(main, ctx) {
+  const today = L.spDay(Date.now());
+  let d = { ...EMPTY_DEM_REAL };
+  let step = 1;
+  let published = null;
+  const isDirty = () => !published && JSON.stringify(d) !== JSON.stringify(EMPTY_DEM_REAL);
+  ctx.setGuard({ isDirty });
+
+  const NI = '<em class="ni">Não informado</em>';
+  const nomeProd = (id) => state.data.produtos.find((p) => (p.produto_id ?? p.id) === id)?.nome || id;
+  const fmtQty = () => (d.quantidade ? `${esc(d.quantidade)}${d.unidade ? ' ' + esc(un(d.unidade)) : ''}` : NI);
+  const recorrente = () => d.tipo === 'RECORRENTE';
+
+  function summaryHtml() {
+    const freqTxt = !recorrente() ? 'Não aplicável'
+      : d.frequencia === 'SEGUNDOS' ? (d.frequenciaSegundos ? `${esc(d.frequenciaSegundos)} s` : NI)
+        : (L.DEMANDA_FREQ_LABEL[d.frequencia] || NI);
+    const rows = [
+      ['Produto', d.produtoId ? esc(nomeProd(d.produtoId)) : NI],
+      [recorrente() ? 'Quantidade por ocorrência' : 'Quantidade', fmtQty()],
+      ['Unidade', d.unidade ? esc(d.unidade) : NI],
+      ['Preço máximo', d.precoMaximo ? `R$ ${esc(d.precoMaximo)}` : NI],
+      ['Destino', d.cidade || d.uf ? `${esc(d.cidade || '—')}/${esc(d.uf || '—')}` : NI],
+      ['Prazo desejado', d.prazoDesejado ? L.formatDate(d.prazoDesejado) : NI],
+      ['Tipo de demanda', recorrente() ? 'Demanda recorrente' : 'Demanda única'],
+      ['Frequência', freqTxt],
+    ];
+    return `<dl class="summary">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  }
+
+  function stepper() {
+    const st = (n) => (published || step > n ? 'is-done' : step === n ? 'is-current' : '');
+    const s2 = recorrente() ? st(2) : 'is-na';
+    const s2txt = recorrente() ? (published || step > 2 ? 'Concluída' : step === 2 ? 'Etapa atual' : 'Pendente') : 'Não aplicável (demanda única)';
+    const txt = (n) => (published || step > n ? 'Concluída' : step === n ? 'Etapa atual' : 'Pendente');
+    return `<ol class="stepper" aria-label="Etapas da nova demanda">
+      <li class="${st(1)}" ${step === 1 && !published ? 'aria-current="step"' : ''}><span class="step-num" aria-hidden="true">1</span><span>Informações<small>${txt(1)}</small></span></li>
+      <li class="${s2}" ${step === 2 && !published ? 'aria-current="step"' : ''}><span class="step-num" aria-hidden="true">2</span><span>Recorrência<small>${s2txt}</small></span></li>
+      <li class="${st(3)}" ${step === 3 && !published ? 'aria-current="step"' : ''}><span class="step-num" aria-hidden="true">3</span><span>Revisão<small>${txt(3)}</small></span></li></ol>`;
+  }
+
+  function stepBody() {
+    if (published) {
+      return `<div class="state state-success" role="status"><h2>Demanda publicada com sucesso</h2>
+        <p><strong>ID <code>${esc(published.id)}</code></strong> — registrada no serviço de Demandas.</p>
+        <h3>Dados enviados</h3><pre class="payload">${esc(JSON.stringify(published.payload, null, 2))}</pre>
+        <div class="row-actions"><button type="button" class="btn btn-secondary" data-new>Registrar outra demanda</button>
+          <a class="btn btn-primary" href="/demandas" data-link>Ver minhas demandas</a></div></div>`;
+    }
+    if (step === 1) {
+      const prods = state.data.produtos;
+      const prodControl = state.produtos && prods.length
+        ? field({ name: 'produtoId', label: 'Produto', value: d.produtoId, options: [['', 'Selecione o produto…'], ...prods.map((p) => [p.produto_id ?? p.id, p.nome])] })
+        : field({ name: 'produtoId', label: 'ID do produto (UUID)', value: d.produtoId, hint: state.produtos ? 'Carregue ou cadastre produtos no catálogo, ou informe o UUID do produto.' : 'Informe o identificador do produto.', attrs: 'autocomplete="off"' });
+      return `<form novalidate id="dem-form" aria-labelledby="dem-step-t"><h2 id="dem-step-t">Informações da demanda</h2><p class="muted">Etapa 1 de 3. Descreva o que você precisa comprar.</p>
+        <div class="form-summary" role="alert" hidden></div>
+        ${prodControl}
+        ${state.produtos ? '<div class="row-actions"><button type="button" class="btn btn-secondary btn-sm" id="btn-dem-prod">+ Cadastrar novo produto</button></div>' : ''}
+        <div class="field-row">
+          ${field({ name: 'quantidade', label: recorrente() ? 'Quantidade por ocorrência' : 'Quantidade', value: d.quantidade, hint: 'Número inteiro maior que zero.', attrs: 'inputmode="numeric" autocomplete="off"' })}
+          ${field({ name: 'unidade', label: 'Unidade', options: UNIDADES_API, value: d.unidade })}
+        </div>
+        <div class="field-row">
+          ${field({ name: 'precoMaximo', label: 'Preço máximo (R$)', required: false, value: d.precoMaximo, hint: 'Opcional. Até 2 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off" placeholder="Ex.: 150,00"' })}
+          ${field({ name: 'prazoDesejado', label: 'Prazo desejado', type: 'date', required: false, value: d.prazoDesejado, hint: 'Opcional.', attrs: `min="${today}"` })}
+        </div>
+        <div class="field-row">
+          ${field({ name: 'cidade', label: 'Cidade de entrega', value: d.cidade, attrs: 'autocomplete="off" maxlength="100" placeholder="Ex.: Goiânia"' })}
+          ${field({ name: 'uf', label: 'UF', options: [['', 'Selecione…'], ...L.UFS_IBGE.map((u) => [u, u])], value: d.uf })}
+        </div>
+        <fieldset class="radio-cards"><legend>Tipo de demanda <span class="req" aria-hidden="true">*</span></legend>
+          <label class="radio-card"><input type="radio" name="tipo" value="UNICA" ${d.tipo === 'UNICA' ? 'checked' : ''}><span><strong>Demanda única</strong><small>Uma única entrega, em data específica.</small></span></label>
+          <label class="radio-card"><input type="radio" name="tipo" value="RECORRENTE" ${d.tipo === 'RECORRENTE' ? 'checked' : ''}><span><strong>Demanda recorrente</strong><small>Entregas periódicas; frequência configurada na etapa 2.</small></span></label>
+          <p class="field-error" data-error-for="tipo" hidden></p></fieldset>
+        <div class="row-actions"><button type="submit" class="btn btn-primary">Continuar</button></div></form>`;
+    }
+    if (step === 2) {
+      return `<form novalidate id="dem-form" aria-labelledby="dem-step-t"><h2 id="dem-step-t">Recorrência</h2><p class="muted">Etapa 2 de 3. A quantidade informada (${fmtQty()}) vale por ocorrência.</p>
+        <div class="form-summary" role="alert" hidden></div>
+        ${field({ name: 'frequencia', label: 'Frequência', options: FREQ_API, value: d.frequencia })}
+        <div id="dem-freq-seg" ${d.frequencia === 'SEGUNDOS' ? '' : 'hidden'}>
+          ${field({ name: 'frequenciaSegundos', label: 'Intervalo em segundos', required: d.frequencia === 'SEGUNDOS', value: d.frequenciaSegundos, hint: 'Número inteiro de segundos (ex.: 60).', attrs: 'inputmode="numeric" autocomplete="off"' })}
+        </div>
+        <div class="row-actions"><button type="button" class="btn btn-secondary" data-back>Voltar</button><button type="submit" class="btn btn-primary">Continuar</button></div></form>`;
+    }
+    return `<form novalidate id="dem-form" aria-labelledby="dem-step-t"><h2 id="dem-step-t">Revisão</h2><p class="muted">Etapa 3 de 3. Confira os dados antes de publicar.</p>
+      ${summaryHtml()}
+      <div class="send-error state state-error" role="alert" hidden></div>
+      <div class="row-actions"><button type="button" class="btn btn-secondary" data-back>Voltar</button><button type="submit" class="btn btn-primary" data-submit>Publicar demanda</button></div></form>`;
+  }
+
+  main.innerHTML = `
+    ${head('Nova demanda', 'Informe sua necessidade de compra para publicação no serviço de Demandas.',
+      '<a class="btn btn-secondary" href="/demandas" data-link><span aria-hidden="true">←</span> Voltar às demandas</a>')}
+    <div id="dem-stepper"></div>
+    <div class="grid-main-aside">
+      <section class="card" id="dem-body"><div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando formulário…</div></section>
+      <aside class="card" aria-labelledby="dem-sum-t"><h2 id="dem-sum-t">Resumo da demanda</h2><p class="muted small">Atualizado conforme você preenche.</p><div id="dem-summary"></div></aside>
+    </div>`;
+
+  const refreshSummary = () => { $('#dem-summary', main).innerHTML = summaryHtml(); };
+
+  function render(focusHeading = false) {
+    $('#dem-stepper', main).innerHTML = stepper();
+    const body = $('#dem-body', main);
+    body.innerHTML = stepBody();
+    refreshSummary();
+    const form = $('#dem-form', body);
+    if (focusHeading) { const h = $('h2', body); h?.setAttribute('tabindex', '-1'); h?.focus(); }
+    $('[data-new]', body)?.addEventListener('click', () => { published = null; d = { ...EMPTY_DEM_REAL }; step = 1; render(true); });
+    if (!form) return;
+
+    $('#btn-dem-prod', form)?.addEventListener('click', (ev) => {
+      openProdutoDialog({
+        trigger: ev.currentTarget,
+        onSaved(salvo) {
+          d.produtoId = salvo.produto_id ?? salvo.id;
+          d.unidade = salvo.unidade || d.unidade;
+          render();
+        },
+      });
+    });
+
+    form.addEventListener('input', (e) => {
+      const t = e.target;
+      if (!t.name) return;
+      d[t.name] = t.value;
+      if (t.name === 'tipo') $('#dem-stepper', main).innerHTML = stepper();
+      refreshSummary();
+    });
+    form.addEventListener('change', (e) => {
+      const t = e.target;
+      if (!t.name) return;
+      d[t.name] = t.value;
+      if (t.name === 'produtoId') {
+        const p = state.data.produtos.find((x) => (x.produto_id ?? x.id) === t.value);
+        if (p?.unidade && Object.hasOwn(L.UNIDADE_LABEL, p.unidade)) {
+          d.unidade = p.unidade;
+          const uEl = form.querySelector('[name="unidade"]');
+          if (uEl) uEl.value = p.unidade;
+        }
+      }
+      if (t.name === 'frequencia') {
+        const segBox = $('#dem-freq-seg', form);
+        if (segBox) segBox.hidden = t.value !== 'SEGUNDOS';
+      }
+      refreshSummary();
+    });
+    $('[data-back]', form)?.addEventListener('click', () => { step = step === 3 && recorrente() ? 2 : 1; render(true); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (step === 1) {
+        const r = L.validateDemandaReal(d, today);
+        showErrors(form, r.errors, $('.form-summary', form));
+        if (!r.valid) return;
+        step = recorrente() ? 2 : 3;
+        return render(true);
+      }
+      if (step === 2) {
+        const r = L.validateDemandaRecorrenciaReal(d);
+        showErrors(form, r.errors, $('.form-summary', form));
+        if (!r.valid) return;
+        step = 3;
+        return render(true);
+      }
+      const r1 = L.validateDemandaReal(d, today);
+      const r2 = recorrente() ? L.validateDemandaRecorrenciaReal(d) : { valid: true };
+      if (!r1.valid || !r2.valid) { step = r1.valid ? 2 : 1; render(true); return; }
+      const sendErr = $('.send-error', form);
+      sendErr.hidden = true;
+      await submitReal({
+        button: $('[data-submit]', form), busyText: 'Publicando…',
+        async run() {
+          const payload = L.demandaRealPayload(d);
+          const res = await apiJson('/api/demandas', { method: 'POST', body: payload });
+          if (!res.ok) {
+            const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas');
+            sendErr.hidden = false;
+            sendErr.innerHTML = realErrorHtml(msg, res.status !== 401 && res.status !== 403, res.correlationId);
+            return false;
+          }
+          const id = res.data?.demandaId || res.data?.id || 'criada';
+          published = { id, payload: res.data || payload };
+          render(true);
+          toast(`Demanda ${id} publicada com sucesso.`, 'success', false);
+          return true;
+        },
+      });
+    });
+  }
+
+  (async () => {
+    const token = state.renderToken;
+    if (state.produtos) await carregarCatalogoProdutos();
+    if (!isCurrent(token) || !main.isConnected) return;
+    render();
+  })();
+}
 
 export function demanda(main, ctx) {
+  if (state.demandas) return demandaReal(main, ctx);
   const today = refDay('DEM-A');
   const draft = state.drafts.demanda;
   let d = { ...(draft ? draft.d : EMPTY_DEM) };
@@ -3429,5 +3882,5 @@ export function mercadoNegociacao(main, ctx) {
   });
 }
 
-export const PAGES = { dashboard, produtos, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, rankingFrete, frotaTransportadora, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
+export const PAGES = { dashboard, produtos, fornecimentos, demandas, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, rankingFrete, frotaTransportadora, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
 export { outOfScope };

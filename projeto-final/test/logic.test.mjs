@@ -201,6 +201,34 @@ test('UX-DEM-04/B: payload de demanda única não contém recorrência', () => {
   assert.deepEqual(L.demandaPayload({ ...f, tipo: 'recorrente' }).recorrencia, { frequencia: 'semanal', fim: '2025-05-20', quantidade_por_ocorrencia: true });
 });
 
+test('Demanda real (issue #31): validateDemandaReal, recorrência e payload camelCase', () => {
+  const base = { produtoId: '35000000-0000-4000-8000-000000000001', quantidade: '500', unidade: 'TON', precoMaximo: '150,50', cidade: 'Goiânia', uf: 'GO', prazoDesejado: '2026-12-20', tipo: 'UNICA', frequencia: '', frequenciaSegundos: '' };
+  assert.equal(L.validateDemandaReal(base, '2026-12-10').valid, true);
+  assert.ok(L.validateDemandaReal({ ...base, quantidade: '0' }, '2026-12-10').errors.quantidade);
+  assert.ok(L.validateDemandaReal({ ...base, quantidade: '1,5' }, '2026-12-10').errors.quantidade);
+  assert.ok(L.validateDemandaReal({ ...base, unidade: 't' }, '2026-12-10').errors.unidade);
+  assert.ok(L.validateDemandaReal({ ...base, uf: 'XX' }, '2026-12-10').errors.uf);
+  assert.ok(L.validateDemandaReal({ ...base, prazoDesejado: '2026-12-09' }, '2026-12-10').errors.prazoDesejado);
+  assert.equal(L.validateDemandaReal({ ...base, precoMaximo: '', prazoDesejado: '' }, '2026-12-10').valid, true);
+
+  const pUnica = L.demandaRealPayload(base);
+  assert.equal(pUnica.produtoId, base.produtoId);
+  assert.equal(pUnica.quantidade, 500);
+  assert.equal(pUnica.precoMaximo, 150.5);
+  assert.deepEqual(pUnica.destino, { cidade: 'Goiânia', uf: 'GO' });
+  assert.equal(pUnica.tipo, 'UNICA');
+  assert.ok(pUnica.prazoDesejado.endsWith('Z'));
+  assert.equal('frequencia' in pUnica, false);
+
+  assert.equal(L.validateDemandaRecorrenciaReal({ frequencia: 'SEMANAL' }).valid, true);
+  assert.ok(L.validateDemandaRecorrenciaReal({ frequencia: '' }).errors.frequencia);
+  assert.ok(L.validateDemandaRecorrenciaReal({ frequencia: 'SEGUNDOS', frequenciaSegundos: '0' }).errors.frequenciaSegundos);
+  assert.equal(L.validateDemandaRecorrenciaReal({ frequencia: 'SEGUNDOS', frequenciaSegundos: '60' }).valid, true);
+
+  assert.equal(L.demandaRealPayload({ ...base, tipo: 'RECORRENTE', frequencia: 'SEMANAL' }).frequencia, 'SEMANAL');
+  assert.equal(L.demandaRealPayload({ ...base, tipo: 'RECORRENTE', frequencia: 'SEGUNDOS', frequenciaSegundos: '60' }).frequenciaSegundos, 60);
+});
+
 test('UX-NEG-02/04: total = 500 t x preço; ordenação crescente por valor, empate por ID', () => {
   const n = fx['NEG-A'];
   for (const p of n.propostas) assert.equal(L.lineTotalCents(n.quantidade_t * 1000, p.preco_t_centavos), p.total_centavos);

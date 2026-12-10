@@ -114,7 +114,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     }
     const text = await r.text();
     let data = null; try { data = text ? JSON.parse(text) : null; } catch { /* corpo não-JSON do upstream */ }
-    return { status: r.status, data, location: r.headers?.get('location') };
+    return { status: r.status, data, location: r.headers?.get('location'), cid: r.headers?.get('x-correlation-id') };
   }
 
   // Chama o upstream com o token da sessão; em 401 renova uma vez com o refresh token e repete.
@@ -157,7 +157,8 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
         return res.end(r.pdf);
       }
       const loc = r.location && local?.(r.location);
-      send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: `Resposta inválida do ${nome}` }, loc ? { Location: loc } : {});
+      const extra = { ...(loc && { Location: loc }), ...(/^[\w.-]{1,128}$/.test(r.cid || '') && { 'X-Correlation-Id': r.cid }) };
+      send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: `Resposta inválida do ${nome}` }, extra);
     } catch {
       problem(res, 502, 'ERR-UPSTREAM', `${nome} indisponível`);
     }

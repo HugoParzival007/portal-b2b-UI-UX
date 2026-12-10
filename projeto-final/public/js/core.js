@@ -19,6 +19,7 @@ export const ROUTES = {
   '/dashboard': { page: 'dashboard', perfil: 'comprador', menu: 'dashboard', title: 'Visão geral' },
   '/produtos': { page: 'produtos', perfis: ['comprador', 'fornecedor', 'admin'], menu: 'produtos', title: 'Produtos' },
   '/fornecimentos': { page: 'fornecimentos', perfis: ['fornecedor', 'admin'], menu: 'fornecimentos', title: 'Fornecimentos' },
+  '/demandas': { page: 'demandas', perfil: 'comprador', menu: 'demandas', title: 'Demandas' },
   '/demandas/nova': { page: 'demanda', perfil: 'comprador', menu: 'demandas', title: 'Nova demanda' },
   '/negociacoes/NG-2048': { page: 'negociacao', perfil: 'comprador', menu: 'negociacoes', title: 'Negociação #NG-2048' },
   '/pedidos/PD-4578': { page: 'pedido', perfil: 'comprador', menu: 'pedidos', title: 'Pedido #4578' },
@@ -76,6 +77,7 @@ export const state = {
   fixtures: null,
   perfil: 'comprador',
   logistica: false, // true quando o servidor repassa /api/logistica/* ao módulo do grupo 5 (identidade real + LOGISTICA_BASE_URL)
+  demandas: false, // true quando o servidor repassa /api/demandas/* ao demanda-service (identidade real + DEMANDA_BASE_URL)
   pedidos: false, // true quando o servidor repassa /api/pedidos/* ao pedidos-service (identidade real + PEDIDOS_BASE_URL)
   produtos: false, // true quando o servidor repassa /api/produtos/* ao produtos-service (identidade real + PRODUTOS_BASE_URL)
   fornecimentos: false, // true quando o servidor repassa /api/fornecimentos/* ao fornecimentos-service (identidade real + FORNECIMENTOS_BASE_URL)

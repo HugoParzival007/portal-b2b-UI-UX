@@ -353,6 +353,60 @@ export function demandaPayload(f) {
   return base;
 }
 
+export const DEMANDA_FREQ_LABEL = { DIARIA: 'Diária', SEMANAL: 'Semanal', QUINZENAL: 'Quinzenal', MENSAL: 'Mensal' };
+
+export function validateDemandaReal(f, today) {
+  const errors = {};
+  const produtoId = String(f.produtoId ?? '').trim();
+  if (!produtoId) errors.produtoId = 'Selecione ou informe o produto.';
+  const q = intApi(f.quantidade, 'Quantidade', { min: 1, vazio: 'Informe a quantidade.' });
+  if (q.error) errors.quantidade = q.error;
+  if (!Object.hasOwn(UNIDADE_LABEL, f.unidade)) errors.unidade = 'Selecione a unidade (KG, TON, UN, CX ou L).';
+  if (req(f.precoMaximo)) {
+    const pm = decimalApi(f.precoMaximo, 'Preço máximo', { min: 1 });
+    if (pm.error) errors.precoMaximo = pm.error;
+  }
+  const cidade = String(f.cidade ?? '').trim();
+  if (!cidade) errors.cidade = 'Informe a cidade de entrega.';
+  else if (cidade.length > 100) errors.cidade = 'A cidade deve ter até 100 caracteres.';
+  if (!UFS_IBGE.includes(f.uf)) errors.uf = 'Selecione a UF.';
+  if (req(f.prazoDesejado)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f.prazoDesejado)) errors.prazoDesejado = 'Data inválida.';
+    else if (today && f.prazoDesejado < today) errors.prazoDesejado = `O prazo não pode ser anterior a ${formatDate(today)}.`;
+  }
+  if (!['UNICA', 'RECORRENTE'].includes(f.tipo)) errors.tipo = 'Escolha o tipo de demanda.';
+  return { errors, valid: Object.keys(errors).length === 0 };
+}
+
+export function validateDemandaRecorrenciaReal(f) {
+  const errors = {};
+  if (f.frequencia === 'SEGUNDOS') {
+    const s = intApi(f.frequenciaSegundos, 'Intervalo em segundos', { min: 1, vazio: 'Informe o intervalo em segundos.' });
+    if (s.error) errors.frequenciaSegundos = s.error;
+  } else if (!Object.hasOwn(DEMANDA_FREQ_LABEL, f.frequencia)) {
+    errors.frequencia = 'Selecione a frequência.';
+  }
+  return { errors, valid: Object.keys(errors).length === 0 };
+}
+
+export function demandaRealPayload(f) {
+  const q = intApi(f.quantidade, 'Quantidade', { min: 1 });
+  const corpo = {
+    produtoId: String(f.produtoId ?? '').trim(),
+    unidade: f.unidade,
+    quantidade: q.value,
+    destino: { cidade: String(f.cidade ?? '').trim(), uf: f.uf },
+    tipo: f.tipo,
+  };
+  if (req(f.precoMaximo)) corpo.precoMaximo = decimalApi(f.precoMaximo, 'Preço máximo', { min: 1 }).cent / 100;
+  if (req(f.prazoDesejado)) corpo.prazoDesejado = new Date(`${f.prazoDesejado}T23:59:59-03:00`).toISOString();
+  if (f.tipo === 'RECORRENTE') {
+    if (f.frequencia === 'SEGUNDOS') corpo.frequenciaSegundos = intApi(f.frequenciaSegundos, 'Intervalo', { min: 1 }).value;
+    else corpo.frequencia = f.frequencia;
+  }
+  return corpo;
+}
+
 // ---------- Negociação ----------
 export function sortPropostas(list, dir = 'asc') {
   return [...list].sort((a, b) => (dir === 'asc' ? a.total_centavos - b.total_centavos : b.total_centavos - a.total_centavos) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
