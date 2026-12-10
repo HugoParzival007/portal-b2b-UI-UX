@@ -989,7 +989,8 @@ const erroLogistica = (msg, retry = true) => `<div class="state state-error" rol
 // Solicitações de frete reais (transportadora): ESP-TRP-001 API-07 (lista) e API-08 (cotação digitada), issue #20.
 // A lista traz horaDoModulo: as datas da cotação seguem o relógio do módulo, não o do computador.
 function fretesReal(main, ctx) {
-  main.innerHTML = `${head('Solicitações de frete', 'Cargas compatíveis com a sua transportadora, lidas do módulo de Transportadoras (grupo 5). A cotação enviada aqui é real e vai para o comprador.')}
+  main.innerHTML = `${head('Solicitações de frete', 'Cargas compatíveis com a sua transportadora, lidas do módulo de Transportadoras (grupo 5). A cotação enviada aqui é real e vai para o comprador.',
+    '<a class="btn btn-ghost" href="/fretes/ranking" data-link>Ranking de transportadoras</a>')}
     <div class="grid-main-aside">
       <section class="card" aria-labelledby="cargas-t">
         <div class="card-head"><h2 id="cargas-t">Cargas</h2><button type="button" class="btn btn-secondary btn-sm" id="frt-reload">Atualizar</button></div>
@@ -1109,6 +1110,36 @@ function fretesReal(main, ctx) {
 const semModulo = (el) => { el.innerHTML = '<p class="state state-empty">O módulo de Logística não está ligado neste servidor: não há cotações reais de frete.</p>'; };
 const precoTKm = (v) => (v == null ? '—' : `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`);
 
+// Ranking (/fretes/ranking) - ESP-TRP-001 API-06 (issue #20, item 6). Ordem e posição vêm do módulo (RN-17).
+export function rankingFrete(main) {
+  main.innerHTML = `${head('Ranking de transportadoras', 'Transportadoras ativas por pontualidade e número de entregas, do módulo de Transportadoras (grupo 5). Sem histórico, ficam por último, em ordem de nome.')}
+    <section class="card" aria-labelledby="rk-t"><div class="card-head"><h2 id="rk-t">Ranking</h2>
+      <div class="field field-inline"><label for="rk-tipo">Tipo de carga</label><select id="rk-tipo"><option value="">Todos</option>${Object.entries(LOG.TIPO_CARGA).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div></div>
+      <div id="rk-list"></div></section>`;
+  const el = $('#rk-list', main), sel = $('#rk-tipo', main), token = state.renderToken;
+  if (!state.logistica) { semModulo(el); sel.disabled = true; return; }
+  const carregar = () => {
+    el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando('o ranking');
+    LOG.listarRanking(sel.value).then((r) => {
+      if (!isCurrent(token)) return;
+      el.removeAttribute('aria-busy');
+      if (!r.items.length) { el.innerHTML = '<p class="state state-empty">Nenhuma transportadora ativa.</p>'; return; }
+      el.innerHTML = tableWrap('Ranking de transportadoras', `<table><caption class="sr-only">${r.total} transportadoras ativas${sel.value ? `, carga ${esc(LOG.TIPO_CARGA[sel.value])}` : ''}</caption>
+        <thead><tr><th scope="col" class="num">Posição</th><th scope="col">Transportadora</th><th scope="col">Tipos de carga</th><th scope="col" class="num">Entregas</th><th scope="col">Pontualidade</th><th scope="col" class="num">Vezes escolhida</th><th scope="col" class="num">Cotações</th><th scope="col" class="num">Preço médio R$/t·km</th></tr></thead>
+        <tbody>${r.items.map((t) => `<tr><td class="num">${t.posicao}º</td><th scope="row">${esc(t.nome)}${t.simulada ? ' <span class="tag tag-neutral">simulada</span>' : ''}</th>
+          <td>${t.tipos_carga.map((c) => esc(LOG.TIPO_CARGA[c] || c)).join(', ')}</td><td class="num">${t.entregas}</td><td>${esc(LOG.textoDesempenho(t))}</td>
+          <td class="num">${t.vezes_escolhida}</td><td class="num">${t.cotacoes}</td><td class="num">${precoTKm(t.preco_medio_t_km)}</td></tr>`).join('')}</tbody></table>`);
+    }).catch((e) => {
+      if (!isCurrent(token)) return;
+      el.removeAttribute('aria-busy');
+      el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemTransportadora(e))}</p>${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', el)?.addEventListener('click', carregar);
+    });
+  };
+  sel.addEventListener('change', carregar);
+  carregar();
+}
+
 export function cotacoesFrete(main) {
   main.innerHTML = `${head('Cotações de frete', 'Solicitações de frete dos seus pedidos, lidas do módulo de Logística (grupo 5). Compare as cotações das transportadoras e escolha o frete.',
     '<a class="btn btn-secondary" href="/fretes/entregas" data-link>Ver entregas</a>')}
@@ -1226,7 +1257,7 @@ export function entregas(main) {
   main.innerHTML = `${head('Entregas', state.logistica
     ? 'Entregas dos seus pedidos, lidas do módulo de Logística (grupo 5).'
     : 'O módulo de Logística não está ligado neste servidor: só a entrega simulada está disponível.',
-  state.logistica ? '<a class="btn btn-secondary" href="/fretes/cotacoes" data-link>Cotações de frete</a>' : '')}
+  state.logistica ? '<a class="btn btn-secondary" href="/fretes/cotacoes" data-link>Cotações de frete</a><a class="btn btn-ghost" href="/fretes/ranking" data-link>Ranking de transportadoras</a>' : '')}
     <section class="card" aria-labelledby="ent-t"><h2 id="ent-t">Suas entregas</h2><div id="ent-list"></div>
       <p class="small"><a href="/fretes/entregas/FR-1084" data-link>Ver a entrega simulada #FR-1084</a> (dados fictícios).</p></section>`;
   const el = $('#ent-list', main);
@@ -2822,5 +2853,5 @@ export function mercadoNegociacao(main, ctx) {
   });
 }
 
-export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
+export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, rankingFrete, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
 export { outOfScope };

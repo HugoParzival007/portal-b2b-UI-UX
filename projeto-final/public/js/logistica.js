@@ -225,3 +225,7 @@ export function mensagemDocumento(e) {
   if (e.codigo === 'DOCUMENTO_INDISPONIVEL') return 'O comprovante de coleta só existe depois que a carga é coletada.';
   return mensagemErro(e);
 }
+
+// ---------- Ranking (ESP-TRP-001 API-06, issue #20 item 6) ----------
+// shortcut: lê só as 50 primeiras; o grupo 5 tem 6 transportadoras. Paginar se passar disso.
+export const listarRanking = (tipo) => pedir(`/api/transportadoras/ranking?page=1&size=50${tipo ? `&tipoCarga=${encodeURIComponent(tipo)}` : ''}`);

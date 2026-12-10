@@ -23,8 +23,8 @@ const GRUPO5 = {
     },
   },
   '/api/transportadoras': {
-    nome: 'Módulo de Transportadoras', query: ['page', 'size', 'todas'],
-    rotas: { GET: /^\/solicitacoes$/, POST: new RegExp(`^/solicitacoes/${U}/cotacoes$`) },
+    nome: 'Módulo de Transportadoras', query: ['page', 'size', 'todas', 'tipoCarga'],
+    rotas: { GET: /^\/(solicitacoes|ranking)$/, POST: new RegExp(`^/solicitacoes/${U}/cotacoes$`) },
   },
 };
 // Idempotency-Key da escolha do frete (API-06, até 100 caracteres): o navegador gera, o proxy só repassa.

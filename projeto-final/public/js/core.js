@@ -27,6 +27,8 @@ export const ROUTES = {
   '/fretes/entregas': { page: 'entregas', perfil: 'comprador', menu: 'fretes', title: 'Entregas' },
   // Cotações de frete reais (issue #20): lista das solicitações e comparação/escolha em /fretes/cotacoes/{id}.
   '/fretes/cotacoes': { page: 'cotacoesFrete', perfil: 'comprador', menu: 'fretes', title: 'Cotações de frete' },
+  // Ranking das transportadoras (issue #20, item 6): ESP-TRP-001 API-06, aberto a todos os perfis no grupo 5.
+  '/fretes/ranking': { page: 'rankingFrete', perfis: ['comprador', 'transportadora'], menu: 'fretes', title: 'Ranking de transportadoras' },
   '/pedidos': { page: 'pedidos', perfis: ['comprador', 'fornecedor', 'admin', 'suporte'], menu: 'pedidos', title: 'Pedidos' },
   // Mercado (issue #5): página 2 e lista da página 3.
   '/mercado/fornecedor': { page: 'mercadoFornecedor', perfil: 'fornecedor', menu: 'mercado', title: 'Mercado do fornecedor' },

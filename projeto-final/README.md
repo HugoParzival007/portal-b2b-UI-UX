@@ -46,6 +46,7 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Cotações de frete reais: lista, comparação e escolha (grupo 5) | `/fretes/cotacoes` e `/fretes/cotacoes/{solicitacaoId}` | Comprador |
 | Sino de notificações reais (grupo 5) | ícone 🔔 no topo | Comprador e fornecedor |
 | Link do pedido para a entrega real (grupo 5) | card “Entrega e frete” de `/pedidos/{pedidoId}` | Comprador |
+| Ranking de transportadoras (grupo 5) | `/fretes/ranking` | Comprador e transportadora |
 
 ### Rastreamento real (módulo de Logística do grupo 5)
 
