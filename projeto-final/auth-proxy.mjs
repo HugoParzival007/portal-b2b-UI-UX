@@ -9,13 +9,37 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:
 const MAX_BODY = 8 * 1024;
 const TIMEOUT_MS = 10_000;
 const DEFAULT_BASE = 'https://identity.matheus-alves.dev';
-// Leituras do módulo de Logística (grupo 5) que a tela de rastreamento usa: relógio, lista, detalhe e rastreio.
-const LOGISTICA_ROTA = /^\/(relogio|entregas|entregas\/[0-9a-fA-F-]{36}(\/rastreio)?)$/;
+const U = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
+// Módulos do grupo 5 (ESP-LOG-001 e ESP-TRP-001, issue #20), no mesmo LOGISTICA_BASE_URL: só as rotas que as telas de Fretes
+// usam, por método. Lista fechada, nunca um repasse genérico de /api/v1/*.
+const GRUPO5 = {
+  '/api/logistica': {
+    nome: 'Módulo de Logística', query: ['page', 'size', 'status', 'pedido_id', 'lida', 'incluir_recusadas'],
+    rotas: {
+      GET: new RegExp(`^/(relogio|entregas|entregas/${U}(/rastreio|/ocorrencias|/documentos/(cte|romaneio|nota-fiscal|comprovante-coleta))?|solicitacoes|solicitacoes/${U}/comparacao|pedidos/[A-Za-z0-9-]{1,64}/entrega|notificacoes)$`),
+      // marcar-todas-lidas ignora o corpo; o navegador manda {} porque o repasse só aceita POST com JSON.
+      POST: new RegExp(`^/(solicitacoes/${U}/selecionar-frete|notificacoes/marcar-todas-lidas|entregas/${U}/ocorrencias)$`),
+      PATCH: new RegExp(`^/notificacoes/${U}$`),
+    },
+  },
+  '/api/transportadoras': {
+    nome: 'Módulo de Transportadoras', query: ['page', 'size', 'todas', 'tipoCarga'],
+    // Frota (API-10 a API-17): o id da transportadora vem da API-05 (/minha); motorista e veículo são UUID.
+    rotas: {
+      GET: /^\/(solicitacoes|ranking|minha|[A-Za-z0-9-]{1,64}\/(motoristas|veiculos))$/,
+      POST: new RegExp(`^/(solicitacoes/${U}/cotacoes|[A-Za-z0-9-]{1,64}/(motoristas|veiculos))$`),
+      PUT: new RegExp(`^/[A-Za-z0-9-]{1,64}/(motoristas|veiculos)/${U}$`),
+      DELETE: new RegExp(`^/[A-Za-z0-9-]{1,64}/(motoristas|veiculos)/${U}$`),
+    },
+  },
+};
+// Idempotency-Key da escolha do frete (API-06, até 100 caracteres): o navegador gera, o proxy só repassa.
+const IDEMPOTENCY_KEY = /^[\w.:-]{1,100}$/;
 // Demandas (grupo Compra e Demanda, issue #14): só o que a tela usa. Lista fechada, nunca um repasse genérico de /api/v1/*.
-const UUID = /^\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+const UUID = new RegExp(`^/${U}$`);
 const DEMANDAS_METODOS = { '': ['GET', 'POST'], id: ['GET', 'DELETE'] };
 
-// logisticaBase (LOGISTICA_BASE_URL): origem da API do grupo 5, sem /api/v1/logistica. Sem ela, a tela de rastreamento fica no modo simulado.
+// logisticaBase (LOGISTICA_BASE_URL): origem da API do grupo 5 (logística e transportadoras), sem /api/v1/... Sem ela, Fretes fica no modo simulado.
 // demandaBase (DEMANDA_BASE_URL): origem do demanda-service, sem /api/v1/demandas. Sem ela, /api/demandas/* não existe.
 // O fetch do Node verifica o certificado TLS; nunca desligar isso para alcançar um host com certificado inválido.
 // Segredo aleatório só no uso local. Na Vercel e na AWS (NODE_ENV=production) cada instância teria o seu e o cookie
@@ -48,11 +72,16 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { return undefined; }
   }
 
-  async function upstream(path, { method = 'GET', token, body, origin = base } = {}) {
-    const headers = { Accept: 'application/json' };
+  async function upstream(path, { method = 'GET', token, body, origin = base, idem } = {}) {
+    const headers = { Accept: path.includes('/documentos/') ? 'application/pdf' : 'application/json' };
     if (token) headers.Authorization = `Bearer ${token}`;
+    if (idem) headers['Idempotency-Key'] = idem;
     if (body) headers['Content-Type'] = 'application/json';
     const r = await fetchFn(origin + path, { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(TIMEOUT_MS) });
+    // Documentos da entrega (API-16 do grupo 5) vêm em PDF: passam como bytes, sem virar JSON.
+    if (r.status === 200 && /^application\/pdf\b/.test(r.headers?.get('content-type') || '')) {
+      return { status: 200, pdf: Buffer.from(await r.arrayBuffer()), disposition: r.headers.get('content-disposition') };
+    }
     const text = await r.text();
     let data = null; try { data = text ? JSON.parse(text) : null; } catch { /* corpo não-JSON do upstream */ }
     return { status: r.status, data, location: r.headers?.get('location') };
@@ -78,18 +107,25 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
   };
 
   // Repassa <path> ao módulo em <origin> com o token da sessão (o navegador nunca o vê). Status e corpo do módulo passam como vieram.
-  // Só os parâmetros de `query` seguem; em POST, o corpo JSON (até MAX_BODY). `local` reescreve o Location para o caminho do proxy.
+  // Só os parâmetros de `query` seguem; em POST e PATCH, o corpo JSON (até MAX_BODY); o Idempotency-Key, se bem formado.
+  // `local` reescreve o Location para o caminho do proxy.
   async function repasse(req, res, { origin, path, query, nome, local }) {
     if (!key) return problem(res, 500, 'ERR-CONFIG', 'SESSION_SECRET não configurado no servidor');
     const session = sessionOf(req);
     if (!session) return problem(res, 401, 'ERR-AUTH-002', 'Sem sessão');
     let body;
-    if (req.method === 'POST' && (body = await readJson(req)) === undefined) return problem(res, 400, 'ERR-BAD-REQUEST', 'Envie um corpo JSON');
+    if (['POST', 'PATCH', 'PUT'].includes(req.method) && (body = await readJson(req)) === undefined) return problem(res, 400, 'ERR-BAD-REQUEST', 'Envie um corpo JSON');
     const before = { access: session.access, refresh: session.refresh };
     const q = new URLSearchParams([...new URL(req.url, 'http://local').searchParams].filter(([k]) => query.includes(k)));
+    const idem = IDEMPOTENCY_KEY.test(req.headers['idempotency-key'] || '') ? req.headers['idempotency-key'] : undefined;
     try {
-      const r = await authed(session, `${path}${q.size ? `?${q}` : ''}`, { origin, method: req.method, body });
+      const r = await authed(session, `${path}${q.size ? `?${q}` : ''}`, { origin, method: req.method, body, idem });
       persist(req, res, session, before);
+      if (r.pdf) {
+        const nomeOk = /^inline; filename="[\w.-]{1,120}"$/.test(r.disposition || '') ? r.disposition : 'inline';
+        res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Disposition': nomeOk, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+        return res.end(r.pdf);
+      }
       const loc = r.location && local?.(r.location);
       send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: `Resposta inválida do ${nome}` }, loc ? { Location: loc } : {});
     } catch {
@@ -99,11 +135,13 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
 
   // Devolve true quando tratou a requisição.
   async function handle(req, res, pathname) {
-    // GET /api/logistica/<rota> -> <logisticaBase>/api/v1/logistica/<rota>
-    if (logisticaBase && pathname.startsWith('/api/logistica/')) {
-      const rota = pathname.slice('/api/logistica'.length);
-      if (req.method !== 'GET' || !LOGISTICA_ROTA.test(rota)) return false;
-      await repasse(req, res, { origin: logisticaBase, path: `/api/v1/logistica${rota}`, query: ['page', 'size', 'status'], nome: 'Módulo de Logística' });
+    // /api/logistica/<rota> e /api/transportadoras/<rota> -> <logisticaBase>/api/v1/{logistica,transportadoras}/<rota>
+    const modulo = logisticaBase && Object.keys(GRUPO5).find((p) => pathname.startsWith(`${p}/`));
+    if (modulo) {
+      const { nome, query, rotas } = GRUPO5[modulo];
+      const rota = pathname.slice(modulo.length);
+      if (!Object.hasOwn(rotas, req.method) || !rotas[req.method].test(rota)) return false;
+      await repasse(req, res, { origin: logisticaBase, path: `/api/v1${modulo.slice('/api'.length)}${rota}`, query, nome });
       return true;
     }
     // GET|POST /api/demandas e GET|DELETE /api/demandas/{id} -> <demandaBase>/api/v1/demandas[/{id}]

@@ -25,6 +25,12 @@ export const ROUTES = {
   '/fretes/entregas/FR-1084': { page: 'rastreamento', perfil: 'comprador', menu: 'fretes', title: 'Entrega #FR-1084' },
   // Entregas reais do módulo de Logística (grupo 5); sem ele, a lista só aponta para a FR-1084.
   '/fretes/entregas': { page: 'entregas', perfil: 'comprador', menu: 'fretes', title: 'Entregas' },
+  // Cotações de frete reais (issue #20): lista das solicitações e comparação/escolha em /fretes/cotacoes/{id}.
+  '/fretes/cotacoes': { page: 'cotacoesFrete', perfil: 'comprador', menu: 'fretes', title: 'Cotações de frete' },
+  // Ranking das transportadoras (issue #20, item 6): ESP-TRP-001 API-06, aberto a todos os perfis no grupo 5.
+  '/fretes/ranking': { page: 'rankingFrete', perfis: ['comprador', 'transportadora'], menu: 'fretes', title: 'Ranking de transportadoras' },
+  // Frota da transportadora (issue #20, item 6): motoristas e veículos, ESP-TRP-001 API-05 e API-10 a API-17.
+  '/fretes/frota': { page: 'frotaTransportadora', perfil: 'transportadora', menu: 'fretes', title: 'Minha frota' },
   '/pedidos': { page: 'pedidos', perfis: ['comprador', 'fornecedor', 'admin', 'suporte'], menu: 'pedidos', title: 'Pedidos' },
   // Mercado (issue #5): página 2 e lista da página 3.
   '/mercado/fornecedor': { page: 'mercadoFornecedor', perfil: 'fornecedor', menu: 'mercado', title: 'Mercado do fornecedor' },
@@ -41,6 +47,7 @@ const ROTAS_PARAM = [
   [new RegExp(`^/mercado/negociacoes/${UUID_RE}$`), { page: 'mercadoNegociacao', perfis: ['comprador', 'fornecedor'], menu: 'mercado', title: 'Negociação do Mercado' }],
   [new RegExp(`^/negociacoes/${UUID_RE}$`), { page: 'negociacaoDetalhe', perfis: ['comprador', 'fornecedor'], menu: 'negociacoes', title: 'Negociação' }],
   [new RegExp(`^/fretes/entregas/${UUID_RE}$`), { page: 'rastreamento', perfil: 'comprador', menu: 'fretes', title: 'Rastreamento da entrega' }],
+  [new RegExp(`^/fretes/cotacoes/${UUID_RE}$`), { page: 'comparacaoFrete', perfil: 'comprador', menu: 'fretes', title: 'Comparação de cotações' }],
 ];
 
 export function matchRoute(path) {
@@ -186,13 +193,14 @@ export function sendErrorHtml(what) {
 }
 
 // ---------- Avisos ----------
-export function toast(message, kind = 'success') {
+// demo = false em ações reais (ex.: cotação enviada ao grupo 5): sem o "(demo)" no rótulo.
+export function toast(message, kind = 'success', demo = true) {
   const region = document.getElementById(kind === 'error' ? 'alerts' : 'toasts');
   const div = document.createElement('div');
   div.className = `toast toast-${kind}`;
   const icon = kind === 'error' ? '✕' : kind === 'info' ? 'ℹ' : '✓';
   const prefix = kind === 'error' ? 'Erro' : kind === 'info' ? 'Aviso' : 'Sucesso';
-  div.innerHTML = `<span class="toast-icon" aria-hidden="true">${icon}</span><p><strong>${prefix} (demo):</strong> ${esc(message)}</p><button type="button" class="btn-icon" aria-label="Fechar aviso">✕</button>`;
+  div.innerHTML = `<span class="toast-icon" aria-hidden="true">${icon}</span><p><strong>${prefix}${demo ? ' (demo)' : ''}:</strong> ${esc(message)}</p><button type="button" class="btn-icon" aria-label="Fechar aviso">✕</button>`;
   div.querySelector('button').addEventListener('click', () => div.remove());
   region.append(div);
   while (region.children.length > 3) region.firstElementChild.remove();

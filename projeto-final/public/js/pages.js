@@ -835,8 +835,10 @@ export function pedido(main) {
 
 // =====================================================================
 // Solicitações de frete (/fretes/solicitacoes) - Transportadora, cenário FRT-A
+// Com o módulo do grupo 5 ligado (state.logistica), a tela lê e cota de verdade: fretesReal.
 // =====================================================================
 export function fretes(main, ctx) {
+  if (state.logistica) return fretesReal(main, ctx);
   const today = refDay('FRT-A');
   const applied = { origem: '', destino: '', carga: '', data: '' };
   let selected = null;
@@ -984,10 +986,405 @@ const erroLogistica = (msg, retry = true) => `<div class="state state-error" rol
   <div class="row-actions">${retry ? '<button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>' : ''}
   <a class="btn btn-ghost" href="/fretes/entregas/FR-1084" data-link>Ver a entrega simulada #FR-1084</a></div></div>`;
 
+// Solicitações de frete reais (transportadora): ESP-TRP-001 API-07 (lista) e API-08 (cotação digitada), issue #20.
+// A lista traz horaDoModulo: as datas da cotação seguem o relógio do módulo, não o do computador.
+function fretesReal(main, ctx) {
+  main.innerHTML = `${head('Solicitações de frete', 'Cargas compatíveis com a sua transportadora, lidas do módulo de Transportadoras (grupo 5). A cotação enviada aqui é real e vai para o comprador.',
+    '<a class="btn btn-secondary" href="/fretes/frota" data-link>Minha frota</a><a class="btn btn-ghost" href="/fretes/ranking" data-link>Ranking de transportadoras</a>')}
+    <div class="grid-main-aside">
+      <section class="card" aria-labelledby="cargas-t">
+        <div class="card-head"><h2 id="cargas-t">Cargas</h2><button type="button" class="btn btn-secondary btn-sm" id="frt-reload">Atualizar</button></div>
+        <p class="muted small" id="frt-hora" aria-live="polite"></p>
+        <div id="frt-table"></div>
+      </section>
+      <aside class="card quote-panel" aria-labelledby="quote-t"><h2 id="quote-t">Enviar cotação</h2><div id="quote-panel"></div></aside>
+    </div>`;
+  const tableEl = $('#frt-table', main), panel = $('#quote-panel', main), token = state.renderToken;
+  let cargas = [], hoje = '', selected = null, qform = null;
+  const dirty = () => !!qform && Object.values(formValues(qform)).some((v) => String(v).trim() !== '');
+  ctx.setGuard({ isDirty: dirty, message: 'A cotação em edição não foi enviada.' });
+  const descartar = (titulo) => !dirty() || confirmDiscard({ title: titulo, message: 'A cotação em edição não foi enviada. Descartar os dados digitados?', discardLabel: 'Descartar', keepLabel: 'Continuar editando' });
+
+  function carregar() {
+    tableEl.setAttribute('aria-busy', 'true'); tableEl.innerHTML = carregando('as cargas');
+    LOG.listarCargas().then((r) => {
+      if (!isCurrent(token)) return;
+      tableEl.removeAttribute('aria-busy');
+      cargas = r.items; hoje = L.spDay(Date.parse(r.horaDoModulo));
+      $('#frt-hora', main).textContent = `Hora do módulo: ${L.formatDateTime(r.horaDoModulo)}. ${r.total > cargas.length ? `Mostrando ${cargas.length} de ${r.total} cargas.` : `${r.total} ${r.total === 1 ? 'carga' : 'cargas'}.`}`;
+      if (!cargas.some((c) => c.id === selected)) selected = null;
+      renderTable(); renderPanel();
+    }).catch((e) => {
+      if (!isCurrent(token)) return;
+      tableEl.removeAttribute('aria-busy');
+      tableEl.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemTransportadora(e))}</p>
+        ${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', tableEl)?.addEventListener('click', carregar);
+    });
+  }
+
+  function renderTable() {
+    if (!cargas.length) { tableEl.innerHTML = '<p class="state state-empty">Nenhuma carga aberta compatível com a sua transportadora agora. Use Atualizar para ver novas cargas.</p>'; return; }
+    tableEl.innerHTML = tableWrap('Tabela de cargas', `<table><caption class="sr-only">Cargas compatíveis com a sua transportadora</caption>
+      <thead><tr><th scope="col">Produto</th><th scope="col">Rota</th><th scope="col" class="num">Peso</th><th scope="col">Coleta prevista</th><th scope="col">Cotar até</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead>
+      <tbody>${cargas.map((c) => {
+        const [txt, tom] = LOG.SITUACAO_CARGA[c.situacao] || [c.situacao, 'neutral'];
+        const sel = selected === c.id;
+        return `<tr class="${sel ? 'is-selected' : ''}"><th scope="row">${esc(c.produto_nome)}<br><span class="muted small">${esc(LOG.TIPO_CARGA[c.tipo_carga] || c.tipo_carga)} · pedido ${esc(curto(c.pedido_id))}</span></th>
+          <td>${esc(lugar(c.origem_cidade, c.origem_uf))} <span aria-hidden="true">→</span><span class="sr-only"> para </span> ${esc(lugar(c.destino_cidade, c.destino_uf))}</td>
+          <td class="num">${L.formatQty(Math.round(c.peso_kg))} t</td><td>${L.formatDate(c.data_coleta_prevista)}</td><td>${L.formatDateTime(c.prazo_decisao_em)}</td><td>${statusTag(txt, tom)}</td>
+          <td><button type="button" class="btn ${sel ? 'btn-primary' : 'btn-secondary'} btn-sm" data-sel="${esc(c.id)}" aria-pressed="${sel}">${sel ? 'Selecionada' : 'Selecionar'}<span class="sr-only"> carga de ${esc(c.produto_nome)}, pedido ${esc(curto(c.pedido_id))}</span></button></td></tr>`;
+      }).join('')}</tbody></table>`);
+  }
+
+  function renderPanel(focus = false) {
+    qform = null;
+    const c = cargas.find((x) => x.id === selected);
+    if (!c) { panel.innerHTML = '<p class="state state-empty">Nenhuma carga selecionada. Selecione uma carga na lista para ver os dados e cotar.</p>'; return; }
+    const [, , motivo] = LOG.SITUACAO_CARGA[c.situacao] || [];
+    panel.innerHTML = `<h3 id="quote-cargo" tabindex="-1">${esc(c.produto_nome)} · pedido ${esc(curto(c.pedido_id))}</h3>
+      <dl class="summary compact"><div><dt>Origem</dt><dd>${esc(lugar(c.origem_cidade, c.origem_uf))}</dd></div><div><dt>Destino</dt><dd>${esc(lugar(c.destino_cidade, c.destino_uf))}</dd></div>
+        <div><dt>Tipo de carga</dt><dd>${esc(LOG.TIPO_CARGA[c.tipo_carga] || c.tipo_carga)}</dd></div><div><dt>Peso</dt><dd>${L.formatQty(Math.round(c.peso_kg))} t</dd></div>
+        <div><dt>Distância</dt><dd>${L.formatInt(Math.round(c.distancia_km))} km</dd></div><div><dt>Coleta prevista</dt><dd>${L.formatDate(c.data_coleta_prevista)}</dd></div>
+        <div><dt>Entrega desejada</dt><dd>${c.data_entrega_desejada ? L.formatDate(c.data_entrega_desejada) : '<span class="ni">Não informada</span>'}</dd></div>
+        <div><dt>Cotar até</dt><dd>${L.formatDateTime(c.prazo_decisao_em)}</dd></div></dl>
+      ${c.minha_cotacao_id ? `<div class="sent"><h3>Sua cotação</h3><dl class="summary compact"><div><dt>Valor</dt><dd>${reais(c.minha_cotacao_preco)}</dd></div>
+        <div><dt>Prazo</dt><dd>${esc(c.minha_cotacao_prazo)} dias úteis</dd></div><div><dt>Entrega prevista</dt><dd>${c.minha_cotacao_entrega ? L.formatDate(c.minha_cotacao_entrega) : '—'}</dd></div>
+        <div><dt>Origem</dt><dd>${c.minha_cotacao_origem === 'DIGITADA' ? 'Digitada' : 'Automática'}</dd></div></dl></div>` : ''}
+      ${c.pode_cotar ? `<form novalidate id="quote-form"><div class="form-summary" role="alert" hidden></div>
+        ${field({ name: 'valor', label: 'Valor do frete (R$)', hint: 'De R$ 0,01 a R$ 10.000.000,00; até 2 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off"' })}
+        ${field({ name: 'entrega', label: 'Data prevista de entrega', type: 'date', hint: `Pelo menos 1 dia útil depois da coleta (${L.formatDate(c.data_coleta_prevista)}).${c.data_entrega_desejada ? ` O comprador deseja receber até ${L.formatDate(c.data_entrega_desejada)}.` : ''}`, attrs: `min="${LOG.diaSeguinte(c.data_coleta_prevista)}"` })}
+        ${field({ name: 'validade', label: 'Validade da proposta (último dia)', type: 'date', hint: `A partir de ${L.formatDate(hoje)} (hora do módulo).`, attrs: `min="${hoje}"` })}
+        ${field({ name: 'observacoes', label: 'Observações', type: 'textarea', required: false, hint: `Até ${LOG.OBS_MAX} caracteres.` })}
+        <p class="char-count" aria-live="polite" data-count></p>
+        <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block" data-submit>Enviar cotação</button></form>` : `<p class="muted">${esc(motivo || 'Esta carga não aceita cotação agora.')}</p>`}`;
+    if (focus) $('#quote-cargo', panel).focus();
+    if (!c.pode_cotar) return;
+    qform = $('#quote-form', panel);
+    counter(qform.querySelector('[name="observacoes"]'), $('[data-count]', qform), LOG.OBS_MAX);
+    qform.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.currentTarget, btn = $('[data-submit]', f), sendErr = $('.send-error', f);
+      if (btn.dataset.busy === '1') return;
+      const r = LOG.validarCotacao(formValues(f), c, hoje);
+      showErrors(f, r.errors, $('.form-summary', f));
+      sendErr.hidden = true;
+      if (!r.valid) return;
+      if (r.aposDesejada && !(await confirmDiscard({
+        title: 'Entregar depois da data desejada?', discardClass: 'btn-primary', discardLabel: 'Enviar mesmo assim', keepLabel: 'Revisar a data',
+        message: `A entrega prevista (${L.formatDate(r.corpo.dataEntregaPrevista)}) passa da data desejada pelo comprador (${L.formatDate(c.data_entrega_desejada)}). O comprador decide ao comparar as cotações.`,
+      }))) return;
+      btn.dataset.busy = '1'; btn.setAttribute('aria-disabled', 'true');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Enviando…';
+      try {
+        const res = await LOG.enviarCotacao(c.id, r.corpo);
+        if (!isCurrent(token)) return;
+        qform = null; // enviada: sair da tela não pede mais confirmação
+        toast(`Cotação de ${reais(res.preco)} enviada para ${c.produto_nome}, pedido ${curto(c.pedido_id)} (${res.prazoDias} dias úteis).`, 'success', false);
+        carregar();
+      } catch (err) {
+        if (!f.isConnected) return;
+        btn.dataset.busy = '0'; btn.removeAttribute('aria-disabled'); btn.innerHTML = original;
+        sendErr.innerHTML = `<p><strong>Cotação não enviada:</strong> ${esc(LOG.mensagemCotacao(err))}</p>${err.status === 409 || err.status === 404
+          ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-reload>Atualizar cargas</button></div>' : ''}`;
+        sendErr.hidden = false;
+        $('[data-reload]', sendErr)?.addEventListener('click', carregar);
+        sendErr.focus();
+      }
+    });
+  }
+
+  tableEl.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-sel]');
+    if (!b || b.dataset.sel === selected || !(await descartar('Trocar de carga?'))) return;
+    selected = b.dataset.sel;
+    renderTable(); renderPanel(true);
+  });
+  $('#frt-reload', main).addEventListener('click', async () => { if (await descartar('Atualizar as cargas?')) carregar(); });
+  carregar();
+}
+
+// Cotações de frete do comprador (/fretes/cotacoes e /fretes/cotacoes/{id}): ESP-LOG-001 API-04, API-07 e API-06, issue #20.
+const semModulo = (el) => { el.innerHTML = '<p class="state state-empty">O módulo de Logística não está ligado neste servidor: não há cotações reais de frete.</p>'; };
+const precoTKm = (v) => (v == null ? '—' : `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`);
+
+// Frota (/fretes/frota) - Transportadora, ESP-TRP-001 API-05 e API-10 a API-17 (issue #20, item 6)
+const situacaoFrota = (x) => (x.em_viagem ? statusTag('Em viagem', 'info') : x.ativo ? statusTag('Ativo', 'ok') : statusTag('Desativado', 'neutral'));
+const CNH_OPCOES = [['', 'Selecione…'], ...LOG.CATEGORIAS_CNH.map((c) => [c, c])];
+const FROTA = {
+  motoristas: {
+    titulo: 'Motoristas', um: 'motorista', novo: 'Cadastrar motorista', validar: LOG.validarMotorista, nome: (m) => m.nome, rotulo: (m) => m.nome,
+    cabecalho: '<th scope="col">Nome</th><th scope="col">CNH</th><th scope="col">Validade da CNH</th><th scope="col">Telefone</th>',
+    linha: (m) => `<th scope="row">${esc(m.nome)}</th><td>${esc(m.cnh_numero)} · categoria ${esc(m.cnh_categoria)}</td><td>${L.formatDate(m.cnh_validade)}</td><td>${esc(m.telefone || '—')}</td>`,
+    campos: (m = {}) => `${field({ name: 'nome', label: 'Nome', value: m.nome || '', attrs: 'maxlength="200" autocomplete="off"' })}
+      ${field({ name: 'telefone', label: 'Telefone', required: false, value: m.telefone || '', attrs: 'maxlength="30" inputmode="tel" autocomplete="off"' })}
+      ${field({ name: 'cnhNumero', label: 'Número da CNH', hint: '11 dígitos, só números. Única na sua transportadora.', value: m.cnh_numero || '', attrs: 'maxlength="11" inputmode="numeric" autocomplete="off"' })}
+      ${field({ name: 'cnhCategoria', label: 'Categoria da CNH', options: CNH_OPCOES, value: m.cnh_categoria || '' })}
+      ${field({ name: 'cnhValidade', label: 'Validade da CNH', type: 'date', hint: 'CNH vencida impede a escala do motorista.', value: m.cnh_validade || '' })}`,
+  },
+  veiculos: {
+    titulo: 'Veículos', um: 'veículo', novo: 'Cadastrar veículo', validar: LOG.validarVeiculo, nome: (v) => `o veículo ${v.placa}`, rotulo: (v) => v.placa,
+    cabecalho: '<th scope="col">Placa</th><th scope="col">Tipo</th><th scope="col" class="num">Capacidade</th><th scope="col">Tipos de carga</th><th scope="col">CNH exigida</th>',
+    linha: (v) => `<th scope="row">${esc(v.placa)}</th><td>${esc(v.tipo)}</td><td class="num">${L.formatInt(v.capacidade_kg)} kg</td>
+      <td>${v.tipos_carga.map((c) => esc(LOG.TIPO_CARGA[c] || c)).join(', ')}</td><td>${esc(v.categoria_cnh_exigida)}</td>`,
+    campos: (v = {}) => `${field({ name: 'placa', label: 'Placa', hint: 'Padrão Mercosul (ABC1D23) ou antigo (ABC1234). Única no módulo.', value: v.placa || '', attrs: 'maxlength="8" autocomplete="off" style="text-transform:uppercase"' })}
+      ${field({ name: 'tipo', label: 'Tipo do veículo', hint: 'Ex.: CARRETA_GRANELEIRA.', value: v.tipo || '', attrs: 'maxlength="30" autocomplete="off"' })}
+      ${field({ name: 'capacidadeKg', label: 'Capacidade (kg)', hint: 'Maior que zero e até 80.000 kg.', value: v.capacidade_kg != null ? String(v.capacidade_kg) : '', attrs: 'inputmode="decimal" autocomplete="off"' })}
+      <fieldset class="field" data-field="tiposCarga"><legend>Tipos de carga <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></legend>
+        ${Object.entries(LOG.TIPO_CARGA).map(([c, t]) => `<label class="check"><input type="checkbox" name="carga_${c}" ${(v.tipos_carga || []).includes(c) ? 'checked' : ''}> ${t}</label>`).join('')}
+        <p class="field-error" data-error-for="tiposCarga" hidden></p></fieldset>
+      ${field({ name: 'categoriaCnhExigida', label: 'Categoria de CNH exigida', options: CNH_OPCOES, value: v.categoria_cnh_exigida || 'E' })}`,
+  },
+};
+
+export function frotaTransportadora(main) {
+  main.innerHTML = `${head('Minha frota', 'Motoristas e veículos da sua transportadora no módulo de Transportadoras (grupo 5). O módulo escala a viagem com eles quando o comprador escolhe o seu frete.',
+    '<a class="btn btn-secondary" href="/fretes/solicitacoes" data-link>Solicitações de frete</a>')}<div id="frota" aria-busy="true">${carregando('a sua frota')}</div>`;
+  const box = $('#frota', main), token = state.renderToken;
+  if (!state.logistica) { box.removeAttribute('aria-busy'); semModulo(box); return; }
+  let tid = null;
+  const seq = {}; // por lista: só a leitura mais recente pinta (salvar ou desativar relê enquanto outra leitura pode estar a caminho)
+  const erroHtml = (e, retry = true) => `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrota(e))}</p>${retry && e.status !== 401 ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>' : ''}</div>`;
+
+  function iniciar() {
+    box.setAttribute('aria-busy', 'true'); box.innerHTML = carregando('a sua frota');
+    LOG.minhaTransportadora().then((t) => {
+      if (!isCurrent(token)) return;
+      tid = t.id;
+      box.removeAttribute('aria-busy');
+      box.innerHTML = `<p class="muted">${esc(t.nome)}${t.ativa ? '' : ' · transportadora inativa'}. Item desativado continua na lista e no histórico, mas não é mais escalado.</p>
+        ${Object.entries(FROTA).map(([tipo, c]) => `<section class="card" aria-labelledby="fr-${tipo}-t"><div class="card-head"><h2 id="fr-${tipo}-t">${c.titulo}</h2>
+          <button type="button" class="btn btn-primary btn-sm" data-novo="${tipo}">${c.novo}</button></div><div data-erro="${tipo}"></div><div data-lista="${tipo}"></div></section>`).join('')}`;
+      box.querySelectorAll('[data-novo]').forEach((b) => b.addEventListener('click', () => abrir(b.dataset.novo, null, b)));
+      Object.keys(FROTA).forEach(listar);
+    }).catch((e) => {
+      if (!isCurrent(token)) return;
+      box.removeAttribute('aria-busy'); box.innerHTML = erroHtml(e);
+      $('[data-retry]', box)?.addEventListener('click', iniciar);
+    });
+  }
+
+  function listar(tipo) {
+    const c = FROTA[tipo], el = $(`[data-lista="${tipo}"]`, box), n = seq[tipo] = (seq[tipo] || 0) + 1;
+    const atual = () => isCurrent(token) && n === seq[tipo];
+    el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando(`os ${c.titulo.toLowerCase()}`);
+    LOG.listarFrota(tid, tipo).then((r) => {
+      if (!atual()) return;
+      const itens = Array.isArray(r) ? r : r.items || [];
+      el.removeAttribute('aria-busy');
+      if (!itens.length) { el.innerHTML = `<p class="state state-empty">Nenhum ${c.um} cadastrado.</p>`; return; }
+      el.innerHTML = tableWrap(c.titulo, `<table><caption class="sr-only">${itens.length} ${c.titulo.toLowerCase()}</caption>
+        <thead><tr>${c.cabecalho}<th scope="col">Situação</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
+        <tbody>${itens.map((x, i) => `<tr>${c.linha(x)}<td>${situacaoFrota(x)}</td><td><div class="row-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-editar="${i}">Alterar<span class="sr-only"> ${esc(c.nome(x))}</span></button>
+          ${x.ativo ? `<button type="button" class="btn btn-ghost btn-sm" data-desativar="${i}">Desativar<span class="sr-only"> ${esc(c.nome(x))}</span></button>` : ''}</div></td></tr>`).join('')}</tbody></table>`);
+      el.querySelectorAll('[data-editar]').forEach((b) => b.addEventListener('click', () => abrir(tipo, itens[b.dataset.editar], b)));
+      el.querySelectorAll('[data-desativar]').forEach((b) => b.addEventListener('click', () => desativar(tipo, itens[b.dataset.desativar])));
+    }).catch((e) => {
+      if (!atual()) return;
+      el.removeAttribute('aria-busy'); el.innerHTML = erroHtml(e);
+      $('[data-retry]', el)?.addEventListener('click', () => listar(tipo));
+    });
+  }
+
+  async function desativar(tipo, x) {
+    const c = FROTA[tipo], erro = $(`[data-erro="${tipo}"]`, box);
+    const ok = await confirmDiscard({ title: `Desativar ${c.um}?`, message: `${c.nome(x)} deixa de ser escalado em novas viagens. O histórico é mantido, mas esta tela não reativa o cadastro.`, discardLabel: 'Desativar', keepLabel: 'Manter ativo' });
+    if (!ok || !isCurrent(token)) return;
+    erro.innerHTML = '';
+    try {
+      await LOG.desativarFrota(tid, tipo, x.id);
+      toast(`${c.um[0].toUpperCase()}${c.um.slice(1)} desativado: ${c.rotulo(x)}.`, 'success', false);
+      listar(tipo);
+    } catch (e) { if (isCurrent(token)) { erro.innerHTML = erroHtml(e, false); $(`#fr-${tipo}-t`, box).scrollIntoView({ block: 'nearest' }); } }
+  }
+
+  function abrir(tipo, x, gatilho) {
+    const c = FROTA[tipo];
+    let sujo = false;
+    openDialog({
+      title: x ? `Alterar ${c.um}` : c.novo, returnFocus: gatilho, isDirty: () => sujo,
+      build(body, api) {
+        body.innerHTML = `<form novalidate id="frota-form"><div class="form-summary" role="alert" hidden></div>${c.campos(x || {})}
+          <div class="send-error state state-error" role="alert" hidden></div>
+          <div class="row-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button><button type="submit" class="btn btn-primary" data-submit>${x ? 'Salvar alterações' : 'Cadastrar'}</button></div></form>`;
+        const form = $('#frota-form', body);
+        form.addEventListener('input', () => { sujo = true; });
+        $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const r = c.validar(formValues(form)), btn = $('[data-submit]', form), sendErr = $('.send-error', form);
+          showErrors(form, r.errors, $('.form-summary', form));
+          if (!r.valid || btn.disabled) return;
+          sendErr.hidden = true; btn.disabled = true;
+          try {
+            await LOG.salvarFrota(tid, tipo, x?.id, r.corpo);
+            sujo = false; api.close();
+            toast(x ? `Cadastro alterado: ${c.rotulo(r.corpo)}.` : `${c.um[0].toUpperCase()}${c.um.slice(1)} cadastrado: ${c.rotulo(r.corpo)}.`, 'success', false);
+            listar(tipo);
+          } catch (e) {
+            sendErr.hidden = false; sendErr.innerHTML = `<p><strong>Não foi possível salvar:</strong> ${esc(LOG.mensagemFrota(e))}</p>`;
+            btn.disabled = false;
+          }
+        });
+      },
+    });
+  }
+  iniciar();
+}
+
+// Ranking (/fretes/ranking) - ESP-TRP-001 API-06 (issue #20, item 6). Ordem e posição vêm do módulo (RN-17).
+export function rankingFrete(main) {
+  main.innerHTML = `${head('Ranking de transportadoras', 'Transportadoras ativas por pontualidade e número de entregas, do módulo de Transportadoras (grupo 5). Sem histórico, ficam por último, em ordem de nome.')}
+    <section class="card" aria-labelledby="rk-t"><div class="card-head"><h2 id="rk-t">Ranking</h2>
+      <div class="field field-inline"><label for="rk-tipo">Tipo de carga</label><select id="rk-tipo"><option value="">Todos</option>${Object.entries(LOG.TIPO_CARGA).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div></div>
+      <div id="rk-list"></div></section>`;
+  const el = $('#rk-list', main), sel = $('#rk-tipo', main), token = state.renderToken;
+  if (!state.logistica) { semModulo(el); sel.disabled = true; return; }
+  let seq = 0; // trocar o filtro rápido deixa leituras a caminho: só a mais recente pinta
+  const carregar = () => {
+    const tipo = sel.value, n = ++seq, atual = () => isCurrent(token) && n === seq;
+    el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando('o ranking');
+    LOG.listarRanking(tipo).then((r) => {
+      if (!atual()) return;
+      el.removeAttribute('aria-busy');
+      if (!r.items.length) { el.innerHTML = '<p class="state state-empty">Nenhuma transportadora ativa.</p>'; return; }
+      el.innerHTML = tableWrap('Ranking de transportadoras', `<table><caption class="sr-only">${r.total} transportadoras ativas${tipo ? `, carga ${esc(LOG.TIPO_CARGA[tipo])}` : ''}</caption>
+        <thead><tr><th scope="col" class="num">Posição</th><th scope="col">Transportadora</th><th scope="col">Tipos de carga</th><th scope="col" class="num">Entregas</th><th scope="col">Pontualidade</th><th scope="col" class="num">Vezes escolhida</th><th scope="col" class="num">Cotações</th><th scope="col" class="num">Preço médio R$/t·km</th></tr></thead>
+        <tbody>${r.items.map((t) => `<tr><td class="num">${t.posicao}º</td><th scope="row">${esc(t.nome)}${t.simulada ? ' <span class="tag tag-neutral">simulada</span>' : ''}</th>
+          <td>${t.tipos_carga.map((c) => esc(LOG.TIPO_CARGA[c] || c)).join(', ')}</td><td class="num">${t.entregas}</td><td>${esc(LOG.textoDesempenho(t))}</td>
+          <td class="num">${t.vezes_escolhida}</td><td class="num">${t.cotacoes}</td><td class="num">${precoTKm(t.preco_medio_t_km)}</td></tr>`).join('')}</tbody></table>`);
+    }).catch((e) => {
+      if (!atual()) return;
+      el.removeAttribute('aria-busy');
+      el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemTransportadora(e))}</p>${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', el)?.addEventListener('click', carregar);
+    });
+  };
+  sel.addEventListener('change', carregar);
+  carregar();
+}
+
+export function cotacoesFrete(main) {
+  main.innerHTML = `${head('Cotações de frete', 'Solicitações de frete dos seus pedidos, lidas do módulo de Logística (grupo 5). Compare as cotações das transportadoras e escolha o frete.',
+    '<a class="btn btn-secondary" href="/fretes/entregas" data-link>Ver entregas</a>')}
+    <section class="card" aria-labelledby="sol-t"><div class="card-head"><h2 id="sol-t">Solicitações de frete</h2><button type="button" class="btn btn-secondary btn-sm" id="sol-reload">Atualizar</button></div><div id="sol-list"></div></section>`;
+  const el = $('#sol-list', main), token = state.renderToken;
+  if (!state.logistica) { semModulo(el); $('#sol-reload', main).hidden = true; return; }
+  const carregar = () => {
+    el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando('as solicitações de frete');
+    LOG.listarSolicitacoes().then((r) => {
+      if (!isCurrent(token)) return;
+      el.removeAttribute('aria-busy');
+      if (!r.items.length) { el.innerHTML = '<p class="state state-empty">Nenhuma solicitação de frete ainda. Ela aparece quando um pedido seu recebe o destino da entrega.</p>'; return; }
+      el.innerHTML = tableWrap('Solicitações de frete', `<table><caption class="sr-only">${r.total} solicitações de frete</caption>
+        <thead><tr><th scope="col">Produto</th><th scope="col">Rota</th><th scope="col" class="num">Peso</th><th scope="col">Coleta prevista</th><th scope="col">Escolher até</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+        <tbody>${r.items.map((s) => {
+          const [txt, tom] = LOG.STATUS_SOLICITACAO[s.status] || [s.status, 'neutral'];
+          return `<tr><th scope="row">${esc(s.produto_nome)}<br><span class="muted small">pedido ${esc(curto(s.pedido_id))}</span></th>
+            <td>${esc(lugar(s.origem_cidade, s.origem_uf))} <span aria-hidden="true">→</span><span class="sr-only"> para </span> ${esc(lugar(s.destino_cidade, s.destino_uf))}</td>
+            <td class="num">${L.formatQty(Math.round(s.peso_kg))} t</td><td>${L.formatDate(s.data_coleta_prevista)}</td><td>${L.formatDateTime(s.prazo_decisao_em)}</td><td>${statusTag(txt, tom)}</td>
+            <td><a href="/fretes/cotacoes/${esc(s.id)}" data-link>${s.status === 'COTADA' ? 'Comparar e escolher' : 'Ver cotações'}<span class="sr-only"> do pedido ${esc(curto(s.pedido_id))}</span></a></td></tr>`;
+        }).join('')}</tbody></table>`);
+    }).catch((e) => {
+      if (!isCurrent(token)) return;
+      el.removeAttribute('aria-busy');
+      el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrete(e))}</p>${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', el)?.addEventListener('click', carregar);
+    });
+  };
+  $('#sol-reload', main).addEventListener('click', carregar);
+  carregar();
+}
+
+export function comparacaoFrete(main, ctx) {
+  const id = ctx.params[0], token = state.renderToken;
+  main.innerHTML = `<p><a href="/fretes/cotacoes" data-link><span aria-hidden="true">←</span> Voltar às cotações de frete</a></p>
+    ${head('Comparação de cotações', 'Cotações das transportadoras para o frete deste pedido, lidas do módulo de Logística (grupo 5).')}
+    <div id="cmp" aria-busy="true">${carregando('as cotações')}</div>`;
+  const box = $('#cmp', main);
+  if (!state.logistica) { box.removeAttribute('aria-busy'); semModulo(box); return; }
+  const chaves = {}; // uma Idempotency-Key por escolha: repetir a mesma escolha reaproveita a chave (RN-15)
+
+  function ler() {
+    LOG.lerComparacao(id).then((r) => { if (isCurrent(token)) render(r); }).catch((e) => {
+      if (!isCurrent(token)) return;
+      box.removeAttribute('aria-busy');
+      box.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrete(e))}</p>${e.status === 401 || e.status === 404 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      $('[data-retry]', box)?.addEventListener('click', () => { box.setAttribute('aria-busy', 'true'); box.innerHTML = carregando('as cotações'); ler(); });
+    });
+  }
+
+  function render(r) {
+    const s = r.solicitacao, [txt, tom, explica] = LOG.STATUS_SOLICITACAO[s.status] || [s.status, 'neutral', ''];
+    const escolhida = r.cotacoes.find((c) => c.escolhida);
+    box.removeAttribute('aria-busy');
+    box.innerHTML = `<section class="card" aria-labelledby="cmp-sol-t"><div class="card-head"><h2 id="cmp-sol-t">${esc(s.produto_nome)} · pedido ${esc(curto(s.pedido_id))}</h2>${statusTag(txt, tom)}</div>
+        <dl class="summary compact"><div><dt>Rota</dt><dd>${esc(lugar(s.origem_cidade, s.origem_uf))} → ${esc(lugar(s.destino_cidade, s.destino_uf))} (${L.formatInt(Math.round(s.distancia_km))} km)</dd></div>
+          <div><dt>Carga</dt><dd>${esc(LOG.TIPO_CARGA[s.tipo_carga] || s.tipo_carga)}, ${L.formatQty(Math.round(s.peso_kg))} t</dd></div>
+          <div><dt>Coleta prevista</dt><dd>${L.formatDate(s.data_coleta_prevista)}</dd></div>
+          <div><dt>Entrega desejada</dt><dd>${s.data_entrega_desejada ? L.formatDate(s.data_entrega_desejada) : '<span class="ni">Não informada</span>'}</dd></div>
+          <div><dt>Escolher até</dt><dd>${L.formatDateTime(s.prazo_decisao_em)} <span class="muted small">(hora do módulo: ${L.formatDateTime(r.horaDoModulo)})</span></dd></div></dl>
+        ${explica ? `<p class="muted">${esc(explica)}</p>` : ''}
+        ${escolhida ? `<p class="inline-ok" role="status"><span aria-hidden="true">✓</span> Frete ${esc(LOG.CRITERIO[s.criterio] || 'escolhido')}: <strong>${esc(escolhida.transportadora_nome || 'transportadora')}</strong>, ${reais(escolhida.preco)}, ${esc(escolhida.prazo_dias)} dias úteis.</p>` : ''}
+        <div class="row-actions">${r.entregaId ? `<a class="btn btn-primary" href="/fretes/entregas/${esc(r.entregaId)}" data-link>Acompanhar a entrega</a>` : ''}
+          ${r.podeEscolher ? '<button type="button" class="btn btn-secondary" data-auto>Escolher pela regra automática</button>' : ''}
+          <button type="button" class="btn btn-ghost" data-reload>Atualizar</button></div>
+        ${r.podeEscolher ? '<p class="muted small">A regra automática escolhe o menor preço; no empate, o menor prazo e depois a transportadora mais pontual. Se você não escolher até o prazo, o módulo escolhe por ela.</p>' : ''}
+        <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div></section>
+      <section class="card" aria-labelledby="cmp-cot-t"><h2 id="cmp-cot-t">Cotações (${r.cotacoes.length})</h2>
+        ${r.cotacoes.length ? tableWrap('Cotações', `<table><caption class="sr-only">Cotações lado a lado, da mais barata para a mais cara</caption>
+          <thead><tr><th scope="col">Transportadora</th><th scope="col" class="num">Preço</th><th scope="col" class="num">R$/t·km</th><th scope="col" class="num">Prazo</th><th scope="col">Entrega prevista</th><th scope="col">Pontualidade</th><th scope="col">Destaques</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+          <tbody>${r.cotacoes.map((c) => {
+            const nome = c.transportadora_nome || 'Transportadora';
+            const acao = c.escolhida ? statusTag('Escolhida', 'ok')
+              : c.status !== 'VALIDA' ? statusTag(LOG.COTACAO_INVALIDA[c.status] || c.status, 'neutral')
+              : r.podeEscolher ? `<button type="button" class="btn btn-primary btn-sm" data-cot="${esc(c.id)}">Escolher<span class="sr-only"> ${esc(nome)}, ${reais(c.preco)}</span></button>` : '';
+            return `<tr class="${c.escolhida ? 'is-selected' : ''}"><th scope="row">${esc(nome)}${c.origem_cotacao === 'DIGITADA' ? '<br><span class="muted small">cotação digitada</span>' : ''}${c.observacoes ? `<br><span class="muted small">${esc(c.observacoes)}</span>` : ''}</th>
+              <td class="num">${reais(c.preco)}</td><td class="num">${precoTKm(c.preco_t_km)}</td><td class="num">${esc(c.prazo_dias)} dias úteis</td>
+              <td>${c.data_entrega_prevista ? L.formatDate(c.data_entrega_prevista) : '—'}</td><td>${esc(LOG.textoDesempenho(c.desempenho))}</td>
+              <td>${(c.selos || []).map((x) => `<span class="tag tag-highlight">${esc(LOG.SELO[x] || x)}</span>`).join(' ') || '—'}</td><td>${acao}</td></tr>`;
+          }).join('')}</tbody></table>`) : '<p class="state state-empty">Nenhuma cotação recebida.</p>'}</section>`;
+    $('[data-reload]', box).addEventListener('click', ler);
+    $('[data-auto]', box)?.addEventListener('click', (e) => escolher(e.currentTarget, { modo: 'AUTOMATICO' },
+      'Escolher pela regra automática?', 'O módulo escolhe a cotação recomendada pela regra (menor preço, depois menor prazo e maior pontualidade). A escolha não pode ser desfeita.'));
+    box.querySelectorAll('[data-cot]').forEach((b) => b.addEventListener('click', () => {
+      const c = r.cotacoes.find((x) => x.id === b.dataset.cot);
+      escolher(b, { cotacaoId: c.id }, 'Escolher este frete?', `${c.transportadora_nome || 'Transportadora'}: ${reais(c.preco)}, ${c.prazo_dias} dias úteis${c.data_entrega_prevista ? `, entrega prevista em ${L.formatDate(c.data_entrega_prevista)}` : ''}. A escolha não pode ser desfeita.`);
+    }));
+  }
+
+  async function escolher(btn, escolha, title, message) {
+    if (btn.dataset.busy === '1' || !(await confirmDiscard({ title, message, discardLabel: 'Escolher frete', keepLabel: 'Voltar', discardClass: 'btn-primary' }))) return;
+    const sendErr = $('.send-error', box), k = JSON.stringify(escolha);
+    sendErr.hidden = true;
+    btn.dataset.busy = '1'; btn.setAttribute('aria-disabled', 'true');
+    const original = btn.innerHTML;
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Escolhendo…';
+    chaves[k] ||= globalThis.crypto.randomUUID();
+    try {
+      const res = await LOG.escolherFrete(id, escolha, chaves[k]);
+      if (!isCurrent(token)) return;
+      toast(`Frete escolhido: ${res.transportadoraNome || 'transportadora'}, ${reais(res.preco)}, ${res.prazoDias} dias úteis.`, 'success', false);
+      ler();
+    } catch (err) {
+      if (!btn.isConnected) return;
+      btn.dataset.busy = '0'; btn.removeAttribute('aria-disabled'); btn.innerHTML = original;
+      sendErr.innerHTML = `<p><strong>Frete não escolhido:</strong> ${esc(LOG.mensagemEscolha(err))}</p>`;
+      sendErr.hidden = false; sendErr.focus();
+      if (err.status === 409) delete chaves[k]; // a situação mudou: uma nova tentativa é uma nova escolha
+    }
+  }
+  ler();
+}
+
 export function entregas(main) {
   main.innerHTML = `${head('Entregas', state.logistica
     ? 'Entregas dos seus pedidos, lidas do módulo de Logística (grupo 5).'
-    : 'O módulo de Logística não está ligado neste servidor: só a entrega simulada está disponível.')}
+    : 'O módulo de Logística não está ligado neste servidor: só a entrega simulada está disponível.',
+  state.logistica ? '<a class="btn btn-secondary" href="/fretes/cotacoes" data-link>Cotações de frete</a><a class="btn btn-ghost" href="/fretes/ranking" data-link>Ranking de transportadoras</a>' : '')}
     <section class="card" aria-labelledby="ent-t"><h2 id="ent-t">Suas entregas</h2><div id="ent-list"></div>
       <p class="small"><a href="/fretes/entregas/FR-1084" data-link>Ver a entrega simulada #FR-1084</a> (dados fictícios).</p></section>`;
   const el = $('#ent-list', main);
@@ -1049,9 +1446,16 @@ function rastreamentoReal(main, id, ctx) {
       <div class="grid-3">
         <section class="card" aria-labelledby="carga-t"><h2 id="carga-t">Dados da carga</h2><div id="ras-carga"></div></section>
         <section class="card" aria-labelledby="mot-t"><h2 id="mot-t">Motorista e veículo</h2><div id="ras-mot"></div></section>
-        <section class="card" aria-labelledby="ocr-t"><h2 id="ocr-t">Ocorrências</h2><div id="ras-ocr"></div></section>
-      </div>`;
+        <section class="card" aria-labelledby="ocr-t"><h2 id="ocr-t">Ocorrências</h2><div id="ras-ocr"></div>
+          <div id="ras-ocr-acao" class="row-actions"><button type="button" class="btn btn-secondary" id="btn-ocr-real">Reportar ocorrência</button></div></section>
+      </div>
+      <section class="card" aria-labelledby="docr-t"><h2 id="docr-t">Documentos</h2>
+        <ul class="docs">${LOG.DOCUMENTOS.map(([tipo, nome]) => `<li><span><strong>${nome}</strong><small class="muted">PDF demonstrativo do módulo, sem valor fiscal</small></span>
+          <button type="button" class="btn btn-secondary btn-sm" data-docr="${tipo}">Abrir<span class="sr-only"> ${nome} em PDF</span></button></li>`).join('')}</ul>
+        <div id="ras-doc-err" role="alert"></div></section>`;
     ticker = setInterval(atualizarProgresso, 1000);
+    main.querySelectorAll('[data-docr]').forEach((b) => b.addEventListener('click', () => abrirDocumento(b)));
+    $('#btn-ocr-real', main).addEventListener('click', (e) => reportar(e.currentTarget));
   }
 
   function pintar() {
@@ -1111,7 +1515,64 @@ function rastreamentoReal(main, id, ctx) {
     $('#ras-ocr', main).innerHTML = ras.ocorrencias.length
       ? `<ul class="plain">${ras.ocorrencias.map((o) => `<li><strong>${esc(OCR_TIPO[o.tipo] || o.tipo)}</strong> — ${esc(o.descricao)} <span class="muted small">(${L.formatDateTime(o.ocorrida_em)}, ${esc(o.autor_papel)})</span></li>`).join('')}</ul>`
       : '<p class="muted">Nenhuma ocorrência registrada nesta entrega.</p>';
+    $('#ras-ocr-acao', main).hidden = ['CANCELADA', 'RECUSADA'].includes(ras.status); // o módulo responde 409 ENTREGA_ENCERRADA
     atualizarProgresso();
+  }
+
+  // API-16: a janela abre no clique (sem bloqueio de pop-up) e recebe o PDF quando ele chega; erro fica na página.
+  async function abrirDocumento(b) {
+    if (b.dataset.busy === '1') return;
+    const err = $('#ras-doc-err', main);
+    err.innerHTML = '';
+    const janela = window.open('', '_blank');
+    b.dataset.busy = '1'; b.setAttribute('aria-disabled', 'true'); // aria-disabled, não disabled: o foco do teclado fica no botão
+    try {
+      const url = URL.createObjectURL(await LOG.baixarDocumento(id, b.dataset.docr));
+      if (janela) janela.location.href = url;
+      else Object.assign(document.createElement('a'), { href: url, download: `${b.dataset.docr}.pdf` }).click(); // pop-up bloqueado: baixa sem sair da página
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (e) {
+      janela?.close();
+      err.innerHTML = `<p class="state state-error"><strong>Documento indisponível:</strong> ${esc(LOG.mensagemDocumento(e))}</p>`;
+    } finally { b.dataset.busy = '0'; b.removeAttribute('aria-disabled'); }
+  }
+
+  // API-15: grava a ocorrência no módulo, que notifica a outra parte; a lista vem na próxima leitura do rastreio.
+  function reportar(gatilho) {
+    let form;
+    const dirty = () => form && Object.values(formValues(form)).some((v) => String(v).trim() !== '');
+    openDialog({
+      title: 'Reportar ocorrência', returnFocus: gatilho, isDirty: dirty, initialFocus: '[name="tipo"]',
+      build(body, api) {
+        body.innerHTML = `<p>Pedido <strong>${esc(ras.pedidoId)}</strong>. A ocorrência fica registrada no módulo de Logística e a outra parte recebe uma notificação.</p>
+          <form novalidate id="ocr-real"><div class="form-summary" role="alert" hidden></div>
+            ${field({ name: 'tipo', label: 'Tipo de ocorrência', options: [['', 'Selecione…'], ...Object.entries(OCR_TIPO)] })}
+            ${field({ name: 'descricao', label: 'Descrição', type: 'textarea', hint: 'De 1 a 500 caracteres; texto acima do limite é rejeitado, não cortado.' })}
+            <p class="char-count" aria-live="polite" data-count></p>
+            <div class="send-error state state-error" role="alert" hidden></div>
+            <div class="row-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button><button type="submit" class="btn btn-primary" data-submit>Enviar ocorrência</button></div></form>`;
+        form = $('#ocr-real', body);
+        counter(form.querySelector('[name="descricao"]'), $('[data-count]', form));
+        $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const v = formValues(form), res = L.validateOcorrencia(v);
+          showErrors(form, res.errors, $('.form-summary', form));
+          const btn = $('[data-submit]', form), sendErr = $('.send-error', form);
+          if (!res.valid || btn.disabled) return;
+          sendErr.hidden = true; btn.disabled = true; btn.textContent = 'Enviando…';
+          try {
+            await LOG.reportarOcorrencia(id, { tipo: v.tipo, descricao: v.descricao.trim() });
+            form = null; api.close();
+            toast('Ocorrência registrada no módulo de Logística. A outra parte foi notificada.', 'success', false);
+            clearTimeout(timer); ler();
+          } catch (e) {
+            sendErr.hidden = false; sendErr.innerHTML = `<p><strong>Não foi possível registrar:</strong> ${esc(LOG.mensagemOcorrencia(e))}</p>`;
+            btn.disabled = false; btn.textContent = 'Enviar ocorrência';
+          }
+        });
+      },
+    });
   }
 
   async function ler() {
@@ -1136,7 +1597,8 @@ function rastreamentoReal(main, id, ctx) {
       $('#ras-aviso', main).innerHTML = `<div class="state state-error" role="alert"><p><strong>Atualização falhou:</strong> ${esc(LOG.mensagemErro(e))} Os dados abaixo são da última leitura${e.status === 401 ? '.' : '; nova tentativa em instantes.'}</p></div>`;
       if (e.status === 401) return parar();
     }
-    timer = setTimeout(ler, LOG.intervaloPolling(relogio?.fator ?? 1));
+    // Reportar ocorrência relê fora do ciclo: se outra leitura estava a caminho, só um agendamento sobra.
+    clearTimeout(timer); timer = setTimeout(ler, LOG.intervaloPolling(relogio?.fator ?? 1));
   }
   ler();
 }
@@ -1506,6 +1968,8 @@ export function pedidoDetalhe(main, ctx) {
 
   function render(el, { p, hist }) {
     const podeDestino = state.perfil === 'comprador' && p.status === 'VENDA_CONCLUIDA';
+    // O rastreio real só abre para o comprador; pedido temporário ou cancelado não tem entrega.
+    const entregaReal = state.logistica && state.perfil === 'comprador' && !['CRIADO', 'CANCELADO'].includes(p.status);
     const f = p.frete;
     const un = esc(UNIDADE[p.unidade] || p.unidade);
     el.innerHTML = `
@@ -1556,7 +2020,8 @@ export function pedidoDetalhe(main, ctx) {
             ${f ? `<div><dt>Transportadora</dt><dd>${idCurto(f.transportadoraId, 'transportadora')}</dd></div>
               <div><dt>Previsão de entrega</dt><dd>${f.dataEntregaPrevista ? L.formatDate(f.dataEntregaPrevista) : '<span class="ni">Sem previsão</span>'}</dd></div>` : ''}
             <div><dt>Entregue em</dt><dd>${p.entregueEm ? L.formatDateTime(p.entregueEm) : '<span class="ni">—</span>'}</dd></div></dl>
-            ${p.ocorrenciaFrete ? `<p class="note"><strong>Frete indisponível</strong> em ${L.formatDateTime(p.ocorrenciaFrete.ocorridoEm)}: ${esc(OCORRENCIA[p.ocorrenciaFrete.motivo] || p.ocorrenciaFrete.motivo)}. A logística reabre a cotação.</p>` : ''}</section>
+            ${p.ocorrenciaFrete ? `<p class="note"><strong>Frete indisponível</strong> em ${L.formatDateTime(p.ocorrenciaFrete.ocorridoEm)}: ${esc(OCORRENCIA[p.ocorrenciaFrete.motivo] || p.ocorrenciaFrete.motivo)}. A logística reabre a cotação.</p>` : ''}
+            ${entregaReal ? '<div data-entrega-g5 aria-live="polite"><p class="muted small">Consultando a entrega no módulo de Logística…</p></div>' : ''}</section>
           <section class="card" aria-labelledby="env-t"><h2 id="env-t">Empresas e negociação</h2><dl class="summary">
             <div><dt>Comprador</dt><dd>${p.compradorId ? idCurto(p.compradorId, 'comprador') : `<span class="ni">${p.status === 'CANCELADO' ? 'Nenhum: a negociação fechou sem este pedido' : 'Sem comprador (temporário)'}</span>`}</dd></div>
             <div><dt>Fornecedor</dt><dd>${idCurto(p.fornecedorId, 'fornecedor')}</dd></div>
@@ -1565,6 +2030,17 @@ export function pedidoDetalhe(main, ctx) {
         </aside>
       </div>`;
     if (podeDestino) bindDestino($('#dest-form', el));
+    if (entregaReal) mostrarEntregaReal($('[data-entrega-g5]', el), p.pedidoId);
+  }
+
+  // Item 5 da issue #20: o pedido aponta para o rastreio real (ESP-LOG-001 API-11).
+  function mostrarEntregaReal(slot, id) {
+    LOG.lerEntregaDoPedido(id).then((e) => {
+      if (!slot.isConnected) return;
+      const [txt, tom] = LOG.STATUS_ENTREGA[e.status] || [e.status, 'neutral'];
+      slot.innerHTML = `<p>Entrega no módulo de Logística: ${statusTag(txt, tom)}</p>
+        <a class="btn btn-primary" href="/fretes/entregas/${esc(e.id)}" data-link>Acompanhar a entrega</a>`;
+    }, (err) => { if (slot.isConnected) slot.innerHTML = `<p class="muted small">${esc(LOG.situacaoEntregaPedido(err))}</p>`; });
   }
 
   function bindDestino(f) {
@@ -2506,5 +2982,5 @@ export function mercadoNegociacao(main, ctx) {
   });
 }
 
-export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
+export const PAGES = { dashboard, fornecimentos, demanda, negociacao, pedido, fretes, rastreamento, entregas, cotacoesFrete, comparacaoFrete, rankingFrete, frotaTransportadora, pedidos, pedidoDetalhe, mercadoVitrine, mercadoFornecedor, mercadoNegociacoes, mercadoNegociacao, negociacoes, negociacaoDetalhe };
 export { outOfScope };
