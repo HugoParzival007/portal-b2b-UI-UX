@@ -205,3 +205,23 @@ export function situacaoEntregaPedido(e) {
   if (e.codigo === 'ENTREGA_NAO_ENCONTRADA' || e.status === 404) return 'Ainda não há entrega deste pedido no módulo de Logística: o frete não foi escolhido.';
   return mensagemFrete(e);
 }
+
+// ---------- Ocorrências e documentos da entrega (ESP-LOG-001 API-15 e API-16, issue #20 item 6) ----------
+export const reportarOcorrencia = (id, corpo) => pedir(`/api/logistica/entregas/${encodeURIComponent(id)}/ocorrencias`, { method: 'POST', body: corpo });
+export function mensagemOcorrencia(e) {
+  if (e.codigo === 'ENTREGA_ENCERRADA') return 'Esta entrega foi cancelada ou recusada: não aceita mais ocorrências.';
+  if (e.codigo === 'DADOS_INVALIDOS') return 'O módulo recusou os dados da ocorrência. Confira o tipo e a descrição (1 a 500 caracteres).';
+  return mensagemErro(e);
+}
+export const DOCUMENTOS = [['cte', 'CT-e'], ['romaneio', 'Romaneio de carga'], ['nota-fiscal', 'Nota fiscal'], ['comprovante-coleta', 'Comprovante de coleta']];
+// O PDF vem pelo repasse com o cookie de sessão; erro chega em JSON e vira ErroLogistica.
+export async function baixarDocumento(id, tipo) {
+  let r;
+  try { r = await fetch(`/api/logistica/entregas/${encodeURIComponent(id)}/documentos/${tipo}`, { cache: 'no-store' }); } catch { throw new ErroLogistica(0, null); }
+  if (!r.ok) throw new ErroLogistica(r.status, await r.json().catch(() => null));
+  return r.blob();
+}
+export function mensagemDocumento(e) {
+  if (e.codigo === 'DOCUMENTO_INDISPONIVEL') return 'O comprovante de coleta só existe depois que a carga é coletada.';
+  return mensagemErro(e);
+}

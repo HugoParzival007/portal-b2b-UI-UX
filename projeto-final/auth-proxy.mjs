@@ -16,9 +16,9 @@ const GRUPO5 = {
   '/api/logistica': {
     nome: 'Módulo de Logística', query: ['page', 'size', 'status', 'pedido_id', 'lida', 'incluir_recusadas'],
     rotas: {
-      GET: new RegExp(`^/(relogio|entregas|entregas/${U}(/rastreio)?|solicitacoes|solicitacoes/${U}/comparacao|pedidos/[A-Za-z0-9-]{1,64}/entrega|notificacoes)$`),
+      GET: new RegExp(`^/(relogio|entregas|entregas/${U}(/rastreio|/ocorrencias|/documentos/(cte|romaneio|nota-fiscal|comprovante-coleta))?|solicitacoes|solicitacoes/${U}/comparacao|pedidos/[A-Za-z0-9-]{1,64}/entrega|notificacoes)$`),
       // marcar-todas-lidas ignora o corpo; o navegador manda {} porque o repasse só aceita POST com JSON.
-      POST: new RegExp(`^/(solicitacoes/${U}/selecionar-frete|notificacoes/marcar-todas-lidas)$`),
+      POST: new RegExp(`^/(solicitacoes/${U}/selecionar-frete|notificacoes/marcar-todas-lidas|entregas/${U}/ocorrencias)$`),
       PATCH: new RegExp(`^/notificacoes/${U}$`),
     },
   },
@@ -67,11 +67,15 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
   }
 
   async function upstream(path, { method = 'GET', token, body, origin = base, idem } = {}) {
-    const headers = { Accept: 'application/json' };
+    const headers = { Accept: path.includes('/documentos/') ? 'application/pdf' : 'application/json' };
     if (token) headers.Authorization = `Bearer ${token}`;
     if (idem) headers['Idempotency-Key'] = idem;
     if (body) headers['Content-Type'] = 'application/json';
     const r = await fetchFn(origin + path, { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(TIMEOUT_MS) });
+    // Documentos da entrega (API-16 do grupo 5) vêm em PDF: passam como bytes, sem virar JSON.
+    if (r.status === 200 && /^application\/pdf\b/.test(r.headers?.get('content-type') || '')) {
+      return { status: 200, pdf: Buffer.from(await r.arrayBuffer()), disposition: r.headers.get('content-disposition') };
+    }
     const text = await r.text();
     let data = null; try { data = text ? JSON.parse(text) : null; } catch { /* corpo não-JSON do upstream */ }
     return { status: r.status, data, location: r.headers?.get('location') };
@@ -111,6 +115,11 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     try {
       const r = await authed(session, `${path}${q.size ? `?${q}` : ''}`, { origin, method: req.method, body, idem });
       persist(req, res, session, before);
+      if (r.pdf) {
+        const nomeOk = /^inline; filename="[\w.-]{1,120}"$/.test(r.disposition || '') ? r.disposition : 'inline';
+        res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Disposition': nomeOk, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+        return res.end(r.pdf);
+      }
       const loc = r.location && local?.(r.location);
       send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: `Resposta inválida do ${nome}` }, loc ? { Location: loc } : {});
     } catch {

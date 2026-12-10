@@ -1288,9 +1288,16 @@ function rastreamentoReal(main, id, ctx) {
       <div class="grid-3">
         <section class="card" aria-labelledby="carga-t"><h2 id="carga-t">Dados da carga</h2><div id="ras-carga"></div></section>
         <section class="card" aria-labelledby="mot-t"><h2 id="mot-t">Motorista e veículo</h2><div id="ras-mot"></div></section>
-        <section class="card" aria-labelledby="ocr-t"><h2 id="ocr-t">Ocorrências</h2><div id="ras-ocr"></div></section>
-      </div>`;
+        <section class="card" aria-labelledby="ocr-t"><h2 id="ocr-t">Ocorrências</h2><div id="ras-ocr"></div>
+          <div id="ras-ocr-acao" class="row-actions"><button type="button" class="btn btn-secondary" id="btn-ocr-real">Reportar ocorrência</button></div></section>
+      </div>
+      <section class="card" aria-labelledby="docr-t"><h2 id="docr-t">Documentos</h2>
+        <ul class="docs">${LOG.DOCUMENTOS.map(([tipo, nome]) => `<li><span><strong>${nome}</strong><small class="muted">PDF demonstrativo do módulo, sem valor fiscal</small></span>
+          <button type="button" class="btn btn-secondary btn-sm" data-docr="${tipo}">Abrir<span class="sr-only"> ${nome} em PDF</span></button></li>`).join('')}</ul>
+        <div id="ras-doc-err" role="alert"></div></section>`;
     ticker = setInterval(atualizarProgresso, 1000);
+    main.querySelectorAll('[data-docr]').forEach((b) => b.addEventListener('click', () => abrirDocumento(b)));
+    $('#btn-ocr-real', main).addEventListener('click', (e) => reportar(e.currentTarget));
   }
 
   function pintar() {
@@ -1350,7 +1357,63 @@ function rastreamentoReal(main, id, ctx) {
     $('#ras-ocr', main).innerHTML = ras.ocorrencias.length
       ? `<ul class="plain">${ras.ocorrencias.map((o) => `<li><strong>${esc(OCR_TIPO[o.tipo] || o.tipo)}</strong> — ${esc(o.descricao)} <span class="muted small">(${L.formatDateTime(o.ocorrida_em)}, ${esc(o.autor_papel)})</span></li>`).join('')}</ul>`
       : '<p class="muted">Nenhuma ocorrência registrada nesta entrega.</p>';
+    $('#ras-ocr-acao', main).hidden = ['CANCELADA', 'RECUSADA'].includes(ras.status); // o módulo responde 409 ENTREGA_ENCERRADA
     atualizarProgresso();
+  }
+
+  // API-16: a janela abre no clique (sem bloqueio de pop-up) e recebe o PDF quando ele chega; erro fica na página.
+  async function abrirDocumento(b) {
+    const err = $('#ras-doc-err', main);
+    err.innerHTML = '';
+    const janela = window.open('', '_blank');
+    b.disabled = true;
+    try {
+      const url = URL.createObjectURL(await LOG.baixarDocumento(id, b.dataset.docr));
+      if (janela) janela.location.href = url;
+      else Object.assign(document.createElement('a'), { href: url, download: `${b.dataset.docr}.pdf` }).click(); // pop-up bloqueado: baixa sem sair da página
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (e) {
+      janela?.close();
+      err.innerHTML = `<p class="state state-error"><strong>Documento indisponível:</strong> ${esc(LOG.mensagemDocumento(e))}</p>`;
+    } finally { b.disabled = false; }
+  }
+
+  // API-15: grava a ocorrência no módulo, que notifica a outra parte; a lista vem na próxima leitura do rastreio.
+  function reportar(gatilho) {
+    let form;
+    const dirty = () => form && Object.values(formValues(form)).some((v) => String(v).trim() !== '');
+    openDialog({
+      title: 'Reportar ocorrência', returnFocus: gatilho, isDirty: dirty, initialFocus: '[name="tipo"]',
+      build(body, api) {
+        body.innerHTML = `<p>Pedido <strong>${esc(ras.pedidoId)}</strong>. A ocorrência fica registrada no módulo de Logística e a outra parte recebe uma notificação.</p>
+          <form novalidate id="ocr-real"><div class="form-summary" role="alert" hidden></div>
+            ${field({ name: 'tipo', label: 'Tipo de ocorrência', options: [['', 'Selecione…'], ...Object.entries(OCR_TIPO)] })}
+            ${field({ name: 'descricao', label: 'Descrição', type: 'textarea', hint: 'De 1 a 500 caracteres; texto acima do limite é rejeitado, não cortado.' })}
+            <p class="char-count" aria-live="polite" data-count></p>
+            <div class="send-error state state-error" role="alert" hidden></div>
+            <div class="row-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button><button type="submit" class="btn btn-primary" data-submit>Enviar ocorrência</button></div></form>`;
+        form = $('#ocr-real', body);
+        counter(form.querySelector('[name="descricao"]'), $('[data-count]', form));
+        $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const v = formValues(form), res = L.validateOcorrencia(v);
+          showErrors(form, res.errors, $('.form-summary', form));
+          const btn = $('[data-submit]', form), sendErr = $('.send-error', form);
+          if (!res.valid || btn.disabled) return;
+          sendErr.hidden = true; btn.disabled = true; btn.textContent = 'Enviando…';
+          try {
+            await LOG.reportarOcorrencia(id, { tipo: v.tipo, descricao: v.descricao.trim() });
+            form = null; api.close();
+            toast('Ocorrência registrada no módulo de Logística. A outra parte foi notificada.', 'success', false);
+            clearTimeout(timer); ler();
+          } catch (e) {
+            sendErr.hidden = false; sendErr.innerHTML = `<p><strong>Não foi possível registrar:</strong> ${esc(LOG.mensagemOcorrencia(e))}</p>`;
+            btn.disabled = false; btn.textContent = 'Enviar ocorrência';
+          }
+        });
+      },
+    });
   }
 
   async function ler() {

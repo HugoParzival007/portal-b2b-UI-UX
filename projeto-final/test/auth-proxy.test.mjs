@@ -145,7 +145,7 @@ test('logística: repassa só as leituras permitidas, com o token da sessão, se
     assert.equal(r.status, 200); assert.deepEqual(await r.json(), { items: [] });
     assert.equal((await get(`${ENTREGA}/rastreio`)).status, 200);
     assert.equal((await get(ENTREGA)).status, 200);
-    for (const p of ['/api/logistica/admin/relogio', '/api/logistica/entregas/x/rastreio', `${ENTREGA}/documentos/cte`]) assert.equal((await get(p)).status, 404, p);
+    for (const p of ['/api/logistica/admin/relogio', '/api/logistica/entregas/x/rastreio', `${ENTREGA}/documentos/xml`]) assert.equal((await get(p)).status, 404, p);
     assert.equal((await get('/api/logistica/relogio', 'POST')).status, 404);
     assert.deepEqual(calls.map(c => c.url), [
       'http://log.test/api/v1/logistica/entregas?page=1&size=20',
@@ -169,6 +169,33 @@ test('logística: erro do grupo 5 é repassado; fora do ar vira 502; sem LOGISTI
   assert.equal(handle.logistica, false);
   assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/logistica/relogio' }, null, '/api/logistica/relogio'), false);
   assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/transportadoras/solicitacoes' }, null, '/api/transportadoras/solicitacoes'), false);
+});
+
+// Issue #20, item 6: ocorrência (POST com corpo) e documento em PDF passado como bytes, sem virar JSON.
+test('logística: ocorrência segue com corpo; PDF passa como bytes com nome saneado; erro do PDF continua JSON', async () => {
+  const calls = [];
+  const pdf = Buffer.from('%PDF-1.4 demo');
+  await withLogistica(async (url, { method, headers, body }) => {
+    calls.push({ url, method, accept: headers.Accept, body: body && JSON.parse(body) });
+    const h = (ct, cd) => ({ get: (k) => ({ 'content-type': ct, 'content-disposition': cd })[k.toLowerCase()] });
+    if (url.endsWith('/documentos/cte')) return { status: 200, headers: h('application/pdf', 'inline; filename="cte-PED-1001.pdf"'), arrayBuffer: async () => pdf };
+    if (url.endsWith('/documentos/romaneio')) return { status: 200, headers: h('application/pdf', 'attachment; filename="x\r\ny.pdf"'), arrayBuffer: async () => pdf };
+    if (url.endsWith('/comprovante-coleta')) return { status: 409, headers: h('application/problem+json'), text: async () => '{"codigo":"DOCUMENTO_INDISPONIVEL"}' };
+    return { status: 201, text: async () => '{"id":"o1"}' };
+  }, async (base) => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const r = await post(base, `${ENTREGA}/ocorrencias`, { tipo: 'AVARIA', descricao: 'Lona rasgada' }, sid);
+    assert.equal(r.status, 201); assert.deepEqual(calls[0].body, { tipo: 'AVARIA', descricao: 'Lona rasgada' });
+    const d = await fetch(base + `${ENTREGA}/documentos/cte`, { headers: { Cookie: sid } });
+    assert.equal(d.status, 200); assert.equal(d.headers.get('content-type'), 'application/pdf');
+    assert.equal(d.headers.get('content-disposition'), 'inline; filename="cte-PED-1001.pdf"');
+    assert.deepEqual(Buffer.from(await d.arrayBuffer()), pdf);
+    assert.equal(calls[1].accept, 'application/pdf');
+    const rom = await fetch(base + `${ENTREGA}/documentos/romaneio`, { headers: { Cookie: sid } });
+    assert.equal(rom.headers.get('content-disposition'), 'inline', 'nome fora do padrão não passa');
+    const c = await fetch(base + `${ENTREGA}/documentos/comprovante-coleta`, { headers: { Cookie: sid } });
+    assert.equal(c.status, 409); assert.equal((await c.json()).codigo, 'DOCUMENTO_INDISPONIVEL');
+  });
 });
 
 // Issue #20: telas de Fretes. Escritas (POST/PATCH) com corpo e Idempotency-Key, e /api/transportadoras/* na mesma origem.

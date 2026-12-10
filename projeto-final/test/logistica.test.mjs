@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica, validarCotacao, diaSeguinte, mensagemCotacao, mensagemTransportadora, textoDesempenho, mensagemEscolha, mensagemFrete, temSinoReal, rotuloSino, contadorSino, situacaoEntregaPedido } from '../public/js/logistica.js';
+import { progressoEstimado, percentual, horaDoModulo, intervaloPolling, etapasConcluidas, mensagemErro, ErroLogistica, validarCotacao, diaSeguinte, mensagemCotacao, mensagemTransportadora, textoDesempenho, mensagemEscolha, mensagemFrete, temSinoReal, rotuloSino, contadorSino, situacaoEntregaPedido, mensagemOcorrencia, mensagemDocumento } from '../public/js/logistica.js';
 
 const T = (iso) => Date.parse(iso);
 const emTransito = { status: 'EM_TRANSITO', progresso: 0.5, posicaoEm: '2026-12-07T10:00:00Z', previsaoChegada: '2026-12-07T20:00:00Z' };
@@ -107,4 +107,13 @@ test('entrega do pedido: 404 diz que o frete não foi escolhido; outros erros se
   assert.match(situacaoEntregaPedido({ status: 404, codigo: 'ENTREGA_NAO_ENCONTRADA' }), /frete não foi escolhido/);
   assert.match(situacaoEntregaPedido({ status: 401 }), /sessão expirou/);
   assert.match(situacaoEntregaPedido({ status: 503 }), /não respondeu/);
+});
+
+// Ocorrências e documentos (API-15 e API-16), issue #20 item 6.
+test('ocorrência e documento: códigos do módulo viram mensagens próprias; o resto segue a mensagem de entrega', () => {
+  assert.match(mensagemOcorrencia({ status: 409, codigo: 'ENTREGA_ENCERRADA' }), /cancelada ou recusada/);
+  assert.match(mensagemOcorrencia({ status: 422, codigo: 'DADOS_INVALIDOS' }), /1 a 500/);
+  assert.match(mensagemOcorrencia({ status: 404 }), /Entrega não encontrada/);
+  assert.match(mensagemDocumento({ status: 409, codigo: 'DOCUMENTO_INDISPONIVEL' }), /depois que a carga é coletada/);
+  assert.match(mensagemDocumento({ status: 0 }), /não respondeu/);
 });
