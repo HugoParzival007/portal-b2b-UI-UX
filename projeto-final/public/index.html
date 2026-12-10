@@ -47,10 +47,11 @@
       <p class="demo-banner" role="note"><strong>DEMONSTRAÇÃO</strong> — dados fictícios guardados só na memória desta aba. Nenhuma transação, autenticação, envio, download ou GPS real. Recarregar ou resetar restaura os dados.</p>
       <main id="main-content" class="content" tabindex="-1">
         <p role="status">Carregando demonstração…</p>
-        <noscript><p>Esta demonstração precisa de JavaScript habilitado.</p></noscript>
       </main>
     </div>
   </div>
+  <!-- Fora do layout: body.booting esconde a shell até o JavaScript confirmar o modo de acesso. -->
+  <noscript><p>Esta demonstração precisa de JavaScript habilitado.</p></noscript>
   <div id="auth-root" class="auth-root" hidden></div>
   <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
   <div id="alerts" class="toasts toasts-alert" role="alert" aria-live="assertive"></div>

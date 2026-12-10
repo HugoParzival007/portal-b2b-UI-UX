@@ -382,6 +382,11 @@ test('identity: páginas sem sessão vão para /login; shell e fixtures só com 
     }
     const fx = await get('/fixtures.json');
     assert.equal(fx.status, 401); assert.equal((await fx.json()).code, 'ERR-AUTH-002');
+    // Lista de permitidos: arquivo fora de /js e /css não sai sem sessão, nem com outra grafia.
+    for (const p of ['/index.html', '/%69ndex.html', '/FIXTURES.json', '/fixtures%2Ejson', '/login.html', '/JS/app.js']) {
+      const r = await get(p);
+      assert.equal(r.status, 401, p); assert.doesNotMatch(await r.text(), /perfil-select|"natureza"/, p);
+    }
     const lg = await get('/login?next=%2Fpedidos');
     assert.equal(lg.status, 200);
     const html = await lg.text();

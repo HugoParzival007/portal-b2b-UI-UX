@@ -51,7 +51,7 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 
 ### Acesso com login real (issue #22)
 
-Só com `AUTH_MODE=identity` no servidor Node (AWS). Sem cookie de sessão válido, toda página responde `302` para `/login?next=<rota>`, uma página só com a tela de acesso: sem topbar, menu nem seletor de perfil. `/fixtures.json` responde `401`. Depois do login, o portal volta à rota de `next`, aceita só se for um caminho do próprio portal. O navegador é fail-closed: o modo demo só abre quando `/api/auth/mode` responde `{"mode":"demo"}`. Falha de rede, timeout, erro ou resposta inesperada mostram "não foi possível confirmar o acesso" com "Tentar novamente". A shell fica escondida até o modo ser confirmado. Na Vercel as páginas saem estáticas, sem a barreira `302`; lá vale só o fail-closed do navegador.
+Só com `AUTH_MODE=identity` no servidor Node (AWS). Sem cookie de sessão válido, toda página responde `302` para `/login?next=<rota>`, uma página só com a tela de acesso: sem topbar, menu nem seletor de perfil. Arquivos fora de `/js/` e `/css/` (como `/index.html` e `/fixtures.json`) respondem `401`. Depois do login, o portal volta à rota de `next`, aceita só se for um caminho do próprio portal. O navegador é fail-closed: o modo demo só abre quando `/api/auth/mode` responde `{"mode":"demo"}`. Falha de rede, timeout, erro ou resposta inesperada mostram "não foi possível confirmar o acesso" com "Tentar novamente". A shell fica escondida até o modo ser confirmado. Na Vercel as páginas saem estáticas (o `vercel.json` reescreve `/login` para `/login.html`), sem a barreira `302`; lá vale só o fail-closed do navegador.
 
 ### Primeiro acesso com senha temporária (issue #21)
 

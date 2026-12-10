@@ -39,7 +39,9 @@ export function createServer({ auth = process.env.AUTH_MODE === 'identity' ? cre
         res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
         return res.end(await readFile(path.join(ROOT, 'login.html')));
       }
-      if ((!ext || p === '/fixtures.json') && !auth.hasSession(req)) {
+      // Sem sessão, lista de permitidos: só o que a tela de acesso carrega (/js/*, /css/*). /index.html, fixtures
+      // e qualquer outro arquivo respondem 401 (vale também para maiúsculas em disco que não as diferencia).
+      if (!/^\/(js|css)\//.test(p) && !auth.hasSession(req)) {
         if (ext) {
           res.writeHead(401, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
           return res.end('{"status":401,"code":"ERR-AUTH-002","detail":"Sem sessão"}');
