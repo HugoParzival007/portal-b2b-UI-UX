@@ -367,6 +367,75 @@ test('demandas: token expirado é renovado uma vez e o cookie é regravado', asy
   });
 });
 
+// Repasse de Pedidos (issue #24): 4 rotas fechadas, query por rota, origem PEDIDOS_BASE_URL. Pelo server.js inteiro,
+// para cobrir também o desvio de /api/pedidos ao proxy e o /api/auth/mode.
+const PED_ID = '0ae0a84f-4d62-43de-9b48-71978a47fd48';
+async function withPedidos(pedFetch, fn, { pedidosBase = 'http://ped.test' } = {}) {
+  const id = fakeIdentity();
+  const fetchFn = (url, o) => (url.startsWith('http://ped.test') ? pedFetch(url, o) : id.fetchFn(url, o));
+  const srv = createServer({ auth: createAuthProxy({ base: 'http://identity.test', pedidosBase, fetchFn }) }).listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try { await fn(base); } finally { srv.close(); }
+}
+
+test('pedidos: repassa as 4 rotas com o token da sessão, só a query de cada rota, corpo e Idempotency-Key', async () => {
+  const calls = [];
+  await withPedidos(async (url, { method, headers, body }) => {
+    calls.push({ url, method, auth: headers.Authorization, idem: headers['Idempotency-Key'], body: body && JSON.parse(body) });
+    return { status: 200, text: async () => (method === 'PUT' ? JSON.stringify({ pedidoId: PED_ID, status: 'AGUARDANDO_FRETE' }) : '{"items":[],"page":1,"size":5,"total":0}') };
+  }, async (base) => {
+    assert.equal((await (await fetch(base + '/api/auth/mode')).json()).pedidos, true);
+    const semSessao = await fetch(base + '/api/pedidos', { redirect: 'manual' });
+    assert.equal(semSessao.status, 401); assert.equal((await semSessao.json()).code, 'ERR-AUTH-002');
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET', body, headers = {}) => fetch(base + p, { method, headers: { Cookie: sid, ...headers, ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
+    assert.equal((await req(`/api/pedidos?page=2&size=5&status=VENDA_CONCLUIDA&negociacaoId=${PED_ID}&compradorId=x`)).status, 200);
+    assert.equal((await req(`/api/pedidos/${PED_ID}?size=1`)).status, 200);
+    assert.equal((await req(`/api/pedidos/${PED_ID}/historico?size=100&status=x`)).status, 200);
+    const destino = { cidade: 'Anápolis', uf: 'GO', dataEntregaDesejada: '2026-12-20' };
+    const put = await req(`/api/pedidos/${PED_ID}/destino?x=1`, 'PUT', destino, { 'Idempotency-Key': 'b7c1e2d4-0000-4000-8000-000000000001' });
+    assert.equal(put.status, 200); assert.equal((await put.json()).status, 'AGUARDANDO_FRETE');
+    assert.deepEqual(calls.map((c) => `${c.method} ${c.url}`), [
+      `GET http://ped.test/api/v1/pedidos?page=2&size=5&status=VENDA_CONCLUIDA&negociacaoId=${PED_ID}`,
+      `GET http://ped.test/api/v1/pedidos/${PED_ID}`,
+      `GET http://ped.test/api/v1/pedidos/${PED_ID}/historico?size=100`,
+      `PUT http://ped.test/api/v1/pedidos/${PED_ID}/destino`,
+    ]);
+    assert.deepEqual(calls[3].body, destino);
+    assert.equal(calls[3].idem, 'b7c1e2d4-0000-4000-8000-000000000001');
+    assert.ok(calls.every((c) => c.auth === 'Bearer tmp-1'), 'usa o token da sessão');
+  });
+});
+
+test('pedidos: fora da lista não chega ao serviço; problem+json passa; fora do ar vira 502; sem PEDIDOS_BASE_URL fica desligado', async () => {
+  let down = false;
+  const calls = [];
+  await withPedidos(async (url) => {
+    calls.push(url);
+    if (down) throw Error('down');
+    return { status: 422, text: async () => JSON.stringify({ status: 422, codigo: 'VALIDACAO_INVALIDA', detail: 'UF inválida', instance: `/api/v1/pedidos/${PED_ID}/destino` }) };
+  }, async (base) => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET') => fetch(base + p, { method, redirect: 'manual', headers: { Cookie: sid } });
+    for (const [p, m] of [['/api/pedidos', 'POST'], [`/api/pedidos/${PED_ID}`, 'PUT'], [`/api/pedidos/${PED_ID}`, 'DELETE'], [`/api/pedidos/${PED_ID}/destino`, 'GET'],
+      ['/api/pedidos/PD-4578', 'GET'], [`/api/pedidos/${PED_ID}/frete`, 'GET'], ['/api/pedidosx', 'GET'], ['/api/pedidos/../demandas', 'GET']]) {
+      assert.notEqual((await req(p, m)).status, 200, `${m} ${p}`);
+    }
+    assert.equal(calls.length, 0, 'nada fora da lista chega ao serviço');
+    const put = await fetch(`${base}/api/pedidos/${PED_ID}/destino`, { method: 'PUT', headers: { Cookie: sid, 'Content-Type': 'text/plain' }, body: 'x' });
+    assert.equal(put.status, 400);
+    const r = await fetch(`${base}/api/pedidos/${PED_ID}/destino`, { method: 'PUT', headers: { Cookie: sid, 'Content-Type': 'application/json' }, body: '{"cidade":"X","uf":"ZZ"}' });
+    assert.equal(r.status, 422); assert.equal((await r.json()).codigo, 'VALIDACAO_INVALIDA');
+    down = true;
+    assert.equal((await req('/api/pedidos')).status, 502);
+  });
+  await withPedidos(async () => { throw Error('não deve chamar'); }, async (base) => {
+    assert.equal((await (await fetch(base + '/api/auth/mode')).json()).pedidos, false);
+    assert.equal((await fetch(base + '/api/pedidos', { redirect: 'manual' })).status, 302, 'sem o serviço, /api/pedidos é página comum');
+  }, { pedidosBase: '' });
+});
+
 // Issue #22: com AUTH_MODE=identity, sem sessão o servidor não entrega a shell nem as fixtures.
 test('identity: páginas sem sessão vão para /login; shell e fixtures só com sessão', async () => {
   const id = fakeIdentity();
@@ -421,7 +490,8 @@ test('detect é fail-closed: só {"mode":"demo"} explícito abre o demo', async 
     await assert.rejects(com(() => resp(200, '<!doctype html>', 'text/html')), 'HTML no lugar do JSON');
     await assert.rejects(com(() => resp(200, { mode: 'outro' })), 'modo desconhecido');
     assert.equal(await com(() => resp(200, { mode: 'demo' })), undefined);
-    assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true });
+    assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true, pedidos: false });
+    assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', pedidos: true }) : resp(401, {})))).pedidos, true);
   } finally { globalThis.fetch = real; }
 });
 

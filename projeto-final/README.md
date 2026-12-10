@@ -92,6 +92,19 @@ Só com login real e `DEMANDA_BASE_URL` (a origem do demanda-service, sem `/api/
 
 Qualquer outro método ou caminho não é repassado. Status e corpo do serviço (incluindo `problem+json`) passam como vieram; sem sessão, 401 `ERR-AUTH-002`; serviço fora do ar, 502 `ERR-UPSTREAM`. `/api/auth/mode` informa `demandas: true` quando o repasse está ligado.
 
+### Repasse de Pedidos (pedidos-service, issue #24)
+
+Só com login real e `PEDIDOS_BASE_URL` (a origem do pedidos-service, sem `/api/v1/pedidos`). Com ele, a tela de Pedidos sai do mock da aba e chama `/api/pedidos/*` na mesma origem; o servidor põe o token da sessão. O prefixo não é `/api/v1/*` porque o nginx da frente, na AWS, leva `/api/v1/*` direto aos serviços, sem o token do cookie.
+
+| Navegador | pedidos-service |
+|---|---|
+| `GET /api/pedidos?page&size&status&negociacaoId` | `GET /api/v1/pedidos` |
+| `GET /api/pedidos/{uuid}` | `GET /api/v1/pedidos/{uuid}` |
+| `GET /api/pedidos/{uuid}/historico?page&size` | `GET /api/v1/pedidos/{uuid}/historico` |
+| `PUT /api/pedidos/{uuid}/destino` (JSON e `Idempotency-Key`) | `PUT /api/v1/pedidos/{uuid}/destino` |
+
+Cada rota leva só a sua query (o serviço responde 422 a qualquer outra); o resto não é repassado. Erros do serviço passam como vieram; sem sessão, 401; fora do ar, 502. `/api/auth/mode` informa `pedidos: true` quando o repasse está ligado.
+
 ### Fornecimentos (ESP-FRN-001 e ESP-PRD-001, issue #22 do grupo de Fornecimento)
 
 As fixtures `PRD-A`, `FOR-A` e `FOR-PAG` seguem o formato das APIs. `PRD-A` imita o `GET /api/v1/produtos`. `FOR-A` e `FOR-PAG` imitam o `GET /api/v1/fornecimentos`. A tela segue o contrato destas formas:
