@@ -198,6 +198,8 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
       problem(res, 502, 'ERR-UPSTREAM', 'Identity-Service indisponível'); return true;
     }
   }
+  // Barreira das páginas (issue #22): cookie íntegro e deste segredo. Não consulta o Identity; quem valida o token é o /api/auth/me.
+  handle.hasSession = (req) => !!(key && sessionOf(req));
   handle.logistica = !!logisticaBase;
   handle.demandas = !!demandaBase;
   return handle;

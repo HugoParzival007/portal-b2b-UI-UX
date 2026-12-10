@@ -33,13 +33,21 @@ const ERRO_TROCA = {
 };
 
 // undefined = modo demonstração. Senão { me, logistica }, com me = null quando não há sessão e logistica = rastreamento real ligado.
-// /api/auth/mode responde JSON em qualquer servidor deste projeto; num deploy estático (Vercel) cai no index.html e vira "demo".
+// Fail-closed (issue #22): só um {"mode":"demo"} explícito abre o demo. Falha de rede, timeout, status de erro ou
+// resposta inesperada de /api/auth/mode lançam erro, e o portal não abre.
 export async function detect() {
-  const mode = await fetch('/api/auth/mode').then((r) => ((r.headers.get('content-type') || '').includes('json') ? r.json() : null)).catch(() => null);
-  if (mode?.mode !== 'identity') return undefined;
-  const r = await fetch('/api/auth/me');
-  return { me: r.ok ? await r.json() : null, logistica: !!mode.logistica };
+  const r = await fetch('/api/auth/mode', { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
+  const mode = r.ok ? await r.json().catch(() => null) : null;
+  if (mode?.mode === 'demo') return undefined;
+  if (mode?.mode !== 'identity') throw new Error('Modo de acesso do portal desconhecido');
+  const me = await fetch('/api/auth/me', { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
+  return { me: me.ok ? await me.json() : null, logistica: !!mode.logistica };
 }
+
+// Tela de acesso com a rota de volta (servidor e navegador montam igual).
+export const loginUrl = (path) => (path === '/' ? '/login' : `/login?next=${encodeURIComponent(path)}`);
+// Volta do login: só caminho deste portal. Recusa //host, barra invertida e caracteres de controle (redirecionamento aberto).
+export const destinoSeguro = (next, fallback) => (/^\/(?!\/)[^\\\x00-\x20]*$/.test(next || '') ? next : fallback);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BRAND = '<div class="brand"><span class="brand-mark" aria-hidden="true">B2B</span><span class="brand-name">Portal B2B</span></div>';
