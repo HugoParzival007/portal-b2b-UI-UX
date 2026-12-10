@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createAuthProxy } from './auth-proxy.mjs';
+import { loginUrl } from './public/js/auth.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 export const ROUTES = ['/', '/dashboard', '/fornecimentos', '/demandas/nova', '/negociacoes/NG-2048',
@@ -14,9 +15,8 @@ const ID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA
 const ROTA_COM_ID = new RegExp(`^/(pedidos/${ID}|negociacoes/${ID}|mercado/produtos/${ID}/ofertas|mercado/negociacoes/${ID}|fretes/entregas/${ID}|fretes/cotacoes/${ID})$`);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 
-export function createServer() {
-  // Identidade real só com AUTH_MODE=identity; sem isso o servidor segue como demo estático.
-  const auth = process.env.AUTH_MODE === 'identity' ? createAuthProxy() : null;
+// Identidade real só com AUTH_MODE=identity; sem isso o servidor segue como demo estático. `auth` injetável nos testes.
+export function createServer({ auth = process.env.AUTH_MODE === 'identity' ? createAuthProxy() : null } = {}) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://local');
     // Saúde para o ALB e o rolling update da Infra (RFI-15).
@@ -34,6 +34,20 @@ export function createServer() {
     try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('URL inválida'); }
     if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
     const ext = path.extname(p);
+    if (auth) { // issue #22: sem sessão, nem a shell do portal nem as fixtures; páginas vão para a tela de acesso.
+      if (p === '/login') {
+        res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
+        return res.end(await readFile(path.join(ROOT, 'login.html')));
+      }
+      if ((!ext || p === '/fixtures.json') && !auth.hasSession(req)) {
+        if (ext) {
+          res.writeHead(401, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
+          return res.end('{"status":401,"code":"ERR-AUTH-002","detail":"Sem sessão"}');
+        }
+        res.writeHead(302, { Location: loginUrl(p + url.search), 'Cache-Control': 'no-store' });
+        return res.end();
+      }
+    }
     if (ext && !p.includes('..')) {
       try {
         const body = await readFile(path.join(ROOT, p));

@@ -267,8 +267,27 @@ export function resetDemo(dataset = state.forDataset) {
 
 // ---------- Inicialização ----------
 async function boot() {
+  // Modo de acesso antes de tudo (issue #22): a shell fica escondida (body.booting) até aqui.
+  let det;
+  try {
+    det = await auth.detect(); // undefined = servidor sem AUTH_MODE: segue o modo demonstração
+  } catch {
+    const root = $('#auth-root');
+    root.hidden = false;
+    root.innerHTML = '<main class="card auth-card"><div class="state state-error" role="alert"><p><strong>Erro:</strong> não foi possível confirmar o acesso ao portal.</p><button type="button" class="btn btn-secondary" onclick="location.reload()">Tentar novamente</button></div></main>';
+    return;
+  }
+  const perfilReal = det && det.me?.view_mode === 'SINGLE' && auth.perfilOf(det.me);
+  if (det && !perfilReal) { // sem sessão válida, ou sessão sem contexto com tela: volta à tela de acesso
+    if (det.me) await auth.logout().catch(() => {});
+    location.replace(auth.loginUrl(location.pathname + location.search));
+    return;
+  }
+  document.body.classList.remove('booting');
+
   try {
     const res = await fetch('/fixtures.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`fixtures ${res.status}`);
     state.fixtures = await res.json();
   } catch {
     $('#main-content').innerHTML = '<div class="state state-error" role="alert"><p><strong>Erro:</strong> não foi possível carregar as fixtures locais do demo.</p><button type="button" class="btn btn-secondary" onclick="location.reload()">Tentar novamente</button></div>';
@@ -277,18 +296,10 @@ async function boot() {
   try { const p = sessionStorage.getItem('portal-demo-perfil'); if (PROFILES[p]) state.perfil = p; } catch { /* ignora */ }
   buildData();
 
-  const det = await auth.detect(); // undefined = servidor sem AUTH_MODE: segue o modo demonstração
   if (det) {
-    identity = { user: det.me?.user };
+    identity = { user: det.me.user };
     state.logistica = det.logistica;
-    let perfil = det.me?.view_mode === 'SINGLE' && auth.perfilOf(det.me);
-    if (!perfil) { // sem sessão (ou sessão sem contexto): tela de acesso antes de qualquer tela do portal
-      if (det.me) await auth.logout().catch(() => {});
-      const r = await auth.showLogin({ labels: PROFILES });
-      perfil = r.perfil; identity.user = r.user;
-      history.replaceState({}, '', PROFILES[perfil].home);
-    }
-    state.perfil = perfil;
+    state.perfil = perfilReal;
     setupIdentityShell();
     if (sinoReal()) { // contador do sino: na entrada e a cada minuto com a aba visível
       // Sessão expirada (401): para de consultar e esconde o contador, que ficaria parado num valor antigo.

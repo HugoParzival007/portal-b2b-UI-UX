@@ -49,6 +49,10 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Ranking de transportadoras (grupo 5) | `/fretes/ranking` | Comprador e transportadora |
 | Frota da transportadora: motoristas e veículos (grupo 5) | `/fretes/frota` | Transportadora |
 
+### Acesso com login real (issue #22)
+
+Só com `AUTH_MODE=identity` no servidor Node (AWS). Sem cookie de sessão válido, toda página responde `302` para `/login?next=<rota>`, uma página só com a tela de acesso: sem topbar, menu nem seletor de perfil. `/fixtures.json` responde `401`. Depois do login, o portal volta à rota de `next`, aceita só se for um caminho do próprio portal. O navegador é fail-closed: o modo demo só abre quando `/api/auth/mode` responde `{"mode":"demo"}`. Falha de rede, timeout, erro ou resposta inesperada mostram "não foi possível confirmar o acesso" com "Tentar novamente". A shell fica escondida até o modo ser confirmado. Na Vercel as páginas saem estáticas, sem a barreira `302`; lá vale só o fail-closed do navegador.
+
 ### Primeiro acesso com senha temporária (issue #21)
 
 Só com login real (`AUTH_MODE=identity`). Quando o login responde `403 ERR-AUTH-011`, a tela de acesso abre "Defina sua nova senha" com o e-mail preenchido; a senha temporária digitada no login segue só na memória da página. O servidor repassa `POST /api/auth/change-password` para `POST /api/v1/auth/change-password` do Identity, anônima, só com `email`, `current_password` e `new_password`. Depois do `204`, o portal entra de novo com a senha nova. Erros: `422 ERR-VAL-003` (política ou igual à atual), `401 ERR-AUTH-001` (temporária errada ou vencida: pedir outra ao administrador da empresa), `403 ERR-AUTH-004` (conta suspensa). A política (12 a 128 caracteres, maiúscula, minúscula, número e especial) também é conferida no navegador antes do envio.
@@ -183,6 +187,9 @@ produto/
   server.js                servidor estático local (PORT, padrão 4178)
   package.json             scripts start / test / test:e2e
   public/index.html        shell (cabeçalho, menu, faixa de demonstração)
+  public/login.html        tela de acesso do modo identity (/login, issue #22)
+  public/js/auth.js        login, troca de senha e detecção do modo (fail-closed)
+  public/js/login.js       página /login: login e volta à rota pedida
   public/css/app.css       tokens QUAL-01 e layout responsivo
   public/js/logic.js       regras puras (centavos, milésimos, datas, filtros, validações)
   public/js/core.js        estado em memória, mocks, relógio, diálogos, avisos

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createAuthProxy } from '../auth-proxy.mjs';
-import { perfilOf, problemaSenha } from '../public/js/auth.js';
+import { perfilOf, problemaSenha, detect, loginUrl, destinoSeguro } from '../public/js/auth.js';
+import { createServer } from '../server.js';
 
 // Identity-Service falso: mesmo formato observado na instância real (login, switch-context, me, refresh, logout).
 function fakeIdentity({ expireFirstAccess = false } = {}) {
@@ -364,4 +365,64 @@ test('demandas: token expirado é renovado uma vez e o cookie é regravado', asy
     assert.equal(tentativas, 2);
     assert.match(r.headers.get('set-cookie'), /^s=/, 'tokens renovados voltam no cookie');
   });
+});
+
+// Issue #22: com AUTH_MODE=identity, sem sessão o servidor não entrega a shell nem as fixtures.
+test('identity: páginas sem sessão vão para /login; shell e fixtures só com sessão', async () => {
+  const id = fakeIdentity();
+  const srv = createServer({ auth: createAuthProxy({ base: 'http://identity.test', fetchFn: id.fetchFn }) }).listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  const get = (p, cookie) => fetch(base + p, { redirect: 'manual', headers: cookie ? { Cookie: cookie } : {} });
+  try {
+    for (const [p, loc] of [['/', '/login'], ['/dashboard', '/login?next=%2Fdashboard'], ['/pedidos?x=1', '/login?next=%2Fpedidos%3Fx%3D1'], ['/rota/inexistente', '/login?next=%2Frota%2Finexistente']]) {
+      const r = await get(p);
+      assert.equal(r.status, 302, p); assert.equal(r.headers.get('location'), loc, p);
+      assert.doesNotMatch(await r.text(), /perfil-select/, p);
+    }
+    const fx = await get('/fixtures.json');
+    assert.equal(fx.status, 401); assert.equal((await fx.json()).code, 'ERR-AUTH-002');
+    const lg = await get('/login?next=%2Fpedidos');
+    assert.equal(lg.status, 200);
+    const html = await lg.text();
+    assert.match(html, /id="auth-root"/); assert.match(html, /\/js\/login\.js/);
+    assert.doesNotMatch(html, /perfil-select|class="topbar"|id="sidebar"|fixtures\.json/);
+    for (const a of ['/js/login.js', '/js/auth.js', '/css/app.css']) assert.equal((await get(a)).status, 200, a);
+    assert.equal((await get('/dashboard', 's=forjado123')).status, 302, 'cookie adulterado não abre a shell');
+    const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const dash = await get('/dashboard', cookie);
+    assert.equal(dash.status, 200); assert.match(await dash.text(), /<main id="main-content"/);
+    assert.equal((await get('/fixtures.json', cookie)).status, 200);
+  } finally { srv.close(); }
+});
+
+test('modo demo: /login não existe e páginas seguem abertas', async () => {
+  const srv = createServer({ auth: null }).listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    assert.equal((await fetch(base + '/dashboard', { redirect: 'manual' })).status, 200);
+    assert.equal((await fetch(base + '/login', { redirect: 'manual' })).status, 404);
+  } finally { srv.close(); }
+});
+
+test('detect é fail-closed: só {"mode":"demo"} explícito abre o demo', async () => {
+  const real = globalThis.fetch;
+  const resp = (status, body, type = 'application/json') => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers: { 'Content-Type': type } });
+  const com = (fn) => { globalThis.fetch = async (u) => fn(String(u)); return detect(); };
+  try {
+    await assert.rejects(com(() => { throw new TypeError('bloqueado'); }), 'falha de rede');
+    await assert.rejects(com(() => resp(500, { erro: 1 })), 'status de erro');
+    await assert.rejects(com(() => resp(200, '<!doctype html>', 'text/html')), 'HTML no lugar do JSON');
+    await assert.rejects(com(() => resp(200, { mode: 'outro' })), 'modo desconhecido');
+    assert.equal(await com(() => resp(200, { mode: 'demo' })), undefined);
+    assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true });
+  } finally { globalThis.fetch = real; }
+});
+
+test('loginUrl e destinoSeguro: volta só para caminho do próprio portal', () => {
+  assert.equal(loginUrl('/'), '/login');
+  assert.equal(loginUrl('/pedidos?x=1'), '/login?next=%2Fpedidos%3Fx%3D1');
+  assert.equal(destinoSeguro('/pedidos?x=1', '/d'), '/pedidos?x=1');
+  for (const ruim of [null, '', 'https://mal.example', '//mal.example', '/\\mal.example', '/\t/mal.example', 'javascript:alert(1)', 'pedidos']) assert.equal(destinoSeguro(ruim, '/d'), '/d', String(ruim));
 });
