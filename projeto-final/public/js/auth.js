@@ -41,7 +41,7 @@ export async function detect() {
   if (mode?.mode === 'demo') return undefined;
   if (mode?.mode !== 'identity') throw new Error('Modo de acesso do portal desconhecido');
   const me = await fetch('/api/auth/me', { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
-  return { me: me.ok ? await me.json() : null, logistica: !!mode.logistica };
+  return { me: me.ok ? await me.json() : null, logistica: !!mode.logistica, pedidos: !!mode.pedidos };
 }
 
 // Tela de acesso com a rota de volta (servidor e navegador montam igual).

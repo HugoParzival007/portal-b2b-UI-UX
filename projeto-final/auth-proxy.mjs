@@ -38,13 +38,22 @@ const IDEMPOTENCY_KEY = /^[\w.:-]{1,100}$/;
 // Demandas (grupo Compra e Demanda, issue #14): só o que a tela usa. Lista fechada, nunca um repasse genérico de /api/v1/*.
 const UUID = new RegExp(`^/${U}$`);
 const DEMANDAS_METODOS = { '': ['GET', 'POST'], id: ['GET', 'DELETE'] };
+// Pedidos (grupo Mercado, Negociação e Pedidos, issue #24): só as 4 rotas da tela, cada uma com a sua query
+// (o serviço responde 422 a qualquer parâmetro fora dela). [método, rota depois de /api/pedidos, query aceita].
+const PEDIDOS = [
+  ['GET', /^$/, ['page', 'size', 'status', 'negociacaoId']],
+  ['GET', new RegExp(`^/${U}$`), []],
+  ['GET', new RegExp(`^/${U}/historico$`), ['page', 'size']],
+  ['PUT', new RegExp(`^/${U}/destino$`), []],
+];
 
 // logisticaBase (LOGISTICA_BASE_URL): origem da API do grupo 5 (logística e transportadoras), sem /api/v1/... Sem ela, Fretes fica no modo simulado.
 // demandaBase (DEMANDA_BASE_URL): origem do demanda-service, sem /api/v1/demandas. Sem ela, /api/demandas/* não existe.
+// pedidosBase (PEDIDOS_BASE_URL): origem do pedidos-service, sem /api/v1/pedidos. Sem ela, Pedidos fica no mock da aba.
 // O fetch do Node verifica o certificado TLS; nunca desligar isso para alcançar um host com certificado inválido.
 // Segredo aleatório só no uso local. Na Vercel e na AWS (NODE_ENV=production) cada instância teria o seu e o cookie
 // de uma não abriria na outra (app1/app2 atrás do ALB); sem SESSION_SECRET, o login responde ERR-CONFIG.
-export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
+export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', pedidosBase = process.env.PEDIDOS_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
   const key = secret && createHash('sha256').update(secret).digest();
   const seal = (o) => {
     const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
@@ -155,6 +164,14 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
       });
       return true;
     }
+    // /api/pedidos[/{uuid}[/historico|/destino]] -> <pedidosBase>/api/v1/pedidos/... (o nginx da frente já leva /api/v1/* direto aos serviços)
+    if (pedidosBase && /^\/api\/pedidos(\/|$)/.test(pathname)) {
+      const rota = pathname.slice('/api/pedidos'.length);
+      const r = PEDIDOS.find(([m, re]) => m === req.method && re.test(rota));
+      if (!r) return false;
+      await repasse(req, res, { origin: pedidosBase, path: `/api/v1/pedidos${rota}`, query: r[2], nome: 'serviço de Pedidos' });
+      return true;
+    }
     try {
       const route = `${req.method} ${pathname}`;
       if (!['POST /api/auth/login', 'POST /api/auth/change-password', 'POST /api/auth/context', 'GET /api/auth/me', 'POST /api/auth/logout'].includes(route)) return false;
@@ -202,5 +219,6 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
   handle.hasSession = (req) => !!(key && sessionOf(req));
   handle.logistica = !!logisticaBase;
   handle.demandas = !!demandaBase;
+  handle.pedidos = !!pedidosBase;
   return handle;
 }

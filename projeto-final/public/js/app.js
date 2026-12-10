@@ -299,6 +299,7 @@ async function boot() {
   if (det) {
     identity = { user: det.me.user };
     state.logistica = det.logistica;
+    state.pedidos = det.pedidos;
     state.perfil = perfilReal;
     setupIdentityShell();
     if (sinoReal()) { // contador do sino: na entrada e a cada minuto com a aba visível

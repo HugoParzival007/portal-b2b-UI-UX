@@ -1847,12 +1847,34 @@ const idCurto = (id, label) => `<span title="${esc(id)}">…${esc(curto(id))}</s
 const reais = (v) => L.formatBRL(Math.round(v * 100));
 const qtd = (p) => `${esc(String(p.quantidade).replace('.', ','))} ${esc(UNIDADE[p.unidade] || p.unidade)}`;
 const local = (l) => (l ? `${esc(l.cidade)}-${esc(l.uf)}` : '<span class="ni">Não informado</span>');
-const hojePedidos = () => L.spDay(Date.parse(AGORA_REF) + (Date.now() - state.clockStartReal) + state.clockOffsetMs);
+// Com o serviço real, "hoje" é o relógio de verdade: o relógio do mock parte de AGORA_REF e aceitaria datas já passadas.
+const hojePedidos = () => L.spDay(state.pedidos ? Date.now() : Date.parse(AGORA_REF) + (Date.now() - state.clockStartReal) + state.clockOffsetMs);
 
 // Token fictício do perfil demo (não é autenticação); os interruptores do painel simulam 401 e 403.
 const tokenDemo = () => (state.mocks.sessaoInvalida ? 'expirado' : state.mocks.semContexto ? 'demo-sem-contexto' : `demo-${state.perfil}`);
 
+// Serviço real (issue #24): mesma origem /api/pedidos/*; o servidor põe o token da sessão, que fica no cookie httpOnly.
+// Mesma interface do mock ({status, body}); nunca cai para dados fictícios.
+async function pedidosReal(method, url, { body, headers }) {
+  const instance = url.split('?')[0];
+  try {
+    const r = await fetch(`/api/pedidos${url.slice('/api/v1/pedidos'.length)}`, {
+      method, cache: 'no-store', body: body === undefined ? undefined : JSON.stringify(body),
+      headers: { Accept: 'application/json', ...(body !== undefined && { 'Content-Type': 'application/json' }), ...headers },
+    });
+    const b = r.status === 204 ? null : await r.json().catch(() => null);
+    // Erros do próprio repasse (sem sessão, serviço fora do ar, rota fora da lista) não trazem `codigo`, que a tela lê.
+    if (r.status >= 400 && !b?.codigo) {
+      return { status: r.status, body: { instance, codigo: { 401: 'TOKEN_INVALIDO', 404: 'PEDIDO_NAO_ENCONTRADO' }[r.status] || 'DEPENDENCIA_INDISPONIVEL' } };
+    }
+    return { status: r.status, body: b };
+  } catch {
+    return { status: 503, body: { instance, codigo: 'DEPENDENCIA_INDISPONIVEL' } };
+  }
+}
+
 function pedidosApi(method, url, { body, headers = {} } = {}) {
+  if (state.pedidos) return pedidosReal(method, url, { body, headers });
   return delay(latency()).then(() => state.data.pedidosApi.request(method, url, {
     headers: { Authorization: `Bearer ${tokenDemo()}`, ...headers }, body: body === undefined ? undefined : JSON.stringify(body),
   }));
@@ -1862,10 +1884,12 @@ function problemaHtml(res, retry = true) {
   const pb = res.body || {};
   const msgs = String(pb.instance || '').startsWith('/api/v1/mercado') ? MENSAGENS_MERCADO : MENSAGENS;
   const msg = (String(pb.instance || '').startsWith('/api/v1/negociacoes') && pb.detail) || msgs[pb.codigo] || 'Não foi possível concluir a operação.';
-  const extra = pb.codigo === 'CONTEXTO_NAO_SELECIONADO' ? '<p class="muted small">Nesta demonstração não há seleção de empresa real: desligue “Empresa não selecionada” no painel demo.</p>'
+  // Erro do serviço real de Pedidos: as dicas e o botão do painel demo não se aplicam.
+  const real = state.pedidos && String(pb.instance || '').startsWith('/api/v1/pedidos');
+  const extra = real ? '' : pb.codigo === 'CONTEXTO_NAO_SELECIONADO' ? '<p class="muted small">Nesta demonstração não há seleção de empresa real: desligue “Empresa não selecionada” no painel demo.</p>'
     : pb.codigo === 'TOKEN_INVALIDO' ? '<p class="muted small">Nesta demonstração não há login: desligue “Sessão inválida” no painel demo.</p>' : '';
   return `<p><strong>Erro:</strong> ${esc(msg)}</p>${extra}${pb.correlationId ? `<p class="muted small">Código para o suporte: <code>${esc(pb.correlationId)}</code></p>` : ''}
-    ${retry ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button><button type="button" class="btn btn-ghost" data-open-demo>Abrir painel demo</button></div>' : ''}`;
+    ${retry ? `<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>${real ? '' : '<button type="button" class="btn btn-ghost" data-open-demo>Abrir painel demo</button>'}</div>` : ''}`;
 }
 
 // Carga assíncrona com loading, erro problem+json e "tentar novamente".
@@ -1926,7 +1950,7 @@ export function pedidos(main) {
       pagEl.innerHTML = '';
       el.innerHTML = `<div class="state state-empty"><p>${ui.status || negociacaoId ? 'Nenhum pedido corresponde ao filtro.'
         : comprador ? 'Nenhum pedido ainda. Seus pedidos aparecem aqui depois que você vence um leilão ou fecha uma negociação direta.'
-          : 'Nenhum pedido das suas ofertas nesta demonstração.'}</p></div>`;
+          : state.pedidos ? 'Nenhum pedido das suas ofertas ainda.' : 'Nenhum pedido das suas ofertas nesta demonstração.'}</p></div>`;
       return;
     }
     countEl.textContent = `Mostrando ${(page - 1) * SIZE + 1}–${(page - 1) * SIZE + items.length} de ${total} pedidos.`;

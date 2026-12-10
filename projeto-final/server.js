@@ -26,9 +26,9 @@ export function createServer({ auth = process.env.AUTH_MODE === 'identity' ? cre
     }
     if (url.pathname === '/api/auth/mode') {
       res.writeHead(200, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
-      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica, demandas: !!auth?.demandas }));
+      return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica, demandas: !!auth?.demandas, pedidos: !!auth?.pedidos }));
     }
-    if (auth && /^\/api\/(auth\/|logistica\/|transportadoras\/|demandas(\/|$))/.test(url.pathname) && await auth(req, res, url.pathname)) return;
+    if (auth && /^\/api\/(auth\/|logistica\/|transportadoras\/|demandas(\/|$)|pedidos(\/|$))/.test(url.pathname) && await auth(req, res, url.pathname)) return;
     let p;
     // URL malformada (ex.: /%E0) lançaria dentro do handler async e derrubaria o processo.
     try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('URL inválida'); }

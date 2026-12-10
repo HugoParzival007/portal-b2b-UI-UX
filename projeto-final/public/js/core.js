@@ -75,6 +75,7 @@ export const state = {
   fixtures: null,
   perfil: 'comprador',
   logistica: false, // true quando o servidor repassa /api/logistica/* ao módulo do grupo 5 (identidade real + LOGISTICA_BASE_URL)
+  pedidos: false, // true quando o servidor repassa /api/pedidos/* ao pedidos-service (identidade real + PEDIDOS_BASE_URL)
   forDataset: 'FOR-A',
   data: null,
   counters: null,

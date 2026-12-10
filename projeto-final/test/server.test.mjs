@@ -37,7 +37,7 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
     // Modo de autenticação: sem AUTH_MODE o servidor segue como demo (200 JSON, sem erro no console do navegador).
     const mode = await fetch(base + '/api/auth/mode');
     assert.equal(mode.status, 200);
-    assert.deepEqual(await mode.json(), { mode: process.env.AUTH_MODE === 'identity' ? 'identity' : 'demo', logistica: process.env.AUTH_MODE === 'identity' && !!process.env.LOGISTICA_BASE_URL, demandas: process.env.AUTH_MODE === 'identity' && !!process.env.DEMANDA_BASE_URL });
+    assert.deepEqual(await mode.json(), { mode: process.env.AUTH_MODE === 'identity' ? 'identity' : 'demo', logistica: process.env.AUTH_MODE === 'identity' && !!process.env.LOGISTICA_BASE_URL, demandas: process.env.AUTH_MODE === 'identity' && !!process.env.DEMANDA_BASE_URL, pedidos: process.env.AUTH_MODE === 'identity' && !!process.env.PEDIDOS_BASE_URL });
   } finally {
     srv.close();
   }
