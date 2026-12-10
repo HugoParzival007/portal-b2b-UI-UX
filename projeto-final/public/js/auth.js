@@ -15,6 +15,21 @@ async function call(path, method, body) {
 export const login = (email, password) => call('/api/auth/login', 'POST', { email, password });
 export const switchContext = (tenant_id, scope) => call('/api/auth/context', 'POST', { tenant_id, scope });
 export const logout = () => call('/api/auth/logout', 'POST');
+export const changePassword = (email, current_password, new_password) => call('/api/auth/change-password', 'POST', { email, current_password, new_password });
+
+// Política do Identity para a senha nova (o servidor é quem decide; aqui só evita uma ida e volta). '' = ok.
+export const POLITICA_SENHA = 'De 12 a 128 caracteres, com letra maiúscula, letra minúscula, número e caractere especial.';
+export function problemaSenha(nova, atual) {
+  if (nova.length < 12 || nova.length > 128 || !/[A-Z]/.test(nova) || !/[a-z]/.test(nova) || !/\d/.test(nova) || !/[^A-Za-z0-9]/.test(nova)) return `A senha nova não atende à política. ${POLITICA_SENHA}`;
+  if (nova === atual) return 'A senha nova precisa ser diferente da senha temporária.';
+  return '';
+}
+// Erros da troca de senha, pelo campo code (RFC 9457), não pelo texto.
+const ERRO_TROCA = {
+  'ERR-VAL-003': `A senha nova não foi aceita: fora da política ou igual à atual. ${POLITICA_SENHA}`,
+  'ERR-AUTH-001': 'Senha temporária inválida ou vencida (ela vale 72 horas). Peça uma nova ao administrador da sua empresa.',
+  'ERR-AUTH-004': 'Conta suspensa. Fale com o administrador da sua empresa.',
+};
 
 // undefined = modo demonstração. Senão { me, logistica }, com me = null quando não há sessão e logistica = rastreamento real ligado.
 // /api/auth/mode responde JSON em qualquer servidor deste projeto; num deploy estático (Vercel) cai no index.html e vira "demo".
@@ -70,15 +85,52 @@ export function showLogin({ labels }) {
       const f = root.querySelector('#auth-form'), err = root.querySelector('#auth-err'), btn = f.querySelector('button');
       f.onsubmit = async (e) => {
         e.preventDefault(); btn.disabled = true; err.hidden = true;
+        const email = f.querySelector('#auth-email').value.trim(), senha = f.querySelector('#auth-pass').value;
         try {
-          const r = await login(f.querySelector('#auth-email').value.trim(), f.querySelector('#auth-pass').value);
-          if (r.context) finish(r.context, r.user); else picker(r.contexts, r.user);
+          await entrar(email, senha);
         } catch (e2) {
+          if (e2.code === 'ERR-AUTH-011') return trocaSenha(email, senha); // senha temporária: troca obrigatória
           showError(err, e2.status === 502 ? 'Identity-Service indisponível. Tente novamente.' : e2.message);
           btn.disabled = false;
         }
       };
       focus();
+    }
+
+    async function entrar(email, senha) {
+      const r = await login(email, senha);
+      if (r.context) finish(r.context, r.user); else picker(r.contexts, r.user);
+    }
+
+    // Primeiro acesso (issue #21): a senha temporária digitada no login fica só nesta closure e vai no corpo da troca.
+    function trocaSenha(email, atual) {
+      root.innerHTML = `<main class="card auth-card" id="auth-main">${BRAND}<h1>Defina sua nova senha</h1><p class="auth-sub">É o seu primeiro acesso: troque a senha temporária para continuar.</p>
+        <form id="auth-form" novalidate>
+          <div class="field"><label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="username" value="${esc(email)}" readonly></div>
+          <div class="field"><label for="auth-new">Nova senha</label><input id="auth-new" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="auth-policy">
+            <p class="hint" id="auth-policy">${POLITICA_SENHA}</p></div>
+          <div class="field"><label for="auth-new2">Confirme a nova senha</label><input id="auth-new2" type="password" autocomplete="new-password" maxlength="128" required></div>
+          <div class="state state-error" role="alert" id="auth-err" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block">Salvar e entrar</button>
+        </form><p class="auth-foot"><button type="button" class="btn-link" id="auth-other">Voltar ao login</button></p></main>`;
+      const f = root.querySelector('#auth-form'), err = root.querySelector('#auth-err'), btn = f.querySelector('button');
+      root.querySelector('#auth-other').onclick = () => form();
+      f.onsubmit = async (e) => {
+        e.preventDefault(); err.hidden = true;
+        const nova = f.querySelector('#auth-new').value;
+        const invalida = problemaSenha(nova, atual) || (nova !== f.querySelector('#auth-new2').value ? 'As duas senhas não são iguais.' : '');
+        if (invalida) { showError(err, invalida); return; }
+        btn.disabled = true;
+        try {
+          await changePassword(email, atual, nova);
+        } catch (e2) {
+          showError(err, e2.status === 502 ? 'Identity-Service indisponível. Tente novamente.' : ERRO_TROCA[e2.code] || e2.message);
+          btn.disabled = false; return;
+        }
+        // 204: a senha temporária deixou de valer. Entra com a nova; se falhar, volta ao login com aviso.
+        await entrar(email, nova).catch(() => form('Senha alterada. Entre com a nova senha.'));
+      };
+      f.querySelector('#auth-new').focus();
     }
     form();
   });
