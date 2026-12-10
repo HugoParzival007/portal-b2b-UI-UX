@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createAuthProxy } from '../auth-proxy.mjs';
-import { perfilOf } from '../public/js/auth.js';
+import { perfilOf, problemaSenha } from '../public/js/auth.js';
 
 // Identity-Service falso: mesmo formato observado na instância real (login, switch-context, me, refresh, logout).
 function fakeIdentity({ expireFirstAccess = false } = {}) {
@@ -13,8 +13,14 @@ function fakeIdentity({ expireFirstAccess = false } = {}) {
     calls.push({ p, method, auth: headers.Authorization, body: b });
     const json = (status, data) => ({ status, text: async () => JSON.stringify(data) });
     if (p === '/api/v1/auth/login') {
+      if (b.password === 'Temporaria#123') return json(403, { code: 'ERR-AUTH-011', detail: 'Troca de palavra-passe obrigatória' });
       if (b.password !== 'ok') return json(422, { code: 'ERR-VAL-003', detail: 'Política violada' });
       return json(200, { access_token: access, refresh_token: 'rt-1', refresh_expires_in: 604800, user: { id: 'u1' }, available_contexts: [{ tenant_id: 't1', available_scopes: ['BUYER'] }, { tenant_id: 't2', available_scopes: ['BUYER'] }] });
+    }
+    if (p === '/api/v1/auth/change-password') {
+      if (b.current_password !== 'Temporaria#123') return json(401, { code: 'ERR-AUTH-001', detail: 'Credenciais inválidas' });
+      if (b.new_password.length < 12) return json(422, { code: 'ERR-VAL-003', detail: 'Política violada' });
+      return { status: 204, text: async () => '' };
     }
     if (p === '/api/v1/auth/refresh') { if (revoked) return json(401, { code: 'ERR-AUTH-002' }); access = 'tmp-2'; expired = false; return json(200, { access_token: access, refresh_token: 'rt-2' }); }
     if (headers.Authorization !== `Bearer ${access}` || expired || revoked) return json(401, { code: 'ERR-AUTH-002' });
@@ -53,6 +59,33 @@ test('login com senha inválida repassa o erro do Identity e não cria sessão',
   assert.equal(r.status, 422); assert.equal((await r.json()).code, 'ERR-VAL-003');
   assert.equal(r.headers.get('set-cookie'), null);
 }));
+
+test('primeiro acesso: login com senha temporária repassa 403 ERR-AUTH-011 sem criar sessão', () => withProxy({}, async base => {
+  const r = await post(base, '/api/auth/login', { email: 'a@b.c', password: 'Temporaria#123' });
+  assert.equal(r.status, 403); assert.equal((await r.json()).code, 'ERR-AUTH-011');
+  assert.equal(r.headers.get('set-cookie'), null);
+}));
+
+test('change-password: anônima, só as 3 chaves, 204 sem cookie; erros do Identity passam; corpo inválido dá 400', () => withProxy({}, async (base, id) => {
+  const ok = await post(base, '/api/auth/change-password', { email: 'a@b.c', current_password: 'Temporaria#123', new_password: 'Nova#Senha2026', extra: 1 });
+  assert.equal(ok.status, 204); assert.equal(await ok.text(), ''); assert.equal(ok.headers.get('set-cookie'), null);
+  const call = id.calls.at(-1);
+  assert.equal(call.p, '/api/v1/auth/change-password'); assert.equal(call.method, 'POST'); assert.equal(call.auth, undefined);
+  assert.deepEqual(call.body, { email: 'a@b.c', current_password: 'Temporaria#123', new_password: 'Nova#Senha2026' });
+  const r401 = await post(base, '/api/auth/change-password', { email: 'a@b.c', current_password: 'errada', new_password: 'Nova#Senha2026' });
+  assert.equal(r401.status, 401); assert.equal((await r401.json()).code, 'ERR-AUTH-001');
+  const r422 = await post(base, '/api/auth/change-password', { email: 'a@b.c', current_password: 'Temporaria#123', new_password: 'curta' });
+  assert.equal(r422.status, 422); assert.equal((await r422.json()).code, 'ERR-VAL-003');
+  assert.equal((await post(base, '/api/auth/change-password', { email: 'a@b.c', new_password: 'x' })).status, 400);
+  assert.equal(id.calls.length, 3, 'corpo inválido não chega ao Identity');
+}));
+
+test('política da senha nova no navegador espelha a do Identity', () => {
+  assert.equal(problemaSenha('Nova#Senha2026', 'Temporaria#123'), '');
+  assert.equal(problemaSenha('Ção#senha2026', 'x'), '', 'maiúscula acentuada vale, como no char.IsUpper do Identity');
+  for (const s of ['Senhaé2026abc', 'Curta#1a', 'semmaiuscula#2026', 'SEMMINUSCULA#2026', 'SemNumero#Aqui', 'SemEspecial2026', 'A1#' + 'a'.repeat(126)]) assert.match(problemaSenha(s, 'x'), /política/, s);
+  assert.match(problemaSenha('Nova#Senha2026', 'Nova#Senha2026'), /diferente/);
+});
 
 test('login sem JSON válido responde 400', () => withProxy({}, async base => {
   const r = await fetch(base + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: 'x' });

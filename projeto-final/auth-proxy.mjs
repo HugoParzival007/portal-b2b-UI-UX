@@ -157,7 +157,14 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     }
     try {
       const route = `${req.method} ${pathname}`;
-      if (!['POST /api/auth/login', 'POST /api/auth/context', 'GET /api/auth/me', 'POST /api/auth/logout'].includes(route)) return false;
+      if (!['POST /api/auth/login', 'POST /api/auth/change-password', 'POST /api/auth/context', 'GET /api/auth/me', 'POST /api/auth/logout'].includes(route)) return false;
+      // Primeiro acesso (issue #21): troca a senha temporária. Rota anônima no Identity, sem sessão nem cookie aqui.
+      if (route === 'POST /api/auth/change-password') {
+        const b = await readJson(req);
+        if (!b || !['email', 'current_password', 'new_password'].every((k) => typeof b[k] === 'string')) { problem(res, 400, 'ERR-BAD-REQUEST', 'Envie JSON com email, current_password e new_password'); return true; }
+        relay(res, await upstream('/api/v1/auth/change-password', { method: 'POST', body: { email: b.email, current_password: b.current_password, new_password: b.new_password } }));
+        return true;
+      }
       if (!key) { problem(res, 500, 'ERR-CONFIG', 'SESSION_SECRET não configurado no servidor'); return true; }
       if (route === 'POST /api/auth/login') {
         const b = await readJson(req);

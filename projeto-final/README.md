@@ -49,6 +49,10 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Ranking de transportadoras (grupo 5) | `/fretes/ranking` | Comprador e transportadora |
 | Frota da transportadora: motoristas e veículos (grupo 5) | `/fretes/frota` | Transportadora |
 
+### Primeiro acesso com senha temporária (issue #21)
+
+Só com login real (`AUTH_MODE=identity`). Quando o login responde `403 ERR-AUTH-011`, a tela de acesso abre "Defina sua nova senha" com o e-mail preenchido; a senha temporária digitada no login segue só na memória da página. O servidor repassa `POST /api/auth/change-password` para `POST /api/v1/auth/change-password` do Identity, anônima, só com `email`, `current_password` e `new_password`. Depois do `204`, o portal entra de novo com a senha nova. Erros: `422 ERR-VAL-003` (política ou igual à atual), `401 ERR-AUTH-001` (temporária errada ou vencida: pedir outra ao administrador da empresa), `403 ERR-AUTH-004` (conta suspensa). A política (12 a 128 caracteres, maiúscula, minúscula, número e especial) também é conferida no navegador antes do envio.
+
 ### Rastreamento real (módulo de Logística do grupo 5)
 
 Só com login real: o servidor sobe com `AUTH_MODE=identity` e `LOGISTICA_BASE_URL` (a origem da API, sem `/api/v1/logistica`). O servidor repassa ao grupo 5, com o token da sessão (o navegador não vê o token), só estas rotas (issue #20):
