@@ -1,0 +1,243 @@
+diff --git a/site/src/app.js b/site/src/app.js
+index 3949351..b4078a3 100644
+--- a/site/src/app.js
++++ b/site/src/app.js
+@@ -1,4 +1,4 @@
+-import { normalize, money, quantity, decimal, lineTotal, orderTotals, civilDay, dateLabel, relative, stockMetrics, filterSupplies, filterLoads, validateSupply, validateDemand, validateQuote, validateCounter, validateIncident, isExpired } from './domain/domain.mjs';
++import { normalize, money, quantity, decimal, lineTotal, orderTotals, civilDay, dateLabel, relative, stockMetrics, filterSupplies, filterLoads, validateSupply, validateDemand, validateQuote, validateCounter, validateIncident, validateDestino, UFS, isExpired } from './domain/domain.mjs';
+ import { PROFILES, ROUTE_ROLE as roles, LANDING, canAccess } from './domain/perfis.mjs';
+ import { paths, titles, scenarios } from './routes.mjs';
+ import { loadFixtures } from './services/fixtures.mjs';
+@@ -14,7 +14,7 @@ const state = {
+   profile: 'Comprador', route: location.pathname, supplyFixture: 'FOR-A', supplies: [], supplyFilters: { search: '', category: '', status: '' }, page: 1,
+   demand: blankDemand(), demandStep: 1, draft: null, demandDirty: false, demandPublished: null, demands: [],
+   loadFilters: { origem: '', destino: '', carga: '', coleta: '' }, appliedLoads: { origem: '', destino: '', carga: '', coleta: '' }, loadId: null, quote: blankQuote(), quotes: [], quoteSent: null,
+-  selectedProposal: null, supplier: null, counters: [], incidents: [], sort: 'asc',
++  selectedProposal: null, supplier: null, counters: [], incidents: [], orderDestino: null, sort: 'asc',
+   mock: { delay: false, readError: false, sendError: false, empty: false, mapError: false, expired: false }, offset: {},
+   loading: false, readFailed: false, sending: new Set(), id: 0, menu: false, tools: false,
+ };
+@@ -68,7 +68,7 @@ function table(headers, rows, caption) { return `<div class="table-wrap" role="r
+ function emptyHTML(text = 'Nenhum registro encontrado.', extra = '') { return `<div class="empty" role="status"><strong>${text}</strong><p>Altere os filtros ou restaure os dados da demonstração.</p>${extra}</div>`; }
+ function shell() {
+   const active = key();
+-  const nav = [ ['⌂', 'Visão geral', paths.dashboard, 'dashboard'], ['◇', 'Produtos', null], ['▣', 'Fornecimentos', paths.supplies, 'supplies'], ['▤', 'Demandas', paths.demand, 'demand'], ['⇄', 'Negociações', paths.negotiation, 'negotiation'], ['▧', 'Pedidos', paths.order, 'order'], ['♧', 'Fretes', state.profile === 'Transportadora' ? paths.freight : paths.tracking, active === 'freight' ? 'freight' : 'tracking'], ['▦', 'Empresas', null] ];
++  const nav = [ ['⌂', 'Visão geral', paths.dashboard, 'dashboard'], ['◇', 'Produtos', null], ['▣', 'Fornecimentos', paths.supplies, 'supplies'], ['▤', 'Demandas', paths.demand, 'demand'], ['⇄', 'Negociações', paths.negotiation, 'negotiation'], ...(canAccess(state.profile, 'order') ? [['▧', 'Pedidos', paths.order, 'order']] : []), ['♧', 'Fretes', state.profile === 'Transportadora' ? paths.freight : paths.tracking, active === 'freight' ? 'freight' : 'tracking'], ['▦', 'Empresas', null] ];
+   return `<aside class="sidebar ${state.menu ? 'open' : ''}" id="sidebar" aria-label="Navegação principal">${button('×', 'close-menu', 'sidebar-close', 'aria-label="Fechar menu"')}<a class="brand" href="/dashboard" data-nav="/dashboard"><span class="brand-mark" aria-hidden="true"></span>Portal B2B</a><nav class="navlinks">${nav.map(([icon, text, route, navKey]) => route ? `<a href="${route}" data-nav="${route}" ${navKey === active ? 'aria-current="page"' : ''} class="${navKey === active ? 'active' : ''}"><span class="nav-icon" aria-hidden="true">${icon}</span>${text}</a>` : `<button type="button" aria-disabled="true" data-action="outside"><span class="nav-icon" aria-hidden="true">${icon}</span>${text}<span class="sr-only"> — fora do recorte</span></button><span class="nav-note">Fora do recorte demonstrativo</span>`).join('')}</nav>${button('Sair da demonstração', 'logout', 'link-button')}<div class="sidebar-foot">Portal B2B UX • demonstração<br>Dados sintéticos • sessão local</div></aside><div class="mobile-nav-backdrop" data-action="close-menu"></div>
+   <header class="topbar">${button('☰ Menu', 'toggle-menu', 'menu-toggle', `aria-controls="sidebar" aria-expanded="${state.menu}"`)}<div class="global-search"><label class="sr-only" for="global-search">Busca global demonstrativa</label><input id="global-search" placeholder="Buscar produtos, empresas, demandas… (demo)" aria-describedby="global-search-help"><span id="global-search-help" class="sr-only">A busca global é demonstrativa e não consulta dados remotos. Use os filtros da tela.</span></div><div class="account">${button('♧', 'notifications', 'icon-button', 'aria-label="Notificações demonstrativas"')}<span class="avatar" aria-hidden="true">JS</span><div><strong class="user-name">João Silva</strong><div class="profile"><label for="profile">Perfil demonstrativo • sem autenticação</label><select id="profile">${PROFILES.map(p => `<option ${state.profile === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div></div>${button('⌄', 'account', 'icon-button', 'aria-label="Conta demonstrativa"')}</div></header>
+   <section class="demo-bar" aria-label="Aviso de demonstração"><span><strong>DEMONSTRAÇÃO SITE (Sprint 1)</strong> • Dados fictícios, somente em memória. Sem transações, GPS ou autenticação reais.</span>${button('Resetar demo', 'reset')}</section>
+@@ -79,7 +79,7 @@ function renderMain() {
+   const page = key();
+   if (page === 'entry') return entry();
+   if (!page) return `<section class="card context-gate"><h1>Página não encontrada</h1><p>A URL não faz parte das sete telas desta demonstração.</p>${link('Voltar à visão geral', paths.dashboard)}</section>`;
+-  if (state.profile !== roles[page]) return `<section class="card context-gate"><h1>Trocar contexto demonstrativo</h1><p>A tela <strong>${titles[page]}</strong> pertence ao perfil <strong>${roles[page]}</strong>. Seu perfil atual é ${state.profile}.</p><p>Esta escolha é somente uma simulação de perfil, sem autorização de servidor.</p><div class="actions">${button(`Usar perfil ${roles[page]}`, 'accept-profile', 'primary')}${link('Voltar à visão geral', paths.dashboard)}</div></section>`;
++  if (!canAccess(state.profile, page)) return `<section class="card context-gate"><h1>Trocar contexto demonstrativo</h1><p>A tela <strong>${titles[page]}</strong> pertence ao perfil <strong>${roles[page]}</strong>. Seu perfil atual é ${state.profile}.</p><p>Esta escolha é somente uma simulação de perfil, sem autorização de servidor.</p><div class="actions">${button(`Usar perfil ${roles[page]}`, 'accept-profile', 'primary')}${link('Voltar à visão geral', paths.dashboard)}</div></section>`;
+   if (state.loading) return `<div class="read-state" aria-busy="true">${loadingHTML}</div>`;
+   if (state.readFailed) return `<section class="card"><h1>${titles[page]}</h1><div class="error-box" role="alert">Falha ao carregar os dados simulados. Nenhuma alteração foi realizada.<br>${button('Tentar novamente', 'retry-read')}</div></section>`;
+   return ({ dashboard, supplies, demand, negotiation, order, freight, tracking })[page]();
+@@ -132,6 +132,10 @@ function supplyForm() {
+   const d = modal.data;
+   return `<p>Publique um produto nesta sessão. Operação somente demonstrativa.</p><form id="supply-form" novalidate>${formStatus}${field('supply', 'produto', 'Produto', d.produto, { required: true, full: true, attrs: 'list="product-options"' })}<datalist id="product-options"><option>Soja em grão</option><option>Milho</option><option>Fertilizante NPK</option></datalist><div class="form-grid">${field('supply', 'quantidade', 'Quantidade', d.quantidade, { required: true, attrs: 'inputmode="decimal"', hint: 'Até três casas decimais; sem separador de milhares.' })}${field('supply', 'unidade', 'Unidade', d.unidade, { required: true, options: units })}</div>${field('supply', 'preco', `Preço unitário (R$ / ${d.unidade || 'unidade'})`, d.preco, { required: true, attrs: 'inputmode="decimal"', hint: 'Até duas casas decimais; por unidade selecionada.' })}${field('supply', 'categoria', 'Categoria', d.categoria, { options: ['Grãos', 'Insumos', 'Subprodutos'] })}${field('supply', 'origem', 'Origem', d.origem, { required: true, attrs: 'placeholder="Cidade-UF, ex.: Sorriso-MT"' })}<div class="notice">Demonstração: não publica no servidor. Reload ou reset restaura a lista original.</div><div class="dialog-actions"><button class="primary" type="submit">Publicar fornecimento</button>${button('Cancelar', 'close-dialog')}</div></form>`;
+ }
++function destinationForm() {
++  const d = modal.data;
++  return `<p>Pedido <strong>PD-4578</strong> • informe para onde a carga deve ser entregue. Operação somente demonstrativa.</p><form id="destination-form" novalidate>${formStatus}${field('destino', 'cidade', 'Cidade', d.cidade, { required: true, full: true })}${field('destino', 'uf', 'UF', d.uf, { required: true, options: [['', 'Selecione…'], ...UFS] })}${field('destino', 'data', 'Data desejada de entrega (opcional)', d.data, { type: 'date', hint: 'Não pode ser anterior à data atual do cenário.' })}<div class="notice">Demonstração: não grava no servidor. No serviço real, esta ação só existe com o pedido em "Venda concluída". Reload ou reset restaura o destino original.</div><div class="dialog-actions"><button class="primary" type="submit">Salvar destino</button>${button('Cancelar', 'close-dialog')}</div></form>`;
++}
+ function demandSummary() {
+   const d = state.demand, value = decimal(d.quantidade, 3);
+   return `<h2>Resumo da demanda</h2><p class="muted">Confira as informações antes de continuar.</p>${summaryList([['Produto ou serviço', esc(d.produto.trim() || 'Não informado')], ['Quantidade' + (d.tipo === 'recorrente' ? ' por ocorrência' : ''), value === null ? 'Não informado' : `${quantity(value / 1000)} ${esc(d.unidade)}`], ['Unidade', esc(d.unidade || 'Não informado')], ['Local de entrega', esc(d.local.trim() || 'Não informado')], ['Data necessária', dateLabel(d.data)], ['Tipo de demanda', d.tipo === 'recorrente' ? 'Demanda recorrente' : 'Demanda única'], ...(d.tipo === 'recorrente' ? [['Frequência', esc(d.frequencia || 'Não informado')], ['Data final', dateLabel(d.fim)]] : [])])}<div class="notice">Publicação simulada, sem matching real. Cenário DEM-A independente da negociação histórica.</div>`;
+@@ -156,7 +160,8 @@ function order() {
+   const data = fixtures['PED-A'], total = orderTotals(data.itens, data.frete_centavos);
+   const labels = { criado: 'Criado', confirmado: 'Confirmado', preparacao: 'Preparação', em_transporte: 'Em transporte' };
+   const events = state.mock.empty ? [] : data.eventos;
+-  return `${link('← Voltar à visão geral', paths.dashboard, 'back')}${pageHead(`Pedido #4578 ${badge('Em andamento')}`, 'Acompanhe todas as etapas da operação histórica independente.', `<div class="actions">${button('↓ Baixar pedido', 'download-order')}${button('Falar com fornecedor', 'contact-supplier')}</div>`)}<section class="card flow"><ol class="steps">${data.eventos.map((e, i) => `<li class="${i === 3 ? 'current' : 'done'}"><span class="step-circle">${i < 3 ? '✓' : '4'}</span><span class="step-title">${labels[e.status]}</span><small>Realizado: ${dateLabel(e.data, true)}</small></li>`).join('')}<li><span class="step-circle">5</span><span class="step-title">Entregue</span><small>Previsão pendente: ${dateLabel(data.previsao)}</small></li></ol></section><div class="grid-2"><div class="stack"><section class="card"><h2>Itens do pedido</h2>${state.mock.empty ? emptyHTML('Nenhum item disponível neste cenário de lista vazia.') : table(['Produto', 'Quantidade', 'Preço unitário', 'Total'], data.itens.map((i, ix) => `<tr><td>${i.produto}</td><td>${quantity(i.qtd_milesimos / 1000)} ${i.unidade}</td><td>${money(i.preco_centavos)} / ${i.unidade}</td><td>${money(total.lines[ix])}</td></tr>`).concat(`<tr><td>${data.servico_frete.descricao}<small>${data.servico_frete.origem} → ${data.servico_frete.destino}</small></td><td>1 serviço</td><td>${money(data.servico_frete.valor_centavos)}</td><td>Incluído no frete; fora do subtotal</td></tr>`), 'Itens do pedido PD-4578')}</section><section class="card"><h2>Histórico do pedido</h2><p class="muted">America/Sao_Paulo • do evento mais recente ao mais antigo.</p>${events.length ? `<ol class="timeline">${[...events].sort((a, b) => b.data.localeCompare(a.data)).map(e => `<li><strong>${labels[e.status]}</strong><time datetime="${e.data}">${dateLabel(e.data, true)} • realizado</time><small>${({ criado: 'Pedido registrado na demonstração histórica.', confirmado: 'Fornecedor confirmou o pedido.', preparacao: 'Separação dos itens concluída.', em_transporte: 'Carga coletada e em trânsito para Santos-SP.' })[e.status]}</small></li>`).join('')}</ol>` : emptyHTML('Nenhum evento disponível.')}</section></div><div class="stack"><section class="card"><h2>Fornecedor</h2><h3>${data.fornecedor}</h3><p>${data.contato}</p><div class="notice">Dados fictícios. Não há telefone, e-mail ou canal externo ativo.</div></section><section class="card"><h2>Entrega</h2>${summaryList([['Destino', data.destino], ['Transportadora', data.transportadora], ['Previsão', `${dateLabel(data.previsao)} • pendente`], ['Rastreio histórico', data.codigo_rastreio_historico]])}<p class="muted spaced">Rastreio histórico indisponível neste recorte. Não corresponde à entrega FR-1084 de setembro.</p></section><section class="card"><h2>Resumo financeiro</h2>${summaryList([['Subtotal dos produtos', money(total.subtotal)], ['Frete (somado uma vez)', money(total.freight)], ['Total do pedido', money(total.total), 'total']])}<small>Arredondamento por linha em centavos (half-up). Valores demonstrativos.</small></section></div></div>`;
++  const isSupplier = state.profile === 'Fornecedor', destino = state.orderDestino;
++  return `${isSupplier ? link('← Voltar a Fornecimentos', paths.supplies, 'back') : link('← Voltar à visão geral', paths.dashboard, 'back')}${pageHead(`Pedido #4578 ${badge('Em andamento')}`, 'Acompanhe todas as etapas da operação histórica independente.', isSupplier ? '' : `<div class="actions">${button('Informar destino', 'inform-destination', 'primary')}</div>`)}<section class="card flow"><ol class="steps">${data.eventos.map((e, i) => `<li class="${i === 3 ? 'current' : 'done'}"><span class="step-circle">${i < 3 ? '✓' : '4'}</span><span class="step-title">${labels[e.status]}</span><small>Realizado: ${dateLabel(e.data, true)}</small></li>`).join('')}<li><span class="step-circle">5</span><span class="step-title">Entregue</span><small>Previsão pendente: ${dateLabel(data.previsao)}</small></li></ol></section><div class="grid-2"><div class="stack"><section class="card"><h2>Itens do pedido</h2>${state.mock.empty ? emptyHTML('Nenhum item disponível neste cenário de lista vazia.') : table(['Produto', 'Quantidade', 'Preço unitário', 'Total'], data.itens.map((i, ix) => `<tr><td>${i.produto}</td><td>${quantity(i.qtd_milesimos / 1000)} ${i.unidade}</td><td>${money(i.preco_centavos)} / ${i.unidade}</td><td>${money(total.lines[ix])}</td></tr>`).concat(`<tr><td>${data.servico_frete.descricao}<small>${data.servico_frete.origem} → ${data.servico_frete.destino}</small></td><td>1 serviço</td><td>${money(data.servico_frete.valor_centavos)}</td><td>Incluído no frete; fora do subtotal</td></tr>`), 'Itens do pedido PD-4578')}</section><section class="card"><h2>Histórico do pedido</h2><p class="muted">America/Sao_Paulo • do evento mais recente ao mais antigo.</p>${events.length ? `<ol class="timeline">${[...events].sort((a, b) => b.data.localeCompare(a.data)).map(e => `<li><strong>${labels[e.status]}</strong><time datetime="${e.data}">${dateLabel(e.data, true)} • realizado</time><small>${({ criado: 'Pedido registrado na demonstração histórica.', confirmado: 'Fornecedor confirmou o pedido.', preparacao: 'Separação dos itens concluída.', em_transporte: 'Carga coletada e em trânsito para Santos-SP.' })[e.status]}</small></li>`).join('')}</ol>` : emptyHTML('Nenhum evento disponível.')}</section></div><div class="stack">${isSupplier ? '<section class="card"><h2>Seu pedido</h2><p>Você é o fornecedor deste pedido.</p><div class="notice">Dados fictícios. A API de Pedidos guarda apenas o ID do fornecedor; não há contatos neste recorte.</div></section>' : `<section class="card"><h2>Fornecedor</h2><h3>${data.fornecedor}</h3><p>${data.contato}</p><div class="notice">Dados fictícios. Não há telefone, e-mail ou canal externo ativo.</div></section>`}<section class="card"><h2>Entrega</h2>${summaryList([['Destino', destino ? `${esc(destino.cidade)}-${destino.uf}` : data.destino], ...(destino?.data ? [['Data desejada de entrega', dateLabel(destino.data)]] : []), ['Transportadora', data.transportadora], ['Previsão', `${dateLabel(data.previsao)} • pendente`], ['Rastreio histórico', data.codigo_rastreio_historico]])}<p class="muted spaced">Rastreio histórico indisponível neste recorte. Não corresponde à entrega FR-1084 de setembro.</p></section><section class="card"><h2>Resumo financeiro</h2>${summaryList([['Subtotal dos produtos', money(total.subtotal)], ['Frete (somado uma vez)', money(total.freight)], ['Total do pedido', money(total.total), 'total']])}<small>Arredondamento por linha em centavos (half-up). Valores demonstrativos.</small></section></div></div>`;
+ }
+ function freight() {
+   const rows = filterLoads(state.mock.empty ? [] : fixtures['FRT-A'].cargas, state.appliedLoads);
+@@ -177,7 +182,7 @@ function resetData() {
+   state.supplies = copy(fixtures[state.supplyFixture].itens); state.supplyFilters = { search: '', category: '', status: '' }; state.page = 1;
+   state.demand = blankDemand(); state.demandStep = 1; state.draft = null; state.demandDirty = false; state.demandPublished = null; state.demands = [];
+   state.loadFilters = { origem: '', destino: '', carga: '', coleta: '' }; state.appliedLoads = copy(state.loadFilters); state.loadId = null; state.quote = blankQuote(); state.quotes = []; state.quoteSent = null;
+-  state.selectedProposal = null; state.supplier = null; state.counters = []; state.incidents = []; state.id = 0; state.offset = {}; state.clockAnchor = performance.now();
++  state.selectedProposal = null; state.supplier = null; state.counters = []; state.incidents = []; state.orderDestino = null; state.id = 0; state.offset = {}; state.clockAnchor = performance.now();
+   state.mock = { delay: false, readError: false, sendError: false, empty: false, mapError: false, expired: false }; state.readFailed = false; state.loading = false; state.sending.clear();
+ }
+ function dirtyPage() { return key() === 'demand' && state.demandDirty || key() === 'freight' && quoteDirty(); }
+@@ -221,6 +226,7 @@ function openModal(kind, title, data = {}, drawer = false) {
+ }
+ function modalBody() {
+   if (modal.kind === 'supply') return supplyForm();
++  if (modal.kind === 'destination') return destinationForm();
+   if (modal.kind === 'notice') return `<p>${esc(modal.data.text)}</p><div class="notice">Demonstração local • recurso produtivo fora do recorte. Sem envio, emissão fiscal ou download real.</div><div class="dialog-actions">${button('Fechar', 'close-dialog')}</div>`;
+   if (modal.kind === 'select') {
+     const p = modal.data.proposal;
+@@ -333,7 +339,7 @@ function bindModal() {
+     const kind = modal.kind;
+     const data = Object.fromEntries(new FormData(form));
+     if ((kind === 'select' || kind === 'counter') && negotiationBlocked()) { $('.form-status', form).className = 'form-status error-box'; $('.form-status', form).textContent = negotiationBlocked(); return; }
+-    const errors = kind === 'supply' ? validateSupply(data) : kind === 'counter' ? validateCounter(data) : kind === 'incident' ? validateIncident(data) : {};
++    const errors = kind === 'supply' ? validateSupply(data) : kind === 'destination' ? validateDestino(data, now('order')) : kind === 'counter' ? validateCounter(data) : kind === 'incident' ? validateIncident(data) : {};
+     if (!applyErrors(form, errors)) return;
+     const proposal = modal.data.proposal;
+     await submit(kind, form, () => {
+@@ -342,6 +348,9 @@ function bindModal() {
+         const supply = { id: newId('FOR'), produto: data.produto.trim(), categoria: data.categoria, qtd_t: decimal(data.quantidade, 3) / 1000, unidade: data.unidade, preco_centavos: decimal(data.preco, 2), origem: data.origem.trim(), status: 'Ativo', atualizado_em: civilDay(now('supplies')) };
+         state.supplies.push(supply); state.supplyFilters = { search: '', category: '', status: '' }; state.page = Math.ceil(state.supplies.length / 10);
+         closeModal(true); renderContent(); toast(`Fornecimento publicado em demonstração. ID ${supply.id}.`);
++      } else if (kind === 'destination') {
++        state.orderDestino = { cidade: data.cidade.trim(), uf: data.uf, data: data.data };
++        closeModal(true); renderContent(); toast(`Destino ${state.orderDestino.cidade}-${state.orderDestino.uf} informado em demonstração para PD-4578.`);
+       } else if (kind === 'counter') {
+         const counter = { id: newId('CONTRA'), proposta_id: proposal.id, fornecedor: proposal.fornecedor, valor_centavos: decimal(data.valor, 2), prazo: Number(data.prazo), mensagem: data.mensagem };
+         state.counters.push(counter); closeModal(true); renderContent(); toast(`Contraproposta ${counter.id} registrada em demonstração para ${proposal.fornecedor}.`);
+@@ -411,8 +420,7 @@ function action(name, el) {
+       const proposal = fixtures['NEG-A'].propostas.find(p => p.id === state.selectedProposal);
+       openModal(name === 'counteroffer' ? 'counter' : 'select', name === 'counteroffer' ? 'Enviar contraproposta' : 'Confirmar fornecedor', { proposal }); break;
+     }
+-    case 'download-order': notice('Baixar pedido — demonstração', 'O pedido PD-4578 não será baixado. Exportação produtiva está fora do recorte.'); break;
+-    case 'contact-supplier': notice('Falar com fornecedor — demonstração', 'Contato comercial fictício. Nenhuma mensagem será enviada para AgroBrasil.'); break;
++    case 'inform-destination': openModal('destination', 'Informar destino', { cidade: '', uf: '', data: '' }, true); break;
+     case 'clear-load-filters': state.loadFilters = { origem: '', destino: '', carga: '', coleta: '' }; state.appliedLoads = copy(state.loadFilters); renderContent(); break;
+     case 'choose-load': {
+       if (state.sending.has('quote')) { announce('Aguarde o envio da cotação antes de trocar de carga.'); return; }
+diff --git a/site/src/domain/domain.mjs b/site/src/domain/domain.mjs
+index 7ca404c..2b357bf 100644
+--- a/site/src/domain/domain.mjs
++++ b/site/src/domain/domain.mjs
+@@ -93,4 +93,15 @@ export function validateIncident(data) {
+   if (!(data.descricao || '').trim() || (data.descricao || '').length > 500) errors.descricao = 'Descrição deve ter de 1 a 500 caracteres.';
+   return errors;
+ }
++export const UFS = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
++export function validateDestino(data, now) {
++  const errors = {};
++  if (!data.cidade?.trim() || data.cidade.trim().length > 80) errors.cidade = 'Informe a cidade (até 80 caracteres).';
++  if (!UFS.includes(data.uf)) errors.uf = 'Selecione a UF.';
++  if (data.data) {
++    if (!validDate(data.data)) errors.data = 'Informe uma data válida.';
++    else if (data.data < civilDay(now)) errors.data = 'Data desejada não pode ser anterior ao relógio do cenário.';
++  }
++  return errors;
++}
+ export const isExpired = (expiresAt, now) => new Date(now).getTime() >= new Date(expiresAt).getTime();
+diff --git a/site/src/domain/perfis.mjs b/site/src/domain/perfis.mjs
+index c3b0a44..8c37f5c 100644
+--- a/site/src/domain/perfis.mjs
++++ b/site/src/domain/perfis.mjs
+@@ -1,8 +1,10 @@
+ // Perfis e permissões DEMONSTRATIVOS. Não é autenticação nem autorização: tudo roda no navegador.
+ export const PROFILES = ['Comprador', 'Fornecedor', 'Transportadora'];
+ // Tela (chave de rota em app.js) -> perfil dono. Fonte única; antes ficava solta em app.js.
+-export const ROUTE_ROLE = { dashboard: 'Comprador', supplies: 'Fornecedor', demand: 'Comprador', negotiation: 'Comprador', order: 'Comprador', freight: 'Transportadora', tracking: 'Comprador' };
++export const ROUTE_ACCESS = { dashboard: ['Comprador'], supplies: ['Fornecedor'], demand: ['Comprador'], negotiation: ['Comprador'], order: ['Comprador', 'Fornecedor'], freight: ['Transportadora'], tracking: ['Comprador'] };
++// Perfil principal (o primeiro) de cada tela; usado nos textos do aviso de troca de contexto.
++export const ROUTE_ROLE = Object.fromEntries(Object.entries(ROUTE_ACCESS).map(([page, profiles]) => [page, profiles[0]]));
+ // Tela inicial de cada perfil após a entrada demonstrativa.
+ export const LANDING = { Comprador: 'dashboard', Fornecedor: 'supplies', Transportadora: 'freight' };
+-export const canAccess = (profile, page) => ROUTE_ROLE[page] === profile;
++export const canAccess = (profile, page) => ROUTE_ACCESS[page]?.includes(profile) ?? false;
+ export const pagesFor = profile => Object.keys(ROUTE_ROLE).filter(page => canAccess(profile, page));
+diff --git a/site/tests/e2e/avaliador/navegador.cjs b/site/tests/e2e/avaliador/navegador.cjs
+index 9ddeaa4..b45ae2b 100644
+--- a/site/tests/e2e/avaliador/navegador.cjs
++++ b/site/tests/e2e/avaliador/navegador.cjs
+@@ -101,7 +101,7 @@ await group('pedido_dados_financas',['UX-PED-01','UX-PED-02','UX-PED-03','UX-PED
+   const labels=await page.locator('.steps .step-title').allTextContents();await assert(JSON.stringify(labels)===JSON.stringify(['Criado','Confirmado','Preparação','Em transporte','Entregue']),'Timeline aprovada',labels);const dates=await page.locator('.timeline time').evaluateAll(es=>es.map(e=>e.dateTime));await assert(JSON.stringify(dates)===JSON.stringify([...fixtures['PED-A'].eventos].reverse().map(e=>e.data)),'Histórico decrescente',dates);await count('a[href^="mailto:"],a[href^="tel:"]',0);
+ });
+ await group('pedido_avisos',['UX-PED-07'],async()=>{
+-  await go('/pedidos/PD-4578');for(const action of ['download-order','contact-supplier']){await act(action);await has('demonstração','#dialog');await has('fora do recorte','#dialog');await page.keyboard.press('Escape');await assert(await page.locator(`[data-action="${action}"]`).evaluate(e=>e===document.activeElement),'Aviso retorna foco '+action,true);}await count('a[href^="http"],a[href^="mailto:"],a[href^="tel:"]',0);
++  await go('/pedidos/PD-4578');await count('[data-action="download-order"],[data-action="contact-supplier"]',0);await act('inform-destination');await has('Informar destino','#dialog');await page.keyboard.press('Escape');await assert(await page.locator('[data-action="inform-destination"]').evaluate(e=>e===document.activeElement),'Drawer retorna foco ao botão Informar destino',true);await count('a[href^="http"],a[href^="mailto:"],a[href^="tel:"]',0);
+ });
+ 
+ await group('fretes_filtros_selecao',['UX-GLB-03','UX-FRT-01','UX-FRT-02','UX-FRT-03','UX-FRT-04','UX-FRT-05','UX-FRT-08'],async()=>{
+diff --git a/site/tests/e2e/regressao.mjs b/site/tests/e2e/regressao.mjs
+index c4dec68..f5af8c8 100644
+--- a/site/tests/e2e/regressao.mjs
++++ b/site/tests/e2e/regressao.mjs
+@@ -92,7 +92,7 @@ const modalTriggers = [
+   ['ocorrencia', 'tracking', '[data-action="incident"]'],
+   ['documento', 'tracking', '[data-action="document"]'],
+   ['notificacoes', 'dashboard', '[data-action="notifications"]'],
+-  ['baixar-pedido', 'order', '[data-action="download-order"]'],
++  ['informar-destino', 'order', '[data-action="inform-destination"]'],
+ ];
+ for (const [label, route, selector] of modalTriggers) {
+   await record(`FOCO-escape-retorno-${label}`, 'UX-GLB-09', async () => {
+diff --git a/site/tests/unit/domain.test.mjs b/site/tests/unit/domain.test.mjs
+index 2bbd649..e27542b 100644
+--- a/site/tests/unit/domain.test.mjs
++++ b/site/tests/unit/domain.test.mjs
+@@ -1,7 +1,7 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import { readFileSync } from 'node:fs';
+-import { decimal, lineTotal, orderTotals, stockMetrics, filterSupplies, filterLoads, validateSupply, validateDemand, validateQuote, validateCounter, validateIncident, civilDay, dateLabel, relative, isExpired } from '../../src/domain/domain.mjs';
++import { decimal, lineTotal, orderTotals, stockMetrics, filterSupplies, filterLoads, validateSupply, validateDemand, validateQuote, validateCounter, validateIncident, validateDestino, civilDay, dateLabel, relative, isExpired } from '../../src/domain/domain.mjs';
+ const f = JSON.parse(readFileSync(new URL('../../public/fixtures.json', import.meta.url)));
+ const supply = { produto: 'Soja em grão', quantidade: '2', unidade: 't', preco: '150,00', origem: 'Sorriso-MT' };
+ const demand = { produto: 'Soja em grão', quantidade: '500', unidade: 't', local: 'Goiânia-GO', data: '2025-04-20', tipo: 'recorrente', frequencia: 'semanal', fim: '2025-05-20' };
+@@ -29,3 +29,13 @@ test('ocorrência: tipo e descrição 1–500', () => { assert.deepEqual(validat
+ test('expiração ocorre exatamente no limite', () => { const limit = f['NEG-A'].expiresAt; assert.equal(isExpired(limit, '2025-04-10T12:17:59-03:00'), false); assert.equal(isExpired(limit, limit), true); assert.equal(isExpired(limit, '2025-04-10T12:18:01-03:00'), true); });
+ test('dias civis e relativos independem do dia real', () => { assert.equal(civilDay('2025-04-15T01:00:00Z'), '2025-04-14'); assert.equal(dateLabel('2025-04-20'), '20/04/2025'); assert.match(relative(f['RAS-A'].previsao, f['RAS-A'].REFERENCE_DATE), /2 dias/); assert.match(relative(f['DASH-A'].atividades[0].data, f['DASH-A'].REFERENCE_DATE), /2 horas/); });
+ test('IDs e relacionamentos de fixtures são coerentes por cenário', () => { for (const name of ['FOR-A', 'FOR-PAG']) assert.equal(new Set(f[name].itens.map(i => i.id)).size, f[name].itens.length); for (const p of f['NEG-A'].propostas) assert.equal(p.total_centavos, p.preco_t_centavos * f['NEG-A'].quantidade_t); assert.equal(f['PED-A'].fornecedor, f['DASH-A'].atividade_pedido.fornecedor); assert.equal(f['RAS-A'].eventos.filter(e => e.concluido).length, 4); assert.equal(f['RAS-A'].rota_percentual, 68); });
++test('destino: cidade e UF obrigatórias; data opcional e nunca no passado', () => {
++  const now = '2025-04-14T18:00:00-03:00';
++  assert.deepEqual(validateDestino({ cidade: 'Santos', uf: 'SP', data: '' }, now), {});
++  assert.deepEqual(validateDestino({ cidade: 'Santos', uf: 'SP', data: '2025-04-14' }, now), {});
++  assert.ok(validateDestino({ cidade: '  ', uf: 'SP' }, now).cidade);
++  assert.ok(validateDestino({ cidade: 'Santos', uf: '' }, now).uf);
++  assert.ok(validateDestino({ cidade: 'Santos', uf: 'XX' }, now).uf);
++  assert.ok(validateDestino({ cidade: 'Santos', uf: 'SP', data: '2025-04-13' }, now).data);
++  assert.ok(validateDestino({ cidade: 'Santos', uf: 'SP', data: '2025-02-30' }, now).data);
++});
+diff --git a/site/tests/unit/perfis.test.mjs b/site/tests/unit/perfis.test.mjs
+index d3b852e..dbd27e3 100644
+--- a/site/tests/unit/perfis.test.mjs
++++ b/site/tests/unit/perfis.test.mjs
+@@ -1,18 +1,26 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import { PROFILES, ROUTE_ROLE, LANDING, canAccess, pagesFor } from '../../src/domain/perfis.mjs';
++import { PROFILES, ROUTE_ROLE, ROUTE_ACCESS, LANDING, canAccess, pagesFor } from '../../src/domain/perfis.mjs';
+ 
+ test('três perfis, cada um com tela inicial própria e permitida', () => {
+   assert.deepEqual(PROFILES, ['Comprador', 'Fornecedor', 'Transportadora']);
+   for (const p of PROFILES) assert.ok(canAccess(p, LANDING[p]), `${p} acessa sua tela inicial`);
+ });
+ 
+-test('cada tela das sete pertence a exatamente um perfil válido', () => {
+-  assert.equal(Object.keys(ROUTE_ROLE).length, 7);
+-  for (const [page, role] of Object.entries(ROUTE_ROLE)) {
+-    assert.ok(PROFILES.includes(role), page);
+-    assert.deepEqual(PROFILES.filter(p => canAccess(p, page)), [role]);
++test('cada tela das sete tem ao menos um perfil válido; só Pedidos é compartilhada (Comprador e Fornecedor)', () => {
++  assert.equal(Object.keys(ROUTE_ACCESS).length, 7);
++  for (const [page, allowed] of Object.entries(ROUTE_ACCESS)) {
++    assert.ok(allowed.length >= 1 && allowed.every(p => PROFILES.includes(p)), page);
++    assert.deepEqual(PROFILES.filter(p => canAccess(p, page)), allowed);
++    assert.equal(ROUTE_ROLE[page], allowed[0], `perfil principal de ${page}`);
+   }
++  assert.deepEqual(Object.keys(ROUTE_ACCESS).filter(page => ROUTE_ACCESS[page].length > 1), ['order']);
++});
++
++test('Pedidos: Comprador e Fornecedor acessam; Transportadora não', () => {
++  assert.equal(canAccess('Comprador', 'order'), true);
++  assert.equal(canAccess('Fornecedor', 'order'), true);
++  assert.equal(canAccess('Transportadora', 'order'), false);
+ });
+ 
+ test('perfil não acessa tela de outro perfil nem tela inexistente', () => {
+@@ -23,7 +31,9 @@ test('perfil não acessa tela de outro perfil nem tela inexistente', () => {
+   assert.equal(canAccess('Admin', 'dashboard'), false);
+ });
+ 
+-test('pagesFor cobre todas as telas sem sobreposição', () => {
++test('pagesFor cobre todas as telas; a única sobreposição é Pedidos', () => {
+   const all = PROFILES.flatMap(pagesFor).sort();
+-  assert.deepEqual(all, Object.keys(ROUTE_ROLE).sort());
++  assert.deepEqual([...new Set(all)], Object.keys(ROUTE_ROLE).sort());
++  assert.equal(all.length, Object.keys(ROUTE_ROLE).length + 1);
++  assert.ok(!pagesFor('Transportadora').includes('order'));
+ });

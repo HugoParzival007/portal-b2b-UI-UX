@@ -1,5 +1,3 @@
-// Função serverless da Vercel: mesmo proxy de auth do server.js, para o deploy estático de public/.
-// Variáveis na Vercel: AUTH_MODE=identity e SESSION_SECRET (obrigatória; sem ela o login responde ERR-CONFIG).
 // Opcional: LOGISTICA_BASE_URL liga o rastreamento real (só com HTTPS de certificado válido; senão a tela fica simulada).
 // Opcional: DEMANDA_BASE_URL liga o repasse /api/demandas/* ao demanda-service (mesma regra de HTTPS).
 // Opcional: PEDIDOS_BASE_URL liga o repasse /api/pedidos/* ao pedidos-service (mesma regra de HTTPS).

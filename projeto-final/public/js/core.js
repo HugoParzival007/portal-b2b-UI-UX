@@ -160,8 +160,7 @@ export async function loadBlock(el, { label, load, render, isEmpty = (d) => Arra
   el.removeAttribute('aria-busy');
   if (state.mocks.falhaLeitura) {
     el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> não foi possível carregar ${esc(label)} (falha simulada). Nenhum dado foi alterado.</p>
-      <div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>
-      <button type="button" class="btn btn-ghost" data-open-demo>Abrir painel demo</button></div></div>`;
+      <div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div></div>`;
     el.querySelector('[data-retry]').addEventListener('click', () => loadBlock(el, { label, load, render, isEmpty, renderEmpty, token }));
     return;
   }
@@ -189,8 +188,7 @@ export async function submitDemo({ button, busyText = 'Enviando…', onSuccess, 
 
 export function sendErrorHtml(what) {
   return `<p><strong>Erro:</strong> ${esc(what)} não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado.</p>
-    <div class="row-actions"><button type="submit" class="btn btn-secondary" data-retry-submit>Tentar novamente</button>
-    <button type="button" class="btn btn-ghost" data-open-demo>Abrir painel demo</button></div>`;
+    <div class="row-actions"><button type="submit" class="btn btn-secondary" data-retry-submit>Tentar novamente</button></div>`;
 }
 
 // ---------- Avisos ----------

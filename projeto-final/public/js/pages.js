@@ -1889,7 +1889,7 @@ function problemaHtml(res, retry = true) {
   const extra = real ? '' : pb.codigo === 'CONTEXTO_NAO_SELECIONADO' ? '<p class="muted small">Nesta demonstração não há seleção de empresa real: desligue “Empresa não selecionada” no painel demo.</p>'
     : pb.codigo === 'TOKEN_INVALIDO' ? '<p class="muted small">Nesta demonstração não há login: desligue “Sessão inválida” no painel demo.</p>' : '';
   return `<p><strong>Erro:</strong> ${esc(msg)}</p>${extra}${pb.correlationId ? `<p class="muted small">Código para o suporte: <code>${esc(pb.correlationId)}</code></p>` : ''}
-    ${retry ? `<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>${real ? '' : '<button type="button" class="btn btn-ghost" data-open-demo>Abrir painel demo</button>'}</div>` : ''}`;
+    ${retry ? `<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>` : ''}`;
 }
 
 // Carga assíncrona com loading, erro problem+json e "tentar novamente".

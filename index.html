@@ -1,13 +1,43 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal B2B — Protótipo visual navegável</title>
-<link rel="stylesheet" href="/src/styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portal B2B — Protótipo visual navegável</title>
+    <link rel="stylesheet" href="/src/styles.css">
 </head>
+
 <body>
-<div class="app">
-<aside class="sidebar"><div class="brand"><span class="brandmark">◈</span> Portal B2B</div><nav class="side-nav" id="sidenav"></nav><div class="sidefoot">PROTÓTIPO DE INTERFACE · DEMONSTRAÇÃO<br>Baseado nas telas criadas em 24/09/2026</div></aside>
-<div class="main"><header class="topbar"><label class="search">⌕ <input id="globalsearch" placeholder="Buscar produtos, empresas, demandas..." autocomplete="off" aria-label="Buscar"></label><div class="user"><span title="Notificações">♧</span><div class="avatar">JS</div><div class="identity"><b>João Silva</b><small>Comprador</small></div><span>⌄</span></div></header><main class="body" id="content"></main></div>
-</div><div class="toast" id="toast"></div><div class="modalbg" id="modalbg"><div class="modal"><div class="rowflex"><h2 id="modaltitle"></h2><button class="btn small" onclick="closeModal()">✕</button></div><p class="muted" id="modaldesc"></p><div id="modalfields"></div></div></div>
-<script type="module" src="/src/bootstrap.js"></script></body></html>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand"><span class="brandmark">◈</span> Portal B2B</div>
+            <nav class="side-nav" id="sidenav"></nav>
+            <div class="sidefoot">PROTÓTIPO DE INTERFACE · DEMONSTRAÇÃO<br>Baseado nas telas criadas em 24/09/2026</div>
+        </aside>
+        <div class="main">
+            <header class="topbar"><label class="search">⌕ <input id="globalsearch"
+                        placeholder="Buscar produtos, empresas, demandas..." autocomplete="off"
+                        aria-label="Buscar"></label>
+                <div class="user"><span title="Notificações">♧</span>
+                    <div class="avatar">JS</div>
+                    <div class="identity"><b>João Silva</b><small>Comprador</small></div><span>⌄</span>
+                </div>
+            </header>
+            <main class="body" id="content"></main>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modalbg" id="modalbg">
+        <div class="modal">
+            <div class="rowflex">
+                <h2 id="modaltitle"></h2><button class="btn small" onclick="closeModal()">✕</button>
+            </div>
+            <p class="muted" id="modaldesc"></p>
+            <div id="modalfields"></div>
+        </div>
+    </div>
+    <script type="module" src="/src/bootstrap.js"></script>
+</body>
+
+</html>
