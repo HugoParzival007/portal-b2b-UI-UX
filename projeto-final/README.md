@@ -55,10 +55,10 @@ Só com login real: o servidor sobe com `AUTH_MODE=identity` e `LOGISTICA_BASE_U
 
 | Proxy | Métodos e rotas |
 |---|---|
-| `/api/logistica/*` → `/api/v1/logistica/*` | `GET` `relogio`, `entregas`, `entregas/{id}`, `entregas/{id}/rastreio`, `solicitacoes`, `solicitacoes/{id}/comparacao`, `pedidos/{pedidoId}/entrega`, `notificacoes`; `POST` `solicitacoes/{id}/selecionar-frete`, `notificacoes/marcar-todas-lidas` (corpo `{}`); `PATCH` `notificacoes/{id}` |
-| `/api/transportadoras/*` → `/api/v1/transportadoras/*` | `GET` `solicitacoes`; `POST` `solicitacoes/{id}/cotacoes` |
+| `/api/logistica/*` → `/api/v1/logistica/*` | `GET` `relogio`, `entregas`, `entregas/{id}`, `entregas/{id}/rastreio`, `entregas/{id}/ocorrencias`, `entregas/{id}/documentos/{cte,romaneio,nota-fiscal,comprovante-coleta}` (PDF), `solicitacoes`, `solicitacoes/{id}/comparacao`, `pedidos/{pedidoId}/entrega`, `notificacoes`; `POST` `solicitacoes/{id}/selecionar-frete`, `notificacoes/marcar-todas-lidas` (corpo `{}`), `entregas/{id}/ocorrencias`; `PATCH` `notificacoes/{id}` |
+| `/api/transportadoras/*` → `/api/v1/transportadoras/*` | `GET` `solicitacoes`, `ranking`, `minha`, `{transportadoraId}/motoristas`, `{transportadoraId}/veiculos`; `POST` `solicitacoes/{id}/cotacoes`, `{transportadoraId}/motoristas`, `{transportadoraId}/veiculos`; `PUT` e `DELETE` `{transportadoraId}/motoristas/{id}`, `{transportadoraId}/veiculos/{id}` |
 
-`POST` e `PATCH` exigem corpo JSON. O cabeçalho `Idempotency-Key` (obrigatório na escolha do frete) segue para o grupo 5. Os dois módulos usam o mesmo `LOGISTICA_BASE_URL`. Sem ela, o menu Fretes leva à entrega simulada FR-1084, como antes.
+`POST`, `PATCH` e `PUT` exigem corpo JSON. Os documentos em PDF passam como bytes, com `Cache-Control: no-store`. O cabeçalho `Idempotency-Key` (obrigatório na escolha do frete) segue para o grupo 5. Os dois módulos usam o mesmo `LOGISTICA_BASE_URL`. Sem ela, o menu Fretes leva à entrega simulada FR-1084, como antes.
 
 - A tela consulta a cada 5 s (2 s com o relógio do módulo acelerado). Entre as consultas, o caminhão anda pela estimativa do grupo 5. A tela só mostra 100% com o status `ENTREGUE`. Num status final, a consulta para.
 - Se a API cair no meio, a tela mantém a última leitura com um aviso e tenta de novo. Se falhar na primeira leitura, a tela mostra o erro e um link para a entrega simulada.
