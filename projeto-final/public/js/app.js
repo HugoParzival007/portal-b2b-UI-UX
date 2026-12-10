@@ -291,8 +291,10 @@ async function boot() {
     state.perfil = perfil;
     setupIdentityShell();
     if (sinoReal()) { // contador do sino: na entrada e a cada minuto com a aba visível
-      atualizarSino().catch(() => {});
-      setInterval(() => { if (!document.hidden) atualizarSino().catch(() => {}); }, 60_000);
+      // Sessão expirada (401): para de consultar e esconde o contador, que ficaria parado num valor antigo.
+      const falhou = (e) => { if (e.status === 401) { clearInterval(iv); mostrarContador(0); } };
+      const iv = setInterval(() => { if (!document.hidden) atualizarSino().catch(falhou); }, 60_000);
+      atualizarSino().catch(falhou);
     }
   }
 

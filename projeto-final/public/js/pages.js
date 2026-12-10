@@ -1145,6 +1145,7 @@ export function frotaTransportadora(main) {
   const box = $('#frota', main), token = state.renderToken;
   if (!state.logistica) { box.removeAttribute('aria-busy'); semModulo(box); return; }
   let tid = null;
+  const seq = {}; // por lista: só a leitura mais recente pinta (salvar ou desativar relê enquanto outra leitura pode estar a caminho)
   const erroHtml = (e, retry = true) => `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrota(e))}</p>${retry && e.status !== 401 ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>' : ''}</div>`;
 
   function iniciar() {
@@ -1166,10 +1167,11 @@ export function frotaTransportadora(main) {
   }
 
   function listar(tipo) {
-    const c = FROTA[tipo], el = $(`[data-lista="${tipo}"]`, box);
+    const c = FROTA[tipo], el = $(`[data-lista="${tipo}"]`, box), n = seq[tipo] = (seq[tipo] || 0) + 1;
+    const atual = () => isCurrent(token) && n === seq[tipo];
     el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando(`os ${c.titulo.toLowerCase()}`);
     LOG.listarFrota(tid, tipo).then((r) => {
-      if (!isCurrent(token)) return;
+      if (!atual()) return;
       const itens = Array.isArray(r) ? r : r.items || [];
       el.removeAttribute('aria-busy');
       if (!itens.length) { el.innerHTML = `<p class="state state-empty">Nenhum ${c.um} cadastrado.</p>`; return; }
@@ -1181,7 +1183,7 @@ export function frotaTransportadora(main) {
       el.querySelectorAll('[data-editar]').forEach((b) => b.addEventListener('click', () => abrir(tipo, itens[b.dataset.editar], b)));
       el.querySelectorAll('[data-desativar]').forEach((b) => b.addEventListener('click', () => desativar(tipo, itens[b.dataset.desativar])));
     }).catch((e) => {
-      if (!isCurrent(token)) return;
+      if (!atual()) return;
       el.removeAttribute('aria-busy'); el.innerHTML = erroHtml(e);
       $('[data-retry]', el)?.addEventListener('click', () => listar(tipo));
     });
@@ -1241,19 +1243,21 @@ export function rankingFrete(main) {
       <div id="rk-list"></div></section>`;
   const el = $('#rk-list', main), sel = $('#rk-tipo', main), token = state.renderToken;
   if (!state.logistica) { semModulo(el); sel.disabled = true; return; }
+  let seq = 0; // trocar o filtro rápido deixa leituras a caminho: só a mais recente pinta
   const carregar = () => {
+    const tipo = sel.value, n = ++seq, atual = () => isCurrent(token) && n === seq;
     el.setAttribute('aria-busy', 'true'); el.innerHTML = carregando('o ranking');
-    LOG.listarRanking(sel.value).then((r) => {
-      if (!isCurrent(token)) return;
+    LOG.listarRanking(tipo).then((r) => {
+      if (!atual()) return;
       el.removeAttribute('aria-busy');
       if (!r.items.length) { el.innerHTML = '<p class="state state-empty">Nenhuma transportadora ativa.</p>'; return; }
-      el.innerHTML = tableWrap('Ranking de transportadoras', `<table><caption class="sr-only">${r.total} transportadoras ativas${sel.value ? `, carga ${esc(LOG.TIPO_CARGA[sel.value])}` : ''}</caption>
+      el.innerHTML = tableWrap('Ranking de transportadoras', `<table><caption class="sr-only">${r.total} transportadoras ativas${tipo ? `, carga ${esc(LOG.TIPO_CARGA[tipo])}` : ''}</caption>
         <thead><tr><th scope="col" class="num">Posição</th><th scope="col">Transportadora</th><th scope="col">Tipos de carga</th><th scope="col" class="num">Entregas</th><th scope="col">Pontualidade</th><th scope="col" class="num">Vezes escolhida</th><th scope="col" class="num">Cotações</th><th scope="col" class="num">Preço médio R$/t·km</th></tr></thead>
         <tbody>${r.items.map((t) => `<tr><td class="num">${t.posicao}º</td><th scope="row">${esc(t.nome)}${t.simulada ? ' <span class="tag tag-neutral">simulada</span>' : ''}</th>
           <td>${t.tipos_carga.map((c) => esc(LOG.TIPO_CARGA[c] || c)).join(', ')}</td><td class="num">${t.entregas}</td><td>${esc(LOG.textoDesempenho(t))}</td>
           <td class="num">${t.vezes_escolhida}</td><td class="num">${t.cotacoes}</td><td class="num">${precoTKm(t.preco_medio_t_km)}</td></tr>`).join('')}</tbody></table>`);
     }).catch((e) => {
-      if (!isCurrent(token)) return;
+      if (!atual()) return;
       el.removeAttribute('aria-busy');
       el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemTransportadora(e))}</p>${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
       $('[data-retry]', el)?.addEventListener('click', carregar);
@@ -1517,10 +1521,11 @@ function rastreamentoReal(main, id, ctx) {
 
   // API-16: a janela abre no clique (sem bloqueio de pop-up) e recebe o PDF quando ele chega; erro fica na página.
   async function abrirDocumento(b) {
+    if (b.dataset.busy === '1') return;
     const err = $('#ras-doc-err', main);
     err.innerHTML = '';
     const janela = window.open('', '_blank');
-    b.disabled = true;
+    b.dataset.busy = '1'; b.setAttribute('aria-disabled', 'true'); // aria-disabled, não disabled: o foco do teclado fica no botão
     try {
       const url = URL.createObjectURL(await LOG.baixarDocumento(id, b.dataset.docr));
       if (janela) janela.location.href = url;
@@ -1529,7 +1534,7 @@ function rastreamentoReal(main, id, ctx) {
     } catch (e) {
       janela?.close();
       err.innerHTML = `<p class="state state-error"><strong>Documento indisponível:</strong> ${esc(LOG.mensagemDocumento(e))}</p>`;
-    } finally { b.disabled = false; }
+    } finally { b.dataset.busy = '0'; b.removeAttribute('aria-disabled'); }
   }
 
   // API-15: grava a ocorrência no módulo, que notifica a outra parte; a lista vem na próxima leitura do rastreio.
@@ -1592,7 +1597,8 @@ function rastreamentoReal(main, id, ctx) {
       $('#ras-aviso', main).innerHTML = `<div class="state state-error" role="alert"><p><strong>Atualização falhou:</strong> ${esc(LOG.mensagemErro(e))} Os dados abaixo são da última leitura${e.status === 401 ? '.' : '; nova tentativa em instantes.'}</p></div>`;
       if (e.status === 401) return parar();
     }
-    timer = setTimeout(ler, LOG.intervaloPolling(relogio?.fator ?? 1));
+    // Reportar ocorrência relê fora do ciclo: se outra leitura estava a caminho, só um agendamento sobra.
+    clearTimeout(timer); timer = setTimeout(ler, LOG.intervaloPolling(relogio?.fator ?? 1));
   }
   ler();
 }
