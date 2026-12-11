@@ -181,7 +181,7 @@ export function createPedidosApi({ now = () => Date.parse(AGORA_REF), falha = ()
       const lista = vazio() ? [] : [...pedidos.values()]
         .filter((p) => visivel(p) && (!q.status || p.status === q.status) && (!q.negociacaoId || p.negociacaoId === q.negociacaoId))
         .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm) || b.pedidoId.localeCompare(a.pedidoId))
-        .map(({ pedidoId, negociacaoId, fornecimentoId, compradorId, fornecedorId, status, valorTotal, criadoEm }) => ({ pedidoId, negociacaoId, fornecimentoId, compradorId, fornecedorId, status, valorTotal, criadoEm }));
+        .map(({ pedidoId, negociacaoId, fornecimentoId, compradorId, fornecedorId, produtoNome, status, valorTotal, criadoEm }) => ({ pedidoId, negociacaoId, fornecimentoId, compradorId, fornecedorId, produtoNome, status, valorTotal, criadoEm }));
       return ok(pagina(lista));
     }
 
