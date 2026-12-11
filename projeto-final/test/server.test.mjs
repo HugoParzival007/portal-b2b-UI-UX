@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer, ROUTES } from '../server.js';
+import { visibleMenu, matchRoute, routePerfis } from '../public/js/core.js';
 
 test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
   const srv = createServer().listen(0, '127.0.0.1');
@@ -49,5 +50,21 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
     });
   } finally {
     srv.close();
+  }
+});
+
+test('visibleMenu: cada perfil vê apenas as abas permitidas ao seu escopo', () => {
+  const keys = (perfil) => visibleMenu({ perfil, demandas: true, logistica: true }).map((m) => m.key);
+  assert.deepEqual(keys('comprador'), ['dashboard', 'produtos', 'demandas', 'mercado', 'negociacoes', 'pedidos', 'fretes']);
+  assert.deepEqual(keys('fornecedor'), ['produtos', 'fornecimentos', 'mercado', 'negociacoes', 'pedidos']);
+  assert.deepEqual(keys('transportadora'), ['fretes']);
+  assert.deepEqual(keys('admin'), ['produtos', 'fornecimentos', 'pedidos']);
+  assert.deepEqual(keys('suporte'), ['pedidos']);
+
+  for (const perfil of ['comprador', 'fornecedor', 'transportadora', 'admin', 'suporte']) {
+    for (const item of visibleMenu({ perfil, demandas: true, logistica: true })) {
+      const r = matchRoute(item.resolvedHref);
+      assert.ok(r && routePerfis(r).includes(perfil), `${perfil} -> ${item.resolvedHref}`);
+    }
   }
 });

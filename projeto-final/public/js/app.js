@@ -1,22 +1,8 @@
 // Shell e roteador (History API).
-import { state, PROFILES, matchRoute, routePerfis, buildData, esc, $, toast, openDialog, confirmDiscard, notice, outOfScope, L } from './core.js';
+import { state, PROFILES, matchRoute, routePerfis, visibleMenu, buildData, esc, $, toast, openDialog, confirmDiscard, notice, outOfScope, L } from './core.js';
 import { PAGES } from './pages.js';
-import { PRODUTOS } from './mercado.js';
 import * as auth from './auth.js';
 import * as LOG from './logistica.js';
-
-const MENU = [
-  { key: 'dashboard', label: 'Visão geral', href: () => '/dashboard', icon: '⌂' },
-  { key: 'produtos', label: 'Produtos', out: true, icon: '◇' },
-  { key: 'fornecimentos', label: 'Fornecimentos', href: () => '/fornecimentos', icon: '▣' },
-  { key: 'demandas', label: 'Demandas', href: () => (state.demandas ? '/demandas' : '/demandas/nova'), icon: '▤' },
-  // Mercado (issue #5): fica entre a Demanda e a Negociação. Comprador entra pela vitrine; fornecedor, pelo próprio mercado.
-  { key: 'mercado', label: 'Mercado', href: () => (state.perfil === 'fornecedor' ? '/mercado/fornecedor' : state.perfil === 'comprador' ? `/mercado/produtos/${PRODUTOS[0].produtoId}/ofertas` : '/mercado/negociacoes'), icon: '◈' },
-  { key: 'negociacoes', label: 'Negociações', href: () => '/negociacoes', icon: '⇄' },
-  { key: 'pedidos', label: 'Pedidos', href: () => '/pedidos', icon: '☰' },
-  { key: 'fretes', label: 'Fretes', href: () => (state.perfil === 'comprador' ? (state.logistica ? '/fretes/entregas' : '/fretes/entregas/FR-1084') : '/fretes/solicitacoes'), icon: '⛟' },
-  { key: 'empresas', label: 'Empresas', out: true, icon: '▦' },
-];
 
 let currentPath = null;
 let identity = null; // null = demonstração; { user } = servidor com AUTH_MODE=identity (perfil vem do Identity-Service)
@@ -34,20 +20,18 @@ function normPath(p) {
 // ---------- Shell ----------
 function renderNav(activeKey) {
   const nav = $('#nav-list');
-  nav.innerHTML = MENU.map((m) => {
-    const out = m.out && !(m.key === 'produtos' && state.produtos);
-    if (out) {
-      return `<li><button type="button" class="nav-item is-out" data-out="${esc(m.label)}"><span class="nav-icon" aria-hidden="true">${m.icon}</span><span>${esc(m.label)}</span><span class="nav-badge">fora do recorte</span></button></li>`;
-    }
-    const href = m.key === 'produtos' ? '/produtos' : m.href();
-    const r = matchRoute(href);
-    const owner = r && !routePerfis(r).includes(state.perfil) ? routePerfis(r)[0] : null;
-    const hint = owner ? `<span class="nav-badge">perfil ${esc(PROFILES[owner].label)}</span>` : '';
-    return `<li><a class="nav-item${m.key === activeKey ? ' is-active' : ''}" href="${href}" data-link ${m.key === activeKey ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${m.icon}</span><span>${esc(m.label)}</span>${hint}</a></li>`;
-  }).join('');
+  nav.innerHTML = visibleMenu(state).map((m) =>
+    `<li><a class="nav-item${m.key === activeKey ? ' is-active' : ''}" href="${m.resolvedHref}" data-link ${m.key === activeKey ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${m.icon}</span><span>${esc(m.label)}</span></a></li>`,
+  ).join('');
 }
 
 function renderUser() {
+  const home = PROFILES[state.perfil]?.home || '/';
+  const brand = $('a.brand');
+  if (brand) {
+    brand.setAttribute('href', home);
+    brand.setAttribute('aria-label', `Portal B2B - ${PROFILES[state.perfil].label}`);
+  }
   if (identity) {
     const name = identity.user?.name || 'Usuário autenticado';
     $('#user-role').textContent = PROFILES[state.perfil].label;
@@ -226,21 +210,18 @@ function abrirNotificacoes() {
 }
 
 // ---------- Rotas ----------
-function blockedPage(main, route, path) {
+function blockedPage(main, route) {
   const perfis = routePerfis(route);
-  const owner = PROFILES[perfis[0]];
-  main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(route.title)}: troca de perfil necessária</h1>
-    <p class="lead">Esta tela pertence ao perfil ${identity ? '' : 'demonstrativo '}<strong>${perfis.map((p) => esc(PROFILES[p].label)).join('</strong> ou <strong>')}</strong>. O perfil ${identity ? '' : 'demo '}atual é <strong>${esc(PROFILES[state.perfil].label)}</strong>.</p></div></div>
-    <div class="card state state-info"><p>${identity ? 'Seu papel vem do Identity-Service. Saia e entre com outro contexto para acessar esta tela.' : 'Para continuar, troque explicitamente o contexto da demonstração. Isto não é controle de acesso nem autorização de servidor: o seletor de perfil é apenas demonstrativo, sem login.'}</p>
-    <div class="row-actions">${identity ? '' : `<button type="button" class="btn btn-primary" id="btn-switch">Trocar para perfil ${esc(owner.label)} (demo)</button>`}
-    <a class="btn btn-secondary" href="${PROFILES[state.perfil].home}" data-link>Ir para a tela inicial do perfil ${esc(PROFILES[state.perfil].label)}</a></div></div>`;
-  $('#btn-switch', main)?.addEventListener('click', () => switchProfile(perfis[0], { skipGuard: true }));
+  main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(route.title)}: acesso restrito</h1>
+    <p class="lead">Esta tela pertence ao perfil <strong>${perfis.map((p) => esc(PROFILES[p].label)).join('</strong> ou <strong>')}</strong>. Seu perfil atual é <strong>${esc(PROFILES[state.perfil].label)}</strong>.</p></div></div>
+    <div class="card state state-info"><p>${identity ? 'Caso sua conta possua outro escopo, altere-o no menu do perfil no canto superior direito.' : 'Seu perfil atual não possui permissão para visualizar esta tela.'}</p>
+    <div class="row-actions"><a class="btn btn-primary" href="${PROFILES[state.perfil].home}" data-link>Ir para a tela inicial (${esc(PROFILES[state.perfil].label)})</a></div></div>`;
 }
 
 function notFoundPage(main, path) {
   main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">Página não encontrada</h1>
-    <p class="lead">O endereço <code>${esc(path)}</code> não existe nesta demonstração.</p></div></div>
-    <div class="card state state-info"><p>As telas disponíveis estão no menu lateral.</p><a class="btn btn-primary" href="/dashboard" data-link>Voltar ao dashboard</a></div>`;
+    <p class="lead">O endereço <code>${esc(path)}</code> não existe.</p></div></div>
+    <div class="card state state-info"><p>As telas disponíveis para o seu perfil estão no menu lateral.</p><a class="btn btn-primary" href="${PROFILES[state.perfil].home}" data-link>Voltar à tela inicial</a></div>`;
 }
 
 function render(path, { focus = true } = {}) {

@@ -3,7 +3,7 @@
 // MOCK: nenhum dado sai do navegador; não há backend, autenticação nem GPS.
 import * as L from './logic.js';
 import { createPedidosApi, AGORA_REF } from './pedidos.js';
-import { createMercadoApi } from './mercado.js';
+import { createMercadoApi, PRODUTOS } from './mercado.js';
 import { createNegociacaoApi } from './negociacao.js';
 
 export const PROFILES = {
@@ -61,6 +61,27 @@ export function matchRoute(path) {
   return null;
 }
 export const routePerfis = (route) => route.perfis || [route.perfil];
+
+export const MENU = [
+  { key: 'dashboard', label: 'Visão geral', href: () => '/dashboard', icon: '⌂' },
+  { key: 'produtos', label: 'Produtos', href: () => '/produtos', icon: '◇' },
+  { key: 'fornecimentos', label: 'Fornecimentos', href: () => '/fornecimentos', icon: '▣' },
+  { key: 'demandas', label: 'Demandas', href: (s) => (s.demandas ? '/demandas' : '/demandas/nova'), icon: '▤' },
+  // Mercado (issue #5): fica entre a Demanda e a Negociação. Comprador entra pela vitrine; fornecedor, pelo próprio mercado.
+  { key: 'mercado', label: 'Mercado', href: (s) => (s.perfil === 'fornecedor' ? '/mercado/fornecedor' : `/mercado/produtos/${PRODUTOS[0].produtoId}/ofertas`), icon: '◈', perfis: ['comprador', 'fornecedor'] },
+  { key: 'negociacoes', label: 'Negociações', href: () => '/negociacoes', icon: '⇄' },
+  { key: 'pedidos', label: 'Pedidos', href: () => '/pedidos', icon: '☰' },
+  { key: 'fretes', label: 'Fretes', href: (s) => (s.perfil === 'comprador' ? (s.logistica ? '/fretes/entregas' : '/fretes/entregas/FR-1084') : '/fretes/solicitacoes'), icon: '⛟', perfis: ['comprador', 'transportadora'] },
+];
+
+export function visibleMenu(s = state) {
+  return MENU.flatMap((m) => {
+    const href = m.href(s);
+    const r = matchRoute(href);
+    const allowed = m.perfis || (r ? routePerfis(r) : []);
+    return allowed.includes(s.perfil) ? [{ ...m, resolvedHref: href }] : [];
+  });
+}
 
 export const MOCK_LABELS = {
   latencia: 'Atraso de 800 ms nas leituras e envios',
