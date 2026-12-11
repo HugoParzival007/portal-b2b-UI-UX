@@ -22,7 +22,10 @@
         <input id="global-q" type="search" placeholder="Busca global (demonstrativa)" autocomplete="off">
       </form>
       <button type="button" id="btn-bell" class="btn-icon" aria-label="Notificações (demonstrativo)"><span aria-hidden="true">🔔</span></button>
-      <button type="button" id="btn-account" class="user-chip" aria-label="Conta demonstrativa de João Silva"><span class="avatar" aria-hidden="true">JS</span><span class="user-text"><span class="user-name">João Silva</span><span class="user-role" id="user-role">Comprador (perfil demo)</span></span></button>
+      <div class="account-wrap" id="account-wrap">
+        <button type="button" id="btn-account" class="user-chip" aria-label="Conta demonstrativa de João Silva"><span class="avatar" aria-hidden="true">JS</span><span class="user-text"><span class="user-name">João Silva</span><span class="user-role" id="user-role">Comprador (perfil demo)</span></span><span class="user-caret" aria-hidden="true" hidden>▾</span></button>
+        <div class="account-menu" id="account-menu" hidden></div>
+      </div>
       <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" hidden>Sair</button>
     </div>
   </header>

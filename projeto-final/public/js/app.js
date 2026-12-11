@@ -57,12 +57,124 @@ function renderUser() {
   } else $('#user-role').textContent = `${PROFILES[state.perfil].label} (perfil demo)`;
 }
 
-// Com identidade real o perfil vem do token: aviso e botão Sair ajustados.
+// Com identidade real o perfil vem do token: aviso e drawer do perfil (Trocar escopo + Sair).
+function closeAccountMenu() {
+  const menu = $('#account-menu');
+  const btn = $('#btn-account');
+  if (!menu || menu.hidden) return;
+  menu.hidden = true;
+  btn?.setAttribute('aria-expanded', 'false');
+}
+
+function renderAccountMenu() {
+  const menu = $('#account-menu');
+  if (!menu || !identity) return;
+  const opts = auth.availableContextOptions(identity.contexts, identity.context);
+  const current = opts.find((o) => o.current);
+  const others = opts.filter((o) => !o.current);
+  const name = identity.user?.name || 'Usuário autenticado';
+  const roleLabel = PROFILES[state.perfil].label;
+  const empresa = current?.legal_name || identity.context?.legal_name || '';
+
+  menu.innerHTML = `
+    <div class="account-menu-head">
+      <strong>${esc(name)}</strong>
+      <span>${esc(roleLabel)}${empresa ? ` · ${esc(empresa)}` : ''}</span>
+    </div>
+    ${others.length ? `<div class="account-scope-wrap">
+      <button type="button" class="account-menu-item" id="btn-scope-toggle" aria-haspopup="menu" aria-expanded="false">
+        <span aria-hidden="true">‹</span><span>Trocar escopo</span>
+      </button>
+      <div class="scope-flyout" id="scope-flyout" hidden>
+        <div class="scope-flyout-title">Escopos disponíveis</div>
+        ${others.map((o) => `<button type="button" class="scope-option" data-tenant="${esc(o.tenant_id)}" data-scope="${esc(o.scope)}">
+          <strong>${esc(PROFILES[o.perfil].label)}</strong>
+          ${o.legal_name ? `<small>${esc(o.legal_name)}</small>` : ''}
+        </button>`).join('')}
+        <div class="scope-flyout-err" id="scope-err" role="alert" hidden></div>
+      </div>
+    </div>` : ''}
+    <button type="button" class="account-menu-item is-danger" id="btn-menu-logout">Sair</button>`;
+
+  const flyout = $('#scope-flyout', menu);
+  const scopeBtn = $('#btn-scope-toggle', menu);
+  scopeBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = flyout.hidden;
+    flyout.hidden = !open;
+    scopeBtn.setAttribute('aria-expanded', String(open));
+    if (open) flyout.querySelector('.scope-option')?.focus();
+  });
+
+  menu.querySelectorAll('.scope-option').forEach((b) => {
+    b.addEventListener('click', async () => {
+      if (b.getAttribute('aria-disabled') === 'true') return;
+      const tenantId = b.dataset.tenant;
+      const scope = b.dataset.scope;
+      if (!(await guardOk())) return;
+      const errEl = $('#scope-err', menu);
+      errEl.hidden = true;
+      menu.querySelectorAll('.scope-option').forEach((x) => x.setAttribute('aria-disabled', 'true'));
+      try {
+        const r = await auth.switchContext(tenantId, scope);
+        const newCtx = r.context || { tenant_id: tenantId, active_scope: scope };
+        const newPerfil = auth.perfilOf(newCtx);
+        if (!newPerfil) throw new Error(`O papel ${newCtx.active_scope} não tem tela neste portal.`);
+        identity.context = {
+          tenant_id: newCtx.tenant_id ?? tenantId,
+          active_scope: newCtx.active_scope ?? scope,
+          legal_name: newCtx.legal_name || b.querySelector('small')?.textContent || '',
+        };
+        state.perfil = newPerfil;
+        state.guard = null;
+        closeAccountMenu();
+        const route = matchRoute(currentPath.split('?')[0]);
+        if (route && routePerfis(route).includes(newPerfil)) render(currentPath);
+        else { history.pushState({}, '', PROFILES[newPerfil].home); render(PROFILES[newPerfil].home); }
+        if (sinoReal()) atualizarSino().catch(() => {}); else mostrarContador(0);
+        toast(`Escopo alterado para ${PROFILES[newPerfil].label}.`, 'info', false);
+      } catch (err) {
+        menu.querySelectorAll('.scope-option').forEach((x) => x.removeAttribute('aria-disabled'));
+        errEl.textContent = err?.message || 'Não foi possível trocar o escopo.';
+        errEl.hidden = false;
+      }
+    });
+  });
+
+  $('#btn-menu-logout', menu).addEventListener('click', async () => {
+    closeAccountMenu();
+    if (!(await guardOk())) return;
+    await auth.logout().catch(() => {});
+    location.assign('/');
+  });
+}
+
 function setupIdentityShell() {
   $('.demo-banner').innerHTML = '<strong>PORTAL B2B</strong> — identidade real via Identity-Service. Dados de negócio fictícios, guardados só na memória desta aba. Nenhuma transação, envio ou GPS real.';
   const out = $('#btn-logout');
-  out.hidden = false;
-  out.addEventListener('click', async () => { if (!(await guardOk())) return; await auth.logout().catch(() => {}); location.assign('/'); });
+  if (out) out.hidden = true;
+  const btn = $('#btn-account');
+  btn.setAttribute('aria-haspopup', 'menu');
+  btn.setAttribute('aria-expanded', 'false');
+  const caret = btn.querySelector('.user-caret');
+  if (caret) caret.hidden = false;
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#account-wrap')) closeAccountMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const menu = $('#account-menu');
+    if (!menu || menu.hidden) return;
+    const flyout = $('#scope-flyout', menu);
+    if (flyout && !flyout.hidden) {
+      flyout.hidden = true;
+      $('#btn-scope-toggle', menu)?.setAttribute('aria-expanded', 'false');
+      $('#btn-scope-toggle', menu)?.focus();
+    } else {
+      closeAccountMenu();
+      $('#btn-account')?.focus();
+    }
+  });
 }
 
 // ---------- Sino (issue #20) ----------
@@ -240,7 +352,12 @@ async function boot() {
   buildData();
 
   if (det) {
-    identity = { user: det.me.user };
+    const ctxInfo = det.me.context ?? det.me;
+    identity = {
+      user: det.me.user,
+      context: { tenant_id: ctxInfo.tenant_id, active_scope: ctxInfo.active_scope, legal_name: ctxInfo.legal_name || '' },
+      contexts: det.me.available_contexts || [],
+    };
     state.logistica = det.logistica;
     state.demandas = det.demandas;
     state.pedidos = det.pedidos;
@@ -287,9 +404,22 @@ async function boot() {
   });
   $('#btn-bell').addEventListener('click', () => (sinoReal() ? abrirNotificacoes()
     : notice('Notificações (demonstração)', '<p>Não há central de notificações real nesta demonstração.</p>')));
-  $('#btn-account').addEventListener('click', () => (identity
-    ? notice('Conta', `<p>Sessão de <strong>${esc(identity.user?.name || 'usuário autenticado')}</strong> no Identity-Service. Use “Sair” para encerrar.</p>`)
-    : notice('Conta (demonstração)', '<p>Usuário fictício “João Silva”. Não há login, senha nem conta real.</p>')));
+  $('#btn-account').addEventListener('click', (e) => {
+    if (!identity) {
+      notice('Conta (demonstração)', '<p>Usuário fictício “João Silva”. Não há login, senha nem conta real.</p>');
+      return;
+    }
+    e.stopPropagation();
+    const menu = $('#account-menu');
+    const open = menu.hidden;
+    if (open) {
+      renderAccountMenu();
+      menu.hidden = false;
+      $('#btn-account').setAttribute('aria-expanded', 'true');
+    } else {
+      closeAccountMenu();
+    }
+  });
 
   render(location.pathname + location.search, { focus: false });
 }

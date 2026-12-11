@@ -315,3 +315,44 @@ body:is(.auth-mode, .booting) :is(.topbar, .layout, .skip-link) { display: none;
 .auth-card .state { margin: 0 0 var(--s3); }
 .auth-foot { margin: var(--s4) 0 0; text-align: center; font-size: 13px; color: var(--text-2); }
 .btn[hidden] { display: none; } /* .btn força inline-flex e anularia o atributo hidden (botão Sair aparecia no modo demo) */
+
+/* Drawer do perfil e troca de escopo (modo identity) */
+.account-wrap { position: relative; }
+.user-chip:hover { background: #F2F4F7; }
+.user-caret { font-size: 12px; color: var(--text-2); margin-left: 2px; }
+.account-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; min-width: 230px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  box-shadow: 0 12px 32px rgba(17, 24, 39, .14); padding: var(--s2); z-index: 50;
+}
+.account-menu-head { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--border); margin-bottom: var(--s1); }
+.account-menu-head strong { display: block; font-size: 14px; }
+.account-menu-head span { display: block; font-size: 12px; color: var(--text-2); }
+.account-menu-item {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s2);
+  width: 100%; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 6px;
+  background: none; color: var(--text); font: inherit; font-weight: 500; text-align: left; cursor: pointer;
+}
+.account-menu-item:hover, .account-menu-item[aria-expanded="true"] { background: #F2F4F7; }
+.account-menu-item.is-danger { color: var(--bad); }
+.account-menu-item.is-danger:hover { background: var(--bad-bg); }
+.account-scope-wrap { position: relative; }
+.scope-flyout {
+  position: absolute; top: 0; right: calc(100% + 8px); min-width: 240px; max-width: 300px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  box-shadow: 0 12px 32px rgba(17, 24, 39, .16); padding: var(--s2); z-index: 51;
+}
+.scope-flyout-title { padding: 4px 10px 6px; font-size: 12px; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: .03em; }
+.scope-option {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  width: 100%; padding: 8px 10px; border: 0; border-radius: 6px;
+  background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.scope-option:hover { background: var(--brand-soft); }
+.scope-option[aria-disabled="true"] { opacity: .6; cursor: wait; }
+.scope-option strong { font-size: 14px; }
+.scope-option small { font-size: 12px; color: var(--text-2); }
+.scope-flyout-err { padding: 6px 10px; font-size: 12px; color: var(--bad); }
+@media (max-width: 639px) {
+  .scope-flyout { position: static; margin-top: var(--s1); border-left: 3px solid var(--brand); box-shadow: none; background: var(--bg); max-width: none; }
+}

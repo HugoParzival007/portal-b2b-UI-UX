@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createAuthProxy } from '../auth-proxy.mjs';
-import { perfilOf, problemaSenha, detect, loginUrl, destinoSeguro } from '../public/js/auth.js';
+import { perfilOf, availableContextOptions, problemaSenha, detect, loginUrl, destinoSeguro } from '../public/js/auth.js';
 import { createServer } from '../server.js';
 
 // Identity-Service falso: mesmo formato observado na instância real (login, switch-context, me, refresh, logout).
@@ -170,7 +170,27 @@ test('escopos do Identity viram perfis do portal (inclui administrador da empres
   assert.equal(perfilOf({ active_scope: 'TENANT_ADMIN' }), 'admin');
   assert.equal(perfilOf({ active_scope: 'SUPPORT' }), undefined);
   assert.equal(perfilOf(null), undefined);
+
+  const opts = availableContextOptions(
+    [{ tenant_id: 't1', legal_name: 'Agro SA', available_scopes: ['BUYER', 'SUPPLIER', 'SUPPORT'] }],
+    { tenant_id: 't1', active_scope: 'BUYER' },
+  );
+  assert.deepEqual(opts, [
+    { tenant_id: 't1', legal_name: 'Agro SA', scope: 'BUYER', perfil: 'comprador', current: true },
+    { tenant_id: 't1', legal_name: 'Agro SA', scope: 'SUPPLIER', perfil: 'fornecedor', current: false },
+  ]);
 });
+
+test('GET /api/auth/me inclui available_contexts salvos no login mesmo após switch-context', () => withProxy({}, async (base) => {
+  const login = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+  const ctx = await post(base, '/api/auth/context', { tenant_id: 't2', scope: 'BUYER' }, login);
+  const cookie = sidFrom(ctx);
+  const me = await (await fetch(base + '/api/auth/me', { headers: { Cookie: cookie } })).json();
+  assert.deepEqual(me.available_contexts, [
+    { tenant_id: 't1', available_scopes: ['BUYER'] },
+    { tenant_id: 't2', available_scopes: ['BUYER'] },
+  ]);
+}));
 
 // Proxy de leitura do módulo de Logística (grupo 5): mesmo cookie de sessão, origem LOGISTICA_BASE_URL.
 async function withLogistica(logFetch, fn) {

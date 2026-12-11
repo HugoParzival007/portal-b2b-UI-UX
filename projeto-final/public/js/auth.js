@@ -6,6 +6,20 @@
 export const SCOPE_TO_PERFIL = { BUYER: 'comprador', SUPPLIER: 'fornecedor', CARRIER: 'transportadora', TENANT_ADMIN: 'admin' };
 export const perfilOf = (context) => SCOPE_TO_PERFIL[context?.active_scope];
 
+export function availableContextOptions(contexts, current = null) {
+  return (Array.isArray(contexts) ? contexts : []).flatMap((c) =>
+    (Array.isArray(c.available_scopes) ? c.available_scopes : [])
+      .filter((s) => SCOPE_TO_PERFIL[s])
+      .map((scope) => ({
+        tenant_id: c.tenant_id,
+        legal_name: c.legal_name || '',
+        scope,
+        perfil: SCOPE_TO_PERFIL[scope],
+        current: !!current && c.tenant_id === current.tenant_id && scope === current.active_scope,
+      }))
+  );
+}
+
 async function call(path, method, body) {
   const r = await fetch(path, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body && JSON.stringify(body) });
   const data = r.status === 204 ? null : await r.json().catch(() => null);
@@ -69,15 +83,15 @@ export function showLogin({ labels }) {
     }
 
     function picker(contexts, user) {
-      const options = contexts.flatMap((c) => c.available_scopes.filter((s) => SCOPE_TO_PERFIL[s]).map((s) => [c, s]));
+      const options = availableContextOptions(contexts);
       root.innerHTML = `<main class="card auth-card" id="auth-main">${BRAND}<h1>Escolha o contexto</h1><p class="auth-sub">Selecione a empresa e o papel desta sessão.</p>
-        <div class="auth-options">${options.map(([c, s], i) => `<button type="button" class="btn btn-primary" data-i="${i}">${esc(c.legal_name)} — ${esc(labels[SCOPE_TO_PERFIL[s]].label)}</button>`).join('') || '<p class="auth-sub">Nenhum papel desta conta tem tela no portal.</p>'}</div>
+        <div class="auth-options">${options.map((o, i) => `<button type="button" class="btn btn-primary" data-i="${i}">${esc(o.legal_name)} — ${esc(labels[o.perfil].label)}</button>`).join('') || '<p class="auth-sub">Nenhum papel desta conta tem tela no portal.</p>'}</div>
         <div class="state state-error" role="alert" id="auth-err" hidden></div>
         <p class="auth-foot"><button type="button" class="btn-link" id="auth-other">Entrar com outra conta</button></p></main>`;
       const err = root.querySelector('#auth-err');
       root.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => {
-        const [c, s] = options[Number(b.dataset.i)];
-        switchContext(c.tenant_id, s).then((r) => finish(r.context, user)).catch((e) => showError(err, e.message));
+        const o = options[Number(b.dataset.i)];
+        switchContext(o.tenant_id, o.scope).then((r) => finish(r.context, user)).catch((e) => showError(err, e.message));
       }; });
       root.querySelector('#auth-other').onclick = () => { logout().catch(() => {}); form(); };
       focus();

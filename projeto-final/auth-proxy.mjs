@@ -236,7 +236,14 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
         const r = await upstream('/api/v1/auth/login', { method: 'POST', body });
         if (r.status !== 200 || !r.data?.access_token) { relay(res, r); return true; }
         const { id, email, name } = r.data.user ?? {};
-        const session = { access: r.data.access_token, refresh: r.data.refresh_token, user: { id, email, name } };
+        const contexts = Array.isArray(r.data.available_contexts)
+          ? r.data.available_contexts.map((c) => ({
+            tenant_id: c.tenant_id,
+            ...(c.legal_name && { legal_name: c.legal_name }),
+            available_scopes: Array.isArray(c.available_scopes) ? c.available_scopes : [],
+          }))
+          : [];
+        const session = { access: r.data.access_token, refresh: r.data.refresh_token, user: { id, email, name }, contexts };
         send(res, 200, { user: session.user, contexts: r.data.available_contexts, context: r.data.context ?? null }, { 'Set-Cookie': cookie(req, seal(session), r.data.refresh_expires_in ?? 900) });
         return true;
       }
@@ -247,10 +254,18 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
         const b = await readJson(req);
         if (!b || !b.tenant_id || !b.scope) { problem(res, 400, 'ERR-BAD-REQUEST', 'Envie JSON com tenant_id e scope'); return true; }
         const r = await authed(session, '/api/v1/auth/switch-context', { method: 'POST', body: { view_mode: 'SINGLE', target_scope: b.scope, target_tenant_id: b.tenant_id } });
-        if (r.status === 200 && r.data?.access_token) { session.access = r.data.access_token; persist(req, res, session, before); send(res, 200, { context: r.data.context }); } else relay(res, r);
+        if (r.status === 200 && r.data?.access_token) {
+          session.access = r.data.access_token;
+          if (r.data.refresh_token) session.refresh = r.data.refresh_token;
+          persist(req, res, session, before);
+          send(res, 200, { context: r.data.context });
+        } else relay(res, r);
       } else if (route === 'GET /api/auth/me') {
         const r = await authed(session, '/api/v1/auth/me');
-        if (r.status === 200 && r.data) { persist(req, res, session, before); send(res, 200, { ...r.data, user: session.user }); } else relay(res, r);
+        if (r.status === 200 && r.data) {
+          persist(req, res, session, before);
+          send(res, 200, { ...(session.contexts?.length ? { available_contexts: session.contexts } : {}), ...r.data, user: session.user });
+        } else relay(res, r);
       } else {
         await authed(session, '/api/v1/auth/logout', { method: 'POST' }).catch(() => {}); // o cookie cai mesmo se o upstream falhar
         send(res, 204, null, { 'Set-Cookie': cookie(req, '', 0) });
