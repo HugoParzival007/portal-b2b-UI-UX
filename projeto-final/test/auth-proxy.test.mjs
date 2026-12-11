@@ -488,6 +488,15 @@ test('pedidos: fora da lista não chega ao serviço; problem+json passa; fora do
   }, { pedidosBase: '' });
 });
 
+test('pedidos: barra final em PEDIDOS_BASE_URL não gera barra dupla na rota upstream', async () => {
+  const urls = [];
+  await withPedidos(async (url) => { urls.push(url); return { status: 200, text: async () => '{"items":[]}' }; }, async (base) => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    assert.equal((await fetch(base + '/api/pedidos?page=1&size=5', { headers: { Cookie: sid } })).status, 200);
+    assert.deepEqual(urls, ['http://ped.test/api/v1/pedidos?page=1&size=5']);
+  }, { pedidosBase: 'http://ped.test/' });
+});
+
 // Issue #22: com AUTH_MODE=identity, sem sessão o servidor não entrega a shell nem as fixtures.
 test('identity: páginas sem sessão vão para /login; shell e fixtures só com sessão', async () => {
   const id = fakeIdentity();

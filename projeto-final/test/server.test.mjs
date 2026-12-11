@@ -13,6 +13,8 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
       assert.equal(res.status, 200, r);
       assert.match(await res.text(), /<main id="main-content"/);
     }
+    assert.equal((await fetch(base + '/pedidos', { redirect: 'manual' })).status, 200);
+    assert.equal((await fetch(base + '/pedidos/', { redirect: 'manual' })).status, 200);
     assert.equal((await fetch(base + '/pedidos/32000000-0000-4000-8000-000000000001')).status, 200);
     assert.equal((await fetch(base + '/pedidos/abc')).status, 404);
     assert.equal((await fetch(base + '/mercado/produtos/35000000-0000-4000-8000-000000000001/ofertas?demandaId=x')).status, 200);

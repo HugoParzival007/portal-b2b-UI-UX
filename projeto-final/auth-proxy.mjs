@@ -73,8 +73,14 @@ const FORNECIMENTOS_ROTAS = [
 // Segredo aleatório só no uso local. Na Vercel e na AWS (NODE_ENV=production) cada instância teria o seu e o cookie
 // de uma não abriria na outra (app1/app2 atrás do ALB); sem SESSION_SECRET, o login responde ERR-CONFIG.
 export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', transportadorasBase = process.env.TRANSPORTADORAS_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', pedidosBase = process.env.PEDIDOS_BASE_URL || '', produtosBase = process.env.PRODUTOS_BASE_URL || '', fornecimentosBase = process.env.FORNECIMENTOS_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
-  const produtosOrigin = String(produtosBase).replace(/\/+$/, '');
-  const fornecimentosOrigin = String(fornecimentosBase).replace(/\/+$/, '');
+  const cleanOrigin = (u) => String(u || '').replace(/\/+$/, '');
+  const idOrigin = cleanOrigin(base);
+  const logOrigin = cleanOrigin(logisticaBase);
+  const trpOrigin = cleanOrigin(transportadorasBase);
+  const demOrigin = cleanOrigin(demandaBase);
+  const pedOrigin = cleanOrigin(pedidosBase);
+  const produtosOrigin = cleanOrigin(produtosBase);
+  const fornecimentosOrigin = cleanOrigin(fornecimentosBase);
   const key = secret && createHash('sha256').update(secret).digest();
   const seal = (o) => {
     const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
@@ -102,7 +108,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { return undefined; }
   }
 
-  async function upstream(path, { method = 'GET', token, body, origin = base, idem } = {}) {
+  async function upstream(path, { method = 'GET', token, body, origin = idOrigin, idem } = {}) {
     const headers = { Accept: path.includes('/documentos/') ? 'application/pdf' : 'application/json' };
     if (token) headers.Authorization = `Bearer ${token}`;
     if (idem) headers['Idempotency-Key'] = idem;
@@ -166,33 +172,33 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
 
   // Devolve true quando tratou a requisição.
   async function handle(req, res, pathname) {
-    // /api/logistica/<rota> -> <logisticaBase>/api/v1/logistica/<rota>; /api/transportadoras/<rota> -> <transportadorasBase>/api/v1/transportadoras/<rota>
-    const modulo = logisticaBase && Object.keys(GRUPO5).find((p) => pathname.startsWith(`${p}/`));
+    // /api/logistica/<rota> -> <logOrigin>/api/v1/logistica/<rota>; /api/transportadoras/<rota> -> <trpOrigin>/api/v1/transportadoras/<rota>
+    const modulo = logOrigin && Object.keys(GRUPO5).find((p) => pathname.startsWith(`${p}/`));
     if (modulo) {
       const { nome, query, rotas } = GRUPO5[modulo];
       const rota = pathname.slice(modulo.length);
       if (!Object.hasOwn(rotas, req.method) || !rotas[req.method].test(rota)) return false;
-      const origin = modulo === '/api/transportadoras' ? transportadorasBase || logisticaBase : logisticaBase;
+      const origin = modulo === '/api/transportadoras' ? trpOrigin || logOrigin : logOrigin;
       await repasse(req, res, { origin, path: `/api/v1${modulo.slice('/api'.length)}${rota}`, query, nome });
       return true;
     }
-    // GET|POST /api/demandas e GET|DELETE /api/demandas/{id} -> <demandaBase>/api/v1/demandas[/{id}]
-    if (demandaBase && /^\/api\/demandas(\/|$)/.test(pathname)) {
+    // GET|POST /api/demandas e GET|DELETE /api/demandas/{id} -> <demOrigin>/api/v1/demandas[/{id}]
+    if (demOrigin && /^\/api\/demandas(\/|$)/.test(pathname)) {
       const id = pathname.slice('/api/demandas'.length);
       const metodos = id === '' ? DEMANDAS_METODOS[''] : UUID.test(id) ? DEMANDAS_METODOS.id : [];
       if (!metodos.includes(req.method)) return false;
       await repasse(req, res, {
-        origin: demandaBase, path: `/api/v1/demandas${id}`, query: ['page', 'size', 'sort'], nome: 'serviço de Demandas',
+        origin: demOrigin, path: `/api/v1/demandas${id}`, query: ['page', 'size', 'sort'], nome: 'serviço de Demandas',
         local: (l) => { const m = /\/api\/v1\/demandas(\/[^/?#]+)$/.exec(l); return m && `/api/demandas${m[1]}`; },
       });
       return true;
     }
-    // /api/pedidos[/{uuid}[/historico|/destino]] -> <pedidosBase>/api/v1/pedidos/... (o nginx da frente já leva /api/v1/* direto aos serviços)
-    if (pedidosBase && /^\/api\/pedidos(\/|$)/.test(pathname)) {
+    // /api/pedidos[/{uuid}[/historico|/destino]] -> <pedOrigin>/api/v1/pedidos/... (o nginx da frente já leva /api/v1/* direto aos serviços)
+    if (pedOrigin && /^\/api\/pedidos(\/|$)/.test(pathname)) {
       const rota = pathname.slice('/api/pedidos'.length);
       const r = PEDIDOS.find(([m, re]) => m === req.method && re.test(rota));
       if (!r) return false;
-      await repasse(req, res, { origin: pedidosBase, path: `/api/v1/pedidos${rota}`, query: r[2], nome: 'serviço de Pedidos' });
+      await repasse(req, res, { origin: pedOrigin, path: `/api/v1/pedidos${rota}`, query: r[2], nome: 'serviço de Pedidos' });
       return true;
     }
     // /api/produtos[/{id}] -> <produtosOrigin>/api/v1/produtos[/{id}] (issue #30)

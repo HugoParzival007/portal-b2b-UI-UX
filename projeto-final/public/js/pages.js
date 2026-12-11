@@ -231,7 +231,7 @@ function dashboardReal(main) {
       pedEl.innerHTML = '<p class="state state-empty">Nenhum pedido encontrado.</p>';
     } else {
       pedEl.innerHTML = tableWrap('Pedidos recentes', `<table><thead><tr><th scope="col">Pedido</th><th scope="col" class="num">Total</th><th scope="col">Status</th></tr></thead>
-        <tbody>${pedItems.slice(0, 5).map((p) => `<tr><th scope="row"><a href="/pedidos/${esc(p.pedidoId)}" data-link>Pedido ${esc(String(p.pedidoId).slice(-8))}</a></th><td class="num">${L.formatBRL(Math.round((p.valorTotal || 0) * 100))}</td><td>${statusTag(p.status || 'CRIADO', 'info')}</td></tr>`).join('')}</tbody></table>`);
+        <tbody>${pedItems.slice(0, 5).map((p) => `<tr><th scope="row"><a href="/pedidos/${esc(p.pedidoId)}" data-link>Pedido ${esc(String(p.pedidoId).slice(-8))}</a></th><td class="num">${L.formatBRL(Math.round((p.valorTotal || 0) * 100))}</td><td>${pedTag(p.status || 'CRIADO')}</td></tr>`).join('')}</tbody></table>`);
     }
 
     const frtEl = $('#dash-frt-block', main);
@@ -2739,10 +2739,24 @@ async function pedidosReal(method, url, { body, headers }) {
       headers: { Accept: 'application/json', ...(body !== undefined && { 'Content-Type': 'application/json' }), ...headers },
     });
     const b = r.status === 204 ? null : await r.json().catch(() => null);
+    const cid = b?.correlationId || r.headers?.get('x-correlation-id') || undefined;
+    const rawCodigo = b?.codigo || b?.code;
     // Erros do próprio repasse (sem sessão, serviço fora do ar, rota fora da lista) não trazem `codigo`, que a tela lê.
-    if (r.status >= 400 && !b?.codigo) {
-      return { status: r.status, body: { instance, codigo: { 401: 'TOKEN_INVALIDO', 404: 'PEDIDO_NAO_ENCONTRADO' }[r.status] || 'DEPENDENCIA_INDISPONIVEL' } };
+    if (r.status >= 400 && !rawCodigo) {
+      return {
+        status: r.status,
+        body: {
+          instance,
+          ...(cid && { correlationId: cid }),
+          ...(b?.detail && { detail: b.detail }),
+          codigo: { 401: 'TOKEN_INVALIDO', 403: 'ACESSO_NEGADO', 404: 'PEDIDO_NAO_ENCONTRADO', 409: 'TRANSICAO_INVALIDA', 422: 'VALIDACAO_INVALIDA' }[r.status] || 'DEPENDENCIA_INDISPONIVEL',
+        },
+      };
     }
+    if (r.status >= 400 && !b?.codigo && rawCodigo) {
+      return { status: r.status, body: { ...b, instance, ...(cid && { correlationId: cid }), codigo: rawCodigo === 'ERR-AUTH-002' ? 'TOKEN_INVALIDO' : rawCodigo } };
+    }
+    if (r.status >= 400 && b && cid && !b.correlationId) b.correlationId = cid;
     return { status: r.status, body: b };
   } catch {
     return { status: 503, body: { instance, codigo: 'DEPENDENCIA_INDISPONIVEL' } };
@@ -2759,9 +2773,10 @@ function pedidosApi(method, url, { body, headers = {} } = {}) {
 function problemaHtml(res, retry = true) {
   const pb = res.body || {};
   const msgs = String(pb.instance || '').startsWith('/api/v1/mercado') ? MENSAGENS_MERCADO : MENSAGENS;
-  const msg = (String(pb.instance || '').startsWith('/api/v1/negociacoes') && pb.detail) || msgs[pb.codigo] || 'Não foi possível concluir a operação.';
-  // Erro do serviço real de Pedidos: as dicas e o botão do painel demo não se aplicam.
+  // Erro do serviço real de Pedidos: exibe `detail` do problem+json quando presente e oculta dicas do painel demo.
   const real = state.pedidos && String(pb.instance || '').startsWith('/api/v1/pedidos');
+  const msg = real && pb.detail ? pb.detail
+    : ((String(pb.instance || '').startsWith('/api/v1/negociacoes') && pb.detail) || msgs[pb.codigo] || pb.detail || 'Não foi possível concluir a operação.');
   const extra = real ? '' : pb.codigo === 'CONTEXTO_NAO_SELECIONADO' ? '<p class="muted small">Nesta demonstração não há seleção de empresa real: desligue “Empresa não selecionada” no painel demo.</p>'
     : pb.codigo === 'TOKEN_INVALIDO' ? '<p class="muted small">Nesta demonstração não há login: desligue “Sessão inválida” no painel demo.</p>' : '';
   return `<p><strong>Erro:</strong> ${esc(msg)}</p>${extra}${pb.correlationId ? `<p class="muted small">Código para o suporte: <code>${esc(pb.correlationId)}</code></p>` : ''}
@@ -2817,7 +2832,10 @@ export function pedidos(main) {
     apiBlock(tableEl, 'pedidos', () => pedidosApi('GET', `/api/v1/pedidos?${q}`), render);
   }
 
-  function render(el, { items, page, total }) {
+  function render(el, body) {
+    const items = body?.items || body?.itens || [];
+    const total = Number(body?.total ?? items.length);
+    const page = Number(body?.page ?? ui.page);
     const pages = Math.max(1, Math.ceil(total / SIZE));
     const countEl = $('#ped-count', main);
     const pagEl = $('#ped-pag', main);
@@ -2836,8 +2854,8 @@ export function pedidos(main) {
         <td>${pedTag(p.status)}${comprador && p.status === 'VENDA_CONCLUIDA' ? ' <span class="small">Informe o destino</span>' : ''}</td>
         ${comprador ? '' : `<td>${p.compradorId ? idCurto(p.compradorId, 'comprador') : '<span class="muted">Sem comprador (temporário)</span>'}</td>`}
         ${verFornecedor ? `<td>${idCurto(p.fornecedorId, 'fornecedor')}</td>` : ''}
-        <td class="num">${reais(p.valorTotal)}</td><td>${L.formatDateTime(p.criadoEm)}</td>
-        <td><a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link aria-label="Ver pedidos da negociação ${esc(p.negociacaoId)}">…${esc(curto(p.negociacaoId))}</a></td></tr>`).join('')}</tbody></table>`);
+        <td class="num">${reais(Number(p.valorTotal || 0))}</td><td>${p.criadoEm ? L.formatDateTime(p.criadoEm) : '—'}</td>
+        <td>${p.negociacaoId ? `<a href="/pedidos?negociacaoId=${esc(p.negociacaoId)}" data-link aria-label="Ver pedidos da negociação ${esc(p.negociacaoId)}">…${esc(curto(p.negociacaoId))}</a>` : '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`);
     pagEl.innerHTML = pages > 1 ? `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${page > 1 ? '' : 'disabled'}>Anterior</button>
       <span>Página ${page} de ${pages}</span><button type="button" class="btn btn-secondary" data-page="next" ${page < pages ? '' : 'disabled'}>Próxima</button></div>` : '';
     $$('[data-page]', pagEl).forEach((b) => b.addEventListener('click', () => { ui.page += b.dataset.page === 'next' ? 1 : -1; load(); }));
@@ -2861,8 +2879,10 @@ export function pedidoDetalhe(main, ctx) {
         pedidosApi('GET', `/api/v1/pedidos/${pedidoId}`),
         // shortcut: uma página de até 100 versões; paginar o histórico se algum pedido passar disso.
         pedidosApi('GET', `/api/v1/pedidos/${pedidoId}/historico?size=100`),
+        state.pedidos && state.produtos && !state.data.produtos._realLoaded ? carregarCatalogoProdutos().then((r) => { if (r.ok) state.data.produtos._realLoaded = true; }) : Promise.resolve(),
       ]);
-      return det.status >= 400 ? det : hist.status >= 400 ? hist : { status: 200, body: { p: det.body, hist: hist.body.items } };
+      const histList = hist.body?.items || hist.body?.itens || (Array.isArray(hist.body) ? hist.body : []);
+      return det.status >= 400 ? det : hist.status >= 400 ? hist : { status: 200, body: { p: det.body, hist: histList } };
     }, render);
   }
 
@@ -2871,10 +2891,12 @@ export function pedidoDetalhe(main, ctx) {
     // O rastreio real só abre para o comprador; pedido temporário ou cancelado não tem entrega.
     const entregaReal = state.logistica && state.perfil === 'comprador' && !['CRIADO', 'CANCELADO'].includes(p.status);
     const f = p.frete;
-    const un = esc(UNIDADE[p.unidade] || p.unidade);
+    const un = esc(UNIDADE[p.unidade] || p.unidade || '');
+    const prodNome = p.produtoNome || state.data.produtos.find((x) => (x.produto_id ?? x.id) === p.produtoId)?.nome || p.produtoId || 'Produto';
+    const tipoNeg = p.tipoNegociacao === 'LEILAO' ? 'Leilão' : p.tipoNegociacao ? 'Venda direta' : '';
     el.innerHTML = `
       <div class="page-head"><div><h1 id="page-title" tabindex="-1">Pedido ${esc(curto(p.pedidoId))} <span class="status-pill">${pedTag(p.status)}</span></h1>
-        <p class="lead">${esc(p.produtoNome)} · ${qtd(p)} · ${p.tipoNegociacao === 'LEILAO' ? 'Leilão' : 'Venda direta'}</p></div>
+        <p class="lead">${esc(prodNome)} · ${qtd(p)}${tipoNeg ? ` · ${tipoNeg}` : ''}</p></div>
         <div class="head-actions"><a class="btn btn-secondary" href="/pedidos" data-link>Voltar aos pedidos</a></div></div>
       ${(state.perfil === 'admin' || state.perfil === 'suporte') && p.status === 'VENDA_CONCLUIDA' ? '<div class="card state state-info"><p>Aguardando o comprador informar o destino. Este perfil é somente de visualização.</p></div>' : ''}
       ${podeDestino ? `<section class="card" aria-labelledby="dest-t"><h2 id="dest-t">Informe o destino da entrega</h2>
@@ -2892,11 +2914,11 @@ export function pedidoDetalhe(main, ctx) {
       <div class="grid-main-aside">
         <div class="stack">
           <section class="card" aria-labelledby="val-t"><h2 id="val-t">Produto e valores</h2><dl class="summary money">
-            <div><dt>Produto</dt><dd>${esc(p.produtoNome)}</dd></div>
+            <div><dt>Produto</dt><dd>${esc(prodNome)}</dd></div>
             <div><dt>Quantidade</dt><dd>${qtd(p)}</dd></div>
-            <div><dt>Valor unitário</dt><dd>${reais(p.valorUnitario)} / ${un}</dd></div>
-            <div><dt>Peso</dt><dd>${L.formatInt(p.pesoKg)} kg</dd></div>
-            <div class="total"><dt>Valor total</dt><dd>${p.status === 'CANCELADO' ? `<s>${reais(p.valorTotal)}</s> <span class="ni">sem cobrança</span>` : reais(p.valorTotal)}</dd></div></dl>
+            <div><dt>Valor unitário</dt><dd>${reais(Number(p.valorUnitario || 0))} / ${un}</dd></div>
+            <div><dt>Peso</dt><dd>${p.pesoKg != null ? `${L.formatInt(p.pesoKg)} kg` : '<span class="ni">—</span>'}</dd></div>
+            <div class="total"><dt>Valor total</dt><dd>${p.status === 'CANCELADO' ? `<s>${reais(Number(p.valorTotal || 0))}</s> <span class="ni">sem cobrança</span>` : reais(Number(p.valorTotal || 0))}</dd></div></dl>
             <p class="muted small">Frete cobrado à parte, conforme a cotação selecionada.</p></section>
           <section class="card" aria-labelledby="hist-t"><h2 id="hist-t">Histórico do pedido</h2>
             <ol class="history">${hist.map((h) => `<li><time datetime="${esc(h.ocorridoEm)}">${L.formatDateTime(h.ocorridoEm)}</time> ${pedTag(h.status)}
@@ -2907,11 +2929,11 @@ export function pedidoDetalhe(main, ctx) {
         <aside class="stack">
           <section class="card" aria-labelledby="sit-t"><h2 id="sit-t">Situação</h2><dl class="summary">
             <div><dt>Status</dt><dd>${pedTag(p.status)}</dd></div>
-            <div><dt>Reserva de estoque</dt><dd>${esc(RESERVA[p.reservaSituacao] || p.reservaSituacao)}</dd></div>
+            <div><dt>Reserva de estoque</dt><dd>${esc(RESERVA[p.reservaSituacao] || p.reservaSituacao || '—')}</dd></div>
             ${p.motivoCancelamento ? `<div><dt>Motivo do cancelamento</dt><dd>${esc(MOTIVO[p.motivoCancelamento] || p.motivoCancelamento)}</dd></div>` : ''}
-            <div><dt>Criado em</dt><dd>${L.formatDateTime(p.criadoEm)}</dd></div>
+            <div><dt>Criado em</dt><dd>${p.criadoEm ? L.formatDateTime(p.criadoEm) : '<span class="ni">—</span>'}</dd></div>
             <div><dt>Venda concluída em</dt><dd>${p.vendidoEm ? L.formatDateTime(p.vendidoEm) : '<span class="ni">—</span>'}</dd></div>
-            <div><dt>Atualizado em</dt><dd>${L.formatDateTime(p.atualizadoEm)}</dd></div></dl></section>
+            <div><dt>Atualizado em</dt><dd>${p.atualizadoEm ? L.formatDateTime(p.atualizadoEm) : '<span class="ni">—</span>'}</dd></div></dl></section>
           <section class="card" aria-labelledby="ent-t"><h2 id="ent-t">Entrega e frete</h2><dl class="summary">
             <div><dt>Origem</dt><dd>${local(p.origem)}</dd></div>
             <div><dt>Destino</dt><dd>${local(p.destino)}</dd></div>
@@ -2969,7 +2991,7 @@ export function pedidoDetalhe(main, ctx) {
       btn.innerHTML = original;
       if (!f.isConnected) return;
       if (res.status === 200) {
-        toast(`Destino ${corpo.cidade}-${corpo.uf} enviado. O pedido agora aguarda a cotação de frete.`);
+        toast(`Destino ${corpo.cidade}-${corpo.uf} enviado. O pedido agora aguarda a cotação de frete.`, 'success', !state.pedidos);
         load();
         return;
       }
