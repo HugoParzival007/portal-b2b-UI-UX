@@ -33,8 +33,9 @@ const GRUPO5 = {
     },
   },
 };
-// Idempotency-Key da escolha do frete (API-06, até 100 caracteres): o navegador gera, o proxy só repassa.
+// Idempotency-Key (ESP-LOG-001 RN-15: até 100; Pedidos, Mercado e Negociação: até 128): o navegador gera, o proxy só repassa.
 const IDEMPOTENCY_KEY = /^[\w.:-]{1,100}$/;
+const IDEMPOTENCY_KEY_128 = /^[\w.:-]{1,128}$/;
 // Demandas (grupo Compra e Demanda, issue #14): só o que a tela usa. Lista fechada, nunca um repasse genérico de /api/v1/*.
 const UUID = new RegExp(`^/${U}$`);
 const DEMANDAS_METODOS = { '': ['GET', 'POST'], id: ['GET', 'DELETE'] };
@@ -61,6 +62,31 @@ const FORNECIMENTOS_ROTAS = [
   ['GET', ID_SEG, []],
   ['PATCH', ID_SEG, []],
 ];
+// Mercado (ESP-MRC-001 API-04 a API-13, issue #24): lista fechada de rotas e queries aceitas por rota.
+const SEG = '[A-Za-z0-9_-]{1,64}';
+const MERCADO_ROTAS = [
+  ['GET', new RegExp(`^/produtos/${SEG}/balanco$`), []],
+  ['GET', new RegExp(`^/produtos/${SEG}/ofertas$`), ['demandaId', 'page', 'size']],
+  ['GET', new RegExp(`^/demandas/${SEG}$`), []],
+  ['POST', /^\/negociacoes$/, []],
+  ['GET', /^\/negociacoes$/, ['modo', 'situacao', 'page', 'size']],
+  ['GET', new RegExp(`^/negociacoes/${SEG}$`), []],
+  ['GET', /^\/sugestoes-leilao$/, ['page', 'size']],
+  ['POST', new RegExp(`^/sugestoes-leilao/${SEG}/aceites$`), []],
+  ['PUT', new RegExp(`^/sugestoes-leilao/${SEG}/aceites/${SEG}$`), []],
+  ['DELETE', new RegExp(`^/sugestoes-leilao/${SEG}/aceites/${SEG}$`), []],
+];
+// Negociação (ESP-NEG-001 API-04 a API-11, issue #24): lista fechada de rotas e queries aceitas por rota.
+const NEGOCIACOES_ROTAS = [
+  ['GET', /^$/, ['modo', 'status', 'page', 'size']],
+  ['GET', new RegExp(`^/${SEG}$`), []],
+  ['GET', new RegExp(`^/${SEG}/lances$`), ['page', 'size']],
+  ['POST', new RegExp(`^/${SEG}/lances$`), []],
+  ['GET', new RegExp(`^/${SEG}/propostas$`), ['page', 'size']],
+  ['POST', new RegExp(`^/${SEG}/propostas$`), []],
+  ['POST', new RegExp(`^/${SEG}/aceitar$`), []],
+  ['POST', new RegExp(`^/${SEG}/recusar$`), []],
+];
 
 // logisticaBase (LOGISTICA_BASE_URL): origem do logistica-service, sem /api/v1/logistica. Sem ela, Fretes fica no modo simulado.
 // transportadorasBase (TRANSPORTADORAS_BASE_URL): origem do transportadoras-service, sem /api/v1/transportadoras. Na AWS é outro
@@ -69,10 +95,24 @@ const FORNECIMENTOS_ROTAS = [
 // pedidosBase (PEDIDOS_BASE_URL): origem do pedidos-service, sem /api/v1/pedidos. Sem ela, Pedidos fica no mock da aba.
 // produtosBase (PRODUTOS_BASE_URL): origem do produtos-service, sem /api/v1/produtos.
 // fornecimentosBase (FORNECIMENTOS_BASE_URL): origem do fornecimentos-service, sem /api/v1/fornecimentos.
+// mercadoBase (MERCADO_BASE_URL): origem do mercado-service, sem /api/v1/mercado. Em produção AWS com identity, usa o ALB por padrão se omitida.
+// negociacaoBase (NEGOCIACAO_BASE_URL): origem do negociacao-service, sem /api/v1/negociacoes. Em produção AWS com identity, usa o ALB por padrão se omitida.
 // O fetch do Node verifica o certificado TLS; nunca desligar isso para alcançar um host com certificado inválido.
 // Segredo aleatório só no uso local. Na Vercel e na AWS (NODE_ENV=production) cada instância teria o seu e o cookie
 // de uma não abriria na outra (app1/app2 atrás do ALB); sem SESSION_SECRET, o login responde ERR-CONFIG.
-export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', transportadorasBase = process.env.TRANSPORTADORAS_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', pedidosBase = process.env.PEDIDOS_BASE_URL || '', produtosBase = process.env.PRODUTOS_BASE_URL || '', fornecimentosBase = process.env.FORNECIMENTOS_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
+export function createAuthProxy({
+  base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE,
+  logisticaBase = process.env.LOGISTICA_BASE_URL || '',
+  transportadorasBase = process.env.TRANSPORTADORAS_BASE_URL || '',
+  demandaBase = process.env.DEMANDA_BASE_URL || '',
+  pedidosBase = process.env.PEDIDOS_BASE_URL || '',
+  produtosBase = process.env.PRODUTOS_BASE_URL || '',
+  fornecimentosBase = process.env.FORNECIMENTOS_BASE_URL || '',
+  mercadoBase = process.env.MERCADO_BASE_URL || (process.env.AUTH_MODE === 'identity' && process.env.NODE_ENV === 'production' ? DEFAULT_BASE : ''),
+  negociacaoBase = process.env.NEGOCIACAO_BASE_URL || process.env.NEGOCIACOES_BASE_URL || (process.env.AUTH_MODE === 'identity' && process.env.NODE_ENV === 'production' ? DEFAULT_BASE : ''),
+  fetchFn = fetch,
+  secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')),
+} = {}) {
   const cleanOrigin = (u) => String(u || '').replace(/\/+$/, '');
   const idOrigin = cleanOrigin(base);
   const logOrigin = cleanOrigin(logisticaBase);
@@ -81,6 +121,8 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
   const pedOrigin = cleanOrigin(pedidosBase);
   const produtosOrigin = cleanOrigin(produtosBase);
   const fornecimentosOrigin = cleanOrigin(fornecimentosBase);
+  const mercadoOrigin = cleanOrigin(mercadoBase);
+  const negociacaoOrigin = cleanOrigin(negociacaoBase);
   const key = secret && createHash('sha256').update(secret).digest();
   const seal = (o) => {
     const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
@@ -145,7 +187,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
   // Repassa <path> ao módulo em <origin> com o token da sessão (o navegador nunca o vê). Status e corpo do módulo passam como vieram.
   // Só os parâmetros de `query` seguem; em POST e PATCH, o corpo JSON (até MAX_BODY); o Idempotency-Key, se bem formado.
   // `local` reescreve o Location para o caminho do proxy.
-  async function repasse(req, res, { origin, path, query, nome, local }) {
+  async function repasse(req, res, { origin, path, query, nome, local, idemRe = IDEMPOTENCY_KEY }) {
     if (!key) return problem(res, 500, 'ERR-CONFIG', 'SESSION_SECRET não configurado no servidor');
     const session = sessionOf(req);
     if (!session) return problem(res, 401, 'ERR-AUTH-002', 'Sem sessão');
@@ -153,7 +195,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     if (['POST', 'PATCH', 'PUT'].includes(req.method) && (body = await readJson(req)) === undefined) return problem(res, 400, 'ERR-BAD-REQUEST', 'Envie um corpo JSON');
     const before = { access: session.access, refresh: session.refresh };
     const q = new URLSearchParams([...new URL(req.url, 'http://local').searchParams].filter(([k]) => query.includes(k)));
-    const idem = IDEMPOTENCY_KEY.test(req.headers['idempotency-key'] || '') ? req.headers['idempotency-key'] : undefined;
+    const idem = idemRe.test(req.headers['idempotency-key'] || '') ? req.headers['idempotency-key'] : undefined;
     try {
       const r = await authed(session, `${path}${q.size ? `?${q}` : ''}`, { origin, method: req.method, body, idem });
       persist(req, res, session, before);
@@ -198,7 +240,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
       const rota = pathname.slice('/api/pedidos'.length);
       const r = PEDIDOS.find(([m, re]) => m === req.method && re.test(rota));
       if (!r) return false;
-      await repasse(req, res, { origin: pedOrigin, path: `/api/v1/pedidos${rota}`, query: r[2], nome: 'serviço de Pedidos' });
+      await repasse(req, res, { origin: pedOrigin, path: `/api/v1/pedidos${rota}`, query: r[2], nome: 'serviço de Pedidos', idemRe: IDEMPOTENCY_KEY_128 });
       return true;
     }
     // /api/produtos[/{id}] -> <produtosOrigin>/api/v1/produtos[/{id}] (issue #30)
@@ -220,6 +262,28 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
       await repasse(req, res, {
         origin: fornecimentosOrigin, path: `/api/v1/fornecimentos${rota}`, query: r[2], nome: 'serviço de Fornecimentos',
         local: (l) => { const m = /\/api\/v1\/fornecimentos(\/[^/?#]+)$/.exec(l); return m && `/api/fornecimentos${m[1]}`; },
+      });
+      return true;
+    }
+    // /api/mercado/* -> <mercadoOrigin>/api/v1/mercado/* (issue #24)
+    if (mercadoOrigin && /^\/api\/mercado(\/|$)/.test(pathname)) {
+      const rota = pathname.slice('/api/mercado'.length);
+      const r = MERCADO_ROTAS.find(([m, re]) => m === req.method && re.test(rota));
+      if (!r) return false;
+      await repasse(req, res, {
+        origin: mercadoOrigin, path: `/api/v1/mercado${rota}`, query: r[2], nome: 'serviço de Mercado', idemRe: IDEMPOTENCY_KEY_128,
+        local: (l) => { const m = /\/api\/v1\/mercado(\/[^?#]+)$/.exec(l); return m && `/api/mercado${m[1]}`; },
+      });
+      return true;
+    }
+    // /api/negociacoes[/*] -> <negociacaoOrigin>/api/v1/negociacoes[/*] (issue #24)
+    if (negociacaoOrigin && /^\/api\/negociacoes(\/|$)/.test(pathname)) {
+      const rota = pathname.slice('/api/negociacoes'.length);
+      const r = NEGOCIACOES_ROTAS.find(([m, re]) => m === req.method && re.test(rota));
+      if (!r) return false;
+      await repasse(req, res, {
+        origin: negociacaoOrigin, path: `/api/v1/negociacoes${rota}`, query: r[2], nome: 'serviço de Negociação', idemRe: IDEMPOTENCY_KEY_128,
+        local: (l) => { const m = /\/api\/v1\/negociacoes(\/[^?#]+)$/.exec(l); return m && `/api/negociacoes${m[1]}`; },
       });
       return true;
     }
@@ -288,5 +352,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
   handle.pedidos = !!pedidosBase;
   handle.produtos = !!produtosOrigin;
   handle.fornecimentos = !!fornecimentosOrigin;
+  handle.mercado = !!mercadoOrigin;
+  handle.negociacoes = !!negociacaoOrigin;
   return handle;
 }

@@ -47,6 +47,8 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
       pedidos: process.env.AUTH_MODE === 'identity' && !!process.env.PEDIDOS_BASE_URL,
       produtos: process.env.AUTH_MODE === 'identity' && !!process.env.PRODUTOS_BASE_URL,
       fornecimentos: process.env.AUTH_MODE === 'identity' && !!process.env.FORNECIMENTOS_BASE_URL,
+      mercado: process.env.AUTH_MODE === 'identity' && !!(process.env.MERCADO_BASE_URL || process.env.NODE_ENV === 'production'),
+      negociacoes: process.env.AUTH_MODE === 'identity' && !!(process.env.NEGOCIACAO_BASE_URL || process.env.NEGOCIACOES_BASE_URL || process.env.NODE_ENV === 'production'),
     });
   } finally {
     srv.close();

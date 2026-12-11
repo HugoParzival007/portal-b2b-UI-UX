@@ -125,9 +125,9 @@ const soma = (l) => Math.round(l.reduce((a, b) => a + Math.round(b * 100), 0)) /
 
 // RN-07: motivo de "não apta" de uma oferta para uma demanda (null = apta).
 export function motivoNaoApta(oferta, demanda, tenant) {
-  if (demanda.situacao !== 'ABERTA') return 'Demanda encerrada';
+  if (demanda.situacao && demanda.situacao !== 'ABERTA') return 'Demanda encerrada';
   if (oferta.fornecedorId === tenant) return 'Oferta da sua empresa';
-  if (oferta.precoUnitario > demanda.precoMaximo) return 'Preço acima do máximo';
+  if (demanda.precoMaximo != null && oferta.precoUnitario > demanda.precoMaximo) return 'Preço acima do máximo';
   return null;
 }
 

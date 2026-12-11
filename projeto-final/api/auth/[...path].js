@@ -10,7 +10,16 @@ export default async function handler(req, res) {
   const { pathname } = new URL(req.url, 'http://local');
   if (pathname === '/api/auth/mode') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify({ mode: auth ? 'identity' : 'demo', logistica: !!auth?.logistica, demandas: !!auth?.demandas, pedidos: !!auth?.pedidos, produtos: !!auth?.produtos, fornecimentos: !!auth?.fornecimentos }));
+    return res.end(JSON.stringify({
+      mode: auth ? 'identity' : 'demo',
+      logistica: !!auth?.logistica,
+      demandas: !!auth?.demandas,
+      pedidos: !!auth?.pedidos,
+      produtos: !!auth?.produtos,
+      fornecimentos: !!auth?.fornecimentos,
+      mercado: !!auth?.mercado,
+      negociacoes: !!auth?.negociacoes,
+    }));
   }
   if (!auth || !(await auth(req, res, pathname))) { res.statusCode = 404; res.end(); }
 }

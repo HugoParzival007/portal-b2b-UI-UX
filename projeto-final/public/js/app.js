@@ -109,6 +109,8 @@ function renderAccountMenu() {
           active_scope: newCtx.active_scope ?? scope,
           legal_name: newCtx.legal_name || b.querySelector('small')?.textContent || '',
         };
+        state.tenantId = identity.context.tenant_id || null;
+        state.legalName = identity.context.legal_name || '';
         state.perfil = newPerfil;
         state.guard = null;
         closeAccountMenu();
@@ -334,9 +336,10 @@ async function boot() {
 
   if (det) {
     const ctxInfo = det.me.context ?? det.me;
+    const matchedOpt = (det.me.available_contexts || []).find((c) => c.tenant_id === ctxInfo.tenant_id);
     identity = {
       user: det.me.user,
-      context: { tenant_id: ctxInfo.tenant_id, active_scope: ctxInfo.active_scope, legal_name: ctxInfo.legal_name || '' },
+      context: { tenant_id: ctxInfo.tenant_id, active_scope: ctxInfo.active_scope, legal_name: ctxInfo.legal_name || matchedOpt?.legal_name || '' },
       contexts: det.me.available_contexts || [],
     };
     state.logistica = det.logistica;
@@ -344,6 +347,10 @@ async function boot() {
     state.pedidos = det.pedidos;
     state.produtos = det.produtos;
     state.fornecimentos = det.fornecimentos;
+    state.mercado = det.mercado;
+    state.negociacoes = det.negociacoes;
+    state.tenantId = identity.context.tenant_id || null;
+    state.legalName = identity.context.legal_name || '';
     state.perfil = perfilReal;
     setupIdentityShell();
     if (sinoReal()) { // contador do sino: na entrada e a cada minuto com a aba visível

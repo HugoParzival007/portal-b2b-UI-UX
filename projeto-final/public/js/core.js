@@ -62,13 +62,18 @@ export function matchRoute(path) {
 }
 export const routePerfis = (route) => route.perfis || [route.perfil];
 
+const firstMercadoProdutoId = (s) => {
+  const first = s.produtos && s.data?.produtos?._realLoaded && s.data.produtos.find((p) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(p.produto_id ?? p.id ?? ''));
+  return first ? (first.produto_id ?? first.id) : PRODUTOS[0].produtoId;
+};
+
 export const MENU = [
   { key: 'dashboard', label: 'Visão geral', href: () => '/dashboard', icon: '⌂' },
   { key: 'produtos', label: 'Produtos', href: () => '/produtos', icon: '◇' },
   { key: 'fornecimentos', label: 'Fornecimentos', href: () => '/fornecimentos', icon: '▣' },
   { key: 'demandas', label: 'Demandas', href: (s) => (s.demandas ? '/demandas' : '/demandas/nova'), icon: '▤' },
   // Mercado (issue #5): fica entre a Demanda e a Negociação. Comprador entra pela vitrine; fornecedor, pelo próprio mercado.
-  { key: 'mercado', label: 'Mercado', href: (s) => (s.perfil === 'fornecedor' ? '/mercado/fornecedor' : `/mercado/produtos/${PRODUTOS[0].produtoId}/ofertas`), icon: '◈', perfis: ['comprador', 'fornecedor'] },
+  { key: 'mercado', label: 'Mercado', href: (s) => (s.perfil === 'fornecedor' ? '/mercado/fornecedor' : `/mercado/produtos/${firstMercadoProdutoId(s)}/ofertas`), icon: '◈', perfis: ['comprador', 'fornecedor'] },
   { key: 'negociacoes', label: 'Negociações', href: () => '/negociacoes', icon: '⇄' },
   { key: 'pedidos', label: 'Pedidos', href: () => '/pedidos', icon: '☰' },
   { key: 'fretes', label: 'Fretes', href: (s) => (s.perfil === 'comprador' ? (s.logistica ? '/fretes/entregas' : '/fretes/entregas/FR-1084') : '/fretes/solicitacoes'), icon: '⛟', perfis: ['comprador', 'transportadora'] },
@@ -102,6 +107,10 @@ export const state = {
   pedidos: false, // true quando o servidor repassa /api/pedidos/* ao pedidos-service (identidade real + PEDIDOS_BASE_URL)
   produtos: false, // true quando o servidor repassa /api/produtos/* ao produtos-service (identidade real + PRODUTOS_BASE_URL)
   fornecimentos: false, // true quando o servidor repassa /api/fornecimentos/* ao fornecimentos-service (identidade real + FORNECIMENTOS_BASE_URL)
+  mercado: false, // true quando o servidor repassa /api/mercado/* ao mercado-service (identidade real + MERCADO_BASE_URL)
+  negociacoes: false, // true quando o servidor repassa /api/negociacoes/* ao negociacao-service (identidade real + NEGOCIACAO_BASE_URL)
+  tenantId: null,
+  legalName: '',
   forDataset: 'FOR-A',
   data: null,
   counters: null,
