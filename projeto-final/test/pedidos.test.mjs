@@ -73,7 +73,7 @@ test('CA-29 / RN-16 / RN-17: visibilidade do fornecedor e do comprador', () => {
   // ordem: criadoEm decrescente
   const datas = forn.items.map((p) => p.criadoEm);
   assert.deepEqual(datas, [...datas].sort().reverse());
-  assert.deepEqual(Object.keys(comp.items[0]).sort(), ['compradorId', 'criadoEm', 'fornecedorId', 'fornecimentoId', 'negociacaoId', 'pedidoId', 'status', 'valorTotal']);
+  assert.deepEqual(Object.keys(comp.items[0]).sort(), ['compradorId', 'criadoEm', 'fornecedorId', 'fornecimentoId', 'negociacaoId', 'pedidoId', 'produtoNome', 'status', 'valorTotal']);
 });
 
 test('CA-30: paginação, filtros e parâmetros inválidos', () => {

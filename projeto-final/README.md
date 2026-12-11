@@ -129,12 +129,9 @@ O inventário em `entrega-academica/.../03_EXPERIMENTO/01_INVENTARIO_CRITERIOS.c
 
 ### Pedidos (issue #1, ESP-PED-001 v2.2)
 
-As telas de pedidos chamam `public/js/pedidos.js`, um **mock em memória** do `pedidos-service`. Ele segue o contrato das API-04 a API-07: formato JSON, paginação, visibilidade (RN-16, RN-17), destino (RN-14, RN-15), `Idempotency-Key` (RN-24) e erros `problem+json` do §10. O perfil demo vira um token fictício (`BUYER`, `SUPPLIER` ou `CARRIER`). No painel demo, “Sessão inválida” simula `401`, e “Empresa não selecionada” simula `403 CONTEXTO_NAO_SELECIONADO`. Para integrar, troque `request()` por `fetch` ao gateway, mantendo o retorno `{ status, body }`.
+As telas de pedidos chamam `public/js/pedidos.js`, um **mock em memória** do `pedidos-service`. Ele segue o contrato das API-04 a API-07: formato JSON, paginação, visibilidade (RN-16, RN-17), destino (RN-14, RN-15), `Idempotency-Key` (RN-24) e erros `problem+json` do §10. O perfil demo vira um token fictício (`BUYER`, `SUPPLIER` ou `CARRIER`). No painel demo, “Sessão inválida” simula `401`, e “Empresa não selecionada” simula `403 CONTEXTO_NAO_SELECIONADO`. Com login real e `PEDIDOS_BASE_URL`, as telas usam o serviço real (ver “Repasse de Pedidos”), com o mesmo retorno `{ status, body }`.
 
-Pendências com o grupo de Pedidos:
-- Endereço do gateway, CORS e emissão do token.
-- A API devolve só IDs de empresas, sem nomes.
-- A lista (API-04) não traz `produtoNome`.
+Pendência com o grupo de Pedidos: a API devolve só IDs de empresas, sem nomes.
 
 ### Mercado (issue #5, ESP-MRC-001 v0.13)
 

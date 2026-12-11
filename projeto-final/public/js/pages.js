@@ -2861,8 +2861,9 @@ export function pedidos(main) {
     }
     countEl.textContent = `Mostrando ${(page - 1) * SIZE + 1}–${(page - 1) * SIZE + items.length} de ${total} pedidos.`;
     el.innerHTML = tableWrap('Tabela de pedidos', `<table><caption class="sr-only">Pedidos (página ${page} de ${pages})</caption>
-      <thead><tr><th scope="col">Pedido</th><th scope="col">Status</th>${comprador ? '' : '<th scope="col">Comprador</th>'}${verFornecedor ? '<th scope="col">Fornecedor</th>' : ''}<th scope="col" class="num">Valor total</th><th scope="col">Criado em</th><th scope="col">Negociação</th></tr></thead>
+      <thead><tr><th scope="col">Pedido</th><th scope="col">Produto</th><th scope="col">Status</th>${comprador ? '' : '<th scope="col">Comprador</th>'}${verFornecedor ? '<th scope="col">Fornecedor</th>' : ''}<th scope="col" class="num">Valor total</th><th scope="col">Criado em</th><th scope="col">Negociação</th></tr></thead>
       <tbody>${items.map((p) => `<tr><th scope="row"><a href="/pedidos/${esc(p.pedidoId)}" data-link>Pedido ${esc(curto(p.pedidoId))}</a></th>
+        <td>${p.produtoNome ? esc(p.produtoNome) : '<span class="ni">Não informado</span>'}</td>
         <td>${pedTag(p.status)}${comprador && p.status === 'VENDA_CONCLUIDA' ? ' <span class="small">Informe o destino</span>' : ''}</td>
         ${comprador ? '' : `<td>${p.compradorId ? idCurto(p.compradorId, 'comprador') : '<span class="muted">Sem comprador (temporário)</span>'}</td>`}
         ${verFornecedor ? `<td>${idCurto(p.fornecedorId, 'fornecedor')}</td>` : ''}
