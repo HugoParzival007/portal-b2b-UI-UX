@@ -1,7 +1,5 @@
 // Pedidos (issue #1, ESP-PED-001 v2.2 §7.2 e §10): mock em memória do pedidos-service e regras puras
-// compartilhadas pelo mock e pelo formulário de destino.
-// shortcut: mock na aba no lugar do gateway real; para integrar, trocar request() por fetch(BASE + url, {method, headers, body})
-// mantendo o mesmo retorno { status, body } quando houver gateway, CORS e token do Identity-Service.
+
 import { spDay, UFS_IBGE as UFS } from './logic.js';
 
 export const STATUS = ['CRIADO', 'VENDA_CONCLUIDA', 'AGUARDANDO_FRETE', 'FRETE_SELECIONADO', 'ENTREGUE', 'CANCELADO'];
@@ -9,7 +7,6 @@ export { UFS };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHAVE = /^[A-Za-z0-9._-]{1,128}$/;
 
-// §10: title e detail byte a byte.
 const ERROS = {
   TOKEN_INVALIDO: [401, 'Não autenticado', 'Token de acesso ausente ou inválido.'],
   CONTEXTO_NAO_SELECIONADO: [403, 'Acesso negado', 'Selecione um contexto de empresa válido.'],
@@ -22,7 +19,6 @@ const ERROS = {
   DEPENDENCIA_INDISPONIVEL: [503, 'Serviço indisponível', 'Uma dependência necessária está indisponível.'],
 };
 
-// Texto para a pessoa usuária, por código do problem+json.
 export const MENSAGENS = {
   TOKEN_INVALIDO: 'Sua sessão não é válida ou expirou. Entre novamente para continuar.',
   CONTEXTO_NAO_SELECIONADO: 'Escolha a empresa com que deseja trabalhar antes de continuar.',
@@ -37,7 +33,6 @@ export const MENSAGENS = {
 
 const dataValida = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(s + 'T00:00:00Z').toISOString().startsWith(s);
 
-// Destino (Local do §4 + RN-15). Devolve { campo: mensagem }; vazio = válido.
 export function validarDestino(corpo, hoje) {
   const e = {};
   if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) return { corpo: 'Corpo inválido.' };
@@ -52,7 +47,6 @@ export function validarDestino(corpo, hoje) {
   return e;
 }
 
-// ---------- Massa de demonstração (forma do detalhe da API-05) ----------
 export const COMPRADOR = 'b2000000-0000-4000-8000-000000000002';
 export const FORNECEDOR = 'a1000000-0000-4000-8000-000000000001';
 const OUTRO_COMPRADOR = 'b3000000-0000-4000-8000-000000000003';
@@ -63,7 +57,6 @@ const MILHO = { produtoId: uuid(35, 1), produtoNome: 'Milho em grão', unidade: 
 const SOJA = { produtoId: uuid(35, 2), produtoNome: 'Soja em grão', unidade: 'TON', tipoTransporte: 'GRANEL', origem: { cidade: 'Sorriso', uf: 'MT' }, fornecimentoId: uuid(34, 2) };
 const LEITE = { produtoId: uuid(35, 3), produtoNome: 'Leite UHT integral', unidade: 'CX', tipoTransporte: 'REFRIGERADO', origem: { cidade: 'Uberlândia', uf: 'MG' }, fornecimentoId: uuid(34, 3) };
 
-// passos: [status, reservaSituacao, origem, ocorridoEm, motivo?] → versões 1..n do histórico.
 function montar(n, { produto, quantidade, valorUnitario, pesoKg, compradorId = COMPRADOR, fornecedorId = FORNECEDOR, negociacao = n, tipoNegociacao = 'LEILAO', extra = {} }, passos) {
   const historico = passos.map(([status, reservaSituacao, origem, ocorridoEm, motivo = null], i) => ({
     versao: i + 1, statusAnterior: i ? passos[i - 1][0] : null, status, reservaSituacao, origem, motivo, ocorridoEm,

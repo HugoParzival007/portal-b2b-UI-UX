@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer, ROUTES } from '../server.js';
-import { visibleMenu, matchRoute, routePerfis } from '../public/js/core.js';
+import { visibleMenu, matchRoute, routePerfis, PROFILES } from '../public/js/core.js';
+import { PROFILES as AUTH_PROFILES } from '../public/js/auth.js';
 
 test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
   const srv = createServer().listen(0, '127.0.0.1');
@@ -42,14 +43,8 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
     assert.equal(mode.status, 200);
     assert.deepEqual(await mode.json(), {
       mode: process.env.AUTH_MODE === 'identity' ? 'identity' : 'demo',
-      logistica: process.env.AUTH_MODE === 'identity' && !!process.env.LOGISTICA_BASE_URL,
-      demandas: process.env.AUTH_MODE === 'identity' && !!process.env.DEMANDA_BASE_URL,
-      pedidos: process.env.AUTH_MODE === 'identity' && !!process.env.PEDIDOS_BASE_URL,
-      produtos: process.env.AUTH_MODE === 'identity' && !!process.env.PRODUTOS_BASE_URL,
-      fornecimentos: process.env.AUTH_MODE === 'identity' && !!process.env.FORNECIMENTOS_BASE_URL,
-      mercado: process.env.AUTH_MODE === 'identity' && !!(process.env.MERCADO_BASE_URL || process.env.NODE_ENV === 'production'),
-      negociacoes: process.env.AUTH_MODE === 'identity' && !!(process.env.NEGOCIACAO_BASE_URL || process.env.NEGOCIACOES_BASE_URL || process.env.NODE_ENV === 'production'),
     });
+    assert.equal(PROFILES, AUTH_PROFILES);
   } finally {
     srv.close();
   }

@@ -437,11 +437,12 @@ test('pedidos: repassa as 4 rotas com o token da sessão, só a query de cada ro
     calls.push({ url, method, auth: headers.Authorization, idem: headers['Idempotency-Key'], body: body && JSON.parse(body) });
     return { status: 200, text: async () => (method === 'PUT' ? JSON.stringify({ pedidoId: PED_ID, status: 'AGUARDANDO_FRETE' }) : '{"items":[],"page":1,"size":5,"total":0}') };
   }, async (base) => {
-    assert.equal((await (await fetch(base + '/api/auth/mode')).json()).pedidos, true);
+    assert.deepEqual(await (await fetch(base + '/api/auth/mode')).json(), { mode: 'identity' });
     const semSessao = await fetch(base + '/api/pedidos', { redirect: 'manual' });
     assert.equal(semSessao.status, 401); assert.equal((await semSessao.json()).code, 'ERR-AUTH-002');
     const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
     const req = (p, method = 'GET', body, headers = {}) => fetch(base + p, { method, headers: { Cookie: sid, ...headers, ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
+    assert.equal((await (await req('/api/auth/mode')).json()).pedidos, true);
     assert.equal((await req(`/api/pedidos?page=2&size=5&status=VENDA_CONCLUIDA&negociacaoId=${PED_ID}&compradorId=x`)).status, 200);
     assert.equal((await req(`/api/pedidos/${PED_ID}?size=1`)).status, 200);
     assert.equal((await req(`/api/pedidos/${PED_ID}/historico?size=100&status=x`)).status, 200);
@@ -483,7 +484,9 @@ test('pedidos: fora da lista não chega ao serviço; problem+json passa; fora do
     assert.equal((await req('/api/pedidos')).status, 502);
   });
   await withPedidos(async () => { throw Error('não deve chamar'); }, async (base) => {
-    assert.equal((await (await fetch(base + '/api/auth/mode')).json()).pedidos, false);
+    assert.deepEqual(await (await fetch(base + '/api/auth/mode')).json(), { mode: 'identity' });
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    assert.equal((await (await fetch(base + '/api/auth/mode', { headers: { Cookie: sid } })).json()).pedidos, false);
     assert.equal((await fetch(base + '/api/pedidos', { redirect: 'manual' })).status, 302, 'sem o serviço, /api/pedidos é página comum');
   }, { pedidosBase: '' });
 });
@@ -497,14 +500,17 @@ test('pedidos: barra final em PEDIDOS_BASE_URL não gera barra dupla na rota ups
   }, { pedidosBase: 'http://ped.test/' });
 });
 
-// Issue #22: com AUTH_MODE=identity, sem sessão o servidor não entrega a shell nem as fixtures.
-test('identity: páginas sem sessão vão para /login; shell e fixtures só com sessão', async () => {
+// Issues #22 e #32: com AUTH_MODE=identity, sem sessão o servidor não entrega a shell, as fixtures, os JS internos nem as flags de módulos.
+test('identity: páginas sem sessão vão para /login; JS internos, flags de módulos, shell e fixtures só com sessão', async () => {
   const id = fakeIdentity();
-  const srv = createServer({ auth: createAuthProxy({ base: 'http://identity.test', fetchFn: id.fetchFn }) }).listen(0, '127.0.0.1');
+  const srv = createServer({ auth: createAuthProxy({ base: 'http://identity.test', logisticaBase: 'http://log.test', fetchFn: id.fetchFn }) }).listen(0, '127.0.0.1');
   await new Promise((r) => srv.once('listening', r));
   const base = `http://127.0.0.1:${srv.address().port}`;
   const get = (p, cookie) => fetch(base + p, { redirect: 'manual', headers: cookie ? { Cookie: cookie } : {} });
+  const jsInternos = ['/js/core.js', '/js/app.js', '/js/pages.js', '/js/logic.js', '/js/logistica.js', '/js/mercado.js', '/js/negociacao.js', '/js/pedidos.js'];
   try {
+    assert.deepEqual(await (await get('/api/auth/mode')).json(), { mode: 'identity' }, 'sem sessão, /api/auth/mode não expõe flags');
+    assert.deepEqual(await (await get('/api/auth/mode', 's=forjado123')).json(), { mode: 'identity' }, 'cookie adulterado não expõe flags');
     for (const [p, loc] of [['/', '/login'], ['/dashboard', '/login?next=%2Fdashboard'], ['/pedidos?x=1', '/login?next=%2Fpedidos%3Fx%3D1'], ['/rota/inexistente', '/login?next=%2Frota%2Finexistente']]) {
       const r = await get(p);
       assert.equal(r.status, 302, p); assert.equal(r.headers.get('location'), loc, p);
@@ -512,22 +518,30 @@ test('identity: páginas sem sessão vão para /login; shell e fixtures só com 
     }
     const fx = await get('/fixtures.json');
     assert.equal(fx.status, 401); assert.equal((await fx.json()).code, 'ERR-AUTH-002');
-    // Lista de permitidos: arquivo fora de /js e /css não sai sem sessão, nem com outra grafia.
-    for (const p of ['/index.html', '/%69ndex.html', '/FIXTURES.json', '/fixtures%2Ejson', '/login.html', '/JS/app.js']) {
+    // Lista fechada sem sessão: nem JS internos nem outros arquivos saem antes do login.
+    for (const p of [...jsInternos, '/js/core.js/', '/%6As/core.js', '/js/nao-existe.js', '/index.html', '/%69ndex.html', '/FIXTURES.json', '/fixtures%2Ejson', '/login.html', '/JS/app.js', '/JS/auth.js']) {
       const r = await get(p);
-      assert.equal(r.status, 401, p); assert.doesNotMatch(await r.text(), /perfil-select|"natureza"/, p);
+      assert.equal(r.status, 401, p);
+      assert.deepEqual(await r.json(), { status: 401, code: 'ERR-AUTH-002', detail: 'Sem sessão' }, p);
     }
+    assert.equal((await get('/js/core.js', 's=forjado123')).status, 401, 'cookie adulterado não libera JS interno');
     const lg = await get('/login?next=%2Fpedidos');
     assert.equal(lg.status, 200);
     const html = await lg.text();
     assert.match(html, /id="auth-root"/); assert.match(html, /\/js\/login\.js/);
     assert.doesNotMatch(html, /perfil-select|class="topbar"|id="sidebar"|fixtures\.json/);
     for (const a of ['/js/login.js', '/js/auth.js', '/css/app.css']) assert.equal((await get(a)).status, 200, a);
+    assert.doesNotMatch(await (await get('/js/login.js')).text(), /core\.js/, 'login.js não importa core.js');
     assert.equal((await get('/dashboard', 's=forjado123')).status, 302, 'cookie adulterado não abre a shell');
     const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
     const dash = await get('/dashboard', cookie);
     assert.equal(dash.status, 200); assert.match(await dash.text(), /<main id="main-content"/);
     assert.equal((await get('/fixtures.json', cookie)).status, 200);
+    for (const a of jsInternos) assert.equal((await get(a, cookie)).status, 200, `com sessão: ${a}`);
+    const modeAuthed = await (await get('/api/auth/mode', cookie)).json();
+    assert.equal(modeAuthed.mode, 'identity');
+    assert.equal(modeAuthed.logistica, true);
+    assert.equal(modeAuthed.demandas, false);
   } finally { srv.close(); }
 });
 
@@ -551,6 +565,7 @@ test('detect é fail-closed: só {"mode":"demo"} explícito abre o demo', async 
     await assert.rejects(com(() => resp(200, '<!doctype html>', 'text/html')), 'HTML no lugar do JSON');
     await assert.rejects(com(() => resp(200, { mode: 'outro' })), 'modo desconhecido');
     assert.equal(await com(() => resp(200, { mode: 'demo' })), undefined);
+    assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity' }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: false, demandas: false, pedidos: false, produtos: false, fornecimentos: false, mercado: false, negociacoes: false });
     assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true, demandas: false, pedidos: false, produtos: false, fornecimentos: false, mercado: false, negociacoes: false });
     assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', pedidos: true }) : resp(401, {})))).pedidos, true);
     assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', demandas: true }) : resp(401, {})))).demandas, true);
@@ -581,13 +596,14 @@ test('produtos e fornecimentos: repassa métodos permitidos com token da sessão
     if (url.includes('/fornecimentos') && method === 'POST') return { status: 422, text: async () => JSON.stringify({ status: 422, codigo: 'EMPRESA_SEM_ENDERECO' }) };
     return { status: 200, text: async () => '{"itens":[]}' };
   }, async (base) => {
-    const mode = await (await fetch(base + '/api/auth/mode')).json();
-    assert.equal(mode.produtos, true);
-    assert.equal(mode.fornecimentos, true);
+    assert.deepEqual(await (await fetch(base + '/api/auth/mode')).json(), { mode: 'identity' });
     assert.equal((await fetch(base + '/api/produtos', { redirect: 'manual' })).status, 401);
     assert.equal((await fetch(base + '/api/fornecimentos', { redirect: 'manual' })).status, 401);
     const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
     const req = (p, method = 'GET', body) => fetch(base + p, { method, headers: { Cookie: sid, ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
+    const mode = await (await req('/api/auth/mode')).json();
+    assert.equal(mode.produtos, true);
+    assert.equal(mode.fornecimentos, true);
     assert.equal((await req('/api/produtos?page=1&size=100&x=1')).status, 200);
     const prdPost = await req('/api/produtos', 'POST', { nome: 'Soja', categoria: 'GRAOS', unidade: 'TON', tipo_transporte: 'GRANEL', peso_unitario_kg: null });
     assert.equal(prdPost.status, 201);
@@ -627,7 +643,9 @@ test('produtos e fornecimentos: sem base URLs ficam desligados e fora do ar vira
     assert.equal((await fetch(base + '/api/fornecimentos', { headers: { Cookie: sid } })).status, 502);
   });
   await withProdutosFornecimentos(async () => { throw Error('não deve chamar'); }, async (base) => {
-    const mode = await (await fetch(base + '/api/auth/mode')).json();
+    assert.deepEqual(await (await fetch(base + '/api/auth/mode')).json(), { mode: 'identity' });
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const mode = await (await fetch(base + '/api/auth/mode', { headers: { Cookie: sid } })).json();
     assert.equal(mode.produtos, false);
     assert.equal(mode.fornecimentos, false);
   }, { produtosBase: '', fornecimentosBase: '' });
@@ -663,9 +681,7 @@ test('mercado e negociação: repassa todas as rotas com token da sessão, queri
     }
     return { status: 200, text: async () => '{"items":[],"page":1,"size":5,"total":0}' };
   }, async (base) => {
-    const mode = await (await fetch(base + '/api/auth/mode')).json();
-    assert.equal(mode.mercado, true);
-    assert.equal(mode.negociacoes, true);
+    assert.deepEqual(await (await fetch(base + '/api/auth/mode')).json(), { mode: 'identity' });
     assert.equal((await fetch(base + `/api/mercado/produtos/${PRD_ID}/ofertas`, { redirect: 'manual' })).status, 401);
     assert.equal((await fetch(base + '/api/negociacoes', { redirect: 'manual' })).status, 401);
     const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
@@ -673,6 +689,9 @@ test('mercado e negociação: repassa todas as rotas com token da sessão, queri
       method, headers: { Cookie: sid, ...headers, ...(body !== undefined && { 'Content-Type': 'application/json' }) },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
+    const mode = await (await req('/api/auth/mode')).json();
+    assert.equal(mode.mercado, true);
+    assert.equal(mode.negociacoes, true);
 
     // 10 rotas do Mercado
     assert.equal((await req(`/api/mercado/produtos/${PRD_ID}/balanco?x=1`)).status, 200);

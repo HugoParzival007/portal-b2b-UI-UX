@@ -1,7 +1,6 @@
-// Regras puras do demo (sem DOM). Usadas pela interface e pelos testes (node --test).
-// Dinheiro sempre em centavos inteiros; quantidade em milésimos inteiros (DADOS-01).
 
-export const TZ_OFFSET_MIN = -180; // America/Sao_Paulo em 2025 (sem horário de verão), -03:00
+
+export const TZ_OFFSET_MIN = -180;
 
 // ---------- Texto ----------
 export function normalize(s) {
@@ -18,9 +17,6 @@ export function matchesText(haystack, needle) {
   return normalize(haystack).includes(n);
 }
 
-// ---------- Números ----------
-// Converte texto pt-BR em inteiro escalado (10^maxDec). Retorna {ok, value} ou {ok:false, error}.
-// Aceita "2", "2,5", "2.000,125", "1234.5". Vírgula é decimal; pontos em grupos de 3 são milhar.
 export function parseDecimal(input, maxDec) {
   const raw = String(input ?? '').trim();
   if (raw === '') return { ok: false, error: 'vazio' };
@@ -102,7 +98,7 @@ export function formatDateTime(isoOrMs) {
   const p = spParts(ms);
   return `${p2(p.d)}/${p2(p.m)}/${p.y} ${p2(p.h)}:${p2(p.min)}`;
 }
-// Dia civil (YYYY-MM-DD) em São Paulo para um instante.
+
 export function spDay(ms) {
   const p = spParts(ms);
   return `${p.y}-${p2(p.m)}-${p2(p.d)}`;
@@ -144,7 +140,7 @@ export const CATEGORIA_LABEL = { GRAOS: 'Grãos', INSUMOS: 'Insumos', SUBPRODUTO
 export const UNIDADE_LABEL = { KG: 'kg', TON: 't', UN: 'un', CX: 'cx', L: 'L' };
 export const TIPO_TRANSPORTE_LABEL = { GRANEL: 'Granel', REFRIGERADO: 'Refrigerado', CARGA_SECA: 'Carga seca', PERIGOSO: 'Perigoso' };
 export const UFS_IBGE = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
-const MAX_DECIMAL_CENT = 999999999999; // 9999999999.99 da API, em centésimos
+const MAX_DECIMAL_CENT = 999999999999;
 export const MAX_INT32 = 2147483647;
 
 // Item da API (resposta da API-04/05/06) -> item da tela (centavos, milésimos e dados do produto do catálogo).
@@ -158,8 +154,7 @@ export function fornecimentoFromApi(f, produtos) {
   };
 }
 export const origemTexto = (o) => (o?.cidade && o?.uf ? `${o.cidade}/${o.uf}` : '—');
-// Estoque em toneladas só soma produtos em TON e KG; UN, CX e L não convertem para peso aqui.
-// Na vitrine = disponível e preço maiores que zero (mesma regra do Mercado); preço 0 com estoque conta em semPreco.
+
 export function fornecimentoKpis(items) {
   let disponiveis = 0, semPreco = 0, zeradas = 0, estoque = 0;
   for (const it of items) {
@@ -225,9 +220,7 @@ export function validateProduto(f) {
   };
 }
 
-// Formulário de novo fornecimento -> { errors, valid, corpo } com o corpo exato da API-04.
-// Quantidade disponível é inteiro 0..2147483647 (0 é aceito no cadastro; apenas não aparece na vitrine).
-// Cidade aceita 1..100 caracteres. Com origemOpcional=true, origem vazia é omitida (API usa o endereço da empresa ou responde 422 EMPRESA_SEM_ENDERECO).
+
 export function validateFornecimento(f, produtos, { origemOpcional = false } = {}) {
   const errors = {};
   const produto = produtos.find((p) => (p.produto_id ?? p.id) === f.produto_id);

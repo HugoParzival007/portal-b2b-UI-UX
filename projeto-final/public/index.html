@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,19 +12,26 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script type="module" src="/js/app.js"></script>
 </head>
+
 <body class="booting">
   <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
   <header class="topbar">
-    <button type="button" id="menu-toggle" class="btn-icon menu-toggle" aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span><span class="sr-only">Abrir menu</span></button>
-    <a class="brand" href="/dashboard" data-link aria-label="Portal B2B (demonstração) - Visão geral"><span class="brand-mark" aria-hidden="true">B2B</span><span class="brand-name">Portal B2B</span></a>
+    <button type="button" id="menu-toggle" class="btn-icon menu-toggle" aria-controls="sidebar"
+      aria-expanded="false"><span aria-hidden="true">☰</span><span class="sr-only">Abrir menu</span></button>
+    <a class="brand" href="/dashboard" data-link aria-label="Portal B2B (demonstração) - Visão geral"><span
+        class="brand-mark" aria-hidden="true">B2B</span><span class="brand-name">Portal B2B</span></a>
     <div class="topbar-tools" id="topbar-tools">
       <form id="global-search" class="global-search" role="search" aria-label="Busca global (demonstrativa)">
         <label for="global-q" class="sr-only">Busca global demonstrativa (sem busca real)</label>
         <input id="global-q" type="search" placeholder="Busca global (demonstrativa)" autocomplete="off">
       </form>
-      <button type="button" id="btn-bell" class="btn-icon" aria-label="Notificações (demonstrativo)"><span aria-hidden="true">🔔</span></button>
+      <button type="button" id="btn-bell" class="btn-icon" aria-label="Notificações (demonstrativo)"><span
+          aria-hidden="true">🔔</span></button>
       <div class="account-wrap" id="account-wrap">
-        <button type="button" id="btn-account" class="user-chip" aria-label="Conta demonstrativa de João Silva"><span class="avatar" aria-hidden="true">JS</span><span class="user-text"><span class="user-name">João Silva</span><span class="user-role" id="user-role">Comprador (perfil demo)</span></span><span class="user-caret" aria-hidden="true" hidden>▾</span></button>
+        <button type="button" id="btn-account" class="user-chip" aria-label="Conta demonstrativa de João Silva"><span
+            class="avatar" aria-hidden="true">JS</span><span class="user-text"><span class="user-name">João
+              Silva</span><span class="user-role" id="user-role">Comprador (perfil demo)</span></span><span
+            class="user-caret" aria-hidden="true" hidden>▾</span></button>
         <div class="account-menu" id="account-menu" hidden></div>
       </div>
       <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" hidden>Sair</button>
@@ -31,21 +39,28 @@
   </header>
   <div class="layout">
     <aside id="sidebar" class="sidebar" aria-label="Menu principal">
-      <div class="sidebar-head"><span>Menu</span><button type="button" id="nav-close" class="btn btn-ghost btn-sm">Fechar menu</button></div>
-      <nav aria-label="Navegação principal"><ul id="nav-list" class="nav-list"></ul></nav>
+      <div class="sidebar-head"><span>Menu</span><button type="button" id="nav-close"
+          class="btn btn-ghost btn-sm">Fechar menu</button></div>
+      <nav aria-label="Navegação principal">
+        <ul id="nav-list" class="nav-list"></ul>
+      </nav>
     </aside>
     <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
     <div id="app-main" class="app-main">
-      <p class="demo-banner" role="note"><strong>DEMONSTRAÇÃO</strong> — dados fictícios guardados só na memória desta aba. Nenhuma transação, autenticação, envio, download ou GPS real. Recarregar ou resetar restaura os dados.</p>
+      <p class="demo-banner" role="note"><strong>DEMONSTRAÇÃO</strong> — dados fictícios guardados só na memória desta
+        aba. Nenhuma transação, autenticação, envio, download ou GPS real. Recarregar ou resetar restaura os dados.</p>
       <main id="main-content" class="content" tabindex="-1">
         <p role="status">Carregando demonstração…</p>
       </main>
     </div>
   </div>
 
-  <noscript><p>Esta demonstração precisa de JavaScript habilitado.</p></noscript>
+  <noscript>
+    <p>Esta demonstração precisa de JavaScript habilitado.</p>
+  </noscript>
   <div id="auth-root" class="auth-root" hidden></div>
   <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
   <div id="alerts" class="toasts toasts-alert" role="alert" aria-live="assertive"></div>
 </body>
+
 </html>

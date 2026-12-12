@@ -33,7 +33,7 @@ export function dashboard(main, ctx) {
   const labels = ['Demandas ativas', 'Negociações abertas', 'Pedidos em andamento', 'Cotações de frete'];
   main.innerHTML = `
     ${head('Visão geral', `Acompanhe suas demandas, negociações, pedidos e fretes em um só lugar. Indicadores demonstrativos do período <strong>${esc(fx.periodo)}</strong>.`,
-      '<a class="btn btn-primary" href="/demandas/nova" data-link><span aria-hidden="true">+</span> Nova demanda</a>')}
+    '<a class="btn btn-primary" href="/demandas/nova" data-link><span aria-hidden="true">+</span> Nova demanda</a>')}
     <section aria-labelledby="kpi-t"><h2 id="kpi-t" class="sr-only">Indicadores de ${esc(fx.periodo)}</h2><div id="kpis"></div></section>
     <section class="card" aria-labelledby="fluxo-t">
       <div class="card-head"><h2 id="fluxo-t">Fluxo operacional</h2>${unavailable('Ver todas as operações', 'Não existe lista de operações no recorte das sete telas.')}</div>
@@ -113,11 +113,7 @@ export function dashboard(main, ctx) {
   });
 }
 
-// =====================================================================
-// Produtos (/produtos) e Fornecimentos (/fornecimentos)
 // Contrato: ESP-PRD-001 (/api/v1/produtos) e ESP-FRN-001 (/api/v1/fornecimentos).
-// Sem FORNECIMENTOS_BASE_URL / PRODUTOS_BASE_URL, segue com os dados em memória (fixtures PRD-A / FOR-A).
-// =====================================================================
 const catLabel = (c) => L.CATEGORIA_LABEL[c] || c;
 const un = (u) => L.UNIDADE_LABEL[u] || u;
 const transpLabel = (t) => L.TIPO_TRANSPORTE_LABEL[t] || t;
@@ -163,7 +159,7 @@ function dashboardReal(main) {
   const token = state.renderToken;
   main.innerHTML = `
     ${head('Visão geral', 'Acompanhe suas demandas, pedidos e fretes em tempo real nos serviços integrados.',
-      `${state.demandas ? '<a class="btn btn-secondary" href="/demandas" data-link>Ver demandas</a>' : ''}<a class="btn btn-primary" href="/demandas/nova" data-link><span aria-hidden="true">+</span> Nova demanda</a>`)}
+    `${state.demandas ? '<a class="btn btn-secondary" href="/demandas" data-link>Ver demandas</a>' : ''}<a class="btn btn-primary" href="/demandas/nova" data-link><span aria-hidden="true">+</span> Nova demanda</a>`)}
     <section aria-labelledby="kpi-t"><h2 id="kpi-t" class="sr-only">Indicadores operacionais</h2><div id="kpis"><div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando indicadores…</div></div></section>
     <div class="grid-2">
       <section class="card" aria-labelledby="dash-dem-t">
@@ -352,7 +348,7 @@ export function produtos(main, ctx) {
   const podeOfertar = state.perfil === 'fornecedor' || state.perfil === 'admin';
   main.innerHTML = `
     ${head('Produtos', 'Consulte e cadastre os produtos do catálogo para ofertas e negociações.',
-      `${podeOfertar ? '<a class="btn btn-secondary" href="/fornecimentos" data-link>Ir para Fornecimentos</a>' : ''}<button type="button" class="btn btn-primary" id="btn-novo-prod"><span aria-hidden="true">+</span> Novo produto</button>`)}
+    `${podeOfertar ? '<a class="btn btn-secondary" href="/fornecimentos" data-link>Ir para Fornecimentos</a>' : ''}<button type="button" class="btn btn-primary" id="btn-novo-prod"><span aria-hidden="true">+</span> Novo produto</button>`)}
     <div id="prod-msg" role="status" class="inline-status"></div>
     <section class="card" aria-labelledby="prod-list-t">
       <div class="card-head"><div><h2 id="prod-list-t">Catálogo de produtos <span id="prod-total" class="muted"></span></h2>
@@ -399,12 +395,12 @@ export function produtos(main, ctx) {
     tableEl.innerHTML = tableWrap('Tabela de produtos', `<table><caption class="sr-only">Produtos (página ${pg.page} de ${pg.pages})</caption>
       <thead><tr><th scope="col">Nome</th><th scope="col">Categoria</th><th scope="col">Unidade</th><th scope="col">Transporte</th><th scope="col" class="num">Peso unitário</th><th scope="col">Ações</th></tr></thead>
       <tbody>${pg.items.map((p) => {
-        const id = p.produto_id ?? p.id;
-        const peso = p.peso_unitario_kg != null ? `${L.formatQty(Math.round(Number(p.peso_unitario_kg) * 1000))} kg` : '<span class="muted">—</span>';
-        return `<tr data-id="${esc(id)}"><th scope="row">${esc(p.nome)}</th><td>${esc(catLabel(p.categoria))}</td><td>${esc(p.unidade)} (${esc(un(p.unidade))})</td>
+      const id = p.produto_id ?? p.id;
+      const peso = p.peso_unitario_kg != null ? `${L.formatQty(Math.round(Number(p.peso_unitario_kg) * 1000))} kg` : '<span class="muted">—</span>';
+      return `<tr data-id="${esc(id)}"><th scope="row">${esc(p.nome)}</th><td>${esc(catLabel(p.categoria))}</td><td>${esc(p.unidade)} (${esc(un(p.unidade))})</td>
           <td>${esc(transpLabel(p.tipo_transporte))}</td><td class="num">${peso}</td>
           <td class="row-actions"><button type="button" class="btn-link" data-edit="${esc(id)}">Editar</button> <button type="button" class="btn-link" data-del="${esc(id)}">Excluir</button></td></tr>`;
-      }).join('')}</tbody></table>`);
+    }).join('')}</tbody></table>`);
     pagEl.innerHTML = `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${pg.hasPrev ? '' : 'disabled'}>Anterior</button>
       <span>Página ${pg.page} de ${pg.pages}</span>
       <button type="button" class="btn btn-secondary" data-page="next" ${pg.hasNext ? '' : 'disabled'}>Próxima</button></div>`;
@@ -521,7 +517,7 @@ export function fornecimentos(main, ctx) {
   const real = state.fornecimentos;
   main.innerHTML = `
     ${head('Fornecimentos', real ? 'Gerencie suas ofertas publicadas e o catálogo de produtos.' : 'Gerencie os produtos disponíveis para negociação. Publicações ficam só na memória desta aba (demonstração).',
-      `${state.produtos ? '<button type="button" class="btn btn-secondary" id="btn-novo-prod"><span aria-hidden="true">+</span> Novo produto</button>' : ''}<button type="button" class="btn btn-primary" id="btn-novo-for"><span aria-hidden="true">+</span> Novo fornecimento</button>`)}
+    `${state.produtos ? '<button type="button" class="btn btn-secondary" id="btn-novo-prod"><span aria-hidden="true">+</span> Novo produto</button>' : ''}<button type="button" class="btn btn-primary" id="btn-novo-for"><span aria-hidden="true">+</span> Novo fornecimento</button>`)}
     <div id="for-msg" role="status" class="inline-status"></div>
     <section aria-labelledby="for-kpi-t"><h2 id="for-kpi-t" class="sr-only">Indicadores de fornecimento</h2><div id="for-kpis"></div></section>
     <section class="card" aria-labelledby="for-list-t">
@@ -890,7 +886,7 @@ export function demandas(main, ctx) {
   const nomeProd = (id) => state.data.produtos.find((p) => (p.produto_id ?? p.id) === id)?.nome || id;
   main.innerHTML = `
     ${head('Demandas', 'Acompanhe, consulte detalhes ou cancele suas demandas de compra.',
-      '<a class="btn btn-primary" href="/demandas/nova" data-link><span aria-hidden="true">+</span> Nova demanda</a>')}
+    '<a class="btn btn-primary" href="/demandas/nova" data-link><span aria-hidden="true">+</span> Nova demanda</a>')}
     <div id="dems-msg" role="status" class="inline-status"></div>
     <section class="card" aria-labelledby="dems-list-t">
       <div class="card-head"><div><h2 id="dems-list-t">Minhas demandas <span id="dems-total" class="muted"></span></h2>
@@ -952,10 +948,10 @@ export function demandas(main, ctx) {
     tableEl.innerHTML = tableWrap('Tabela de demandas', `<table><caption class="sr-only">Demandas (página ${page} de ${pages})</caption>
       <thead><tr><th scope="col">Produto</th><th scope="col">Tipo</th><th scope="col" class="num">Quantidade</th><th scope="col" class="num">Preço máximo</th><th scope="col">Destino</th><th scope="col">Prazo desejado</th><th scope="col">Status</th><th scope="col">Criado em</th><th scope="col">Ações</th></tr></thead>
       <tbody>${items.map((x) => {
-        const id = x.demandaId || x.id;
-        const st = x.status || 'ABERTA';
-        const cancelavel = state.demandas && !['CANCELADA', 'ENCERRADA', 'CONCLUIDA', 'ATENDIDA'].includes(st);
-        return `<tr data-id="${esc(id)}"><th scope="row">${esc(nomeProd(x.produtoId || x.produto))}</th>
+      const id = x.demandaId || x.id;
+      const st = x.status || 'ABERTA';
+      const cancelavel = state.demandas && !['CANCELADA', 'ENCERRADA', 'CONCLUIDA', 'ATENDIDA'].includes(st);
+      return `<tr data-id="${esc(id)}"><th scope="row">${esc(nomeProd(x.produtoId || x.produto))}</th>
           <td>${esc(x.tipo === 'RECORRENTE' || x.tipo === 'recorrente' ? `Recorrente${x.frequencia ? ` (${L.DEMANDA_FREQ_LABEL[x.frequencia] || x.frequencia})` : x.frequenciaSegundos ? ` (${x.frequenciaSegundos}s)` : ''}` : 'Única')}</td>
           <td class="num">${esc(x.quantidade ?? L.formatQty(x.quantidade_milesimos || 0))} ${esc(un(x.unidade) || x.unidade)}</td>
           <td class="num">${x.precoMaximo != null ? L.formatBRL(Math.round(Number(x.precoMaximo) * 100)) : '<span class="muted">—</span>'}</td>
@@ -964,7 +960,7 @@ export function demandas(main, ctx) {
           <td>${statusTag(st, DEM_STATUS_TONE[st] || 'info')}</td>
           <td>${x.criadoEm ? L.formatDateTime(x.criadoEm) : '—'}</td>
           <td class="row-actions"><button type="button" class="btn-link" data-det="${esc(id)}">Detalhes</button>${cancelavel ? ` <button type="button" class="btn-link" data-cancel-dem="${esc(id)}">Cancelar</button>` : ''}</td></tr>`;
-      }).join('')}</tbody></table>`);
+    }).join('')}</tbody></table>`);
     pagEl.innerHTML = pages > 1 ? `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${page > 1 ? '' : 'disabled'}>Anterior</button>
       <span>Página ${page} de ${pages}</span><button type="button" class="btn btn-secondary" data-page="next" ${page < pages ? '' : 'disabled'}>Próxima</button></div>` : '';
     $$('[data-page]', pagEl).forEach((b) => b.addEventListener('click', () => { ui.page += b.dataset.page === 'next' ? 1 : -1; load(); }));
@@ -1128,7 +1124,7 @@ function demandaReal(main, ctx) {
 
   main.innerHTML = `
     ${head('Nova demanda', 'Informe sua necessidade de compra para publicação no serviço de Demandas.',
-      '<a class="btn btn-secondary" href="/demandas" data-link><span aria-hidden="true">←</span> Voltar às demandas</a>')}
+    '<a class="btn btn-secondary" href="/demandas" data-link><span aria-hidden="true">←</span> Voltar às demandas</a>')}
     <div id="dem-stepper"></div>
     <div class="grid-main-aside">
       <section class="card" id="dem-body"><div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando formulário…</div></section>
@@ -1432,7 +1428,7 @@ export function negociacao(main, ctx) {
 
   main.innerHTML = `
     ${head(`Negociação #${neg.id}`, 'Compare propostas e escolha a condição para sua empresa. Propostas e reputações são dados fictícios de demonstração.',
-      '<div class="deadline card" id="deadline"></div>')}
+    '<div class="deadline card" id="deadline"></div>')}
     <div id="neg-steps"></div>
     <div class="grid-main-aside">
       <section class="card" aria-labelledby="prop-t">
@@ -1670,13 +1666,13 @@ export function pedido(main) {
         <section class="card" aria-labelledby="tl-t"><h2 id="tl-t">Linha do tempo</h2>
           <p class="muted small">Status atual: <strong>Em andamento</strong> — corresponde ao último evento realizado do PED-A (“Em transporte”, ${L.formatDateTime(last.data)}), não ao fluxo ilustrativo do dashboard.</p>
           <ol class="timeline-h">${PED_STEPS.map(([k, label]) => {
-            const ev = evByStatus[k];
-            if (ev) {
-              const cur = ev === last;
-              return `<li class="${cur ? 'is-current' : 'is-done'}"><span class="dot" aria-hidden="true">${cur ? '●' : '✓'}</span><strong>${label}</strong><span class="small">${cur ? 'Desde ' : ''}${L.formatDateTime(ev.data)}</span><span class="small">${cur ? 'Etapa atual (realizado)' : 'Realizado'}</span></li>`;
-            }
-            return `<li class="is-planned"><span class="dot" aria-hidden="true">○</span><strong>${label}</strong><span class="small">Previsão: ${L.formatDate(p.previsao)}</span><span class="small">Previsto — pendente</span></li>`;
-          }).join('')}</ol>
+        const ev = evByStatus[k];
+        if (ev) {
+          const cur = ev === last;
+          return `<li class="${cur ? 'is-current' : 'is-done'}"><span class="dot" aria-hidden="true">${cur ? '●' : '✓'}</span><strong>${label}</strong><span class="small">${cur ? 'Desde ' : ''}${L.formatDateTime(ev.data)}</span><span class="small">${cur ? 'Etapa atual (realizado)' : 'Realizado'}</span></li>`;
+        }
+        return `<li class="is-planned"><span class="dot" aria-hidden="true">○</span><strong>${label}</strong><span class="small">Previsão: ${L.formatDate(p.previsao)}</span><span class="small">Previsto — pendente</span></li>`;
+      }).join('')}</ol>
         </section>
         <div class="grid-main-aside">
           <div class="stack">
@@ -1761,9 +1757,11 @@ export function fretes(main, ctx) {
     countEl.textContent = `Mostrando ${rows.length} ${rows.length === 1 ? 'carga encontrada' : 'cargas encontradas'}.`;
     el.innerHTML = tableWrap('Tabela de cargas', `<table><caption class="sr-only">Cargas disponíveis para cotação</caption>
       <thead><tr><th scope="col">ID</th><th scope="col">Origem → Destino</th><th scope="col">Carga</th><th scope="col" class="num">Peso</th><th scope="col">Coleta</th><th scope="col">Prazo de entrega</th><th scope="col">Status</th><th scope="col">Ação</th></tr></thead>
-      <tbody>${rows.map((c) => { const n = quotesFor(c.id).length; return `<tr class="${selected === c.id ? 'is-selected' : ''}"><th scope="row">${esc(c.id)}</th><td>${esc(c.origem)} <span aria-hidden="true">→</span><span class="sr-only"> para </span> ${esc(c.destino)}</td><td>${esc(c.carga)}</td>
+      <tbody>${rows.map((c) => {
+      const n = quotesFor(c.id).length; return `<tr class="${selected === c.id ? 'is-selected' : ''}"><th scope="row">${esc(c.id)}</th><td>${esc(c.origem)} <span aria-hidden="true">→</span><span class="sr-only"> para </span> ${esc(c.destino)}</td><td>${esc(c.carga)}</td>
         <td class="num">${L.formatQty(c.peso_kg)} t</td><td>${L.formatDate(c.coleta)}</td><td>${L.formatDate(c.prazo)}</td><td>${statusTag(c.status, 'ok')}${n ? ` <span class="tag tag-demo">${n} cotação demo</span>` : ''}</td>
-        <td><button type="button" class="btn ${selected === c.id ? 'btn-primary' : 'btn-secondary'} btn-sm" data-sel="${esc(c.id)}" aria-pressed="${selected === c.id}">${selected === c.id ? 'Selecionada' : 'Selecionar'}<span class="sr-only"> carga ${esc(c.id)}</span></button></td></tr>`; }).join('')}</tbody></table>`);
+        <td><button type="button" class="btn ${selected === c.id ? 'btn-primary' : 'btn-secondary'} btn-sm" data-sel="${esc(c.id)}" aria-pressed="${selected === c.id}">${selected === c.id ? 'Selecionada' : 'Selecionar'}<span class="sr-only"> carga ${esc(c.id)}</span></button></td></tr>`;
+    }).join('')}</tbody></table>`);
   }
 
   function load() {
@@ -1908,13 +1906,13 @@ function fretesReal(main, ctx) {
     tableEl.innerHTML = tableWrap('Tabela de cargas', `<table><caption class="sr-only">Cargas compatíveis com a sua transportadora</caption>
       <thead><tr><th scope="col">Produto</th><th scope="col">Rota</th><th scope="col" class="num">Peso</th><th scope="col">Coleta prevista</th><th scope="col">Cotar até</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead>
       <tbody>${cargas.map((c) => {
-        const [txt, tom] = LOG.SITUACAO_CARGA[c.situacao] || [c.situacao, 'neutral'];
-        const sel = selected === c.id;
-        return `<tr class="${sel ? 'is-selected' : ''}"><th scope="row">${esc(c.produto_nome)}<br><span class="muted small">${esc(LOG.TIPO_CARGA[c.tipo_carga] || c.tipo_carga)} · pedido ${esc(curto(c.pedido_id))}</span></th>
+      const [txt, tom] = LOG.SITUACAO_CARGA[c.situacao] || [c.situacao, 'neutral'];
+      const sel = selected === c.id;
+      return `<tr class="${sel ? 'is-selected' : ''}"><th scope="row">${esc(c.produto_nome)}<br><span class="muted small">${esc(LOG.TIPO_CARGA[c.tipo_carga] || c.tipo_carga)} · pedido ${esc(curto(c.pedido_id))}</span></th>
           <td>${esc(lugar(c.origem_cidade, c.origem_uf))} <span aria-hidden="true">→</span><span class="sr-only"> para </span> ${esc(lugar(c.destino_cidade, c.destino_uf))}</td>
           <td class="num">${L.formatQty(Math.round(c.peso_kg))} t</td><td>${L.formatDate(c.data_coleta_prevista)}</td><td>${L.formatDateTime(c.prazo_decisao_em)}</td><td>${statusTag(txt, tom)}</td>
           <td><button type="button" class="btn ${sel ? 'btn-primary' : 'btn-secondary'} btn-sm" data-sel="${esc(c.id)}" aria-pressed="${sel}">${sel ? 'Selecionada' : 'Selecionar'}<span class="sr-only"> carga de ${esc(c.produto_nome)}, pedido ${esc(curto(c.pedido_id))}</span></button></td></tr>`;
-      }).join('')}</tbody></table>`);
+    }).join('')}</tbody></table>`);
   }
 
   function renderPanel(focus = false) {
@@ -2162,12 +2160,12 @@ export function cotacoesFrete(main) {
       el.innerHTML = tableWrap('Solicitações de frete', `<table><caption class="sr-only">${r.total} solicitações de frete</caption>
         <thead><tr><th scope="col">Produto</th><th scope="col">Rota</th><th scope="col" class="num">Peso</th><th scope="col">Coleta prevista</th><th scope="col">Escolher até</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
         <tbody>${r.items.map((s) => {
-          const [txt, tom] = LOG.STATUS_SOLICITACAO[s.status] || [s.status, 'neutral'];
-          return `<tr><th scope="row">${esc(s.produto_nome)}<br><span class="muted small">pedido ${esc(curto(s.pedido_id))}</span></th>
+        const [txt, tom] = LOG.STATUS_SOLICITACAO[s.status] || [s.status, 'neutral'];
+        return `<tr><th scope="row">${esc(s.produto_nome)}<br><span class="muted small">pedido ${esc(curto(s.pedido_id))}</span></th>
             <td>${esc(lugar(s.origem_cidade, s.origem_uf))} <span aria-hidden="true">→</span><span class="sr-only"> para </span> ${esc(lugar(s.destino_cidade, s.destino_uf))}</td>
             <td class="num">${L.formatQty(Math.round(s.peso_kg))} t</td><td>${L.formatDate(s.data_coleta_prevista)}</td><td>${L.formatDateTime(s.prazo_decisao_em)}</td><td>${statusTag(txt, tom)}</td>
             <td><a href="/fretes/cotacoes/${esc(s.id)}" data-link>${s.status === 'COTADA' ? 'Comparar e escolher' : 'Ver cotações'}<span class="sr-only"> do pedido ${esc(curto(s.pedido_id))}</span></a></td></tr>`;
-        }).join('')}</tbody></table>`);
+      }).join('')}</tbody></table>`);
     }).catch((e) => {
       if (!isCurrent(token)) return;
       el.removeAttribute('aria-busy');
@@ -2218,15 +2216,15 @@ export function comparacaoFrete(main, ctx) {
         ${r.cotacoes.length ? tableWrap('Cotações', `<table><caption class="sr-only">Cotações lado a lado, da mais barata para a mais cara</caption>
           <thead><tr><th scope="col">Transportadora</th><th scope="col" class="num">Preço</th><th scope="col" class="num">R$/t·km</th><th scope="col" class="num">Prazo</th><th scope="col">Entrega prevista</th><th scope="col">Pontualidade</th><th scope="col">Destaques</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
           <tbody>${r.cotacoes.map((c) => {
-            const nome = c.transportadora_nome || 'Transportadora';
-            const acao = c.escolhida ? statusTag('Escolhida', 'ok')
-              : c.status !== 'VALIDA' ? statusTag(LOG.COTACAO_INVALIDA[c.status] || c.status, 'neutral')
-              : r.podeEscolher ? `<button type="button" class="btn btn-primary btn-sm" data-cot="${esc(c.id)}">Escolher<span class="sr-only"> ${esc(nome)}, ${reais(c.preco)}</span></button>` : '';
-            return `<tr class="${c.escolhida ? 'is-selected' : ''}"><th scope="row">${esc(nome)}${c.origem_cotacao === 'DIGITADA' ? '<br><span class="muted small">cotação digitada</span>' : ''}${c.observacoes ? `<br><span class="muted small">${esc(c.observacoes)}</span>` : ''}</th>
+      const nome = c.transportadora_nome || 'Transportadora';
+      const acao = c.escolhida ? statusTag('Escolhida', 'ok')
+        : c.status !== 'VALIDA' ? statusTag(LOG.COTACAO_INVALIDA[c.status] || c.status, 'neutral')
+          : r.podeEscolher ? `<button type="button" class="btn btn-primary btn-sm" data-cot="${esc(c.id)}">Escolher<span class="sr-only"> ${esc(nome)}, ${reais(c.preco)}</span></button>` : '';
+      return `<tr class="${c.escolhida ? 'is-selected' : ''}"><th scope="row">${esc(nome)}${c.origem_cotacao === 'DIGITADA' ? '<br><span class="muted small">cotação digitada</span>' : ''}${c.observacoes ? `<br><span class="muted small">${esc(c.observacoes)}</span>` : ''}</th>
               <td class="num">${reais(c.preco)}</td><td class="num">${precoTKm(c.preco_t_km)}</td><td class="num">${esc(c.prazo_dias)} dias úteis</td>
               <td>${c.data_entrega_prevista ? L.formatDate(c.data_entrega_prevista) : '—'}</td><td>${esc(LOG.textoDesempenho(c.desempenho))}</td>
               <td>${(c.selos || []).map((x) => `<span class="tag tag-highlight">${esc(LOG.SELO[x] || x)}</span>`).join(' ') || '—'}</td><td>${acao}</td></tr>`;
-          }).join('')}</tbody></table>`) : '<p class="state state-empty">Nenhuma cotação recebida.</p>'}</section>`;
+    }).join('')}</tbody></table>`) : '<p class="state state-empty">Nenhuma cotação recebida.</p>'}</section>`;
     $('[data-reload]', box).addEventListener('click', ler);
     $('[data-auto]', box)?.addEventListener('click', (e) => escolher(e.currentTarget, { modo: 'AUTOMATICO' },
       'Escolher pela regra automática?', 'O módulo escolhe a cotação recomendada pela regra (menor preço, depois menor prazo e maior pontualidade). A escolha não pode ser desfeita.'));
@@ -2264,7 +2262,7 @@ export function entregas(main) {
   main.innerHTML = `${head('Entregas', state.logistica
     ? 'Entregas dos seus pedidos, lidas do módulo de Logística (grupo 5).'
     : 'O módulo de Logística não está ligado neste servidor: só a entrega simulada está disponível.',
-  state.logistica ? '<a class="btn btn-secondary" href="/fretes/cotacoes" data-link>Cotações de frete</a><a class="btn btn-ghost" href="/fretes/ranking" data-link>Ranking de transportadoras</a>' : '')}
+    state.logistica ? '<a class="btn btn-secondary" href="/fretes/cotacoes" data-link>Cotações de frete</a><a class="btn btn-ghost" href="/fretes/ranking" data-link>Ranking de transportadoras</a>' : '')}
     <section class="card" aria-labelledby="ent-t"><h2 id="ent-t">Suas entregas</h2><div id="ent-list"></div>
       <p class="small"><a href="/fretes/entregas/FR-1084" data-link>Ver a entrega simulada #FR-1084</a> (dados fictícios).</p></section>`;
   const el = $('#ent-list', main);
@@ -2279,12 +2277,12 @@ export function entregas(main) {
       el.innerHTML = tableWrap('Entregas', `<table><caption class="sr-only">${r.total} entregas</caption>
         <thead><tr><th scope="col">Pedido</th><th scope="col">Rota</th><th scope="col">Transportadora</th><th scope="col">Status</th><th scope="col" class="num">Progresso</th><th scope="col">Previsão de chegada</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
         <tbody>${r.items.map((e) => {
-          const [txt, tom] = LOG.STATUS_ENTREGA[e.status] || [e.status, 'neutral'];
-          return `<tr><td>${esc(e.pedido_id)}</td><td>${esc(lugar(e.origem_cidade, e.origem_uf))} → ${esc(lugar(e.destino_cidade, e.destino_uf))}</td>
+        const [txt, tom] = LOG.STATUS_ENTREGA[e.status] || [e.status, 'neutral'];
+        return `<tr><td>${esc(e.pedido_id)}</td><td>${esc(lugar(e.origem_cidade, e.origem_uf))} → ${esc(lugar(e.destino_cidade, e.destino_uf))}</td>
             <td>${esc(e.transportadora_nome || '—')}</td><td>${statusTag(txt, tom)}</td><td class="num">${LOG.percentual(LOG.progressoEstimado(e, 0))}%</td>
             <td>${e.previsao_chegada ? L.formatDateTime(e.previsao_chegada) : '—'}</td>
             <td><a href="/fretes/entregas/${esc(e.id)}" data-link>Acompanhar<span class="sr-only"> a entrega do pedido ${esc(e.pedido_id)}</span></a></td></tr>`;
-        }).join('')}</tbody></table>`);
+      }).join('')}</tbody></table>`);
     }).catch((e) => {
       if (!isCurrent(token)) return;
       el.removeAttribute('aria-busy'); el.innerHTML = erroLogistica(LOG.mensagemErro(e));
@@ -2551,7 +2549,7 @@ export function rastreamento(main, ctx) {
   main.innerHTML = `
     <p><a href="/dashboard" data-link><span aria-hidden="true">←</span> Voltar ao dashboard</a></p>
     ${head(`Entrega #${r.id}`, 'Acompanhe o transporte e os eventos da entrega. <strong>Dados simulados</strong>: não há rastreamento em tempo real nem GPS.',
-      '<button type="button" class="btn btn-primary" id="btn-ocr">Reportar ocorrência</button>')}
+    '<button type="button" class="btn btn-primary" id="btn-ocr">Reportar ocorrência</button>')}
     <div id="ras-ind"></div>
     <div class="grid-main-aside">
       <section class="card" aria-labelledby="map-t"><h2 id="map-t">Mapa demonstrativo</h2><div id="ras-map"></div></section>
@@ -3139,8 +3137,8 @@ const contagem = (el, { page, size, total, items }, nome) => {
 function subnavMercado(atual) {
   const firstId = catalogoMercado()[0]?.produtoId || PRODUTOS[0].produtoId;
   const links = [['vitrine', 'Vitrine', `/mercado/produtos/${firstId}/ofertas`],
-    ...(state.perfil === 'fornecedor' ? [['fornecedor', 'Mercado do fornecedor', '/mercado/fornecedor']] : []),
-    ['negociacoes', 'Negociações do Mercado', '/mercado/negociacoes']];
+  ...(state.perfil === 'fornecedor' ? [['fornecedor', 'Mercado do fornecedor', '/mercado/fornecedor']] : []),
+  ['negociacoes', 'Negociações do Mercado', '/mercado/negociacoes']];
   return `<nav aria-label="Seções do Mercado" class="row-actions subnav">${links.map(([k, t, h]) => `<a class="btn btn-sm ${k === atual ? 'btn-primary' : 'btn-secondary'}" href="${h}" data-link${k === atual ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
 }
 
@@ -3373,18 +3371,18 @@ export function mercadoFornecedor(main, ctx) {
     el.innerHTML = tableWrap('Tabela de sugestões de leilão', `<table><caption class="sr-only">Sugestões de leilão ativas</caption>
       <thead><tr><th scope="col">Produto</th><th scope="col">Situação</th><th scope="col" class="num">Excesso de demanda</th><th scope="col">No lote</th><th scope="col">Duração do leilão</th><th scope="col">Sua participação</th><th scope="col">Ações</th></tr></thead>
       <tbody>${r.items.map((s) => {
-        const minha = s.minhaParticipacao;
-        const nome = nomeProd(s.produtoId);
-        return `<tr><th scope="row">${nome}</th>
+      const minha = s.minhaParticipacao;
+      const nome = nomeProd(s.produtoId);
+      return `<tr><th scope="row">${nome}</th>
           <td>${tagDe(SIT_SUG_TAG, s.situacao)}<br><span class="small">${s.situacao === 'ABERTA' ? 'Demanda acima da oferta: entre no lote' : `Adesão termina em <span data-fim="${s.sugestaoId}">${L.countdown(0, Math.max(0, restante(s))).text}</span>`}</span></td>
           <td class="num">${qtdM(s.excessoDemanda, s.produtoId)}</td>
           <td>${s.fornecedoresNoLote ? `${qtdM(s.quantidadeNoLote, s.produtoId)}<br><span class="small">${s.fornecedoresNoLote} ${s.fornecedoresNoLote === 1 ? 'fornecedor' : 'fornecedores'}</span>` : '<span class="muted">Vazio</span>'}</td>
           <td>${s.duracaoLeilaoHoras} h${s.situacao === 'ABERTA' ? '<br><span class="small">padrão; o primeiro aceite pode mudar</span>' : ''}</td>
           <td>${minha ? `Você está no lote com ${qtdM(minha.quantidade, s.produtoId)} (${pct(minha.participacao)})` : '<span class="muted">—</span>'}</td>
           <td><div class="action-stack">${minha
-            ? `<button type="button" class="btn btn-secondary btn-sm" data-alterar="${s.sugestaoId}">Alterar quantidade<span class="sr-only"> no lote de ${nome}</span></button><button type="button" class="btn btn-ghost btn-sm" data-sair="${s.sugestaoId}">Sair<span class="sr-only"> do lote de ${nome}</span></button>`
-            : `<button type="button" class="btn btn-primary btn-sm" data-aceitar="${s.sugestaoId}">Aceitar<span class="sr-only"> sugestão de ${nome}</span></button>`}</div></td></tr>`;
-      }).join('')}</tbody></table>`);
+          ? `<button type="button" class="btn btn-secondary btn-sm" data-alterar="${s.sugestaoId}">Alterar quantidade<span class="sr-only"> no lote de ${nome}</span></button><button type="button" class="btn btn-ghost btn-sm" data-sair="${s.sugestaoId}">Sair<span class="sr-only"> do lote de ${nome}</span></button>`
+          : `<button type="button" class="btn btn-primary btn-sm" data-aceitar="${s.sugestaoId}">Aceitar<span class="sr-only"> sugestão de ${nome}</span></button>`}</div></td></tr>`;
+    }).join('')}</tbody></table>`);
     const sug = (id) => r.items.find((s) => s.sugestaoId === id);
     $$('[data-aceitar]', el).forEach((b) => b.addEventListener('click', () => abrirAceite(b, sug(b.dataset.aceitar))));
     $$('[data-alterar]', el).forEach((b) => b.addEventListener('click', () => abrirAlterar(b, sug(b.dataset.alterar))));
@@ -3451,7 +3449,7 @@ export function mercadoFornecedor(main, ctx) {
             ${field({ name: 'fornecimentoId', label: 'Sua oferta', options: ofertas.length > 1 ? [['', 'Selecione…'], ...opcoes] : opcoes })}
             ${field({ name: 'quantidade', label: `Quantidade para o lote (${un})`, hint: 'Até o disponível livre da oferta escolhida, com até 2 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off"' })}
             ${primeiro ? field({ name: 'duracaoLeilaoHoras', label: 'Duração do leilão (horas)', required: false, hint: `Só no primeiro aceite. Número inteiro de 1 a 999.999. Vazio: vale o padrão de ${DURACAO_PADRAO_H} h.`, attrs: 'inputmode="numeric" autocomplete="off"' })
-    : `<p class="note">Duração do leilão em vigor: <strong>${s.duracaoLeilaoHoras} h</strong>, definida no primeiro aceite.</p>`}
+              : `<p class="note">Duração do leilão em vigor: <strong>${s.duracaoLeilaoHoras} h</strong>, definida no primeiro aceite.</p>`}
             <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
             <div class="row-actions sticky-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button><button type="submit" class="btn btn-primary" data-submit>Entrar no lote</button></div></form>`;
           form = $('#ac-form', el);
@@ -3660,8 +3658,8 @@ function etapasLeilao(n) {
     ${passo(reservando ? 'is-current' : 'is-done', 1, 'Reserva das ofertas', reservando ? 'Aguardando' : 'Concluída')}
     ${passo(fim ? 'is-done' : reservando ? '' : 'is-current', 2, 'Lances', `${n.totalLances} ${n.totalLances === 1 ? 'lance' : 'lances'}`)}
     ${n.status === 'ENCERRADO' ? passo('is-done', 3, 'Vencedor definido', quemLance(n.compradorId))
-    : n.status === 'DESERTO' ? passo('is-done', 3, 'Deserto', `Sem venda em ${L.formatDateTime(n.encerradoEm)}`)
-      : passo('', 3, 'Encerramento', L.formatDateTime(n.dataFim))}</ol>`;
+      : n.status === 'DESERTO' ? passo('is-done', 3, 'Deserto', `Sem venda em ${L.formatDateTime(n.encerradoEm)}`)
+        : passo('', 3, 'Encerramento', L.formatDateTime(n.dataFim))}</ol>`;
 }
 
 function dadosLeilao(n, lances) {
@@ -3705,8 +3703,10 @@ function acoesLeilao(n, demandasComprador = null) {
   const demandas = baseDemandas.filter((d) => String(d.produtoId).toLowerCase() === String(n.produtoId).toLowerCase() && d.situacao === 'ABERTA');
   const inicial = demandas[0]?.demandaId ?? '';
   return `<form id="lance-form" novalidate>
-    ${field({ name: 'demandaId', label: 'Demanda atendida', required: false, hint: dicaDemanda(inicial), value: inicial,
-    options: [...demandas.map((d) => [d.demandaId, `${prodMercado(d.produtoId)?.nome || 'Produto'}, ${fmt2(d.quantidade)} ${unLabel(d.produtoId)}`]), ['', 'Sem demanda']] })}
+    ${field({
+    name: 'demandaId', label: 'Demanda atendida', required: false, hint: dicaDemanda(inicial), value: inicial,
+    options: [...demandas.map((d) => [d.demandaId, `${prodMercado(d.produtoId)?.nome || 'Produto'}, ${fmt2(d.quantidade)} ${unLabel(d.produtoId)}`]), ['', 'Sem demanda']]
+  })}
     ${field({ name: 'valor', label: 'Seu lance (valor total pelo lote)', hint: 'Mínimo agora:', attrs: 'inputmode="decimal" autocomplete="off"' })}
     <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
     <button type="submit" class="btn btn-primary btn-block" data-lance>Dar lance</button></form>`;

@@ -337,7 +337,7 @@ export function createAuthProxy({
           send(res, 200, { ...(session.contexts?.length ? { available_contexts: session.contexts } : {}), ...r.data, user: session.user });
         } else relay(res, r);
       } else {
-        await authed(session, '/api/v1/auth/logout', { method: 'POST' }).catch(() => {}); // o cookie cai mesmo se o upstream falhar
+        await authed(session, '/api/v1/auth/logout', { method: 'POST' }).catch(() => { }); // o cookie cai mesmo se o upstream falhar
         send(res, 204, null, { 'Set-Cookie': cookie(req, '', 0) });
       }
       return true;

@@ -6,6 +6,14 @@
 export const SCOPE_TO_PERFIL = { BUYER: 'comprador', SUPPLIER: 'fornecedor', CARRIER: 'transportadora', TENANT_ADMIN: 'admin' };
 export const perfilOf = (context) => SCOPE_TO_PERFIL[context?.active_scope];
 
+export const PROFILES = {
+  comprador: { label: 'Comprador', home: '/dashboard' },
+  fornecedor: { label: 'Fornecedor', home: '/fornecimentos' },
+  transportadora: { label: 'Transportadora', home: '/fretes/solicitacoes' },
+  admin: { label: 'Administrador da empresa', home: '/pedidos' },
+  suporte: { label: 'Suporte (somente leitura)', home: '/pedidos' },
+};
+
 export function availableContextOptions(contexts, current = null) {
   return (Array.isArray(contexts) ? contexts : []).flatMap((c) =>
     (Array.isArray(c.available_scopes) ? c.available_scopes : [])
@@ -76,8 +84,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const BRAND = '<div class="brand"><span class="brand-mark" aria-hidden="true">B2B</span><span class="brand-name">Portal B2B</span></div>';
 
 // Tela de acesso própria (sem topbar/menu): login e, se a conta tiver mais de um vínculo, escolha de empresa e papel.
-// Resolve com { perfil, user } quando há contexto válido. `labels` = PROFILES do core.js (perfil -> { label }).
-export function showLogin({ labels }) {
+// Resolve com { perfil, user } quando há contexto válido. `labels` = PROFILES (perfil -> { label }).
+export function showLogin({ labels = PROFILES } = {}) {
   const root = document.getElementById('auth-root');
   document.body.classList.add('auth-mode'); root.hidden = false; document.title = 'Entrar · Portal B2B';
   return new Promise((resolve) => {
@@ -86,7 +94,7 @@ export function showLogin({ labels }) {
 
     function finish(context, user) {
       const perfil = perfilOf(context);
-      if (!perfil) { logout().catch(() => {}); form(`O papel ${context.active_scope} não tem tela neste portal.`); return; }
+      if (!perfil) { logout().catch(() => { }); form(`O papel ${context.active_scope} não tem tela neste portal.`); return; }
       root.hidden = true; root.innerHTML = ''; document.body.classList.remove('auth-mode');
       resolve({ perfil, user });
     }
@@ -98,11 +106,13 @@ export function showLogin({ labels }) {
         <div class="state state-error" role="alert" id="auth-err" hidden></div>
         <p class="auth-foot"><button type="button" class="btn-link" id="auth-other">Entrar com outra conta</button></p></main>`;
       const err = root.querySelector('#auth-err');
-      root.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => {
-        const o = options[Number(b.dataset.i)];
-        switchContext(o.tenant_id, o.scope).then((r) => finish(r.context, user)).catch((e) => showError(err, e.message));
-      }; });
-      root.querySelector('#auth-other').onclick = () => { logout().catch(() => {}); form(); };
+      root.querySelectorAll('[data-i]').forEach((b) => {
+        b.onclick = () => {
+          const o = options[Number(b.dataset.i)];
+          switchContext(o.tenant_id, o.scope).then((r) => finish(r.context, user)).catch((e) => showError(err, e.message));
+        };
+      });
+      root.querySelector('#auth-other').onclick = () => { logout().catch(() => { }); form(); };
       focus();
     }
 

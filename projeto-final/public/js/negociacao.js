@@ -1,8 +1,5 @@
 // Negociação (issue #8, ESP-NEG-001 v1.7 §7.2, API-04 a API-11): mock em memória do negociacao-service,
-// no mesmo formato do mercado.js. Devolve { status, body } com erros problem+json (RFC 7807).
-// shortcut: mock na aba no lugar do gateway; para integrar, trocar request() por fetch('/api/v1/negociacoes' + url, {method, headers, body})
-// mantendo o mesmo retorno { status, body } quando houver gateway e token do Identity-Service.
-// shortcut: sem rateio (RN-11), eventos/outbox nem pedidos; o Mercado e os Pedidos entram só como abrirLeilao/abrirDireta.
+
 import { COMPRADOR, FORNECEDOR, AGORA_REF } from './pedidos.js';
 import { IDS, valorDe } from './mercado.js';
 import * as L from './logic.js';
@@ -11,8 +8,8 @@ const uuid = (pre, n) => `${pre}000000-0000-4000-8000-${String(n).padStart(12, '
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHAVE = /^[A-Za-z0-9._-]{1,128}$/;
 const DEMANDA = /^[A-Za-z0-9._-]{1,64}$/;
-const PRAZO_DIRETA_MS = 48 * 3600000; // RN-12: cada proposta renova o prazo
-const RESERVA_MS = 10000; // padrão do mock: a reserva responde em 10 s
+const PRAZO_DIRETA_MS = 48 * 3600000;
+const RESERVA_MS = 10000;
 const DINHEIRO_MAX = 9999999999999.99;
 
 export const STATUS_NEG = {
@@ -23,7 +20,6 @@ export const FINAIS = ['ENCERRADO', 'DESERTO', 'RECUSADO', 'EXPIRADO'];
 const MODOS = ['LEILAO_DIRETO', 'VENDA_DIRETA'];
 const STATUS = Object.keys({ ...STATUS_NEG.LEILAO_DIRETO, ...STATUS_NEG.VENDA_DIRETA });
 
-// §10: title, status e detail byte a byte.
 const ERROS = {
   TOKEN_INVALIDO: [401, 'Não autenticado', 'Token de acesso ausente ou inválido.'],
   CONTEXTO_NAO_SELECIONADO: [403, 'Acesso negado', 'Selecione um contexto de empresa válido.'],

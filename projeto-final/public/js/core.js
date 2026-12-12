@@ -5,15 +5,9 @@ import * as L from './logic.js';
 import { createPedidosApi, AGORA_REF } from './pedidos.js';
 import { createMercadoApi, PRODUTOS } from './mercado.js';
 import { createNegociacaoApi } from './negociacao.js';
+import { PROFILES } from './auth.js';
 
-export const PROFILES = {
-  comprador: { label: 'Comprador', home: '/dashboard' },
-  fornecedor: { label: 'Fornecedor', home: '/fornecimentos' },
-  transportadora: { label: 'Transportadora', home: '/fretes/solicitacoes' },
-  // Suporte só visualiza Pedidos (issue #2, ponto 8). O admin da empresa também cadastra e altera ofertas (regra nova do professor).
-  admin: { label: 'Administrador da empresa', home: '/pedidos' },
-  suporte: { label: 'Suporte (somente leitura)', home: '/pedidos' },
-};
+export { PROFILES };
 
 export const ROUTES = {
   '/dashboard': { page: 'dashboard', perfil: 'comprador', menu: 'dashboard', title: 'Visão geral' },

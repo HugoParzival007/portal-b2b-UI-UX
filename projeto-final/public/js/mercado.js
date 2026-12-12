@@ -1,16 +1,14 @@
 // Mercado (issue #5, ESP-MRC-001 v0.13 §7.2, API-04 a API-13): mock em memória do mercado-service,
-// no mesmo formato do pedidos.js. Devolve { status, body } com erros problem+json (RFC 7807).
-// shortcut: mock na aba no lugar do gateway; para integrar, trocar request() por fetch('/api/v1/mercado' + url, {method, headers, body})
-// mantendo o mesmo retorno { status, body } quando houver gateway e token do Identity-Service.
+
 import { COMPRADOR, FORNECEDOR, AGORA_REF } from './pedidos.js';
 
 const uuid = (pre, n) => `${pre}000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHAVE = /^[A-Za-z0-9._-]{1,128}$/;
 export const QTD_MAX = 9999999999.99;
-export const JANELA_ADESAO_MIN = 60; // janela de adesão padrão a partir do primeiro aceite
-export const DURACAO_PADRAO_H = 24; // duração padrão do leilão
-const PCT_MIN_EXCESSO = 0; // percentual mínimo de demanda acima da oferta para o gatilho (RN-21 c)
+export const JANELA_ADESAO_MIN = 60;
+export const DURACAO_PADRAO_H = 24;
+const PCT_MIN_EXCESSO = 0;
 
 export const MODOS = { VENDA_DIRETA: 'Direta', LEILAO_DIRETO: 'Leilão' };
 export const SITUACOES_NEG = { ABERTA: 'Aberta', CONCLUIDA: 'Concluída', SEM_ACORDO: 'Sem acordo' };
@@ -18,7 +16,6 @@ export const SITUACOES_BALANCO = {
   SEM_DEMANDA: 'Sem demanda', SEM_OFERTA: 'Sem oferta', OFERTA_SUFICIENTE: 'Oferta suficiente', DEMANDA_EXCEDENTE: 'Demanda acima da oferta',
 };
 
-// ---------- Nomes fictícios fixos por ID (no real: Produtos e Identity; o Mercado só devolve IDs) ----------
 const P = { MILHO: uuid(35, 1), SOJA: uuid(35, 2), LEITE: uuid(35, 3), FARELO: uuid(35, 4), SORGO: uuid(35, 5) };
 export const PRODUTOS = [
   { produtoId: P.MILHO, nome: 'Milho em grão', unidade: 'TON' },
@@ -38,8 +35,7 @@ const EMPRESAS = {
 export const nomeEmpresa = (id) => EMPRESAS[id] || `Empresa …${String(id).slice(-8)}`;
 export const produtoPorId = (id) => PRODUTOS.find((p) => p.produtoId === id) || null;
 
-// ---------- Erros (§7.2 / RFC 7807) ----------
-// shortcut: a issue não fixa o status HTTP dos erros de negócio; usei 409. Conferir na ESP-MRC-001 §7.2 antes de integrar.
+// Erros (§7.2 / RFC 7807) 
 const ERROS = {
   TOKEN_INVALIDO: [401, 'Não autenticado', 'Token de acesso ausente ou inválido.'],
   CONTEXTO_NAO_SELECIONADO: [403, 'Acesso negado', 'Selecione um contexto de empresa válido.'],
@@ -68,7 +64,6 @@ const ERROS = {
   DEPENDENCIA_INDISPONIVEL: [503, 'Serviço indisponível', 'Uma dependência necessária está indisponível.'],
 };
 
-// Texto para a pessoa usuária, por código do problem+json.
 export const MENSAGENS = {
   TOKEN_INVALIDO: 'Sua sessão não é válida ou expirou. Entre novamente para continuar.',
   CONTEXTO_NAO_SELECIONADO: 'Escolha a empresa com que deseja trabalhar antes de continuar.',
@@ -97,12 +92,9 @@ export const MENSAGENS = {
   DEPENDENCIA_INDISPONIVEL: 'O serviço do Mercado está indisponível no momento. Tente novamente em instantes.',
 };
 
-// ---------- Regras puras (mock e formulários) ----------
-// Quantidade: positiva, até 2 casas e até 9.999.999.999,99.
 export function quantidadeValida(q) {
   return typeof q === 'number' && Number.isFinite(q) && q > 0 && q <= QTD_MAX && Math.abs(q * 100 - Math.round(q * 100)) < 1e-6;
 }
-// Texto pt-BR do campo ("12,5", "1.200") → { ok, valor } ou { ok: false, erro }.
 export function lerQuantidade(texto) {
   const raw = String(texto ?? '').trim().replace(/\s/g, '');
   if (!raw) return { ok: false, erro: 'Informe a quantidade.' };
@@ -118,7 +110,6 @@ export function lerQuantidade(texto) {
   if (valor > QTD_MAX) return { ok: false, erro: 'A quantidade passa do máximo de 9.999.999.999,99.' };
   return { ok: true, valor };
 }
-// Valor com 2 casas, calculado em centavos para não acumular erro de ponto flutuante.
 export const valorDe = (q, preco) => Math.round(Math.round(q * 100) * Math.round(preco * 100) / 100) / 100;
 const participacao = (q, total) => Math.round((q / total) * 10000) / 10000;
 const soma = (l) => Math.round(l.reduce((a, b) => a + Math.round(b * 100), 0)) / 100;
@@ -133,7 +124,6 @@ export function motivoNaoApta(oferta, demanda, tenant) {
 
 // ---------- Massa de demonstração (§7.2, nomes fixos por ID) ----------
 const ofertasIniciais = () => [
-  // [n, produto, empresa, preço, disponível, cidade, uf] → fornecimentoId uuid(34, n), mesmos IDs do pedidos.js para 1 a 3.
   [1, P.MILHO, E.DEMO, 128.5, 120, 'Rio Verde', 'GO'], [2, P.SOJA, E.DEMO, 150, 60, 'Sorriso', 'MT'], [3, P.LEITE, E.DEMO, 41.5, 300, 'Rio Verde', 'GO'],
   [4, P.MILHO, E.CER, 126.9, 80, 'Jataí', 'GO'], [5, P.MILHO, E.COOP, 124, 200, 'Barra do Garças', 'MT'], [6, P.MILHO, E.COMPRADOR, 127, 40, 'Goiânia', 'GO'],
   [7, P.MILHO, E.GRA, 135, 60, 'Uberlândia', 'MG'], [8, P.MILHO, E.ARM, 129.9, 35, 'Itumbiara', 'GO'], [9, P.SOJA, E.COOP, 148.5, 90, 'Canarana', 'MT'],
@@ -142,7 +132,6 @@ const ofertasIniciais = () => [
 ].map(([n, produtoId, fornecedorId, precoUnitario, quantidadeDisponivel, cidade, uf]) => ({ fornecimentoId: uuid(34, n), produtoId, fornecedorId, precoUnitario, quantidadeDisponivel, origem: { cidade, uf } }));
 
 const demandasIniciais = () => [
-  // [n, comprador, produto, quantidade, saldo, emNegociacao, preçoMáximo, cidade, uf, prazo, situação] → demandaId uuid(36, n)
   [1, E.COMPRADOR, P.MILHO, 60, 60, 15, 132, 'Anápolis', 'GO', '2026-12-10', 'ABERTA'],
   [2, E.COMPRADOR, P.LEITE, 1200, 1200, 200, 44, 'Goiânia', 'GO', '2026-12-05', 'ABERTA'],
   [3, E.COMPRADOR, P.MILHO, 30, 30, 0, 130, 'Anápolis', 'GO', '2026-11-15', 'ENCERRADA'],
@@ -154,7 +143,7 @@ const demandasIniciais = () => [
   demandaId: uuid(36, n), compradorId, produtoId, quantidade, saldo, emNegociacao, precoMaximo, destino: { cidade, uf }, prazo, situacao,
 }));
 
-export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = () => false, vazio = () => false, aoAbrir = () => {} } = {}) {
+export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = () => false, vazio = () => false, aoAbrir = () => { } } = {}) {
   const iso = (ms) => new Date(ms).toISOString();
   const em = (min) => iso(Date.parse(AGORA_REF) + min * 60000);
   const copia = (o) => JSON.parse(JSON.stringify(o));
@@ -166,7 +155,6 @@ export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = ()
     return { fornecedorId: o.fornecedorId, fornecimentoId: o.fornecimentoId, quantidade: q, precoUnitario: preco };
   };
 
-  // Negociações (forma da API-09). Os IDs uuid(31, n) são os mesmos do pedidos.js.
   const negociacoes = [];
   function leilao({ id, produtoId, situacao, itens, inicioEm, horas, sugestaoId = null }) {
     const total = soma(itens.map((i) => i.quantidade));
@@ -242,8 +230,10 @@ export function createMercadoApi({ now = () => Date.parse(AGORA_REF), falha = ()
     const n = leilao({ id: uuid(31, seqNeg), produtoId: s.produtoId, situacao: 'ABERTA', itens: itens.map((a) => ({ fornecedorId: a.fornecedorId, fornecimentoId: a.fornecimentoId, quantidade: a.quantidade, precoUnitario: oferta(a.fornecimentoId).precoUnitario })), inicioEm: iso(now()), horas: s.duracaoLeilaoHoras, sugestaoId: s.sugestaoId });
     negociacoes.push(n);
     // ESP-NEG: precoInicial do evento é o total do lote (Σ valorItem); o do Mercado segue por unidade.
-    aoAbrir({ modo: 'LEILAO_DIRETO', negociacaoId: n.negociacaoId, produtoId: n.produtoId, quantidadeTotal: n.quantidadeTotal, precoInicial: n.valorReferencia, incrementoMinimo: Math.max(0.01, Math.round(n.valorReferencia) / 100), incrementoMinimoPercentual: 1,
-      itens: n.itens.map(({ fornecimentoId, fornecedorId, quantidade, precoUnitario, valorItem, participacao }) => ({ fornecimentoId, fornecedorId, quantidade, precoUnitario, valorItem, participacao })), iniciaEm: n.inicioEm, encerraEm: n.fimEm });
+    aoAbrir({
+      modo: 'LEILAO_DIRETO', negociacaoId: n.negociacaoId, produtoId: n.produtoId, quantidadeTotal: n.quantidadeTotal, precoInicial: n.valorReferencia, incrementoMinimo: Math.max(0.01, Math.round(n.valorReferencia) / 100), incrementoMinimoPercentual: 1,
+      itens: n.itens.map(({ fornecimentoId, fornecedorId, quantidade, precoUnitario, valorItem, participacao }) => ({ fornecimentoId, fornecedorId, quantidade, precoUnitario, valorItem, participacao })), iniciaEm: n.inicioEm, encerraEm: n.fimEm
+    });
     Object.assign(s, { situacao: 'CONVERTIDA', negociacaoId: n.negociacaoId });
   }
   // Recalcula antes de cada requisição: (a) fim da janela; (c) gatilho que deixou de valer.

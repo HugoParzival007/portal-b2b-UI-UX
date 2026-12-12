@@ -117,7 +117,7 @@ function renderAccountMenu() {
         const route = matchRoute(currentPath.split('?')[0]);
         if (route && routePerfis(route).includes(newPerfil)) render(currentPath);
         else { history.pushState({}, '', PROFILES[newPerfil].home); render(PROFILES[newPerfil].home); }
-        if (sinoReal()) atualizarSino().catch(() => {}); else mostrarContador(0);
+        if (sinoReal()) atualizarSino().catch(() => { }); else mostrarContador(0);
         toast(`Escopo alterado para ${PROFILES[newPerfil].label}.`, 'info', false);
       } catch (err) {
         menu.querySelectorAll('.scope-option').forEach((x) => x.removeAttribute('aria-disabled'));
@@ -130,7 +130,7 @@ function renderAccountMenu() {
   $('#btn-menu-logout', menu).addEventListener('click', async () => {
     closeAccountMenu();
     if (!(await guardOk())) return;
-    await auth.logout().catch(() => {});
+    await auth.logout().catch(() => { });
     location.assign('/');
   });
 }
@@ -317,7 +317,7 @@ async function boot() {
   }
   const perfilReal = det && det.me?.view_mode === 'SINGLE' && auth.perfilOf(det.me);
   if (det && !perfilReal) { // sem sessão válida, ou sessão sem contexto com tela: volta à tela de acesso
-    if (det.me) await auth.logout().catch(() => {});
+    if (det.me) await auth.logout().catch(() => { });
     location.replace(auth.loginUrl(location.pathname + location.search));
     return;
   }
