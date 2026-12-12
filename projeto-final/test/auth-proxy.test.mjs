@@ -485,9 +485,10 @@ test('pedidos: fora da lista não chega ao serviço; problem+json passa; fora do
   });
   await withPedidos(async () => { throw Error('não deve chamar'); }, async (base) => {
     assert.deepEqual(await (await fetch(base + '/api/auth/mode')).json(), { mode: 'identity' });
+    assert.equal((await fetch(base + '/api/pedidos', { redirect: 'manual' })).status, 401, 'sem sessão em /api/* responde 401 JSON');
     const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
     assert.equal((await (await fetch(base + '/api/auth/mode', { headers: { Cookie: sid } })).json()).pedidos, false);
-    assert.equal((await fetch(base + '/api/pedidos', { redirect: 'manual' })).status, 302, 'sem o serviço, /api/pedidos é página comum');
+    assert.equal((await fetch(base + '/api/pedidos', { redirect: 'manual', headers: { Cookie: sid } })).status, 404, 'sem o serviço configurado responde 404 JSON');
   }, { pedidosBase: '' });
 });
 
@@ -536,7 +537,7 @@ test('identity: páginas sem sessão vão para /login; JS internos, flags de mó
     const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
     const dash = await get('/dashboard', cookie);
     assert.equal(dash.status, 200); assert.match(await dash.text(), /<main id="main-content"/);
-    assert.equal((await get('/fixtures.json', cookie)).status, 200);
+    assert.equal((await get('/fixtures.json', cookie)).status, 404, 'fixtures.json removido');
     for (const a of jsInternos) assert.equal((await get(a, cookie)).status, 200, `com sessão: ${a}`);
     const modeAuthed = await (await get('/api/auth/mode', cookie)).json();
     assert.equal(modeAuthed.mode, 'identity');
@@ -545,17 +546,7 @@ test('identity: páginas sem sessão vão para /login; JS internos, flags de mó
   } finally { srv.close(); }
 });
 
-test('modo demo: /login não existe e páginas seguem abertas', async () => {
-  const srv = createServer({ auth: null }).listen(0, '127.0.0.1');
-  await new Promise((r) => srv.once('listening', r));
-  const base = `http://127.0.0.1:${srv.address().port}`;
-  try {
-    assert.equal((await fetch(base + '/dashboard', { redirect: 'manual' })).status, 200);
-    assert.equal((await fetch(base + '/login', { redirect: 'manual' })).status, 404);
-  } finally { srv.close(); }
-});
-
-test('detect é fail-closed: só {"mode":"demo"} explícito abre o demo', async () => {
+test('detect é fail-closed: exige {"mode":"identity"} explícito e recusa modo demo ou desconhecido', async () => {
   const real = globalThis.fetch;
   const resp = (status, body, type = 'application/json') => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers: { 'Content-Type': type } });
   const com = (fn) => { globalThis.fetch = async (u) => fn(String(u)); return detect(); };
@@ -564,7 +555,7 @@ test('detect é fail-closed: só {"mode":"demo"} explícito abre o demo', async 
     await assert.rejects(com(() => resp(500, { erro: 1 })), 'status de erro');
     await assert.rejects(com(() => resp(200, '<!doctype html>', 'text/html')), 'HTML no lugar do JSON');
     await assert.rejects(com(() => resp(200, { mode: 'outro' })), 'modo desconhecido');
-    assert.equal(await com(() => resp(200, { mode: 'demo' })), undefined);
+    await assert.rejects(com(() => resp(200, { mode: 'demo' })), 'modo demo não existe mais');
     assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity' }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: false, demandas: false, pedidos: false, produtos: false, fornecimentos: false, mercado: false, negociacoes: false });
     assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true, demandas: false, pedidos: false, produtos: false, fornecimentos: false, mercado: false, negociacoes: false });
     assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', pedidos: true }) : resp(401, {})))).pedidos, true);
@@ -753,7 +744,7 @@ test('mercado e negociação: repassa todas as rotas com token da sessão, queri
   });
 });
 
-test('mercado e negociação: problem+json passa, fora do ar vira 502 e produção AWS ativa fallback para o ALB', async () => {
+test('mercado e negociação: problem+json passa, fora do ar vira 502 e sem base URLs ficam desligados', async () => {
   let down = false;
   await withMercadoNegociacao(async () => {
     if (down) throw Error('down');
@@ -768,16 +759,10 @@ test('mercado e negociação: problem+json passa, fora do ar vira 502 e produç�
     assert.equal((await fetch(base + `/api/mercado/produtos/${PRD_ID}/balanco`, { headers: { Cookie: sid } })).status, 502);
   });
 
-  const prevEnv = { NODE_ENV: process.env.NODE_ENV, AUTH_MODE: process.env.AUTH_MODE, MERCADO_BASE_URL: process.env.MERCADO_BASE_URL, NEGOCIACAO_BASE_URL: process.env.NEGOCIACAO_BASE_URL };
-  try {
-    delete process.env.MERCADO_BASE_URL;
-    delete process.env.NEGOCIACAO_BASE_URL;
-    process.env.AUTH_MODE = 'identity';
-    process.env.NODE_ENV = 'production';
-    const prodProxy = createAuthProxy({ secret: 'segredo-de-teste-32-bytes-ok-1234', fetchFn: async () => { throw Error('não deve chamar'); } });
-    assert.equal(prodProxy.mercado, true);
-    assert.equal(prodProxy.negociacoes, true);
-  } finally {
-    for (const [k, v] of Object.entries(prevEnv)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
-  }
+  await withMercadoNegociacao(async () => { throw Error('não deve chamar'); }, async (base) => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const mode = await (await fetch(base + '/api/auth/mode', { headers: { Cookie: sid } })).json();
+    assert.equal(mode.mercado, false);
+    assert.equal(mode.negociacoes, false);
+  }, { mercadoBase: '', negociacaoBase: '' });
 });

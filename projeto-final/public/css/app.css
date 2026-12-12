@@ -1,4 +1,4 @@
-/* Portal B2B - demo R5. Tokens candidatos de QUAL-01. */
+/* Portal B2B — estilos e tokens de interface. */
 :root {
   --bg: #FAFBFC;
   --surface: #FFFFFF;
@@ -359,26 +359,6 @@ textarea:focus {
   flex-wrap: wrap;
 }
 
-.global-search {
-  flex: 1;
-  max-width: 420px;
-}
-
-.global-search input {
-  width: 100%;
-}
-
-.profile-switch {
-  display: flex;
-  align-items: center;
-  gap: var(--s2);
-  font-size: 13px;
-}
-
-.profile-switch select {
-  min-height: 40px;
-}
-
 .user-chip {
   display: inline-flex;
   align-items: center;
@@ -504,14 +484,6 @@ textarea:focus {
 .app-main {
   flex: 1;
   min-width: 0;
-}
-
-.demo-banner {
-  margin: 0;
-  padding: var(--s2) var(--s5);
-  background: #FFF8E1;
-  border-bottom: 1px solid #F0D68A;
-  font-size: 14px;
 }
 
 .content {
@@ -702,11 +674,6 @@ textarea:focus {
 .tag-bad {
   background: var(--bad-bg);
   color: var(--bad);
-}
-
-.tag-demo {
-  background: #FFF3C4;
-  color: #6B4A00;
 }
 
 .tag-highlight {
@@ -1618,10 +1585,6 @@ dialog.dialog-drawer {
     display: none;
   }
 
-  .demo-banner {
-    padding: var(--s2) var(--s4);
-  }
-
   .content {
     padding: var(--s4);
   }
@@ -1816,9 +1779,7 @@ body:is(.auth-mode, .booting) :is(.topbar, .layout, .skip-link) {
   display: none;
 }
 
-/* .btn força inline-flex e anularia o atributo hidden (botão Sair aparecia no modo demo) */
-
-/* Drawer do perfil e troca de escopo (modo identity) */
+/* Drawer do perfil e troca de escopo */
 .account-wrap {
   position: relative;
 }

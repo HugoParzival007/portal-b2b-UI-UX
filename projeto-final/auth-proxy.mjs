@@ -1,6 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 
-// Proxy de autenticação para o Identity-Service da outra equipe. Só ativo com AUTH_MODE=identity.
+// Proxy BFF de autenticação e microsserviços do Portal B2B.
 // Fica fora de public/ de propósito: o servidor estático só serve esse diretório.
 // Sem estado no servidor (funciona em função serverless): a sessão vai num cookie httpOnly cifrado com
 // AES-256-GCM. O navegador não consegue ler nem alterar os tokens; o JavaScript da página nunca os vê.
@@ -88,15 +88,14 @@ const NEGOCIACOES_ROTAS = [
   ['POST', new RegExp(`^/${SEG}/recusar$`), []],
 ];
 
-// logisticaBase (LOGISTICA_BASE_URL): origem do logistica-service, sem /api/v1/logistica. Sem ela, Fretes fica no modo simulado.
-// transportadorasBase (TRANSPORTADORAS_BASE_URL): origem do transportadoras-service, sem /api/v1/transportadoras. Na AWS é outro
-// serviço; sem ela, usa logisticaBase (no ambiente local do grupo 5, o portal deles responde os dois).
-// demandaBase (DEMANDA_BASE_URL): origem do demanda-service, sem /api/v1/demandas. Sem ela, /api/demandas/* não existe.
-// pedidosBase (PEDIDOS_BASE_URL): origem do pedidos-service, sem /api/v1/pedidos. Sem ela, Pedidos fica no mock da aba.
+// logisticaBase (LOGISTICA_BASE_URL): origem do logistica-service, sem /api/v1/logistica.
+// transportadorasBase (TRANSPORTADORAS_BASE_URL): origem do transportadoras-service, sem /api/v1/transportadoras (sem ela, usa logisticaBase).
+// demandaBase (DEMANDA_BASE_URL): origem do demanda-service, sem /api/v1/demandas.
+// pedidosBase (PEDIDOS_BASE_URL): origem do pedidos-service, sem /api/v1/pedidos.
 // produtosBase (PRODUTOS_BASE_URL): origem do produtos-service, sem /api/v1/produtos.
 // fornecimentosBase (FORNECIMENTOS_BASE_URL): origem do fornecimentos-service, sem /api/v1/fornecimentos.
-// mercadoBase (MERCADO_BASE_URL): origem do mercado-service, sem /api/v1/mercado. Em produção AWS com identity, usa o ALB por padrão se omitida.
-// negociacaoBase (NEGOCIACAO_BASE_URL): origem do negociacao-service, sem /api/v1/negociacoes. Em produção AWS com identity, usa o ALB por padrão se omitida.
+// mercadoBase (MERCADO_BASE_URL): origem do mercado-service, sem /api/v1/mercado.
+// negociacaoBase (NEGOCIACAO_BASE_URL): origem do negociacao-service, sem /api/v1/negociacoes.
 // O fetch do Node verifica o certificado TLS; nunca desligar isso para alcançar um host com certificado inválido.
 // Segredo aleatório só no uso local. Na Vercel e na AWS (NODE_ENV=production) cada instância teria o seu e o cookie
 // de uma não abriria na outra (app1/app2 atrás do ALB); sem SESSION_SECRET, o login responde ERR-CONFIG.
@@ -108,8 +107,8 @@ export function createAuthProxy({
   pedidosBase = process.env.PEDIDOS_BASE_URL || '',
   produtosBase = process.env.PRODUTOS_BASE_URL || '',
   fornecimentosBase = process.env.FORNECIMENTOS_BASE_URL || '',
-  mercadoBase = process.env.MERCADO_BASE_URL || (process.env.AUTH_MODE === 'identity' && process.env.NODE_ENV === 'production' ? DEFAULT_BASE : ''),
-  negociacaoBase = process.env.NEGOCIACAO_BASE_URL || process.env.NEGOCIACOES_BASE_URL || (process.env.AUTH_MODE === 'identity' && process.env.NODE_ENV === 'production' ? DEFAULT_BASE : ''),
+  mercadoBase = process.env.MERCADO_BASE_URL || '',
+  negociacaoBase = process.env.NEGOCIACAO_BASE_URL || process.env.NEGOCIACOES_BASE_URL || '',
   fetchFn = fetch,
   secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')),
 } = {}) {

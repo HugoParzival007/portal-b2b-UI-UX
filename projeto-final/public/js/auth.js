@@ -1,4 +1,4 @@
-// Identidade real via Identity-Service (só quando o servidor sobe com AUTH_MODE=identity).
+// Identidade real via Identity-Service.
 // Fala apenas com o proxy same-origin /api/auth/*: o token fica no servidor, em cookie httpOnly.
 // Sem dependências do DOM no carregamento do módulo (os testes importam perfilOf em Node).
 
@@ -54,13 +54,11 @@ const ERRO_TROCA = {
   'ERR-AUTH-004': 'Conta suspensa. Fale com o administrador da sua empresa.',
 };
 
-// undefined = modo demonstração. Senão { me, logistica }, com me = null quando não há sessão e logistica = rastreamento real ligado.
-// Fail-closed (issue #22): só um {"mode":"demo"} explícito abre o demo. Falha de rede, timeout, status de erro ou
-// resposta inesperada de /api/auth/mode lançam erro, e o portal não abre.
+// Fail-closed: exige {"mode":"identity"} explícito de /api/auth/mode e consulta a sessão em /api/auth/me.
+// Falha de rede, timeout, status de erro ou modo inesperado lançam erro, e o portal não abre.
 export async function detect() {
   const r = await fetch('/api/auth/mode', { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
   const mode = r.ok ? await r.json().catch(() => null) : null;
-  if (mode?.mode === 'demo') return undefined;
   if (mode?.mode !== 'identity') throw new Error('Modo de acesso do portal desconhecido');
   const me = await fetch('/api/auth/me', { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
   return {

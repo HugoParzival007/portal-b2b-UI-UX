@@ -39,19 +39,6 @@ export function parseDecimal(input, maxDec) {
   return { ok: true, value: Number(int) * scale + Number((dec + '0'.repeat(maxDec)).slice(0, maxDec) || 0) };
 }
 
-// Total de linha: quantidade (milésimos) x preço (centavos), arredondamento half-up para o centavo.
-export function lineTotalCents(qtdMilesimos, precoCentavos) {
-  const p = BigInt(qtdMilesimos) * BigInt(precoCentavos);
-  return Number((p + 500n) / 1000n);
-}
-
-// Soma subtotais arredondados dos produtos e depois o frete, uma única vez.
-export function orderTotals(itens, freteCentavos) {
-  const linhas = itens.map((i) => lineTotalCents(i.qtd_milesimos, i.preco_centavos));
-  const subtotal = linhas.reduce((a, b) => a + b, 0);
-  return { linhas, subtotal, frete: freteCentavos, total: subtotal + freteCentavos };
-}
-
 export function formatInt(n) {
   const neg = n < 0;
   const s = String(Math.abs(Math.trunc(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -125,14 +112,6 @@ export function countdown(nowMs, expMs) {
   const m = Math.floor((s % 3600) / 60);
   const sec = s % 60;
   return { ms, expired: nowMs >= expMs, text: `${p2(h)}h ${p2(m)}min ${p2(sec)}s` };
-}
-
-// ---------- Dashboard ----------
-export function kpiVariation(atual, anterior) {
-  return Math.round(((atual - anterior) / anterior) * 100);
-}
-export function sortByDateDesc(list, key = 'data') {
-  return [...list].sort((a, b) => parseISO(b[key]) - parseISO(a[key]));
 }
 
 // ---------- Fornecimentos (ESP-FRN-001 API-04/06/07; catálogo da ESP-PRD-001 API-06) ----------
@@ -316,36 +295,7 @@ export function mensagemErroApi(status, data, servico = 'o serviço') {
   return data?.detail || `Não foi possível concluir a operação em ${servico}.`;
 }
 
-// ---------- Demanda ----------
-export function validateDemandaInfo(f, refDay) {
-  const errors = {};
-  if (!req(f.produto)) errors.produto = 'Informe o produto ou serviço.';
-  const q = parseDecimal(f.quantidade, 3);
-  if (!q.ok) errors.quantidade = q.error === 'vazio' ? 'Informe a quantidade.' : q.error === 'casas' ? 'Quantidade aceita no máximo 3 casas decimais.' : 'Quantidade inválida. Use números, com vírgula para decimais.';
-  else if (q.value <= 0) errors.quantidade = 'Quantidade deve ser positiva.';
-  if (!['t', 'kg', 'un'].includes(f.unidade)) errors.unidade = 'Selecione a unidade (t, kg ou un).';
-  if (!req(f.local)) errors.local = 'Informe o local de entrega.';
-  if (!req(f.data)) errors.data = 'Informe a data necessária.';
-  else if (!/^\d{4}-\d{2}-\d{2}$/.test(f.data)) errors.data = 'Data inválida.';
-  else if (f.data < refDay) errors.data = `A data não pode ser anterior a ${formatDate(refDay)} (relógio do cenário).`;
-  if (!['unica', 'recorrente'].includes(f.tipo)) errors.tipo = 'Escolha o tipo de demanda.';
-  return { errors, valid: Object.keys(errors).length === 0, quantidade_milesimos: q.ok ? q.value : null };
-}
-export function validateRecorrencia(f) {
-  const errors = {};
-  if (!['semanal', 'quinzenal', 'mensal'].includes(f.frequencia)) errors.frequencia = 'Selecione a frequência.';
-  if (!req(f.fim)) errors.fim = 'Informe a data final.';
-  else if (!/^\d{4}-\d{2}-\d{2}$/.test(f.fim)) errors.fim = 'Data final inválida.';
-  else if (req(f.data) && f.fim < f.data) errors.fim = 'Data final não pode anteceder a primeira entrega.';
-  return { errors, valid: Object.keys(errors).length === 0 };
-}
-export function demandaPayload(f) {
-  const q = parseDecimal(f.quantidade, 3);
-  const base = { produto: f.produto.trim(), quantidade_milesimos: q.value, unidade: f.unidade, local: f.local.trim(), data: f.data, tipo: f.tipo };
-  if (f.tipo === 'recorrente') base.recorrencia = { frequencia: f.frequencia, fim: f.fim, quantidade_por_ocorrencia: true };
-  return base;
-}
-
+// ---------- Demanda (ESP-DEM-001) ----------
 export const DEMANDA_FREQ_LABEL = { DIARIA: 'Diária', SEMANAL: 'Semanal', QUINZENAL: 'Quinzenal', MENSAL: 'Mensal' };
 
 export function validateDemandaReal(f, today) {
@@ -400,45 +350,7 @@ export function demandaRealPayload(f) {
   return corpo;
 }
 
-// ---------- Negociação ----------
-export function sortPropostas(list, dir = 'asc') {
-  return [...list].sort((a, b) => (dir === 'asc' ? a.total_centavos - b.total_centavos : b.total_centavos - a.total_centavos) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-}
-export function validateContraproposta(f) {
-  const errors = {};
-  const v = parseDecimal(f.valor, 2);
-  if (!v.ok) errors.valor = v.error === 'vazio' ? 'Informe o valor.' : v.error === 'casas' ? 'Valor aceita no máximo 2 casas decimais.' : 'Valor inválido.';
-  else if (v.value <= 0) errors.valor = 'Valor deve ser positivo.';
-  const pz = String(f.prazo ?? '').trim();
-  if (pz === '') errors.prazo = 'Informe o prazo em dias.';
-  else if (!/^\d+$/.test(pz) || Number(pz) <= 0) errors.prazo = 'Prazo deve ser um número inteiro de dias, maior que zero.';
-  if (String(f.mensagem ?? '').length > 500) errors.mensagem = `Mensagem tem ${String(f.mensagem).length} caracteres; o limite é 500.`;
-  return { errors, valid: Object.keys(errors).length === 0, valor_centavos: v.ok ? v.value : null };
-}
-
-// ---------- Fretes ----------
-export function sortCargas(list) {
-  return [...list].sort((a, b) => (a.coleta < b.coleta ? 1 : a.coleta > b.coleta ? -1 : 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-}
-export function filterCargas(list, { origem = '', destino = '', carga = '', data = '' } = {}) {
-  return list.filter((c) => matchesText(c.origem, origem) && matchesText(c.destino, destino) && matchesText(c.carga, carga) && (!data || c.coleta === data));
-}
-export function validateCotacao(f, carga, refDay) {
-  const errors = {};
-  const v = parseDecimal(f.valor, 2);
-  if (!v.ok) errors.valor = v.error === 'vazio' ? 'Informe o valor do frete.' : v.error === 'casas' ? 'Valor aceita no máximo 2 casas decimais.' : 'Valor inválido.';
-  else if (v.value <= 0) errors.valor = 'Valor do frete deve ser maior que zero.';
-  if (!req(f.entrega)) errors.entrega = 'Informe a data estimada de entrega.';
-  else if (carga && f.entrega < carga.coleta) errors.entrega = `Entrega estimada não pode ser anterior à coleta (${formatDate(carga.coleta)}).`;
-  else if (carga && f.entrega > carga.prazo) errors.entrega = `Entrega estimada não pode exceder o prazo da carga (${formatDate(carga.prazo)}).`;
-  if (!req(f.validade)) errors.validade = 'Informe a validade da proposta.';
-  else if (f.validade < refDay) errors.validade = `Validade não pode ser anterior a ${formatDate(refDay)} (relógio do cenário).`;
-  const obs = String(f.observacoes ?? '');
-  if (obs.length > 500) errors.observacoes = `Observações têm ${obs.length} caracteres; o limite é 500.`;
-  return { errors, valid: Object.keys(errors).length === 0, valor_centavos: v.ok ? v.value : null };
-}
-
-// ---------- Ocorrência ----------
+// ---------- Ocorrência (ESP-LOG-001 API-15) ----------
 export function validateOcorrencia(f) {
   const errors = {};
   if (!req(f.tipo)) errors.tipo = 'Selecione o tipo de ocorrência.';
@@ -446,9 +358,4 @@ export function validateOcorrencia(f) {
   if (d.trim() === '') errors.descricao = 'Descreva a ocorrência (1 a 500 caracteres).';
   else if (d.length > 500) errors.descricao = `Descrição tem ${d.length} caracteres; o limite é 500.`;
   return { errors, valid: Object.keys(errors).length === 0 };
-}
-
-// ---------- IDs demo ----------
-export function demoId(prefix, n) {
-  return `DEMO-${prefix}-${String(n).padStart(3, '0')}`;
 }
