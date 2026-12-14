@@ -1142,6 +1142,26 @@ fieldset {
   padding: var(--s4);
 }
 
+.proposal-base {
+  border: 1px dashed #C5CCD6;
+  background: #FBFCFD;
+  margin-bottom: var(--s3);
+}
+
+.proposal-base .eyebrow {
+  margin: 0 0 var(--s2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.cell-actions {
+  margin-top: 0;
+  flex-wrap: nowrap;
+}
+
 .proposal.is-selected {
   border: 2px solid var(--brand-strong);
   background: #F3FAF6;

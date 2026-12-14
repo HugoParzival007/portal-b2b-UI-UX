@@ -2356,39 +2356,44 @@ export function mercadoVitrine(main, ctx) {
       <thead><tr><th scope="col">Fornecedor</th><th scope="col" class="num">Preço unitário</th><th scope="col" class="num">Disponível</th><th scope="col">Origem</th>${comApta ? '<th scope="col">Para sua demanda</th><th scope="col">Ação</th>' : ''}</tr></thead>
       <tbody>${items.map((o) => `<tr><th scope="row">${empresa(o.fornecedorId)}</th><td class="num">${reais(o.preco)}${u ? ` / ${u}` : ''}</td><td class="num">${qtdM(o.quantidadeDisponivel, produtoId)}</td><td>${origemTxt(o.origem)}</td>
         ${comApta ? `<td>${o.apta ? statusTag('Apta', 'ok') : `${statusTag('Não apta', 'bad')} <span class="small">${esc(motivoNaoApta(o, demandaCtx, tenant()) || '')}</span>`}</td>
-        <td>${o.apta ? `<button type="button" class="btn btn-primary btn-sm" data-negociar="${o.fornecimentoId}">Negociar<span class="sr-only"> com ${esc(nomeEmpresaExibicao(o.fornecedorId))}</span></button>` : '<span class="muted small">—</span>'}</td>` : ''}</tr>`).join('')}</tbody></table>`);
+        <td>${o.apta ? `<div class="row-actions cell-actions"><button type="button" class="btn btn-primary btn-sm" data-comprar="${o.fornecimentoId}">Comprar<span class="sr-only"> de ${esc(nomeEmpresaExibicao(o.fornecedorId))}</span></button><button type="button" class="btn btn-secondary btn-sm" data-negociar="${o.fornecimentoId}">Negociar<span class="sr-only"> com ${esc(nomeEmpresaExibicao(o.fornecedorId))}</span></button></div>` : '<span class="muted small">—</span>'}</td>` : ''}</tr>`).join('')}</tbody></table>`);
     $$('[data-negociar]', el).forEach((b) => b.addEventListener('click', () => abrirNegociacao(b, items.find((o) => o.fornecimentoId === b.dataset.negociar))));
+    $$('[data-comprar]', el).forEach((b) => b.addEventListener('click', () => abrirNegociacao(b, items.find((o) => o.fornecimentoId === b.dataset.comprar), true)));
   }
 
-  function abrirNegociacao(trigger, o) {
+  // compra = true: "Comprar" pelo preço anunciado (compraImediata, ESP-NEG-001 D34), sem troca de propostas.
+  function abrirNegociacao(trigger, o, compra = false) {
     const d = demandaCtx;
     const u = unProd(produtoId);
     const uRaw = unLabel(produtoId) || 'un.';
     const limite = Math.min(d.saldoNegociavel, o.quantidadeDisponivel);
     const chaveDe = chaveIdempotente();
+    const inicial = String(limite).replace('.', ',');
+    const totalTxt = (q) => (compra ? reais(valorDe(q, o.preco)) : `Valor de referência: ${reais(valorDe(q, o.preco))} (${fmt2(q)} × ${reais(o.preco)})`);
+    const semQtd = compra ? '—' : 'Valor de referência: informe a quantidade.';
     let form = null;
     openDialog({
-      title: 'Abrir negociação direta', returnFocus: trigger, initialFocus: '[name="quantidade"]',
-      isDirty: () => !!form && form.isConnected && form.quantidade.value.trim() !== '',
+      title: compra ? `Comprar ${prodMercado(produtoId)?.nome || `Produto …${curto(produtoId)}`}` : `Negociar com ${nomeEmpresaExibicao(o.fornecedorId)}`, returnFocus: trigger, initialFocus: '[name="quantidade"]',
+      isDirty: () => !!form && form.isConnected && form.quantidade.value.trim() !== inicial,
       build(body, api) {
         body.innerHTML = `<div class="grid-2">
-            <dl class="summary"><div><dt>Fornecedor</dt><dd>${empresa(o.fornecedorId)}</dd></div><div><dt>Preço da oferta</dt><dd>${reais(o.preco)}${u ? ` / ${u}` : ''}</dd></div>
+            <dl class="summary"><div><dt>Fornecedor</dt><dd>${empresa(o.fornecedorId)}</dd></div><div><dt>${compra ? 'Preço' : 'Preço anunciado'}</dt><dd>${reais(o.preco)}${u ? ` / ${u}` : ''}</dd></div>
               <div><dt>Disponível</dt><dd>${qtdM(o.quantidadeDisponivel, produtoId)}</dd></div><div><dt>Origem</dt><dd>${origemTxt(o.origem)}</dd></div></dl>
             <dl class="summary"><div><dt>Sua demanda</dt><dd>${qtdM(d.quantidade, produtoId)}</dd></div><div><dt>Saldo negociável</dt><dd>${qtdM(d.saldoNegociavel, produtoId)}</dd></div>
               <div><dt>Preço máximo</dt><dd>${d.precoMaximo != null ? `${reais(d.precoMaximo)}${u ? ` / ${u}` : ''}` : 'Sem limite'}</dd></div><div><dt>Destino</dt><dd>${local(d.destino)}</dd></div></dl></div>
           <form novalidate id="neg-form"><div class="form-summary" role="alert" hidden></div>
-            ${field({ name: 'quantidade', label: `Quantidade (${uRaw})`, hint: `Até ${qtdM(limite, produtoId)}: o menor entre o saldo negociável e o disponível da oferta. Pode ser menor que a demanda (atendimento parcial).`, attrs: 'inputmode="decimal" autocomplete="off"' })}
-            <label class="check"><input type="checkbox" name="compraImediata"> Comprar pelo preço da oferta</label>
-            <p class="hint">Fecha sem troca de propostas assim que o fornecedor confirmar a reserva de estoque.</p>
-            <p class="note" id="neg-valor" aria-live="polite">Valor estimado: informe a quantidade.</p>
+            ${field({ name: 'quantidade', label: `Quantidade (${uRaw})`, hint: `Até ${qtdM(limite, produtoId)}: o menor entre o saldo negociável e o disponível da oferta. Pode ser menor que a demanda (atendimento parcial).`, value: inicial, attrs: 'inputmode="decimal" autocomplete="off"' })}
+            ${compra ? `<dl class="summary money"><div class="total"><dt>Total da compra</dt><dd id="neg-valor" aria-live="polite">${totalTxt(limite)}</dd></div></dl>
+            <p class="note">A compra fecha sozinha assim que o fornecedor confirmar a reserva do estoque. Não há troca de propostas.</p>`
+    : `<p class="note"><span id="neg-valor" aria-live="polite">${totalTxt(limite)}</span><br>Você faz a primeira proposta. O fornecedor tem 48 h para responder a cada rodada.</p>`}
             <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
-            <div class="row-actions sticky-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button><button type="submit" class="btn btn-primary" data-submit>Abrir negociação</button></div>
+            <div class="row-actions sticky-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button><button type="submit" class="btn btn-primary" data-submit>${compra ? 'Confirmar compra' : 'Abrir negociação'}</button></div>
           </form>`;
         form = $('#neg-form', body);
         const qEl = form.quantidade;
         qEl.addEventListener('input', () => {
           const r = lerQuantidade(qEl.value);
-          $('#neg-valor', form).textContent = r.ok ? `Valor estimado: ${reais(valorDe(r.valor, o.preco))} (${fmt2(r.valor)} × ${reais(o.preco)})` : 'Valor estimado: informe a quantidade.';
+          $('#neg-valor', form).textContent = r.ok ? totalTxt(r.valor) : semQtd;
         });
         $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
         form.addEventListener('submit', async (e) => {
@@ -2402,12 +2407,13 @@ export function mercadoVitrine(main, ctx) {
           const sendErr = $('.send-error', form);
           sendErr.hidden = true;
           if (Object.keys(erros).length) return;
-          const corpo = { demandaId: d.demandaId, fornecimentoId: o.fornecimentoId, quantidade: r.valor, ...(form.compraImediata.checked ? { compraImediata: true } : {}) };
-          const res = await ocupado($('[data-submit]', form), 'Abrindo…', () => mercadoApi('POST', '/negociacoes', { body: corpo, headers: { 'Idempotency-Key': chaveDe(corpo) } }));
+          const corpo = { demandaId: d.demandaId, fornecimentoId: o.fornecimentoId, quantidade: r.valor, ...(compra ? { compraImediata: true } : {}) };
+          const res = await ocupado($('[data-submit]', form), compra ? 'Comprando…' : 'Abrindo…', () => mercadoApi('POST', '/negociacoes', { body: corpo, headers: { 'Idempotency-Key': chaveDe(corpo) } }));
           if (!res || !form.isConnected) return;
           if (res.status === 201) {
             api.close();
-            toast(`Negociação direta aberta com ${nomeEmpresaExibicao(o.fornecedorId)}: ${fmt2(r.valor)} ${uRaw}${corpo.compraImediata ? ', compra pelo preço da oferta' : ''}.`, 'success');
+            toast(compra ? `Compra enviada a ${nomeEmpresaExibicao(o.fornecedorId)}: ${fmt2(r.valor)} ${uRaw} por ${reais(valorDe(r.valor, o.preco))}. Fecha quando o estoque for reservado.`
+              : `Negociação direta aberta com ${nomeEmpresaExibicao(o.fornecedorId)}: ${fmt2(r.valor)} ${uRaw}.`, 'success');
             navigate(`/mercado/negociacoes/${res.body.negociacaoId}`);
             return;
           }
@@ -2838,34 +2844,52 @@ const escopo = () => (state.perfil === 'fornecedor' ? 'SUPPLIER' : 'BUYER');
 const parte = (autor) => (autor === escopo() ? 'Você' : autor === 'BUYER' ? 'Comprador' : 'Fornecedor');
 const ESTOQUE_TAG = { PENDENTE: ['Aguardando reserva', 'warn'], CONFIRMADA: ['Confirmado', 'ok'], RECUSADA: ['Recusado', 'bad'] };
 
+// A proposta 1 é o preço anunciado da oferta (ESP-NEG-001 D34, RN-02): a tela a mostra como ponto de partida, não como proposta.
+const rodadas = (n) => Math.max(0, n.totalPropostas - 1);
+const porUn = (n, preco) => `${reais(preco)}${unProd(n.produtoId) ? ` / ${unProd(n.produtoId)}` : ''}`;
+const rotuloAceite = (n) => (rodadas(n) ? `Aceitar ${porUn(n, n.precoAtual)}` : 'Fechar pelo preço anunciado');
+
 function etapasDireta(n) {
   const fim = FINAIS.includes(n.status);
+  const k = rodadas(n);
   return `<ol class="stepper card" aria-label="Etapas da venda direta">
     ${passo('is-done', 1, 'Negociação aberta', L.formatDateTime(n.criadoEm))}
-    ${passo(fim ? 'is-done' : 'is-current', 2, 'Propostas', `${n.totalPropostas} ${n.totalPropostas === 1 ? 'proposta' : 'propostas'}`)}
+    ${passo(fim ? 'is-done' : 'is-current', 2, 'Propostas', k ? `${k} ${k === 1 ? 'proposta' : 'propostas'}` : 'Nenhuma ainda')}
     ${passo(fim ? 'is-done' : '', 3, 'Fechamento', fim ? STATUS_NEG.VENDA_DIRETA[n.status] : 'Aguardando acordo')}</ol>`;
 }
 
 function diretaNegHtml(n, propostas) {
-  const lista = [...propostas].sort((a, b) => a.sequencia - b.sequencia);
+  const lista = propostas.filter((p) => p.sequencia > 1).sort((a, b) => a.sequencia - b.sequencia);
+  const un = unNome(n.produtoId);
+  const anunciado = `<div class="proposal proposal-base" role="group" aria-labelledby="pp-base"><p class="eyebrow" id="pp-base">Preço anunciado na vitrine</p>
+    <dl class="proposal-data proposal-data-3">
+      <div><dt>Preço por ${un}</dt><dd>${reais(n.precoOferta)}</dd></div>
+      <div><dt>Total (${qtdM(n.quantidade, n.produtoId)})</dt><dd>${reais(valorDe(n.quantidade, n.precoOferta))}</dd></div>
+      <div><dt>Fornecedor</dt><dd>${state.perfil === 'fornecedor' ? 'Você' : esc(nomeEmpresaExibicao(n.fornecedorId))}</dd></div></dl></div>`;
+  const vazio = n.compraImediata ? 'Compra pelo preço anunciado, sem troca de propostas.'
+    : n.status === 'ENCERRADO' ? 'Fechada pelo preço anunciado, sem propostas.'
+      : FINAIS.includes(n.status) ? 'Nenhuma proposta foi enviada.'
+        : escopo() === 'BUYER' ? 'Nenhuma proposta ainda. Você pode fechar pelo preço anunciado ou enviar uma contraproposta. O fornecedor responde em até 48 h.'
+          : 'Nenhuma proposta ainda. O comprador pode fechar pelo preço anunciado ou enviar uma contraproposta.';
+  if (!lista.length) return `<section class="card" id="neg-propostas" aria-labelledby="nd-p-t"><h2 id="nd-p-t">Propostas</h2>${anunciado}<div class="state state-empty"><p>${vazio}</p></div></section>`;
   const cards = lista.map((p, i) => {
     const atual = i === lista.length - 1;
     return `<li><article class="proposal${atual ? ' is-selected' : ''}" aria-labelledby="pp-${p.sequencia} pp-${p.sequencia}-n">
-      <div class="proposal-head"><strong id="pp-${p.sequencia}">${parte(p.autor)}</strong><span class="muted small" id="pp-${p.sequencia}-n">Proposta ${p.sequencia}${i === 0 ? ' · preço anunciado' : ''}</span>${atual ? statusTag('Preço atual', 'info') : ''}</div>
+      <div class="proposal-head"><strong id="pp-${p.sequencia}">${parte(p.autor)}</strong><span class="muted small" id="pp-${p.sequencia}-n">Proposta ${p.sequencia - 1}</span>${atual ? statusTag('Preço atual', 'info') : ''}</div>
       <dl class="proposal-data proposal-data-3">
         <div><dt>Preço por ${unNome(n.produtoId)}</dt><dd>${reais(p.precoUnitario)}</dd></div>
         <div><dt>Total (${qtdM(n.quantidade, n.produtoId)})</dt><dd>${reais(valorDe(n.quantidade, p.precoUnitario))}</dd></div>
         <div><dt>Enviada em</dt><dd>${L.formatDateTime(p.criadoEm)}</dd></div></dl></article></li>`;
   }).join('');
-  return `<section class="card" id="neg-propostas" aria-labelledby="nd-p-t"><h2 id="nd-p-t">Propostas</h2><ol class="proposals">${cards}</ol></section>`;
+  return `<section class="card" id="neg-propostas" aria-labelledby="nd-p-t"><h2 id="nd-p-t">Propostas</h2>${anunciado}<ol class="proposals">${cards}</ol></section>`;
 }
 
 function resumoDireta(n) {
   const u = unProd(n.produtoId);
   return `<dl class="summary">
     <div><dt>Preço anunciado</dt><dd>${reais(n.precoOferta)}${u ? ` / ${u}` : ''}</dd></div>
-    <div><dt>Preço atual</dt><dd>${reais(n.precoAtual)}${u ? ` / ${u}` : ''}</dd></div>
-    <div><dt>Total atual</dt><dd>${reais(valorDe(n.quantidade, n.precoAtual))}</dd></div>
+    ${rodadas(n) ? `<div><dt>Preço atual</dt><dd>${reais(n.precoAtual)}${u ? ` / ${u}` : ''}</dd></div>
+    <div><dt>Total atual</dt><dd>${reais(valorDe(n.quantidade, n.precoAtual))}</dd></div>` : `<div><dt>Total</dt><dd>${reais(valorDe(n.quantidade, n.precoAtual))}</dd></div>`}
     ${FINAIS.includes(n.status) || n.compraImediata ? '' : `<div><dt>Vez de</dt><dd>${parte(n.vez)}</dd></div>`}
     <div><dt>Estoque</dt><dd>${tagDe(ESTOQUE_TAG, n.reservaSituacao)}</dd></div></dl>`;
 }
@@ -2880,9 +2904,9 @@ function formDireta(n) {
   const notaHtml = nota ? `<p class="note">${nota}</p>` : '';
   if (!a.length) return notaHtml;
   return `<form id="direta-form" novalidate>
-    ${a.includes('PROPOR') ? field({ name: 'preco', label: `Sua contraproposta (R$ por ${unNome(n.produtoId)})`, hint: `Até ${reais(n.precoOferta)}`, attrs: `inputmode="decimal" autocomplete="off" placeholder="${fmt2(n.precoAtual)}"` }) : ''}
+    ${a.includes('PROPOR') ? field({ name: 'preco', label: `Sua contraproposta (R$ por ${unNome(n.produtoId)})`, hint: `Até ${reais(n.precoOferta)}, o preço anunciado`, attrs: `inputmode="decimal" autocomplete="off" placeholder="Ex.: ${fmt2(Math.round(n.precoAtual * 90) / 100)}"` }) : ''}
     ${notaHtml}<div class="action-stack">
-      ${a.includes('ACEITAR') ? '<button type="button" class="btn btn-primary btn-block" data-acao="aceitar">Aceitar preço atual</button>' : ''}
+      ${a.includes('ACEITAR') ? `<button type="button" class="btn btn-primary btn-block" data-acao="aceitar">${rotuloAceite(n)}</button>` : ''}
       ${a.includes('PROPOR') ? '<button type="submit" class="btn btn-secondary btn-block" data-acao="propostas">Enviar contraproposta</button>' : ''}
       ${a.includes('RECUSAR') ? '<button type="button" class="btn btn-ghost btn-block" data-acao="recusar">Recusar negociação</button>' : ''}</div>
     <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div></form>`;
@@ -3035,7 +3059,7 @@ export function negociacaoDetalhe(main, ctx) {
       enviar(e.submitter?.dataset.acao || ultimaAcao, e.submitter || $('[data-acao=propostas]', f));
     });
     const confirmar = {
-      aceitar: () => confirmDiscard({ title: 'Aceitar o preço atual?', message: `A venda fecha por ${reais(n.precoAtual)}${unLabel(n.produtoId) ? ` / ${unLabel(n.produtoId)}` : ''}, total de ${reais(valorDe(n.quantidade, n.precoAtual))}. Depois do aceite não há mais propostas.`, discardLabel: 'Aceitar preço atual', keepLabel: 'Voltar', discardClass: 'btn-primary' }),
+      aceitar: () => confirmDiscard({ title: `${rotuloAceite(n)}?`, message: `A venda fecha por ${reais(n.precoAtual)}${unLabel(n.produtoId) ? ` / ${unLabel(n.produtoId)}` : ''}, total de ${reais(valorDe(n.quantidade, n.precoAtual))}. Depois do aceite não há mais propostas.`, discardLabel: rotuloAceite(n), keepLabel: 'Voltar', discardClass: 'btn-primary' }),
       recusar: () => confirmDiscard({ title: 'Recusar a negociação?', message: 'A negociação termina sem venda e não pode ser reaberta.', discardLabel: 'Recusar negociação', keepLabel: 'Voltar' }),
     };
     $$('[data-acao=aceitar], [data-acao=recusar]', f).forEach((b) => b.addEventListener('click', async () => {

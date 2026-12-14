@@ -147,6 +147,8 @@ As telas de negociação chamam `public/js/negociacao.js`, um **mock em memória
 - Lista `/negociacoes` com filtros Modo e Situação.
 - Detalhe do leilão: lances com sigilo (outro comprador aparece como “Outro comprador (oculto)”), ofertas do lote, demanda atendida. O lance é o valor total do lote.
 - Detalhe da venda direta: propostas, contraproposta (no máximo o preço da oferta), aceitar e recusar. A compra imediata fecha sozinha quando a reserva do estoque é confirmada.
+- Preço anunciado (issue #38): a API grava o preço da oferta como proposta 1 (ESP-NEG-001 D34, RN-02). A tela o mostra num quadro “Preço anunciado na vitrine”, fora da lista. As demais propostas são numeradas a partir de 1, e a etapa “Propostas” não conta a 1. Sem rodada, o aceite diz “Fechar pelo preço anunciado”; depois, “Aceitar R$ X / un”.
+- Vitrine (issue #38): cada oferta apta tem “Comprar” (confirmação curta com o total; envia `compraImediata: true`) e “Negociar” (abre a negociação, sem a opção de compra).
 - Os botões vêm só de `acoesPermitidas`. A contagem regressiva parte do `agora` da resposta. A tela consulta a cada 5 s e mostra “em processamento” no 404.
 
 Decisões:
