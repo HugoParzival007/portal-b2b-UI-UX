@@ -400,6 +400,29 @@ test('demandas: repassa as 4 rotas com o token da sessão, corpo, query filtrada
   });
 });
 
+test('demandas abertas (issue #36): repassa só GET de /abertas e /abertas/resumo com a query filtrada', async () => {
+  const calls = [];
+  await withDemandas(async (url, { method, headers }) => {
+    calls.push({ url: `${method} ${url}`, auth: headers.Authorization });
+    return { status: 200, text: async () => '{"items":[],"page":1,"size":10,"total":0}' };
+  }, async base => {
+    assert.equal((await fetch(base + '/api/demandas/abertas')).status, 401, 'sem sessão');
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET') => fetch(base + p, { method, headers: { Cookie: sid } });
+    assert.equal((await req('/api/demandas/abertas?produtoId=P1&uf=MG&tipo=UNICA&page=1&size=10&sort=criadoEm,desc&compradorId=x')).status, 200);
+    assert.equal((await req('/api/demandas/abertas/resumo?produtoId=P1&uf=MG')).status, 200);
+    for (const [p, m] of [['/api/demandas/abertas', 'POST'], ['/api/demandas/abertas', 'DELETE'], ['/api/demandas/abertas/resumo', 'PUT'],
+      ['/api/demandas/abertas/x', 'GET'], ['/api/demandas/abertas/resumo/x', 'GET']]) {
+      assert.equal((await req(p, m)).status, 404, `${m} ${p}`);
+    }
+    assert.deepEqual(calls.map(c => c.url), [
+      'GET http://dem.test/api/v1/demandas/abertas?produtoId=P1&uf=MG&tipo=UNICA&page=1&size=10&sort=criadoEm%2Cdesc',
+      'GET http://dem.test/api/v1/demandas/abertas/resumo?produtoId=P1',
+    ]);
+    assert.ok(calls.every(c => c.auth === 'Bearer tmp-1'), 'usa o token da sessão');
+  });
+});
+
 test('demandas: fora da lista não é tratado; POST sem JSON dá 400; erro do serviço passa; fora do ar vira 502', async () => {
   let down = false;
   const calls = [];

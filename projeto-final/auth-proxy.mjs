@@ -229,6 +229,15 @@ export function createAuthProxy({
     // GET|POST /api/demandas e GET|DELETE /api/demandas/{id} -> <demOrigin>/api/v1/demandas[/{id}]
     if (demOrigin && /^\/api\/demandas(\/|$)/.test(pathname)) {
       const id = pathname.slice('/api/demandas'.length);
+      // GET /api/demandas/abertas[/resumo] (issue #36): consulta só leitura do fornecedor; o serviço confere o escopo.
+      if (id === '/abertas' || id === '/abertas/resumo') {
+        if (req.method !== 'GET') return false;
+        await repasse(req, res, {
+          origin: demOrigin, path: `/api/v1/demandas${id}`, nome: 'serviço de Demandas',
+          query: id === '/abertas' ? ['produtoId', 'uf', 'tipo', 'page', 'size', 'sort'] : ['produtoId'],
+        });
+        return true;
+      }
       const metodos = id === '' ? DEMANDAS_METODOS[''] : UUID.test(id) ? DEMANDAS_METODOS.id : [];
       if (!metodos.includes(req.method)) return false;
       await repasse(req, res, {

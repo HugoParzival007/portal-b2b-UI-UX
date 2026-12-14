@@ -19,6 +19,18 @@ const head = (title, lead, actions = '') => `<div class="page-head"><div><h1 id=
 const tableWrap = (label, inner) => `<div class="table-scroll" role="region" aria-label="${esc(label)} (rolagem horizontal se necessário)" tabindex="0">${inner}</div>`;
 
 const catLabel = (c) => L.CATEGORIA_LABEL[c] || c;
+// Filtro de categorias montado com o que veio da API (F-22, issue #36): o catálogo real tem categorias fora das 8 do cadastro.
+// Só refaz as opções quando o conjunto muda; devolve a categoria escolhida, ou '' se ela sumiu da lista.
+function opcoesCategoria(sel, lista, atual) {
+  const cats = [...new Set(lista.map((x) => x.categoria).filter(Boolean))].sort((a, b) => catLabel(a).localeCompare(catLabel(b), 'pt-BR'));
+  const chave = JSON.stringify(cats);
+  if (sel.dataset.cats !== chave) {
+    sel.dataset.cats = chave;
+    sel.innerHTML = `<option value="">Todas as categorias</option>${cats.map((c) => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join('')}`;
+  }
+  sel.value = cats.includes(atual) ? atual : '';
+  return sel.value;
+}
 const un = (u) => L.UNIDADE_LABEL[u] || u;
 const transpLabel = (t) => L.TIPO_TRANSPORTE_LABEL[t] || t;
 const extrairLista = (d) => (Array.isArray(d) ? d : Array.isArray(d?.itens) ? d.itens : Array.isArray(d?.items) ? d.items : []);
@@ -281,7 +293,7 @@ export function produtos(main) {
         <p class="muted small">Produtos cadastrados no serviço de Produtos.</p></div></div>
       <form class="filters" id="prod-filters" role="search" aria-label="Filtros do catálogo de produtos">
         <div class="field"><label for="prod-q">Buscar na lista (nome, categoria ou transporte)</label><input id="prod-q" name="q" type="search" autocomplete="off"></div>
-        <div class="field"><label for="prod-cat">Categoria</label><select id="prod-cat" name="categoria"><option value="">Todas as categorias</option>${Object.entries(L.CATEGORIA_LABEL).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>
+        <div class="field"><label for="prod-cat">Categoria</label><select id="prod-cat" name="categoria"><option value="">Todas as categorias</option></select></div>
         <div class="field field-btn"><button type="button" class="btn btn-secondary" id="prod-clear">Limpar filtros</button></div>
       </form>
       <p id="prod-count" class="muted" aria-live="polite"></p>
@@ -294,6 +306,7 @@ export function produtos(main) {
 
   function renderTable() {
     $('#prod-total', main).textContent = `(${items.length})`;
+    ui.categoria = opcoesCategoria($('#prod-cat', main), items, ui.categoria);
     const pagEl = $('#prod-pag', main);
     const countEl = $('#prod-count', main);
     if (items.length === 0) {
@@ -424,6 +437,73 @@ export function produtos(main) {
 // =====================================================================
 // Fornecimentos (/fornecimentos) - Fornecedor e Administrador, ESP-FRN-001
 // =====================================================================
+// Demandas abertas do mercado (issue #36): GET /api/demandas/abertas, sem comprador nem preço máximo, para o fornecedor ver o que ofertar.
+function demandasAbertas(sec) {
+  const SIZE = 10;
+  const ui = { page: 1, produtoId: '' };
+  const produtos = [...state.catalogoProdutos].sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'pt-BR'));
+  sec.innerHTML = `<div class="card-head"><div><h2 id="dab-t">Demandas abertas <span id="dab-total" class="muted"></span></h2>
+      <p class="muted small">O que os compradores procuram agora, para orientar suas ofertas. Comprador e preço máximo não são exibidos.</p></div></div>
+    <form class="filters" id="dab-filters" role="search" aria-label="Filtro de demandas abertas">
+      <div class="field"><label for="dab-prod">Produto</label><select id="dab-prod" name="produtoId"><option value="">Todos os produtos</option>${produtos.map((p) => `<option value="${esc(p.produto_id)}">${esc(p.nome)}</option>`).join('')}</select></div>
+    </form>
+    <p id="dab-resumo" class="muted" aria-live="polite"></p>
+    <div id="dab-table"></div>
+    <nav id="dab-pag" aria-label="Paginação de demandas abertas"></nav>`;
+  const tableEl = $('#dab-table', sec);
+  const pagEl = $('#dab-pag', sec);
+  const resumoEl = $('#dab-resumo', sec);
+  const nomeProd = (id) => nomeProdutoCatalogo(id) || id;
+
+  async function load() {
+    const token = state.renderToken;
+    const qs = new URLSearchParams({ page: ui.page, size: SIZE, sort: 'criadoEm,desc', ...(ui.produtoId && { produtoId: ui.produtoId }) });
+    tableEl.setAttribute('aria-busy', 'true');
+    tableEl.innerHTML = '<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando demandas abertas…</div>';
+    const [res, resumo] = await Promise.all([
+      apiJson(`/api/demandas/abertas?${qs}`),
+      ui.produtoId ? apiJson(`/api/demandas/abertas/resumo?produtoId=${encodeURIComponent(ui.produtoId)}`) : null,
+    ]);
+    if (!isCurrent(token) || !tableEl.isConnected) return;
+    tableEl.removeAttribute('aria-busy');
+    resumoEl.textContent = resumo?.ok && resumo.data?.totalDemandas != null
+      ? `${nomeProd(ui.produtoId)}: ${resumo.data.totalDemandas} demanda(s) aberta(s), ${resumo.data.quantidadeTotal ?? '—'} ${un(resumo.data.unidade) || ''} no total.`
+      : '';
+    if (!res.ok) {
+      $('#dab-total', sec).textContent = '';
+      pagEl.innerHTML = '';
+      tableEl.innerHTML = retryErrorBlock(L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas'), res.correlationId, ![401, 403].includes(res.status));
+      $('[data-retry]', tableEl)?.addEventListener('click', load);
+      return;
+    }
+    const items = extrairLista(res.data);
+    const total = Number(res.data?.total ?? items.length);
+    const page = Number(res.data?.page ?? ui.page);
+    const pages = Math.max(1, Math.ceil(total / SIZE));
+    $('#dab-total', sec).textContent = `(${total})`;
+    if (!items.length) {
+      pagEl.innerHTML = '';
+      tableEl.innerHTML = `<div class="state state-empty"><p>${ui.produtoId ? 'Nenhuma demanda aberta para este produto.' : 'Nenhuma demanda aberta no momento.'}</p></div>`;
+      return;
+    }
+    tableEl.innerHTML = tableWrap('Tabela de demandas abertas', `<table><caption class="sr-only">Demandas abertas (página ${page} de ${pages})</caption>
+      <thead><tr><th scope="col">Produto</th><th scope="col">Tipo</th><th scope="col" class="num">Quantidade</th><th scope="col">Destino</th><th scope="col">Prazo desejado</th><th scope="col">Publicada em</th></tr></thead>
+      <tbody>${items.map((x) => `<tr><th scope="row">${esc(nomeProd(x.produtoId))}</th>
+        <td>${esc(x.tipo === 'RECORRENTE' ? `Recorrente${x.frequencia ? ` (${L.DEMANDA_FREQ_LABEL[x.frequencia] || x.frequencia})` : ''}` : 'Única')}</td>
+        <td class="num">${esc(x.quantidade)} ${esc(un(x.unidade) || '')}</td>
+        <td>${x.destino ? `${esc(x.destino.cidade)}/${esc(x.destino.uf)}` : '—'}</td>
+        <td>${x.prazoDesejado ? L.formatDate(x.prazoDesejado) : '<span class="muted">—</span>'}</td>
+        <td>${x.criadoEm ? L.formatDateTime(x.criadoEm) : '—'}</td></tr>`).join('')}</tbody></table>`);
+    pagEl.innerHTML = pages > 1 ? `<div class="pager"><button type="button" class="btn btn-secondary" data-page="prev" ${page > 1 ? '' : 'disabled'}>Anterior</button>
+      <span>Página ${page} de ${pages}</span><button type="button" class="btn btn-secondary" data-page="next" ${page < pages ? '' : 'disabled'}>Próxima</button></div>` : '';
+    $$('[data-page]', pagEl).forEach((b) => b.addEventListener('click', () => { ui.page = page + (b.dataset.page === 'next' ? 1 : -1); load(); }));
+  }
+
+  $('#dab-prod', sec).addEventListener('change', (e) => { ui.produtoId = e.target.value; ui.page = 1; load(); });
+  $('#dab-filters', sec).addEventListener('submit', (e) => e.preventDefault());
+  load();
+}
+
 export function fornecimentos(main) {
   const ui = { q: '', categoria: '', page: 1, loaded: false };
   let items = [];
@@ -438,16 +518,18 @@ export function fornecimentos(main) {
         <p class="muted small">Dados em tempo real do serviço de Fornecimentos.</p></div></div>
       <form class="filters" id="for-filters" role="search" aria-label="Filtros da lista de fornecimentos">
         <div class="field"><label for="for-q">Buscar na lista (produto, categoria ou origem)</label><input id="for-q" name="q" type="search" autocomplete="off"></div>
-        <div class="field"><label for="for-cat">Categoria</label><select id="for-cat" name="categoria"><option value="">Todas as categorias</option>${Object.entries(L.CATEGORIA_LABEL).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>
+        <div class="field"><label for="for-cat">Categoria</label><select id="for-cat" name="categoria"><option value="">Todas as categorias</option></select></div>
         <div class="field field-btn"><button type="button" class="btn btn-secondary" id="for-clear">Limpar filtros</button></div>
       </form>
       <p id="for-count" class="muted" aria-live="polite"></p>
       <div id="for-table"></div>
       <nav id="for-pag" aria-label="Paginação de fornecimentos"></nav>
-    </section>`;
+    </section>
+    ${state.demandas ? '<section class="card" id="for-abertas" aria-labelledby="dab-t"></section>' : ''}`;
 
   const tableEl = $('#for-table', main);
   const kpiEl = $('#for-kpis', main);
+  let abertasIniciada = false;
   const filtersForm = $('#for-filters', main);
 
   function renderKpis(el) {
@@ -464,6 +546,7 @@ export function fornecimentos(main) {
 
   function renderTable() {
     $('#for-total', main).textContent = `(${items.length})`;
+    ui.categoria = opcoesCategoria($('#for-cat', main), items, ui.categoria);
     const pagEl = $('#for-pag', main);
     const countEl = $('#for-count', main);
     if (items.length === 0) {
@@ -544,6 +627,8 @@ export function fornecimentos(main) {
     if (!isCurrent(token) || !tableEl.isConnected) return;
     kpiEl.removeAttribute('aria-busy');
     tableEl.removeAttribute('aria-busy');
+    const secAbertas = $('#for-abertas', main);
+    if (secAbertas && !abertasIniciada) { abertasIniciada = true; demandasAbertas(secAbertas); }
 
     if (!forRes.ok) {
       const msg = L.mensagemErroApi(forRes.status, forRes.data, 'o serviço de Fornecimentos');
