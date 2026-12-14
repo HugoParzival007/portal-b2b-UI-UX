@@ -8,7 +8,7 @@ import { navigate, refreshNav } from './app.js';
 import { STATUS, UFS, MENSAGENS as MENSAGENS_PED, validarDestino } from './pedidos.js';
 import * as LOG from './logistica.js';
 import {
-  MENSAGENS as MENSAGENS_MERCADO, motivoNaoApta, lerQuantidade, valorDe,
+  MENSAGENS as MENSAGENS_MERCADO, motivoNaoApta, demandaAberta, lerQuantidade, valorDe,
   MODOS, SITUACOES_NEG, SITUACOES_BALANCO, DURACAO_PADRAO_H,
 } from './mercado.js';
 
@@ -2105,7 +2105,11 @@ const SIT_NEG_TAG = { ABERTA: ['Aberta', 'info'], CONCLUIDA: ['Concluída', 'ok'
 const SIT_SUG_TAG = { ABERTA: ['Aberta', 'info'], EM_FORMACAO: ['Em formação', 'warn'] };
 const SIT_BAL_TOM = { SEM_DEMANDA: 'neutral', SEM_OFERTA: 'warn', OFERTA_SUFICIENTE: 'ok', DEMANDA_EXCEDENTE: 'warn' };
 const tagDe = (mapa, k) => statusTag(...(mapa[k] || [k, 'neutral']));
+// API-11: com minutos, duracaoLeilaoHoras vem null.
+const duracaoTxt = (x) => (x.duracaoLeilaoMinutos ? `${x.duracaoLeilaoMinutos} min` : `${x.duracaoLeilaoHoras} h`);
 const balTag = (s) => statusTag(SITUACOES_BALANCO[s] || s, SIT_BAL_TOM[s] || 'neutral');
+// situacaoDesde vem null em produto sem oferta nem demanda (API-04): sem data, sem "desde".
+const desde = (iso) => (iso ? ` desde ${L.formatDateTime(iso)}` : '');
 
 async function carregarDemandasComprador() {
   const res = await apiJson('/api/demandas?page=1&size=100&sort=criadoEm,desc');
@@ -2229,7 +2233,7 @@ export function mercadoVitrine(main, ctx) {
       return d.status >= 400 ? d : b.status >= 400 ? b : { status: 200, body: { d: d.body, b: b.body } };
     }, (el, { d, b }) => {
       const u = unProd(produtoId);
-      el.innerHTML = `<p class="note"><strong>Balanço do produto:</strong> ${balTag(b.situacao)} desde ${L.formatDateTime(b.situacaoDesde)} · oferta ${qtdM(b.ofertaTotal, produtoId)} · demanda ${qtdM(b.demandaTotal, produtoId)}${b.excessoDemanda ? ` · excesso de demanda ${qtdM(b.excessoDemanda, produtoId)}` : ''}</p>
+      el.innerHTML = `<p class="note"><strong>Balanço do produto:</strong> ${balTag(b.situacao)}${desde(b.situacaoDesde)} · oferta ${qtdM(b.ofertaTotal, produtoId)} · demanda ${qtdM(b.demandaTotal, produtoId)}${b.excessoDemanda ? ` · excesso de demanda ${qtdM(b.excessoDemanda, produtoId)}` : ''}</p>
         <section class="card" aria-labelledby="vit-dem-t"><h2 id="vit-dem-t">Sua demanda</h2><dl class="summary compact">
           <div><dt>Quantidade</dt><dd>${qtdM(d.quantidade, produtoId)}</dd></div>
           <div><dt>Saldo</dt><dd>${qtdM(d.saldo, produtoId)}</dd></div>
@@ -2238,7 +2242,7 @@ export function mercadoVitrine(main, ctx) {
           <div><dt>Preço máximo</dt><dd>${d.precoMaximo != null ? `${reais(d.precoMaximo)}${u ? ` / ${u}` : ''}` : 'Sem limite'}</dd></div>
           <div><dt>Destino</dt><dd>${local(d.destino)}</dd></div>
           <div><dt>Prazo</dt><dd>${d.prazo || d.prazoDesejado ? L.formatDate(d.prazo || d.prazoDesejado) : 'Não informado'}</dd></div>
-          <div><dt>Situação</dt><dd>${d.situacao === 'ABERTA' ? statusTag('Aberta', 'info') : statusTag('Encerrada', 'neutral')}</dd></div></dl></section>`;
+          <div><dt>Situação</dt><dd>${demandaAberta(d) ? statusTag('Aberta', 'info') : statusTag('Encerrada', 'neutral')}</dd></div></dl></section>`;
     });
   }
 
@@ -2262,7 +2266,7 @@ export function mercadoVitrine(main, ctx) {
     const comApta = !!demandaId;
     el.innerHTML = tableWrap('Tabela de ofertas', `<table><caption class="sr-only">Ofertas de ${nomeProd(produtoId)} (página ${r.page})</caption>
       <thead><tr><th scope="col">Fornecedor</th><th scope="col" class="num">Preço unitário</th><th scope="col" class="num">Disponível</th><th scope="col">Origem</th>${comApta ? '<th scope="col">Para sua demanda</th><th scope="col">Ação</th>' : ''}</tr></thead>
-      <tbody>${items.map((o) => `<tr><th scope="row">${empresa(o.fornecedorId)}</th><td class="num">${reais(o.precoUnitario)}${u ? ` / ${u}` : ''}</td><td class="num">${qtdM(o.quantidadeDisponivel, produtoId)}</td><td>${origemTxt(o.origem)}</td>
+      <tbody>${items.map((o) => `<tr><th scope="row">${empresa(o.fornecedorId)}</th><td class="num">${reais(o.preco)}${u ? ` / ${u}` : ''}</td><td class="num">${qtdM(o.quantidadeDisponivel, produtoId)}</td><td>${origemTxt(o.origem)}</td>
         ${comApta ? `<td>${o.apta ? statusTag('Apta', 'ok') : `${statusTag('Não apta', 'bad')} <span class="small">${esc(motivoNaoApta(o, demandaCtx, tenant()) || '')}</span>`}</td>
         <td>${o.apta ? `<button type="button" class="btn btn-primary btn-sm" data-negociar="${o.fornecimentoId}">Negociar<span class="sr-only"> com ${esc(nomeEmpresaExibicao(o.fornecedorId))}</span></button>` : '<span class="muted small">—</span>'}</td>` : ''}</tr>`).join('')}</tbody></table>`);
     $$('[data-negociar]', el).forEach((b) => b.addEventListener('click', () => abrirNegociacao(b, items.find((o) => o.fornecimentoId === b.dataset.negociar))));
@@ -2280,7 +2284,7 @@ export function mercadoVitrine(main, ctx) {
       isDirty: () => !!form && form.isConnected && form.quantidade.value.trim() !== '',
       build(body, api) {
         body.innerHTML = `<div class="grid-2">
-            <dl class="summary"><div><dt>Fornecedor</dt><dd>${empresa(o.fornecedorId)}</dd></div><div><dt>Preço da oferta</dt><dd>${reais(o.precoUnitario)}${u ? ` / ${u}` : ''}</dd></div>
+            <dl class="summary"><div><dt>Fornecedor</dt><dd>${empresa(o.fornecedorId)}</dd></div><div><dt>Preço da oferta</dt><dd>${reais(o.preco)}${u ? ` / ${u}` : ''}</dd></div>
               <div><dt>Disponível</dt><dd>${qtdM(o.quantidadeDisponivel, produtoId)}</dd></div><div><dt>Origem</dt><dd>${origemTxt(o.origem)}</dd></div></dl>
             <dl class="summary"><div><dt>Sua demanda</dt><dd>${qtdM(d.quantidade, produtoId)}</dd></div><div><dt>Saldo negociável</dt><dd>${qtdM(d.saldoNegociavel, produtoId)}</dd></div>
               <div><dt>Preço máximo</dt><dd>${d.precoMaximo != null ? `${reais(d.precoMaximo)}${u ? ` / ${u}` : ''}` : 'Sem limite'}</dd></div><div><dt>Destino</dt><dd>${local(d.destino)}</dd></div></dl></div>
@@ -2296,7 +2300,7 @@ export function mercadoVitrine(main, ctx) {
         const qEl = form.quantidade;
         qEl.addEventListener('input', () => {
           const r = lerQuantidade(qEl.value);
-          $('#neg-valor', form).textContent = r.ok ? `Valor estimado: ${reais(valorDe(r.valor, o.precoUnitario))} (${fmt2(r.valor)} × ${reais(o.precoUnitario)})` : 'Valor estimado: informe a quantidade.';
+          $('#neg-valor', form).textContent = r.ok ? `Valor estimado: ${reais(valorDe(r.valor, o.preco))} (${fmt2(r.valor)} × ${reais(o.preco)})` : 'Valor estimado: informe a quantidade.';
         });
         $('[data-cancel]', body).addEventListener('click', () => api.requestClose());
         form.addEventListener('submit', async (e) => {
@@ -2382,7 +2386,7 @@ export function mercadoFornecedor(main, ctx) {
         <div class="kpi"><h3>Oferta total</h3><p class="kpi-value small-value">${qtdM(b.ofertaTotal, b.produtoId)}</p></div>
         <div class="kpi"><h3>Demanda total</h3><p class="kpi-value small-value">${qtdM(b.demandaTotal, b.produtoId)}</p></div>
         <div class="kpi"><h3>Excesso de demanda</h3><p class="kpi-value small-value">${qtdM(b.excessoDemanda, b.produtoId)}</p></div>
-        <div class="kpi"><h3>Situação</h3><p class="kpi-value small-value">${balTag(b.situacao)}</p><p class="kpi-var muted">desde ${L.formatDateTime(b.situacaoDesde)}</p></div></div>`;
+        <div class="kpi"><h3>Situação</h3><p class="kpi-value small-value">${balTag(b.situacao)}</p>${b.situacaoDesde ? `<p class="kpi-var muted">desde ${L.formatDateTime(b.situacaoDesde)}</p>` : ''}</div></div>`;
     });
   }
   $('#mf-prod', main).addEventListener('change', (e) => { ui.produtoId = e.target.value; loadBal(); });
@@ -2416,7 +2420,7 @@ export function mercadoFornecedor(main, ctx) {
           <td>${tagDe(SIT_SUG_TAG, s.situacao)}<br><span class="small">${s.situacao === 'ABERTA' ? 'Demanda acima da oferta: entre no lote' : `Adesão termina em <span data-fim="${s.sugestaoId}">${L.countdown(0, Math.max(0, restante(s))).text}</span>`}</span></td>
           <td class="num">${qtdM(s.excessoDemanda, s.produtoId)}</td>
           <td>${s.fornecedoresNoLote ? `${qtdM(s.quantidadeNoLote, s.produtoId)}<br><span class="small">${s.fornecedoresNoLote} ${s.fornecedoresNoLote === 1 ? 'fornecedor' : 'fornecedores'}</span>` : '<span class="muted">Vazio</span>'}</td>
-          <td>${s.duracaoLeilaoHoras} h${s.situacao === 'ABERTA' ? '<br><span class="small">padrão; o primeiro aceite pode mudar</span>' : ''}</td>
+          <td>${duracaoTxt(s)}${s.situacao === 'ABERTA' ? '<br><span class="small">padrão; o primeiro aceite pode mudar</span>' : ''}</td>
           <td>${minha ? `Você está no lote com ${qtdM(minha.quantidade, s.produtoId)} (${pct(minha.participacao)})` : '<span class="muted">—</span>'}</td>
           <td><div class="action-stack">${minha
             ? `<button type="button" class="btn btn-secondary btn-sm" data-alterar="${s.sugestaoId}">Alterar quantidade<span class="sr-only"> no lote de ${nome}</span></button><button type="button" class="btn btn-ghost btn-sm" data-sair="${s.sugestaoId}">Sair<span class="sr-only"> do lote de ${nome}</span></button>`
@@ -2448,7 +2452,7 @@ export function mercadoFornecedor(main, ctx) {
   function aposEnvio(s, mensagem) {
     if (s.situacao === 'CONVERTIDA') {
       const av = $('#mf-aviso', main);
-      av.innerHTML = `<div class="card state state-success" role="status"><p><strong>Leilão criado:</strong> o lote de ${nomeProd(s.produtoId)} fechou e virou leilão, com duração de ${s.duracaoLeilaoHoras} h.</p>
+      av.innerHTML = `<div class="card state state-success" role="status"><p><strong>Leilão criado:</strong> o lote de ${nomeProd(s.produtoId)} fechou e virou leilão, com duração de ${duracaoTxt(s)}.</p>
         <div class="row-actions"><a class="btn btn-primary" href="/mercado/negociacoes/${esc(s.negociacaoId)}" data-link>Ver o leilão</a></div></div>`;
       av.focus();
     } else toast(mensagem, 'success');
@@ -2474,17 +2478,18 @@ export function mercadoFornecedor(main, ctx) {
     let form = null;
     openDialog({
       title: `Aceitar sugestão de leilão: ${prodMercado(s.produtoId)?.nome || ''}`, returnFocus: trigger,
-      isDirty: () => !!form && form.isConnected && (form.quantidade.value.trim() !== '' || (form.duracaoLeilaoHoras?.value || '').trim() !== ''),
+      isDirty: () => !!form && form.isConnected && (form.quantidade.value.trim() !== '' || (form.duracao?.value || '').trim() !== ''),
       build(body, api) {
         body.innerHTML = `<p>Excesso de demanda: <strong>${qtdM(s.excessoDemanda, s.produtoId)}</strong>. ${s.fornecedoresNoLote ? `No lote: ${qtdM(s.quantidadeNoLote, s.produtoId)} de ${s.fornecedoresNoLote} ${s.fornecedoresNoLote === 1 ? 'fornecedor' : 'fornecedores'}.` : 'Você será o primeiro do lote: a janela de adesão começa no seu aceite.'}</p><div id="ac-corpo"></div>`;
         apiBlock($('#ac-corpo', body), 'suas ofertas', () => minhasOfertas(s.produtoId), (el, ofertas) => {
           if (!ofertas.length) { el.innerHTML = '<div class="state state-empty"><p>Sua empresa não tem oferta com quantidade livre deste produto. Cadastre ou reponha a oferta na tela Fornecimentos.</p></div>'; return; }
-          const opcoes = ofertas.map((o) => [o.fornecimentoId, `${o.origem ? `${o.origem.cidade}-${o.origem.uf}` : 'Origem'} · ${reais(o.precoUnitario)}/${u} · livre ${fmt2(o.quantidadeDisponivel)} ${u}`]);
+          const opcoes = ofertas.map((o) => [o.fornecimentoId, `${o.origem ? `${o.origem.cidade}-${o.origem.uf}` : 'Origem'} · ${reais(o.preco)}/${u} · livre ${fmt2(o.quantidadeDisponivel)} ${u}`]);
           el.innerHTML = `<form novalidate id="ac-form"><div class="form-summary" role="alert" hidden></div>
             ${field({ name: 'fornecimentoId', label: 'Sua oferta', options: ofertas.length > 1 ? [['', 'Selecione…'], ...opcoes] : opcoes })}
             ${field({ name: 'quantidade', label: `Quantidade para o lote (${u})`, hint: 'Até o disponível livre da oferta escolhida, com até 2 casas decimais.', attrs: 'inputmode="decimal" autocomplete="off"' })}
-            ${primeiro ? field({ name: 'duracaoLeilaoHoras', label: 'Duração do leilão (horas)', required: false, hint: `Só no primeiro aceite. Número inteiro de 1 a 999.999. Vazio: vale o padrão de ${DURACAO_PADRAO_H} h.`, attrs: 'inputmode="numeric" autocomplete="off"' })
-    : `<p class="note">Duração do leilão em vigor: <strong>${s.duracaoLeilaoHoras} h</strong>, definida no primeiro aceite.</p>`}
+            ${primeiro ? `${field({ name: 'duracaoUnidade', label: 'Unidade da duração do leilão', options: [['h', 'Horas'], ['min', 'Minutos']], value: 'h' })}
+              ${field({ name: 'duracao', label: 'Duração do leilão', required: false, hint: `Só no primeiro aceite. Horas: número inteiro de 1 a 999.999; vazio vale o padrão de ${DURACAO_PADRAO_H} h. Minutos: número inteiro de 1 a 59, aceito só quando o seu aceite já fecha o lote (a API confirma).`, attrs: 'inputmode="numeric" autocomplete="off"' })}`
+    : `<p class="note">Duração do leilão em vigor: <strong>${duracaoTxt(s)}</strong>, definida no primeiro aceite.</p>`}
             <div class="send-error state state-error" role="alert" tabindex="-1" hidden></div>
             <div class="row-actions sticky-actions"><button type="button" class="btn btn-secondary" data-cancel>Cancelar</button><button type="submit" class="btn btn-primary" data-submit>Entrar no lote</button></div></form>`;
           form = $('#ac-form', el);
@@ -2494,22 +2499,24 @@ export function mercadoFornecedor(main, ctx) {
             const v = formValues(form);
             const o = ofertas.find((x) => x.fornecimentoId === v.fornecimentoId);
             const r = lerQuantidade(v.quantidade);
-            const dur = (v.duracaoLeilaoHoras || '').trim();
+            const dur = (v.duracao || '').trim();
+            const emMin = primeiro && v.duracaoUnidade === 'min';
             const erros = {};
             if (!o) erros.fornecimentoId = 'Selecione uma oferta sua.';
             if (!r.ok) erros.quantidade = r.erro;
             else if (o && r.valor > o.quantidadeDisponivel) erros.quantidade = `A quantidade passa do disponível livre da oferta (${fmt2(o.quantidadeDisponivel)}).`;
-            if (dur && !(/^\d+$/.test(dur) && Number(dur) >= 1 && Number(dur) <= 999999)) erros.duracaoLeilaoHoras = 'Informe um número inteiro de horas, de 1 a 999.999, ou deixe vazio.';
+            if (emMin && !(/^\d+$/.test(dur) && Number(dur) >= 1 && Number(dur) <= 59)) erros.duracao = 'Informe um número inteiro de minutos, de 1 a 59, ou escolha horas.';
+            else if (!emMin && dur && !(/^\d+$/.test(dur) && Number(dur) >= 1 && Number(dur) <= 999999)) erros.duracao = 'Informe um número inteiro de horas, de 1 a 999.999, ou deixe vazio.';
             showErrors(form, erros, $('.form-summary', form));
             const sendErr = $('.send-error', form);
             sendErr.hidden = true;
             if (Object.keys(erros).length) return;
-            const corpo = { fornecimentoId: o.fornecimentoId, quantidade: r.valor, ...(primeiro && dur ? { duracaoLeilaoHoras: Number(dur) } : {}) };
+            const corpo = { fornecimentoId: o.fornecimentoId, quantidade: r.valor, ...(primeiro && dur ? { [emMin ? 'duracaoLeilaoMinutos' : 'duracaoLeilaoHoras']: Number(dur) } : {}) };
             const res = await ocupado($('[data-submit]', form), 'Enviando…', () => mercadoApi('POST', `/sugestoes-leilao/${s.sugestaoId}/aceites`, { body: corpo, headers: { 'Idempotency-Key': chaveDe(corpo) } }));
             if (!res || !form.isConnected) return;
             if (res.status === 201) {
               api.close();
-              aposEnvio(res.body, `Você entrou no lote com ${fmt2(r.valor)} ${u}. Duração do leilão: ${res.body.duracaoLeilaoHoras} h.`);
+              aposEnvio(res.body, `Você entrou no lote com ${fmt2(r.valor)} ${u}. Duração do leilão: ${duracaoTxt(res.body)}.`);
               return;
             }
             erroEnvio(sendErr, res, ['Recarregar a lista', () => { api.close(); loadSug(); }]);
@@ -2620,7 +2627,7 @@ export function mercadoNegociacoes(main) {
         <thead><tr><th scope="col">Negociação</th><th scope="col">Modo</th><th scope="col">Produto</th><th scope="col" class="num">Quantidade total</th><th scope="col" class="num">Valor de referência</th><th scope="col">Situação</th><th scope="col">Criada em</th></tr></thead>
         <tbody>${r.items.map((n) => `<tr><th scope="row"><a href="/mercado/negociacoes/${esc(n.negociacaoId)}" data-link>…${esc(curto(n.negociacaoId))}</a></th>
           <td>${tagDe(MODO_TAG, n.modo)}</td><td>${nomeProd(n.produtoId)}</td><td class="num">${qtdM(n.quantidadeTotal, n.produtoId)}</td><td class="num">${reais(n.valorReferencia)}</td>
-          <td>${tagDe(SIT_NEG_TAG, n.situacao)}</td><td>${L.formatDateTime(n.criadaEm)}</td></tr>`).join('')}</tbody></table>`);
+          <td>${tagDe(SIT_NEG_TAG, n.situacao)}</td><td>${L.formatDateTime(n.definidaEm)}</td></tr>`).join('')}</tbody></table>`);
     });
   }
   $('#mn-modo', main).addEventListener('change', (e) => { ui.modo = e.target.value; ui.page = 1; load(); });
@@ -2980,18 +2987,19 @@ export function negociacaoDetalhe(main, ctx) {
 
 const diretaHtml = (n) => {
   const u = unProd(n.produtoId);
+  const item = n.itens?.[0] || {};
   return `<div class="grid-2">
     <section class="card" aria-labelledby="nd-of-t"><h2 id="nd-of-t">Oferta e valores</h2><dl class="summary money">
-      <div><dt>Fornecedor</dt><dd>${empresa(n.fornecedorId)}</dd></div>
-      <div><dt>Oferta</dt><dd>${idCurto(n.fornecimentoId, 'oferta')}</dd></div>
+      <div><dt>Fornecedor</dt><dd>${empresa(item.fornecedorId)}</dd></div>
+      <div><dt>Oferta</dt><dd>${idCurto(item.fornecimentoId, 'oferta')}</dd></div>
       <div><dt>Quantidade</dt><dd>${qtdM(n.quantidadeTotal, n.produtoId)}</dd></div>
-      <div><dt>Preço unitário</dt><dd>${reais(n.precoUnitario)}${u ? ` / ${u}` : ''}</dd></div>
+      <div><dt>Preço unitário</dt><dd>${reais(item.precoUnitario)}${u ? ` / ${u}` : ''}</dd></div>
       <div class="total"><dt>Valor</dt><dd>${reais(n.valorReferencia)}</dd></div></dl></section>
     <section class="card" aria-labelledby="nd-ab-t"><h2 id="nd-ab-t">Abertura</h2><dl class="summary">
       <div><dt>Comprador</dt><dd>${empresa(n.compradorId)}</dd></div>
       <div><dt>Demanda</dt><dd>${idCurto(n.demandaId, 'demanda')}</dd></div>
       <div><dt>Compra imediata</dt><dd>${n.compraImediata ? 'Sim: fecha pelo preço da oferta quando a reserva de estoque for confirmada' : 'Não: segue com propostas na Negociação'}</dd></div>
-      <div><dt>Aberta em</dt><dd>${L.formatDateTime(n.criadaEm)}</dd></div></dl></section></div>`;
+      <div><dt>Aberta em</dt><dd>${L.formatDateTime(n.definidaEm)}</dd></div></dl></section></div>`;
 };
 
 const leilaoHtml = (n) => {
@@ -3004,13 +3012,10 @@ const leilaoHtml = (n) => {
       <section class="card" aria-labelledby="nl-reg-t"><h2 id="nl-reg-t">Regras do leilão</h2><dl class="summary">
         <div><dt>Preço inicial</dt><dd>${reais(n.precoInicial)}${u ? ` / ${u}` : ''}</dd></div>
         <div><dt>Incremento mínimo</dt><dd>${reais(n.incrementoMinimo)}</dd></div>
-        <div><dt>Início</dt><dd>${L.formatDateTime(n.inicioEm)}</dd></div>
-        <div><dt>Fim</dt><dd>${L.formatDateTime(n.fimEm)}</dd></div></dl></section>
+        <div><dt>Início</dt><dd>${L.formatDateTime(n.iniciaEm)}</dd></div>
+        <div><dt>Fim</dt><dd>${L.formatDateTime(n.encerraEm)}</dd></div></dl></section>
       ${n.contextoProduto ? `<section class="card" aria-labelledby="nl-ctx-t"><h2 id="nl-ctx-t">Contexto do produto agora</h2><dl class="summary">
-        <div><dt>Situação</dt><dd>${balTag(n.contextoProduto.situacao)} <span class="small">desde ${L.formatDateTime(n.contextoProduto.situacaoDesde)}</span></dd></div>
-        <div><dt>Oferta total</dt><dd>${qtdM(n.contextoProduto.ofertaTotal, n.produtoId)}</dd></div>
-        <div><dt>Demanda total</dt><dd>${qtdM(n.contextoProduto.demandaTotal, n.produtoId)}</dd></div>
-        <div><dt>Excesso de demanda</dt><dd>${qtdM(n.contextoProduto.excessoDemanda, n.produtoId)}</dd></div></dl></section>` : ''}
+        <div><dt>Situação</dt><dd>${balTag(n.contextoProduto.situacao)}<span class="small">${desde(n.contextoProduto.desde)}</span></dd></div></dl></section>` : ''}
     </div>`;
 };
 
