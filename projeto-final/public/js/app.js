@@ -1,5 +1,5 @@
 // Shell e roteador (History API) — Portal B2B autenticado.
-import { state, PROFILES, matchRoute, routePerfis, visibleMenu, esc, $, toast, openDialog, confirmDiscard, L } from './core.js';
+import { state, PROFILES, matchRoute, routePerfis, visibleMenu, esc, $, openDialog, confirmDiscard, L } from './core.js';
 import { PAGES } from './pages.js';
 import * as auth from './auth.js';
 import * as LOG from './logistica.js';
@@ -104,24 +104,9 @@ function renderAccountMenu() {
         const newCtx = r.context || { tenant_id: tenantId, active_scope: scope };
         const newPerfil = auth.perfilOf(newCtx);
         if (!newPerfil) throw new Error(`O papel ${newCtx.active_scope} não tem tela neste portal.`);
-        identity.context = {
-          tenant_id: newCtx.tenant_id ?? tenantId,
-          active_scope: newCtx.active_scope ?? scope,
-          legal_name: newCtx.legal_name || b.querySelector('small')?.textContent || '',
-        };
-        state.tenantId = identity.context.tenant_id || null;
-        state.legalName = identity.context.legal_name || '';
-        state.perfil = newPerfil;
-        state.catalogoProdutos = [];
-        state.catalogoCarregado = false;
-        state.fornecimentosLista = [];
         state.guard = null;
         closeAccountMenu();
-        const route = matchRoute(currentPath.split('?')[0]);
-        if (route && routePerfis(route).includes(newPerfil)) render(currentPath);
-        else { history.pushState({}, '', PROFILES[newPerfil].home); render(PROFILES[newPerfil].home); }
-        if (sinoAtivo()) atualizarSino().catch(() => { }); else mostrarContador(0);
-        toast(`Escopo alterado para ${PROFILES[newPerfil].label}.`, 'info');
+        location.assign(PROFILES[newPerfil].home);
       } catch (err) {
         menu.querySelectorAll('.scope-option').forEach((x) => x.removeAttribute('aria-disabled'));
         errEl.textContent = err?.message || 'Não foi possível trocar o escopo.';
