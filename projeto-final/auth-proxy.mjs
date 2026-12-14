@@ -170,7 +170,8 @@ export function createAuthProxy({
     const r = await upstream(path, { ...opts, token: session.access });
     if (r.status !== 401 || !session.refresh) return r;
     const rf = await upstream('/api/v1/auth/refresh', { method: 'POST', body: { refresh_token: session.refresh } });
-    if (rf.status !== 200 || !rf.data?.access_token) return r;
+    // Refresh recusado (sessão revogada no Identity, issue #37): a sessão acabou e persist() apaga o cookie.
+    if (rf.status !== 200 || !rf.data?.access_token) { if (rf.status === 401) session.ended = true; return r; }
     session.access = rf.data.access_token; session.refresh = rf.data.refresh_token ?? session.refresh;
     return upstream(path, { ...opts, token: session.access });
   }
@@ -181,7 +182,8 @@ export function createAuthProxy({
   const relay = (res, r) => send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: 'Resposta inválida do Identity-Service' });
   // O refresh pode ter trocado os tokens no meio da chamada: regrava o cookie para a próxima requisição.
   const persist = (req, res, session, before) => {
-    if (session.access !== before.access || session.refresh !== before.refresh) res.setHeader('Set-Cookie', cookie(req, seal(session), 604800));
+    if (session.ended) res.setHeader('Set-Cookie', cookie(req, '', 0));
+    else if (session.access !== before.access || session.refresh !== before.refresh) res.setHeader('Set-Cookie', cookie(req, seal(session), 604800));
   };
 
   // Repassa <path> ao módulo em <origin> com o token da sessão (o navegador nunca o vê). Status e corpo do módulo passam como vieram.
@@ -329,11 +331,11 @@ export function createAuthProxy({
           if (r.data.refresh_token) session.refresh = r.data.refresh_token;
           persist(req, res, session, before);
           send(res, 200, { context: r.data.context });
-        } else relay(res, r);
+        } else { persist(req, res, session, before); relay(res, r); }
       } else if (route === 'GET /api/auth/me') {
         const r = await authed(session, '/api/v1/auth/me');
+        persist(req, res, session, before);
         if (r.status === 200 && r.data) {
-          persist(req, res, session, before);
           send(res, 200, { ...(session.contexts?.length ? { available_contexts: session.contexts } : {}), ...r.data, user: session.user });
         } else relay(res, r);
       } else {

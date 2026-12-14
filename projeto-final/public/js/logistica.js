@@ -2,6 +2,7 @@
 // Contrato: ESP-LOG-001 §7.2 (API-08, API-09, API-10 e API-12) do repositório do grupo 5.
 
 import { parseDecimal, formatDate } from './logic.js';
+import { loginSe401 } from './auth.js';
 
 export const STATUS_ENTREGA = {
   AGUARDANDO_ALOCACAO: ['Aguardando alocação', 'neutral'],
@@ -48,6 +49,7 @@ async function pedir(path, { method = 'GET', body, headers } = {}) {
     r = await fetch(path, { method, headers: { Accept: 'application/json', ...(body && { 'Content-Type': 'application/json' }), ...headers }, body: body && JSON.stringify(body), cache: 'no-store' });
   } catch { throw new ErroLogistica(0, null); }
   const data = await r.json().catch(() => null);
+  loginSe401(r.status);
   if (!r.ok) throw new ErroLogistica(r.status, data);
   return data;
 }
@@ -187,6 +189,7 @@ export const DOCUMENTOS = [['cte', 'CT-e'], ['romaneio', 'Romaneio de carga'], [
 export async function baixarDocumento(id, tipo) {
   let r;
   try { r = await fetch(`/api/logistica/entregas/${encodeURIComponent(id)}/documentos/${tipo}`, { cache: 'no-store' }); } catch { throw new ErroLogistica(0, null); }
+  loginSe401(r.status);
   if (!r.ok) throw new ErroLogistica(r.status, await r.json().catch(() => null));
   return r.blob();
 }
