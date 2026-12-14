@@ -7,6 +7,7 @@ import { STATUS_NEG, FINAIS, MENSAGENS as MENSAGENS_NEG, lerValor } from './nego
 import { navigate, refreshNav } from './app.js';
 import { STATUS, UFS, MENSAGENS as MENSAGENS_PED, validarDestino } from './pedidos.js';
 import * as LOG from './logistica.js';
+import { loginSe401 } from './auth.js';
 import {
   MENSAGENS as MENSAGENS_MERCADO, motivoNaoApta, demandaAberta, lerQuantidade, valorDe,
   MODOS, SITUACOES_NEG, SITUACOES_BALANCO, DURACAO_PADRAO_H,
@@ -31,6 +32,7 @@ async function apiJson(path, { method = 'GET', body } = {}) {
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const data = r.status === 204 ? null : await r.json().catch(() => null);
+    loginSe401(r.status);
     const correlationId = data?.correlationId || r.headers?.get('x-correlation-id') || null;
     return { ok: r.ok, status: r.status, data, correlationId };
   } catch {
@@ -1785,6 +1787,7 @@ async function servicoReal(proxyPrefix, apiPrefix, naoEncontrado, method, pathAf
       headers: { Accept: 'application/json', ...(body !== undefined && { 'Content-Type': 'application/json' }), ...headers },
     });
     const b = r.status === 204 ? null : await r.json().catch(() => null);
+    loginSe401(r.status);
     const cid = b?.correlationId || r.headers?.get('x-correlation-id') || undefined;
     const rawCodigo = b?.codigo || b?.code;
     if (r.status >= 400 && !rawCodigo) {

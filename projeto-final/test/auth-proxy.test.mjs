@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createAuthProxy } from '../auth-proxy.mjs';
-import { perfilOf, availableContextOptions, problemaSenha, detect, loginUrl, destinoSeguro } from '../public/js/auth.js';
+import { perfilOf, availableContextOptions, problemaSenha, detect, loginUrl, destinoSeguro, loginSe401 } from '../public/js/auth.js';
 import { createServer } from '../server.js';
 
 // Identity-Service falso: mesmo formato observado na instância real (login, switch-context, me, refresh, logout).
@@ -30,7 +30,7 @@ function fakeIdentity({ expireFirstAccess = false } = {}) {
     if (p === '/api/v1/auth/logout') { revoked = true; return { status: 204, text: async () => '' }; }
     return json(404, {});
   };
-  return { fetchFn, calls };
+  return { fetchFn, calls, revoke: () => { revoked = true; } };
 }
 
 async function withProxy(opts, fn) {
@@ -119,6 +119,27 @@ test('access token expirado é renovado uma vez com o refresh token', () => with
   assert.deepEqual(id.calls.map(c => c.p).slice(1), ['/api/v1/auth/me', '/api/v1/auth/refresh', '/api/v1/auth/me']);
   assert.match(r.headers.get('set-cookie'), /^s=/, 'tokens renovados voltam no cookie');
 }));
+
+test('sessão revogada no Identity (refresh 401) apaga o cookie (issue #37)', () => withProxy({}, async (base, id) => {
+  const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+  id.revoke();
+  const r = await fetch(base + '/api/auth/me', { headers: { Cookie: cookie } });
+  assert.equal(r.status, 401);
+  assert.deepEqual(id.calls.map(c => c.p).slice(1), ['/api/v1/auth/me', '/api/v1/auth/refresh']);
+  assert.match(r.headers.get('set-cookie'), /^s=; .*Max-Age=0/);
+}));
+
+test('loginSe401 leva ao login com a rota de volta só no 401 (issue #37)', () => {
+  const ida = [];
+  globalThis.location = { pathname: '/pedidos', search: '?page=2', replace: (u) => ida.push(u) };
+  try {
+    loginSe401(403); loginSe401(200);
+    assert.deepEqual(ida, []);
+    loginSe401(401);
+    assert.deepEqual(ida, ['/login?next=%2Fpedidos%3Fpage%3D2']);
+  } finally { delete globalThis.location; }
+  loginSe401(401); // sem location (Node): não quebra
+});
 
 test('cookie adulterado ou de outro segredo é recusado; sem SESSION_SECRET responde ERR-CONFIG', () => withProxy({}, async base => {
   const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
@@ -416,6 +437,15 @@ test('demandas: token expirado é renovado uma vez e o cookie é regravado', asy
     assert.equal(r.status, 200);
     assert.equal(tentativas, 2);
     assert.match(r.headers.get('set-cookie'), /^s=/, 'tokens renovados voltam no cookie');
+  });
+});
+
+test('demandas: refresh recusado devolve 401 e apaga o cookie (issue #37)', async () => {
+  await withDemandas(async (url, o, id) => { id.revoke(); return { status: 401, text: async () => '{"status":401}' }; }, async base => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const r = await fetch(base + '/api/demandas', { headers: { Cookie: sid } });
+    assert.equal(r.status, 401);
+    assert.match(r.headers.get('set-cookie'), /^s=; .*Max-Age=0/);
   });
 });
 

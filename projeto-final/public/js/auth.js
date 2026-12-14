@@ -75,6 +75,9 @@ export async function detect() {
 
 // Tela de acesso com a rota de volta (servidor e navegador montam igual).
 export const loginUrl = (path) => (path === '/' ? '/login' : `/login?next=${encodeURIComponent(path)}`);
+// 401 numa chamada de dados (issue #37): o servidor já tentou o refresh; a sessão acabou, volta ao login e depois a esta tela.
+// Não usar em /api/auth/login, onde 401 é senha errada.
+export const loginSe401 = (status) => { if (status === 401 && typeof location !== 'undefined') location.replace(loginUrl(location.pathname + location.search)); };
 // Volta do login: só caminho deste portal. Recusa //host, barra invertida e caracteres de controle (redirecionamento aberto).
 export const destinoSeguro = (next, fallback) => (/^\/(?!\/)[^\\\x00-\x20]*$/.test(next || '') ? next : fallback);
 
