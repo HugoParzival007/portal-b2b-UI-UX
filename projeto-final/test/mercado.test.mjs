@@ -23,13 +23,19 @@ test('lerQuantidade e quantidadeValida: positiva, até 2 casas decimais e máxim
   assert.equal(M.quantidadeValida(1.234), false);
 });
 
-test('valorDe e motivoNaoApta (RN-07 com precoMaximo opcional)', () => {
+test('valorDe, demandaAberta e motivoNaoApta (RN-07 com precoMaximo opcional; campos da API-05 e API-06)', () => {
   assert.equal(M.valorDe(20.5, 124), 2542);
-  const oferta = { fornecedorId: 't-forn', precoUnitario: 135 };
+  assert.equal(M.demandaAberta({ situacao: 'AGUARDANDO', prazoVencido: false }), true);
+  assert.equal(M.demandaAberta({ situacao: 'AGUARDANDO', prazoVencido: true }), false);
+  assert.equal(M.demandaAberta({ situacao: 'ATENDIDA', prazoVencido: false }), false);
+  assert.equal(M.demandaAberta({ situacao: 'CANCELADA' }), false);
+  const oferta = { fornecedorId: 't-forn', preco: 135 };
+  const aberta = { situacao: 'AGUARDANDO', prazoVencido: false, saldoNegociavel: 10 };
   assert.equal(M.motivoNaoApta(oferta, null, 't-comp'), null);
-  assert.equal(M.motivoNaoApta(oferta, { situacao: 'ENCERRADA', saldoNegociavel: 10 }, 't-comp'), 'Demanda encerrada');
-  assert.equal(M.motivoNaoApta(oferta, { situacao: 'ABERTA', saldoNegociavel: 10, precoMaximo: 150 }, 't-forn'), 'Oferta da sua empresa');
-  assert.equal(M.motivoNaoApta(oferta, { situacao: 'ABERTA', saldoNegociavel: 10, precoMaximo: 132 }, 't-comp'), 'Acima do seu preço máximo');
-  assert.equal(M.motivoNaoApta(oferta, { situacao: 'ABERTA', saldoNegociavel: 10, precoMaximo: null }, 't-comp'), null);
-  assert.equal(M.motivoNaoApta(oferta, { situacao: 'ABERTA', saldoNegociavel: 0, precoMaximo: null }, 't-comp'), 'Demanda sem saldo negociável');
+  assert.equal(M.motivoNaoApta(oferta, { ...aberta, situacao: 'CANCELADA' }, 't-comp'), 'Demanda encerrada');
+  assert.equal(M.motivoNaoApta(oferta, { ...aberta, prazoVencido: true }, 't-comp'), 'Demanda encerrada');
+  assert.equal(M.motivoNaoApta(oferta, { ...aberta, precoMaximo: 150 }, 't-forn'), 'Oferta da sua empresa');
+  assert.equal(M.motivoNaoApta(oferta, { ...aberta, precoMaximo: 132 }, 't-comp'), 'Acima do seu preço máximo');
+  assert.equal(M.motivoNaoApta(oferta, { ...aberta, precoMaximo: null }, 't-comp'), null);
+  assert.equal(M.motivoNaoApta(oferta, { ...aberta, saldoNegociavel: 0, precoMaximo: null }, 't-comp'), 'Demanda sem saldo negociável');
 });

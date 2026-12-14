@@ -431,7 +431,7 @@ async function withPedidos(pedFetch, fn, { pedidosBase = 'http://ped.test' } = {
   try { await fn(base); } finally { srv.close(); }
 }
 
-test('pedidos: repassa as 4 rotas com o token da sessão, só a query de cada rota, corpo e Idempotency-Key', async () => {
+test('pedidos: repassa as 4 rotas com o token da sessão, a query como veio, corpo e Idempotency-Key', async () => {
   const calls = [];
   await withPedidos(async (url, { method, headers, body }) => {
     calls.push({ url, method, auth: headers.Authorization, idem: headers['Idempotency-Key'], body: body && JSON.parse(body) });
@@ -450,10 +450,10 @@ test('pedidos: repassa as 4 rotas com o token da sessão, só a query de cada ro
     const put = await req(`/api/pedidos/${PED_ID}/destino?x=1`, 'PUT', destino, { 'Idempotency-Key': 'b7c1e2d4-0000-4000-8000-000000000001' });
     assert.equal(put.status, 200); assert.equal((await put.json()).status, 'AGUARDANDO_FRETE');
     assert.deepEqual(calls.map((c) => `${c.method} ${c.url}`), [
-      `GET http://ped.test/api/v1/pedidos?page=2&size=5&status=VENDA_CONCLUIDA&negociacaoId=${PED_ID}`,
-      `GET http://ped.test/api/v1/pedidos/${PED_ID}`,
-      `GET http://ped.test/api/v1/pedidos/${PED_ID}/historico?size=100`,
-      `PUT http://ped.test/api/v1/pedidos/${PED_ID}/destino`,
+      `GET http://ped.test/api/v1/pedidos?page=2&size=5&status=VENDA_CONCLUIDA&negociacaoId=${PED_ID}&compradorId=x`,
+      `GET http://ped.test/api/v1/pedidos/${PED_ID}?size=1`,
+      `GET http://ped.test/api/v1/pedidos/${PED_ID}/historico?size=100&status=x`,
+      `PUT http://ped.test/api/v1/pedidos/${PED_ID}/destino?x=1`,
     ]);
     assert.deepEqual(calls[3].body, destino);
     assert.equal(calls[3].idem, 'b7c1e2d4-0000-4000-8000-000000000001');
@@ -461,7 +461,7 @@ test('pedidos: repassa as 4 rotas com o token da sessão, só a query de cada ro
   });
 });
 
-test('pedidos: fora da lista não chega ao serviço; problem+json passa; fora do ar vira 502; sem PEDIDOS_BASE_URL fica desligado', async () => {
+test('pedidos: fora da lista não chega ao serviço; ID fora do UUID e problem+json passam; fora do ar vira 502; sem PEDIDOS_BASE_URL fica desligado', async () => {
   let down = false;
   const calls = [];
   await withPedidos(async (url) => {
@@ -472,10 +472,13 @@ test('pedidos: fora da lista não chega ao serviço; problem+json passa; fora do
     const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
     const req = (p, method = 'GET') => fetch(base + p, { method, redirect: 'manual', headers: { Cookie: sid } });
     for (const [p, m] of [['/api/pedidos', 'POST'], [`/api/pedidos/${PED_ID}`, 'PUT'], [`/api/pedidos/${PED_ID}`, 'DELETE'], [`/api/pedidos/${PED_ID}/destino`, 'GET'],
-      ['/api/pedidos/PD-4578', 'GET'], [`/api/pedidos/${PED_ID}/frete`, 'GET'], ['/api/pedidosx', 'GET'], ['/api/pedidos/../demandas', 'GET']]) {
+      [`/api/pedidos/${PED_ID}/frete`, 'GET'], ['/api/pedidosx', 'GET'], ['/api/pedidos/../demandas', 'GET']]) {
       assert.notEqual((await req(p, m)).status, 200, `${m} ${p}`);
     }
     assert.equal(calls.length, 0, 'nada fora da lista chega ao serviço');
+    const fora = await req('/api/pedidos/PD-4578');
+    assert.equal(fora.status, 422, 'ID fora do UUID vai ao serviço, que responde 422 (issue #35)');
+    assert.equal(calls.pop(), 'http://ped.test/api/v1/pedidos/PD-4578');
     const put = await fetch(`${base}/api/pedidos/${PED_ID}/destino`, { method: 'PUT', headers: { Cookie: sid, 'Content-Type': 'text/plain' }, body: 'x' });
     assert.equal(put.status, 400);
     const r = await fetch(`${base}/api/pedidos/${PED_ID}/destino`, { method: 'PUT', headers: { Cookie: sid, 'Content-Type': 'application/json' }, body: '{"cidade":"X","uf":"ZZ"}' });

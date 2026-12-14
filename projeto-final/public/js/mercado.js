@@ -63,12 +63,15 @@ export function lerQuantidade(texto) {
 
 export const valorDe = (q, preco) => Math.round(Math.round(q * 100) * Math.round(preco * 100) / 100) / 100;
 
-// RN-07: motivo de "não apta" de uma oferta para uma demanda (null = apta).
+// API-06: demanda aberta = situacao AGUARDANDO (AGUARDANDO, ATENDIDA, CANCELADA) e prazo não vencido.
+export const demandaAberta = (d) => d.situacao === 'AGUARDANDO' && !d.prazoVencido;
+
+// RN-07: só o texto do motivo de "não apta"; quem decide se a oferta é apta é a API (campo apta da API-05).
 export function motivoNaoApta(oferta, demanda, tenant) {
   if (!demanda) return null;
-  if (demanda.situacao && demanda.situacao !== 'ABERTA') return 'Demanda encerrada';
+  if (!demandaAberta(demanda)) return 'Demanda encerrada';
   if (tenant && oferta.fornecedorId === tenant) return 'Oferta da sua empresa';
-  if (demanda.precoMaximo != null && oferta.precoUnitario > demanda.precoMaximo) return 'Acima do seu preço máximo';
+  if (demanda.precoMaximo != null && oferta.preco > demanda.precoMaximo) return 'Acima do seu preço máximo';
   if (!(demanda.saldoNegociavel > 0)) return 'Demanda sem saldo negociável';
   return null;
 }

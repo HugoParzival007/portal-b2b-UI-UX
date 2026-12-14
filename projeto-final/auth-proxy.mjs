@@ -39,13 +39,14 @@ const IDEMPOTENCY_KEY_128 = /^[\w.:-]{1,128}$/;
 // Demandas (grupo Compra e Demanda, issue #14): só o que a tela usa. Lista fechada, nunca um repasse genérico de /api/v1/*.
 const UUID = new RegExp(`^/${U}$`);
 const DEMANDAS_METODOS = { '': ['GET', 'POST'], id: ['GET', 'DELETE'] };
-// Pedidos (grupo Mercado, Negociação e Pedidos, issue #24): só as 4 rotas da tela, cada uma com a sua query
-// (o serviço responde 422 a qualquer parâmetro fora dela). [método, rota depois de /api/pedidos, query aceita].
+// Pedidos (grupo Mercado, Negociação e Pedidos, issues #24 e #35): só as 4 rotas da tela, mas o ID e a query
+// seguem como vieram, para o serviço validar e responder 422 do jeito dele. [método, rota depois de /api/pedidos].
+const PED_ID = '[A-Za-z0-9_-]{1,64}';
 const PEDIDOS = [
-  ['GET', /^$/, ['page', 'size', 'status', 'negociacaoId']],
-  ['GET', new RegExp(`^/${U}$`), []],
-  ['GET', new RegExp(`^/${U}/historico$`), ['page', 'size']],
-  ['PUT', new RegExp(`^/${U}/destino$`), []],
+  ['GET', /^$/],
+  ['GET', new RegExp(`^/${PED_ID}$`)],
+  ['GET', new RegExp(`^/${PED_ID}/historico$`)],
+  ['PUT', new RegExp(`^/${PED_ID}/destino$`)],
 ];
 // Produtos e Fornecimentos (issue #30): segmento único de ID (UUID ou identificador alfanumérico sem barras).
 const ID_SEG = /^\/[A-Za-z0-9_-]{1,64}$/;
@@ -184,7 +185,7 @@ export function createAuthProxy({
   };
 
   // Repassa <path> ao módulo em <origin> com o token da sessão (o navegador nunca o vê). Status e corpo do módulo passam como vieram.
-  // Só os parâmetros de `query` seguem; em POST e PATCH, o corpo JSON (até MAX_BODY); o Idempotency-Key, se bem formado.
+  // Só os parâmetros de `query` seguem (null: todos); em POST e PATCH, o corpo JSON (até MAX_BODY); o Idempotency-Key, se bem formado.
   // `local` reescreve o Location para o caminho do proxy.
   async function repasse(req, res, { origin, path, query, nome, local, idemRe = IDEMPOTENCY_KEY }) {
     if (!key) return problem(res, 500, 'ERR-CONFIG', 'SESSION_SECRET não configurado no servidor');
@@ -193,7 +194,7 @@ export function createAuthProxy({
     let body;
     if (['POST', 'PATCH', 'PUT'].includes(req.method) && (body = await readJson(req)) === undefined) return problem(res, 400, 'ERR-BAD-REQUEST', 'Envie um corpo JSON');
     const before = { access: session.access, refresh: session.refresh };
-    const q = new URLSearchParams([...new URL(req.url, 'http://local').searchParams].filter(([k]) => query.includes(k)));
+    const q = new URLSearchParams([...new URL(req.url, 'http://local').searchParams].filter(([k]) => !query || query.includes(k)));
     const idem = idemRe.test(req.headers['idempotency-key'] || '') ? req.headers['idempotency-key'] : undefined;
     try {
       const r = await authed(session, `${path}${q.size ? `?${q}` : ''}`, { origin, method: req.method, body, idem });
@@ -239,7 +240,7 @@ export function createAuthProxy({
       const rota = pathname.slice('/api/pedidos'.length);
       const r = PEDIDOS.find(([m, re]) => m === req.method && re.test(rota));
       if (!r) return false;
-      await repasse(req, res, { origin: pedOrigin, path: `/api/v1/pedidos${rota}`, query: r[2], nome: 'serviço de Pedidos', idemRe: IDEMPOTENCY_KEY_128 });
+      await repasse(req, res, { origin: pedOrigin, path: `/api/v1/pedidos${rota}`, query: null, nome: 'serviço de Pedidos', idemRe: IDEMPOTENCY_KEY_128 });
       return true;
     }
     // /api/produtos[/{id}] -> <produtosOrigin>/api/v1/produtos[/{id}] (issue #30)
