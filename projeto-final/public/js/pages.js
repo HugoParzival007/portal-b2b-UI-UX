@@ -335,7 +335,7 @@ export function produtos(main) {
       <thead><tr><th scope="col">Nome</th><th scope="col">Categoria</th><th scope="col">Unidade</th><th scope="col">Transporte</th><th scope="col" class="num">Peso unit. (kg)</th><th scope="col">Ações</th></tr></thead>
       <tbody>${pg.items.map((p) => {
         const pid = p.produto_id ?? p.id;
-        return `<tr data-id="${esc(pid)}"><th scope="row">${esc(p.nome)}</th><td>${esc(catLabel(p.categoria))}</td><td>${esc(p.unidade)} (${esc(un(p.unidade))})</td>
+        return `<tr data-id="${esc(pid)}"><th scope="row">${esc(p.nome)}</th><td>${esc(catLabel(p.categoria))}</td><td>${esc(un(p.unidade))}</td>
           <td>${esc(transpLabel(p.tipo_transporte || '—'))}</td>
           <td class="num">${p.peso_unitario_kg != null ? esc(String(p.peso_unitario_kg).replace('.', ',')) : '—'}</td>
           <td class="row-actions"><button type="button" class="btn-link" data-edit="${esc(pid)}">Editar</button> <button type="button" class="btn-link" data-del="${esc(pid)}">Excluir</button></td></tr>`;
