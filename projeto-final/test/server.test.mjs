@@ -66,7 +66,7 @@ test('servidor: exige autenticação por padrão, serve rotas reais autenticadas
     assert.equal(matchRoute('/pedidos/PD-4578'), null);
     assert.equal(matchRoute('/fretes/entregas/FR-1084'), null);
 
-    for (const a of ['/js/app.js', '/js/core.js', '/js/pages.js', '/js/logic.js', '/js/pedidos.js', '/js/mercado.js', '/js/negociacao.js', '/js/logistica.js', '/css/app.css']) {
+    for (const a of ['/js/app.js', '/js/core.js', '/js/erros.js', '/js/pages.js', '/js/logic.js', '/js/pedidos.js', '/js/mercado.js', '/js/negociacao.js', '/js/logistica.js', '/css/app.css']) {
       assert.equal((await get(a)).status, 200, a);
     }
     assert.equal((await get('/js/nao-existe.js')).status, 404);

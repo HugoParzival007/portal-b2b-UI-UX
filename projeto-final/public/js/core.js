@@ -107,8 +107,8 @@ export function toast(message, kind = 'success') {
   const region = document.getElementById(kind === 'error' ? 'alerts' : 'toasts');
   const div = document.createElement('div');
   div.className = `toast toast-${kind}`;
-  const icon = kind === 'error' ? '✕' : kind === 'info' ? 'ℹ' : '✓';
-  const prefix = kind === 'error' ? 'Erro' : kind === 'info' ? 'Aviso' : 'Sucesso';
+  const icon = kind === 'error' ? '⚠' : kind === 'info' ? 'ℹ' : '✓';
+  const prefix = kind === 'error' ? 'Aviso' : kind === 'info' ? 'Aviso' : 'Sucesso';
   div.innerHTML = `<span class="toast-icon" aria-hidden="true">${icon}</span><p><strong>${prefix}:</strong> ${esc(message)}</p><button type="button" class="btn-icon" aria-label="Fechar aviso">✕</button>`;
   div.querySelector('button').addEventListener('click', () => div.remove());
   region.append(div);

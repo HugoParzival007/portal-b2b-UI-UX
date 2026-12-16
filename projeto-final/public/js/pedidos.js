@@ -5,15 +5,15 @@ export const STATUS = ['CRIADO', 'VENDA_CONCLUIDA', 'AGUARDANDO_FRETE', 'FRETE_S
 export { UFS };
 
 export const MENSAGENS = {
-  TOKEN_INVALIDO: 'Sua sessão não é válida ou expirou. Entre novamente para continuar.',
-  CONTEXTO_NAO_SELECIONADO: 'Escolha a empresa com que deseja trabalhar antes de continuar.',
-  ACESSO_NEGADO: 'Seu perfil não tem permissão para esta operação.',
-  PEDIDO_NAO_ENCONTRADO: 'Pedido não encontrado. Ele pode ser de outra empresa ou ainda não estar disponível para você.',
-  TRANSICAO_INVALIDA: 'O pedido não aceita este destino: ele já foi informado com outros dados ou o pedido não está aguardando destino.',
-  IDEMPOTENCIA_CONFLITO: 'Este envio já foi registrado com outros dados. Recarregue o pedido para ver o destino gravado.',
-  VALIDACAO_INVALIDA: 'Os dados enviados são inválidos. Revise os campos e tente novamente.',
-  ERRO_INTERNO: 'Não foi possível concluir a operação. Tente novamente em instantes.',
-  DEPENDENCIA_INDISPONIVEL: 'O serviço de Pedidos está indisponível no momento. Tente novamente em instantes.',
+  TOKEN_INVALIDO: 'Não é possível continuar porque sua sessão expirou ou é inválida. Entre novamente para prosseguir.',
+  CONTEXTO_NAO_SELECIONADO: 'Não é possível continuar porque nenhuma empresa foi escolhida para esta sessão.',
+  ACESSO_NEGADO: 'Não é possível executar esta ação porque seu perfil não tem permissão para esta operação.',
+  PEDIDO_NAO_ENCONTRADO: 'Não foi possível encontrar este pedido para a sua empresa. Ele pode ser de outra empresa ou ainda não estar disponível.',
+  TRANSICAO_INVALIDA: 'Não é possível informar este destino porque o pedido já possui destino gravado ou não está aguardando essa etapa.',
+  IDEMPOTENCIA_CONFLITO: 'Não é possível repetir este envio porque ele já foi registrado com outros dados. Recarregue o pedido para conferir.',
+  VALIDACAO_INVALIDA: 'Não foi possível concluir a ação porque os dados enviados são inválidos. Revise os campos e tente novamente.',
+  ERRO_INTERNO: 'Não foi possível concluir a operação devido a uma instabilidade interna. Tente novamente em instantes.',
+  DEPENDENCIA_INDISPONIVEL: 'Não foi possível concluir a operação porque o serviço de Pedidos está indisponível no momento. Tente novamente em instantes.',
 };
 
 const dataValida = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(s + 'T00:00:00Z').toISOString().startsWith(s);

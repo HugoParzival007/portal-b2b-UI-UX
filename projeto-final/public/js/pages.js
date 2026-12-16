@@ -8,6 +8,7 @@ import { navigate, refreshNav } from './app.js';
 import { STATUS, UFS, MENSAGENS as MENSAGENS_PED, validarDestino } from './pedidos.js';
 import * as LOG from './logistica.js';
 import { loginSe401 } from './auth.js';
+import { avisoHtml, blocoAvisoHtml, mensagemProblemaServico } from './erros.js';
 import {
   MENSAGENS as MENSAGENS_MERCADO, motivoNaoApta, demandaAberta, lerQuantidade, valorDe,
   MODOS, SITUACOES_NEG, SITUACOES_BALANCO, DURACAO_PADRAO_H,
@@ -68,11 +69,11 @@ async function submitReal({ button, busyText = 'Enviando…', run }) {
 }
 
 function realErrorHtml(msg, retry = true, cid = null) {
-  return `<p><strong>Erro:</strong> ${esc(msg)}</p>${cid ? `<p class="muted small">Código para suporte (correlationId): <code>${esc(cid)}</code></p>` : ''}${retry ? '<div class="row-actions"><button type="submit" class="btn btn-secondary" data-retry-submit>Tentar novamente</button></div>' : ''}`;
+  return avisoHtml(msg, { retry, retryType: 'submit', retryAttr: 'data-retry-submit', cid });
 }
 
 function retryErrorBlock(msg, cid = null, allowRetry = true) {
-  return `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(msg)}</p>${cid ? `<p class="muted small">Código para suporte (correlationId): <code>${esc(cid)}</code></p>` : ''}${allowRetry ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>' : ''}</div>`;
+  return blocoAvisoHtml(msg, { retry: allowRetry, cid });
 }
 
 async function carregarCatalogoProdutos() {
@@ -158,7 +159,7 @@ export function dashboard(main) {
 
     const demEl = $('#dash-dem-block', main);
     if (!demRes.ok) {
-      demEl.innerHTML = retryErrorBlock(L.mensagemErroApi(demRes.status, demRes.data, 'o serviço de Demandas'), demRes.correlationId, demRes.status !== 401);
+      demEl.innerHTML = retryErrorBlock(L.mensagemErroApi(demRes.status, demRes.data, 'o serviço de Demandas', 'carregar as demandas'), demRes.correlationId, demRes.status !== 401);
       bindRetry(demEl);
     } else if (!demItems.length) {
       demEl.innerHTML = '<p class="state state-empty">Nenhuma demanda cadastrada ainda. <a href="/demandas/nova" data-link>Criar primeira demanda</a>.</p>';
@@ -169,7 +170,7 @@ export function dashboard(main) {
 
     const negEl = $('#dash-neg-block', main);
     if (!negRes.ok) {
-      negEl.innerHTML = retryErrorBlock(L.mensagemErroApi(negRes.status, negRes.data, 'o serviço de Negociação'), negRes.correlationId, negRes.status !== 401);
+      negEl.innerHTML = retryErrorBlock(L.mensagemErroApi(negRes.status, negRes.data, 'o serviço de Negociação', 'carregar as negociações'), negRes.correlationId, negRes.status !== 401);
       bindRetry(negEl);
     } else if (!negItems.length) {
       negEl.innerHTML = '<p class="state state-empty">Nenhuma negociação encontrada. <a href="/mercado" data-link>Explorar ofertas no Mercado</a>.</p>';
@@ -180,7 +181,7 @@ export function dashboard(main) {
 
     const pedEl = $('#dash-ped-block', main);
     if (!pedRes.ok) {
-      pedEl.innerHTML = retryErrorBlock(L.mensagemErroApi(pedRes.status, pedRes.data, 'o serviço de Pedidos'), pedRes.correlationId, pedRes.status !== 401);
+      pedEl.innerHTML = retryErrorBlock(L.mensagemErroApi(pedRes.status, pedRes.data, 'o serviço de Pedidos', 'carregar os pedidos'), pedRes.correlationId, pedRes.status !== 401);
       bindRetry(pedEl);
     } else if (!pedItems.length) {
       pedEl.innerHTML = '<p class="state state-empty">Nenhum pedido encontrado.</p>';
@@ -191,7 +192,7 @@ export function dashboard(main) {
 
     const frtEl = $('#dash-frt-block', main);
     if (!frtRes.ok) {
-      frtEl.innerHTML = retryErrorBlock(L.mensagemErroApi(frtRes.status, frtRes.data, 'o módulo de Logística'), frtRes.correlationId, frtRes.status !== 401);
+      frtEl.innerHTML = retryErrorBlock(L.mensagemErroApi(frtRes.status, frtRes.data, 'o módulo de Logística', 'carregar as solicitações de frete'), frtRes.correlationId, frtRes.status !== 401);
       bindRetry(frtEl);
     } else if (!frtItems.length) {
       frtEl.innerHTML = '<p class="state state-empty">Nenhuma solicitação de frete aberta.</p>';
@@ -255,7 +256,7 @@ function openProdutoDialog({ produto = null, trigger = null, onSaved } = {}) {
               method: isEdit ? 'PUT' : 'POST', body: r.corpo,
             });
             if (!res.ok) {
-              const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Produtos');
+              const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Produtos', isEdit ? 'atualizar o produto' : 'cadastrar o produto');
               sendErr.hidden = false;
               sendErr.innerHTML = realErrorHtml(msg, res.status !== 401 && res.status !== 403 && res.status !== 409, res.correlationId);
               return false;
@@ -401,8 +402,8 @@ export function produtos(main) {
     if (!ok) return;
     const res = await apiJson(`/api/produtos/${encodeURIComponent(id)}`, { method: 'DELETE' });
     if (!res.ok) {
-      const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Produtos');
-      $('#prod-msg', main).innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(msg)}</p></div>`;
+      const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Produtos', 'excluir o produto');
+      $('#prod-msg', main).innerHTML = blocoAvisoHtml(msg, { cid: res.correlationId });
       toast(msg, 'error');
       return;
     }
@@ -422,7 +423,7 @@ export function produtos(main) {
     if (!isCurrent(token) || !tableEl.isConnected) return;
     tableEl.removeAttribute('aria-busy');
     if (!res.ok) {
-      const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Produtos');
+      const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Produtos', 'carregar o catálogo de produtos');
       tableEl.innerHTML = retryErrorBlock(msg, res.correlationId, res.status !== 401);
       $('[data-retry]', tableEl)?.addEventListener('click', load);
       return;
@@ -472,7 +473,7 @@ function demandasAbertas(sec) {
     if (!res.ok) {
       $('#dab-total', sec).textContent = '';
       pagEl.innerHTML = '';
-      tableEl.innerHTML = retryErrorBlock(L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas'), res.correlationId, ![401, 403].includes(res.status));
+      tableEl.innerHTML = retryErrorBlock(L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas', 'carregar as demandas abertas'), res.correlationId, ![401, 403].includes(res.status));
       $('[data-retry]', tableEl)?.addEventListener('click', load);
       return;
     }
@@ -631,15 +632,15 @@ export function fornecimentos(main) {
     if (secAbertas && !abertasIniciada) { abertasIniciada = true; demandasAbertas(secAbertas); }
 
     if (!forRes.ok) {
-      const msg = L.mensagemErroApi(forRes.status, forRes.data, 'o serviço de Fornecimentos');
+      const msg = L.mensagemErroApi(forRes.status, forRes.data, 'o serviço de Fornecimentos', 'carregar os fornecimentos');
       kpiEl.innerHTML = '';
       tableEl.innerHTML = retryErrorBlock(msg, forRes.correlationId, forRes.status !== 401);
       $('[data-retry]', tableEl)?.addEventListener('click', load);
       return;
     }
     if (!prdRes.ok) {
-      const msg = L.mensagemErroApi(prdRes.status, prdRes.data, 'o serviço de Produtos');
-      $('#for-msg', main).innerHTML = `<div class="state state-error" role="alert"><p><strong>Aviso:</strong> não foi possível carregar o catálogo de produtos (${esc(msg)}).</p></div>`;
+      const msg = L.mensagemErroApi(prdRes.status, prdRes.data, 'o serviço de Produtos', 'carregar o catálogo de produtos');
+      $('#for-msg', main).innerHTML = blocoAvisoHtml(msg, { cid: prdRes.correlationId });
     }
     state.fornecimentosLista = extrairLista(forRes.data).map((f) => L.fornecimentoFromApi(f, catalogo()));
     items = state.fornecimentosLista;
@@ -715,7 +716,7 @@ export function fornecimentos(main) {
               const res = await apiJson('/api/fornecimentos', { method: 'POST', body: r.corpo });
               if (!res.ok) {
                 const codigo = L.codigoProblema(res.data);
-                const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Fornecimentos');
+                const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Fornecimentos', 'publicar o fornecimento');
                 if (codigo === 'EMPRESA_SEM_ENDERECO') {
                   showErrors(form, { cidade: msg, uf: 'Selecione a UF de origem.' }, $('.form-summary', form));
                   return false;
@@ -775,7 +776,7 @@ export function fornecimentos(main) {
           async run() {
             const res = await apiJson(`/api/fornecimentos/${encodeURIComponent(id)}`, { method: 'PATCH', body: corpo });
             if (!res.ok) {
-              const errMsg = L.mensagemErroApi(res.status, res.data, 'o serviço de Fornecimentos');
+              const errMsg = L.mensagemErroApi(res.status, res.data, 'o serviço de Fornecimentos', 'alterar o fornecimento');
               sendErr.hidden = false;
               sendErr.innerHTML = realErrorHtml(errMsg, res.status !== 401 && res.status !== 403, res.correlationId);
               return false;
@@ -857,7 +858,7 @@ export function demandas(main) {
     if (!res.ok) {
       countEl.textContent = '';
       pagEl.innerHTML = '';
-      tableEl.innerHTML = retryErrorBlock(L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas'), res.correlationId, res.status !== 401);
+      tableEl.innerHTML = retryErrorBlock(L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas', 'carregar as demandas'), res.correlationId, res.status !== 401);
       $('[data-retry]', tableEl)?.addEventListener('click', load);
       return;
     }
@@ -913,7 +914,7 @@ export function demandas(main) {
           apiJson(`/api/demandas/${encodeURIComponent(id)}`).then((res) => {
             if (!body.isConnected) return;
             if (!res.ok || !res.data) {
-              body.innerHTML = `<div class="state state-error" role="alert">${realErrorHtml(L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas'), false, res.correlationId)}</div>`;
+              body.innerHTML = blocoAvisoHtml(L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas', 'consultar os detalhes da demanda'), { cid: res.correlationId });
               return;
             }
             const x = res.data;
@@ -945,8 +946,8 @@ export function demandas(main) {
     if (!ok) return;
     const res = await apiJson(`/api/demandas/${encodeURIComponent(id)}`, { method: 'DELETE' });
     if (!res.ok) {
-      const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas');
-      $('#dems-msg', main).innerHTML = `<div class="state state-error" role="alert">${realErrorHtml(msg, false, res.correlationId)}</div>`;
+      const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas', 'cancelar a demanda');
+      $('#dems-msg', main).innerHTML = blocoAvisoHtml(msg, { cid: res.correlationId });
       toast(msg, 'error');
       return;
     }
@@ -1138,7 +1139,7 @@ export function demanda(main, ctx) {
           const payload = L.demandaRealPayload(d);
           const res = await apiJson('/api/demandas', { method: 'POST', body: payload });
           if (!res.ok) {
-            const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas');
+            const msg = L.mensagemErroApi(res.status, res.data, 'o serviço de Demandas', 'publicar a demanda');
             sendErr.hidden = false;
             sendErr.innerHTML = realErrorHtml(msg, res.status !== 401 && res.status !== 403, res.correlationId);
             return false;
@@ -1167,8 +1168,7 @@ export function demanda(main, ctx) {
 const OCR_TIPO = { ATRASO: 'Atraso', AVARIA: 'Avaria na carga', DESVIO_ROTA: 'Desvio de rota', OUTRO: 'Outro' };
 const lugar = (cidade, uf) => (cidade ? `${cidade}/${uf}` : '—');
 const carregando = (label) => `<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando ${esc(label)}…</div>`;
-const erroLogistica = (msg, retry = true) => `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(msg)}</p>
-  ${retry ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>' : ''}</div>`;
+const erroLogistica = (msg, retry = true) => blocoAvisoHtml(msg, { retry });
 
 export function fretes(main, ctx) {
   main.innerHTML = `${head('Solicitações de frete', 'Cargas compatíveis com a sua transportadora no serviço de Transportadoras. Envie sua cotação para o comprador.',
@@ -1199,8 +1199,7 @@ export function fretes(main, ctx) {
     }).catch((e) => {
       if (!isCurrent(token)) return;
       tableEl.removeAttribute('aria-busy');
-      tableEl.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemTransportadora(e))}</p>
-        ${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      tableEl.innerHTML = blocoAvisoHtml(LOG.mensagemTransportadora(e), { retry: e.status !== 401 });
       $('[data-retry]', tableEl)?.addEventListener('click', carregar);
     });
   }
@@ -1269,7 +1268,7 @@ export function fretes(main, ctx) {
       } catch (err) {
         if (!f.isConnected) return;
         btn.dataset.busy = '0'; btn.removeAttribute('aria-disabled'); btn.innerHTML = original;
-        sendErr.innerHTML = `<p><strong>Cotação não enviada:</strong> ${esc(LOG.mensagemCotacao(err))}</p>${err.status === 409 || err.status === 404
+        sendErr.innerHTML = `${avisoHtml(LOG.mensagemCotacao(err))}${err.status === 409 || err.status === 404
           ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-reload>Atualizar cargas</button></div>' : ''}`;
         sendErr.hidden = false;
         $('[data-reload]', sendErr)?.addEventListener('click', carregar);
@@ -1323,7 +1322,7 @@ export function frotaTransportadora(main) {
   const box = $('#frota', main), token = state.renderToken;
   let tid = null;
   const seq = {};
-  const erroHtml = (e, retry = true) => `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrota(e))}</p>${retry && e.status !== 401 ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>' : ''}</div>`;
+  const erroHtml = (e, retry = true) => blocoAvisoHtml(LOG.mensagemFrota(e), { retry: retry && e.status !== 401 });
 
   function iniciar() {
     box.setAttribute('aria-busy', 'true'); box.innerHTML = carregando('a sua frota');
@@ -1402,7 +1401,7 @@ export function frotaTransportadora(main) {
             toast(x ? `Cadastro alterado: ${c.rotulo(r.corpo)}.` : `${c.um[0].toUpperCase()}${c.um.slice(1)} cadastrado: ${c.rotulo(r.corpo)}.`, 'success');
             listar(tipo);
           } catch (e) {
-            sendErr.hidden = false; sendErr.innerHTML = `<p><strong>Não foi possível salvar:</strong> ${esc(LOG.mensagemFrota(e))}</p>`;
+            sendErr.hidden = false; sendErr.innerHTML = avisoHtml(LOG.mensagemFrota(e));
             btn.disabled = false;
           }
         });
@@ -1434,7 +1433,7 @@ export function rankingFrete(main) {
     }).catch((e) => {
       if (!atual()) return;
       el.removeAttribute('aria-busy');
-      el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemTransportadora(e))}</p>${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      el.innerHTML = blocoAvisoHtml(LOG.mensagemTransportadora(e), { retry: e.status !== 401 });
       $('[data-retry]', el)?.addEventListener('click', carregar);
     });
   };
@@ -1465,7 +1464,7 @@ export function cotacoesFrete(main) {
     }).catch((e) => {
       if (!isCurrent(token)) return;
       el.removeAttribute('aria-busy');
-      el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrete(e))}</p>${e.status === 401 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      el.innerHTML = blocoAvisoHtml(LOG.mensagemFrete(e), { retry: e.status !== 401 });
       $('[data-retry]', el)?.addEventListener('click', carregar);
     });
   };
@@ -1485,7 +1484,7 @@ export function comparacaoFrete(main, ctx) {
     LOG.lerComparacao(id).then((r) => { if (isCurrent(token)) render(r); }).catch((e) => {
       if (!isCurrent(token)) return;
       box.removeAttribute('aria-busy');
-      box.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrete(e))}</p>${e.status === 401 || e.status === 404 ? '' : '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>'}</div>`;
+      box.innerHTML = blocoAvisoHtml(LOG.mensagemFrete(e), { retry: e.status !== 401 && e.status !== 404 });
       $('[data-retry]', box)?.addEventListener('click', () => { box.setAttribute('aria-busy', 'true'); box.innerHTML = carregando('as cotações'); ler(); });
     });
   }
@@ -1545,7 +1544,7 @@ export function comparacaoFrete(main, ctx) {
     } catch (err) {
       if (!btn.isConnected) return;
       btn.dataset.busy = '0'; btn.removeAttribute('aria-disabled'); btn.innerHTML = original;
-      sendErr.innerHTML = `<p><strong>Frete não escolhido:</strong> ${esc(LOG.mensagemEscolha(err))}</p>`;
+      sendErr.innerHTML = avisoHtml(LOG.mensagemEscolha(err));
       sendErr.hidden = false; sendErr.focus();
       if (err.status === 409) delete chaves[k];
     }
@@ -1746,7 +1745,7 @@ export function rastreamento(main, ctx) {
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch (e) {
       janela?.close();
-      err.innerHTML = `<p class="state state-error"><strong>Documento indisponível:</strong> ${esc(LOG.mensagemDocumento(e))}</p>`;
+      err.innerHTML = blocoAvisoHtml(LOG.mensagemDocumento(e));
     } finally { b.dataset.busy = '0'; b.removeAttribute('aria-disabled'); }
   }
 
@@ -1779,7 +1778,7 @@ export function rastreamento(main, ctx) {
             toast('Ocorrência registrada no serviço de Logística. A outra parte foi notificada.', 'success');
             clearTimeout(timer); ler();
           } catch (e) {
-            sendErr.hidden = false; sendErr.innerHTML = `<p><strong>Não foi possível registrar:</strong> ${esc(LOG.mensagemOcorrencia(e))}</p>`;
+            sendErr.hidden = false; sendErr.innerHTML = avisoHtml(LOG.mensagemOcorrencia(e));
             btn.disabled = false; btn.textContent = 'Enviar ocorrência';
           }
         });
@@ -1805,7 +1804,7 @@ export function rastreamento(main, ctx) {
         $('[data-retry]', box)?.addEventListener('click', () => { box.setAttribute('aria-busy', 'true'); box.innerHTML = carregando('a entrega'); ler(); });
         return;
       }
-      $('#ras-aviso', main).innerHTML = `<div class="state state-error" role="alert"><p><strong>Atualização falhou:</strong> ${esc(LOG.mensagemErro(e))} Os dados abaixo são da última leitura${e.status === 401 ? '.' : '; nova tentativa em instantes.'}</p></div>`;
+      $('#ras-aviso', main).innerHTML = blocoAvisoHtml(`${LOG.mensagemErro(e)} Os dados abaixo são da última leitura${e.status === 401 ? '.' : '; nova tentativa em instantes.'}`);
       if (e.status === 401) return parar();
     }
     clearTimeout(timer); timer = setTimeout(ler, LOG.intervaloPolling(relogio?.fator ?? 1));
@@ -1914,14 +1913,15 @@ const mercadoApi = (method, url, opts) =>
 const negociacaoApi = (method, url, opts) =>
   servicoReal('/api/negociacoes', '/api/v1/negociacoes', 'NEGOCIACAO_NAO_ENCONTRADA', method, url, opts);
 
-function problemaHtml(res, retry = true) {
+function problemaHtml(res, retry = true, acao = '') {
   const pb = res.body || {};
   const inst = String(pb.instance || '');
-  const msgs = inst.startsWith('/api/v1/mercado') ? MENSAGENS_MERCADO
-    : inst.startsWith('/api/v1/negociacoes') ? MENSAGENS_NEG : MENSAGENS_PED;
-  const msg = pb.detail || msgs[pb.codigo] || 'Não foi possível concluir a operação.';
-  return `<p><strong>Erro:</strong> ${esc(msg)}</p>${pb.correlationId ? `<p class="muted small">Código para o suporte: <code>${esc(pb.correlationId)}</code></p>` : ''}
-    ${retry ? '<div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div>' : ''}`;
+  const ehMercado = inst.startsWith('/api/v1/mercado');
+  const ehNeg = inst.startsWith('/api/v1/negociacoes');
+  const msgs = ehMercado ? MENSAGENS_MERCADO : ehNeg ? MENSAGENS_NEG : MENSAGENS_PED;
+  const servico = ehMercado ? 'o serviço do Mercado' : ehNeg ? 'o serviço de Negociação' : 'o serviço de Pedidos';
+  const msg = mensagemProblemaServico(res, { servico, acao, overrides: msgs });
+  return avisoHtml(msg, { retry, cid: pb.correlationId });
 }
 
 async function apiBlock(el, label, call, render, token = state.renderToken) {
@@ -2434,7 +2434,7 @@ export function mercadoVitrine(main, ctx) {
     if (!produtoId) {
       if (!state.catalogoCarregado && !prdRes.ok) {
         main.innerHTML = `${head('Vitrine do produto', 'Ofertas do produto do menor para o maior preço.')}${subnavMercado('vitrine')}
-          <section class="card">${retryErrorBlock(L.mensagemErroApi(prdRes.status, prdRes.data, 'o serviço de Produtos'), prdRes.correlationId, prdRes.status !== 401)}</section>`;
+          <section class="card">${retryErrorBlock(L.mensagemErroApi(prdRes.status, prdRes.data, 'o serviço de Produtos', 'carregar o catálogo de produtos'), prdRes.correlationId, prdRes.status !== 401)}</section>`;
         $('[data-retry]', main)?.addEventListener('click', preparar);
         return;
       }
@@ -2673,7 +2673,7 @@ export function mercadoFornecedor(main, ctx) {
     const res = await ocupado(trigger, 'Saindo…', () => mercadoApi('DELETE', `/sugestoes-leilao/${s.sugestaoId}/aceites/${minha.fornecimentoId}`));
     if (!res) return;
     if (res.status === 204) toast(`Você saiu do lote de ${prodMercado(s.produtoId)?.nome || 'produto'}.`, 'success');
-    else toast(res.body?.detail || MENSAGENS_MERCADO[res.body?.codigo] || 'Não foi possível sair do lote.', 'error');
+    else toast(mensagemProblemaServico(res, { servico: 'o serviço do Mercado', acao: 'sair do lote', overrides: MENSAGENS_MERCADO }), 'error');
     loadSug();
     loadBal();
   }

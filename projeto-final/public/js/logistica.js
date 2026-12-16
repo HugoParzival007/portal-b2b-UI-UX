@@ -2,6 +2,7 @@
 // Contrato: ESP-LOG-001 §7.2 (API-08, API-09, API-10 e API-12) do repositório do grupo 5.
 
 import { parseDecimal, formatDate } from './logic.js';
+import { mensagemAmigavel } from './erros.js';
 import { loginSe401 } from './auth.js';
 
 export const STATUS_ENTREGA = {
@@ -64,11 +65,12 @@ export async function lerRelogio() {
 }
 
 export function mensagemErro(e) {
-  if (e.status === 401) return 'Sua sessão expirou. Saia e entre de novo.';
-  if (e.codigo === 'CONTEXTO_NAO_SELECIONADO') return 'Nenhuma empresa selecionada nesta sessão. Saia e entre escolhendo a empresa.';
-  if (e.status === 403) return 'Seu perfil não pode ver esta entrega.';
+  if (e.status === 401) return 'Não é possível continuar porque sua sessão expirou. Saia e entre novamente.';
+  if (e.codigo === 'CONTEXTO_NAO_SELECIONADO') return 'Não é possível consultar a entrega porque nenhuma empresa está selecionada nesta sessão. Saia e entre escolhendo a empresa.';
+  if (e.status === 403) return 'Não é possível visualizar esta entrega porque seu perfil não tem permissão.';
   if (e.status === 404) return 'Entrega não encontrada para a sua empresa.';
-  return 'O módulo de Logística não respondeu. Os dados reais estão indisponíveis agora.';
+  if ([0, 500, 502, 503, 504].includes(e.status)) return 'Não foi possível consultar a entrega porque o módulo de Logística não respondeu. Tente novamente em instantes.';
+  return mensagemAmigavel({ status: e.status, data: { codigo: e.codigo, detail: e.message }, servico: 'o módulo de Logística', acao: 'consultar a entrega' });
 }
 
 export const listarCargas = () => pedir('/api/transportadoras/solicitacoes?page=1&size=50');
@@ -116,11 +118,12 @@ const ERROS_COTACAO = {
   SOLICITACAO_NAO_ENCONTRADA: 'Esta carga não existe mais no módulo. Atualize a lista.',
 };
 export function mensagemTransportadora(e) {
-  if (e.status === 401) return 'Sua sessão expirou. Saia e entre de novo.';
-  if (e.codigo === 'CONTEXTO_NAO_SELECIONADO') return 'Nenhuma empresa selecionada nesta sessão. Saia e entre escolhendo a empresa.';
-  if (e.codigo === 'SEM_TRANSPORTADORA') return 'Sua empresa não tem transportadora cadastrada no módulo de Transportadoras.';
-  if (e.status === 403) return 'Seu perfil não pode ver as cargas de frete.';
-  return 'O módulo de Transportadoras não respondeu. Os dados reais estão indisponíveis agora.';
+  if (e.status === 401) return 'Não é possível continuar porque sua sessão expirou. Saia e entre novamente.';
+  if (e.codigo === 'CONTEXTO_NAO_SELECIONADO') return 'Não é possível consultar as cargas porque nenhuma empresa está selecionada nesta sessão. Saia e entre escolhendo a empresa.';
+  if (e.codigo === 'SEM_TRANSPORTADORA') return 'Não é possível acessar esta área porque sua empresa não tem transportadora cadastrada no módulo de Transportadoras.';
+  if (e.status === 403) return 'Não é possível visualizar as cargas de frete porque seu perfil não tem permissão.';
+  if ([0, 500, 502, 503, 504].includes(e.status)) return 'Não foi possível consultar as informações porque o módulo de Transportadoras não respondeu. Tente novamente em instantes.';
+  return mensagemAmigavel({ status: e.status, data: { codigo: e.codigo, detail: e.message }, servico: 'o módulo de Transportadoras', acao: 'consultar as informações de transporte' });
 }
 export const mensagemCotacao = (e) => ERROS_COTACAO[e.codigo] || (e.codigo === 'DADOS_INVALIDOS' && e.message) || mensagemTransportadora(e);
 
@@ -157,11 +160,12 @@ const ERROS_ESCOLHA = {
   COTACAO_NAO_ENCONTRADA: 'Esta cotação não existe mais. Atualize as cotações.',
 };
 export function mensagemFrete(e) {
-  if (e.status === 401) return 'Sua sessão expirou. Saia e entre de novo.';
-  if (e.codigo === 'CONTEXTO_NAO_SELECIONADO') return 'Nenhuma empresa selecionada nesta sessão. Saia e entre escolhendo a empresa.';
-  if (e.status === 403) return 'Seu perfil não pode ver nem escolher fretes.';
+  if (e.status === 401) return 'Não é possível continuar porque sua sessão expirou. Saia e entre novamente.';
+  if (e.codigo === 'CONTEXTO_NAO_SELECIONADO') return 'Não é possível consultar os fretes porque nenhuma empresa está selecionada nesta sessão. Saia e entre escolhendo a empresa.';
+  if (e.status === 403) return 'Não é possível ver ou escolher fretes porque seu perfil não tem permissão.';
   if (e.status === 404) return 'Solicitação de frete não encontrada para a sua empresa.';
-  return 'O módulo de Logística não respondeu. Os dados reais estão indisponíveis agora.';
+  if ([0, 500, 502, 503, 504].includes(e.status)) return 'Não foi possível consultar os fretes porque o módulo de Logística não respondeu. Tente novamente em instantes.';
+  return mensagemAmigavel({ status: e.status, data: { codigo: e.codigo, detail: e.message }, servico: 'o módulo de Logística', acao: 'consultar os fretes' });
 }
 export const mensagemEscolha = (e) => ERROS_ESCOLHA[e.codigo] || mensagemFrete(e);
 

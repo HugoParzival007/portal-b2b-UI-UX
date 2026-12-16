@@ -564,7 +564,7 @@ test('identity: páginas sem sessão vão para /login; JS internos, flags de mó
   await new Promise((r) => srv.once('listening', r));
   const base = `http://127.0.0.1:${srv.address().port}`;
   const get = (p, cookie) => fetch(base + p, { redirect: 'manual', headers: cookie ? { Cookie: cookie } : {} });
-  const jsInternos = ['/js/core.js', '/js/app.js', '/js/pages.js', '/js/logic.js', '/js/logistica.js', '/js/mercado.js', '/js/negociacao.js', '/js/pedidos.js'];
+  const jsInternos = ['/js/core.js', '/js/app.js', '/js/erros.js', '/js/pages.js', '/js/logic.js', '/js/logistica.js', '/js/mercado.js', '/js/negociacao.js', '/js/pedidos.js'];
   try {
     assert.deepEqual(await (await get('/api/auth/mode')).json(), { mode: 'identity' }, 'sem sessão, /api/auth/mode não expõe flags');
     assert.deepEqual(await (await get('/api/auth/mode', 's=forjado123')).json(), { mode: 'identity' }, 'cookie adulterado não expõe flags');

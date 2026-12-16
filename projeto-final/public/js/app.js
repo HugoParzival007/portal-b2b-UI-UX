@@ -3,6 +3,7 @@ import { state, PROFILES, matchRoute, routePerfis, visibleMenu, esc, $, openDial
 import { PAGES } from './pages.js';
 import * as auth from './auth.js';
 import * as LOG from './logistica.js';
+import { blocoAvisoHtml, mensagemAmigavel } from './erros.js';
 
 let currentPath = null;
 let identity = null;
@@ -109,7 +110,12 @@ function renderAccountMenu() {
         location.assign(PROFILES[newPerfil].home);
       } catch (err) {
         menu.querySelectorAll('.scope-option').forEach((x) => x.removeAttribute('aria-disabled'));
-        errEl.textContent = err?.message || 'Não foi possível trocar o escopo.';
+        errEl.textContent = mensagemAmigavel({
+          status: err?.status ?? 0,
+          data: { code: err?.code, detail: err?.message },
+          servico: 'o serviço de Autenticação',
+          acao: 'trocar o escopo',
+        });
         errEl.hidden = false;
       }
     });
@@ -164,7 +170,7 @@ function abrirNotificacoes() {
         body.innerHTML = '<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando as notificações…</div>';
         atualizarSino().then((r) => { if (api.el.isConnected) renderLista(r, foco); }).catch((e) => {
           if (!api.el.isConnected) return;
-          body.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrete(e))}</p>${e.status === 401 ? '' : '<button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>'}</div>`;
+          body.innerHTML = blocoAvisoHtml(LOG.mensagemFrete(e), { retry: e.status !== 401 });
           body.querySelector('[data-retry]')?.addEventListener('click', () => carregar());
         });
       };
@@ -179,7 +185,7 @@ function abrirNotificacoes() {
             : '<p class="state state-empty">Nenhuma notificação.</p>'}
           <div class="state state-error" role="alert" data-err hidden></div>`;
         if (foco) titulo.focus();
-        const falhou = (e) => { const el = body.querySelector('[data-err]'); if (el) { el.textContent = `Não foi possível marcar: ${LOG.mensagemFrete(e)}`; el.hidden = false; } };
+        const falhou = (e) => { const el = body.querySelector('[data-err]'); if (el) { el.innerHTML = `<strong>Aviso:</strong> ${esc(LOG.mensagemFrete(e))}`; el.hidden = false; } };
         body.querySelector('[data-todas]')?.addEventListener('click', () => LOG.marcarTodasLidas().then(() => carregar(true), falhou));
         body.querySelectorAll('[data-lida]').forEach((b) => b.addEventListener('click', () => LOG.marcarNotificacao(b.dataset.lida).then(() => carregar(true), falhou)));
         body.querySelectorAll('a[data-link]').forEach((a) => a.addEventListener('click', () => api.close()));
@@ -282,7 +288,7 @@ async function boot() {
   } catch {
     const root = $('#auth-root');
     root.hidden = false;
-    root.innerHTML = '<main class="card auth-card"><div class="state state-error" role="alert"><p><strong>Erro:</strong> não foi possível confirmar o acesso ao portal.</p><button type="button" class="btn btn-secondary" onclick="location.reload()">Tentar novamente</button></div></main>';
+    root.innerHTML = `<main class="card auth-card">${blocoAvisoHtml('Não foi possível confirmar o acesso ao portal no momento. Tente novamente em instantes.')}<div class="row-actions"><button type="button" class="btn btn-secondary" onclick="location.reload()">Tentar novamente</button></div></main>`;
     return;
   }
   const perfilReal = det?.me?.view_mode === 'SINGLE' && auth.perfilOf(det.me);

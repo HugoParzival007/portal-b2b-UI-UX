@@ -1,6 +1,9 @@
 
 
+import { codigoProblema, mensagemErroApi } from './erros.js';
+
 export const TZ_OFFSET_MIN = -180;
+export { codigoProblema, mensagemErroApi };
 
 // ---------- Texto ----------
 export function normalize(s) {
@@ -256,44 +259,7 @@ export function aplicarAlteracao(item, corpo, atualizadoEm) {
   return n;
 }
 
-// Extração e mensagens amigáveis para erros RFC 7807 de Produtos e Fornecimentos.
-export function codigoProblema(data) {
-  if (!data || typeof data !== 'object') return '';
-  if (data.codigo) return String(data.codigo);
-  if (data.code) return String(data.code);
-  if (typeof data.type === 'string' && data.type !== 'about:blank') {
-    const seg = data.type.split(/[/:]/).pop();
-    if (seg) return seg;
-  }
-  return '';
-}
-
-const ERROS_RFC7807 = {
-  PRODUTO_COM_MOVIMENTACAO: 'Este produto já possui movimentação ou oferta vinculada e não pode ser excluído ou alterado.',
-  EMPRESA_NAO_CADASTRADA: 'Sua empresa ainda não está cadastrada para esta operação. Conclua o cadastro da empresa antes de continuar.',
-  EMPRESA_SEM_ENDERECO: 'Sua empresa ainda não possui endereço principal cadastrado. Informe a cidade e a UF de origem para esta oferta.',
-  PRODUTO_INEXISTENTE: 'O produto selecionado não existe no catálogo. Atualize a lista e tente novamente.',
-  CONTEXTO_NAO_SELECIONADO: 'Nenhuma empresa selecionada nesta sessão. Saia e entre escolhendo uma empresa.',
-  TOKEN_INVALIDO: 'Sua sessão expirou ou é inválida. Saia e entre novamente para continuar.',
-  'ERR-AUTH-002': 'Sua sessão expirou ou é inválida. Saia e entre novamente para continuar.',
-};
-
-export function mensagemErroApi(status, data, servico = 'o serviço') {
-  const codigo = codigoProblema(data);
-  if (status === 401 || codigo === 'TOKEN_INVALIDO' || codigo === 'ERR-AUTH-002') return ERROS_RFC7807.TOKEN_INVALIDO;
-  if (codigo && ERROS_RFC7807[codigo]) return ERROS_RFC7807[codigo];
-  if (status === 403) return 'Seu perfil ou empresa não tem permissão para executar esta operação.';
-  if (status === 404) return data?.detail || 'Registro não encontrado. Atualize a lista e tente novamente.';
-  if (status === 409) return data?.detail || 'Conflito ao processar a operação. Atualize os dados e tente novamente.';
-  if (status === 422) {
-    if (Array.isArray(data?.errors) && data.errors.length) {
-      return data.errors.map((e) => e.mensagem || e.message || e.detail).filter(Boolean).join(' ') || data?.detail || 'Dados inválidos. Revise os campos e tente novamente.';
-    }
-    return data?.detail || 'Os dados enviados foram recusados pelo serviço. Revise os campos e tente novamente.';
-  }
-  if (status === 503 || status === 502 || status === 0) return `${servico} está temporariamente indisponível. Tente novamente em instantes.`;
-  return data?.detail || `Não foi possível concluir a operação em ${servico}.`;
-}
+// Tratamento de erros RFC 7807 / HTTP centralizado em ./erros.js (reexportado no topo para compatibilidade).
 
 // ---------- Demanda (ESP-DEM-001) ----------
 export const DEMANDA_FREQ_LABEL = { DIARIA: 'Diária', SEMANAL: 'Semanal', QUINZENAL: 'Quinzenal', MENSAL: 'Mensal' };
